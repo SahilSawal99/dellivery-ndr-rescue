@@ -10,7 +10,7 @@ Read [docs/discovery.md](docs/discovery.md) for the problem and [ARCHITECTURE.md
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-cp .env.example .env      # then fill in TMS_API_KEY and OPS_PASSWORD
+cp .env.example .env      # then fill in TMS_API_KEY and APP_SECRET
 set -a; source .env; set +a
 uvicorn app.main:app --port 8000
 ```
@@ -18,6 +18,15 @@ uvicorn app.main:app --port 8000
 Open http://localhost:8000/console. **Try it as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link.
 
 Settings are listed in [.env.example](.env.example).
+
+## Test logins
+
+| Page | Login |
+|---|---|
+| Ops console, `/console` | Password `ndr-desk-demo` (no username) |
+| Customer chat, `/chat/{id}` | None. Create a link with **Try it as a customer** in the console |
+
+This password is public on purpose, so that anyone can review the project. It opens a demo that holds only made-up sandbox customers.
 
 ## Test it
 
@@ -30,7 +39,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests | 170 passed |
+| Unit tests | 171 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations | 8 correct |

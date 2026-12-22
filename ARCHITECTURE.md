@@ -1,17 +1,21 @@
 # Architecture
 
-```
-TMS (NDR events)                                  customer (chat, or the test hooks)
-      |  read NDR                                          |  message
-      v                                                    v
-  app/tms.py  <-----------  app/service.py  <-----  app/main.py
-  retries, rate limit,      saves, sends, locks           web server
-  idempotency keys               |      |
-      ^                          |      v
-      |  write-back              |   app/agent.py  -->  app/understand.py   what did they say?
-      +--------------------------+   what to do    -->  app/replies.py      what do we say?
-                                 v
-                            app/db.py   conversations, messages, tms_writes, events, opt_outs
+```mermaid
+flowchart LR
+    customer([Customer]) --> chat[Chat page]
+    tests([Contest tests]) --> hooks[Test hooks]
+    desk([Ops desk]) --> console[Ops console]
+    chat --> service
+    hooks --> service
+    console --> rules[desk.py<br/>takeover, metrics]
+    rules --> service[service.py<br/>saves, locks, sends]
+    service --> agent[agent.py<br/>what to do]
+    agent --> understand[understand.py<br/>what did they say?]
+    agent --> replies[replies.py<br/>what do we say?]
+    poller[Background threads<br/>poll, retry, remind] --> service
+    service --> db[(PostgreSQL)]
+    service --> client[tms.py<br/>retries, rate limit,<br/>idempotency keys]
+    client <--> tms[Dellivery TMS]
 ```
 
 The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. Two background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, the other polls for new NDRs.
@@ -24,7 +28,7 @@ The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page 
 4. `Service._write` saves each write **with a new idempotency key**, then sends it.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
 
-## Choices, and what they cost
+## Trade-offs
 
 | Choice | Why | The price |
 |---|---|---|
@@ -56,14 +60,55 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 - It rejects bad dates, 5-digit pincodes and unserviceable pincodes, but not a pincode from the wrong city.
 - After an opt-out, a booking is refused with 409.
 
-## Data
+## Data model
 
-| Table | Holds |
-|---|---|
-| `conversations` | Order details, the decision so far, language, status |
-| `messages` | Every message, in order |
-| `tms_writes` | Each write, its key, and whether it is pending, ok, rejected or replaced |
-| `events` | The shipment timeline, without personal data |
-| `opt_outs` | A keyed hash of the phone number, never the number |
+```mermaid
+erDiagram
+    conversations ||--o{ messages : has
+    conversations ||--o{ tms_writes : makes
+    conversations ||--o{ events : records
+    conversations }o--o| opt_outs : "same phone_hash"
+    conversations {
+        string id PK "random, also the chat link"
+        string awb
+        string ndr_id
+        string source "pilot or test"
+        string phone_hash "never the number"
+        json order "brand, item, amount, reason"
+        json state "the decision so far"
+        string language
+        string status
+        datetime resolved_at
+    }
+    messages {
+        int id PK
+        string conversation_id FK
+        string sender "customer, agent or desk"
+        text text
+    }
+    tms_writes {
+        int id PK
+        string conversation_id FK
+        string action
+        json payload
+        string idempotency_key UK
+        string status "pending, ok, rejected, replaced"
+    }
+    events {
+        int id PK
+        string awb
+        string conversation_id
+        string type
+        string detail "no personal data"
+    }
+    opt_outs {
+        string phone_hash PK
+        datetime at
+    }
+```
+
+- **`tms_writes`** is saved before the TMS is called. That is what makes a lost response safe to retry.
+- **`events`** is the shipment timeline.
+- **`opt_outs`** keeps a keyed hash of the phone number, so we recognise it without storing it.
 
 Conversation status: `waiting`, `resolved`, `closed`, `needs_desk`, `human` (the desk is talking, the agent is silent), `opted_out`.
