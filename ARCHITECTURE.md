@@ -1,0 +1,55 @@
+# Architecture
+
+```
+TMS (NDR events)                                  customer (chat, or the test hooks)
+      |  read NDR                                          |  message
+      v                                                    v
+  app/tms.py  <-----------  app/service.py  <-----  app/main.py
+  retries, rate limit,      saves, sends, locks           web server
+  idempotency keys               |      |
+      ^                          |      v
+      |  write-back              |   app/agent.py  -->  app/understand.py   what did they say?
+      +--------------------------+   what to do    -->  app/replies.py      what do we say?
+                                 v
+                            app/db.py   conversations, messages, tms_writes, events, opt_outs
+```
+
+## One message, step by step
+
+1. `Service.receive` locks the conversation, so two quick messages cannot both book.
+2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP".
+3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes.
+4. `Service._write` saves each write **with a new idempotency key**, then sends it.
+5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
+
+## Choices, and what they cost
+
+| Choice | Why | The price |
+|---|---|---|
+| Rules, not an AI model, decide and write | Same input, same result; testable; free; no personal data leaves | Unusual phrasing is missed. After three unclear messages a person takes over |
+| Fixed reply texts | It cannot promise a refund, because no such sentence exists | Less natural than generated text |
+| Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
+| Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |
+| Plain threads, no async | Easier to read and reason about | Fewer simultaneous conversations per server; enough for a pilot |
+| One server process | Locks and the rate limiter live in memory | To run several, both must move to the database or Redis |
+
+## What the TMS really does (tested on the sandbox)
+
+- A reused idempotency key returns the first result, **even if the body changed**.
+- A new key on a booked shipment books again and adds a second timeline entry.
+- It accepts a booking after an RTO. We do not send one.
+- An address update does not schedule a re-attempt.
+- It rejects bad dates, 5-digit pincodes and unserviceable pincodes, but not a pincode from the wrong city.
+- After an opt-out, a booking is refused with 409.
+
+## Data
+
+| Table | Holds |
+|---|---|
+| `conversations` | Order details, the decision so far, language, status |
+| `messages` | Every message, in order |
+| `tms_writes` | Each write, its key, and whether it is pending, ok, rejected or replaced |
+| `events` | The shipment timeline, without personal data |
+| `opt_outs` | A keyed hash of the phone number, never the number |
+
+Conversation status: `waiting`, `resolved`, `closed`, `needs_desk`, `human` (the desk is talking, the agent is silent), `opted_out`.
