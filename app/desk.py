@@ -202,6 +202,8 @@ class Desk:
             with self.db.session() as s:
                 c = self._get(s, conversation_id)
                 self._must_be_ours(c)
+                if "rto" in c.state["done"]:
+                    raise NotAllowed("This order is already going back to the brand.")
                 if action == "reattempt" and c.state["booked"] == {"date": payload["date"], "slot": slot}:
                     raise NotAllowed("That slot is already booked.")
                 if by:

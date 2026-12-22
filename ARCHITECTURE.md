@@ -20,6 +20,20 @@ flowchart LR
 
 The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. The dashboard's cards, bars and tables all come from one call, `GET /api/ops/dashboard`, so its totals always agree. The light or dark choice is kept in the browser only; until someone chooses, the page follows the device. The quick-answer buttons on the customer's page come from `agent.suggestions` and are sent as ordinary messages, so tapping and typing follow the same rules. Background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, one polls for new NDRs, and one deletes old personal data. Each takes a database lock first, so two servers never do the same job at once.
 
+## What the screens show while the server works
+
+The screens never guess. A success message appears only after the server has confirmed the action.
+
+| Situation | What people see |
+|---|---|
+| An action is running | The button says so, and every action for that conversation is off, so nothing is done twice. This holds while the desk looks at another conversation |
+| The TMS takes over 4 seconds | "Still waiting for its answer, so nothing is confirmed yet" |
+| The TMS never confirmed | A failure message, and booking stays off until the saved write has been retried |
+| The connection broke during an action | "Check here whether it was done before you try again". The typed text is kept |
+| The server or connection is gone | A banner with the time of the data on screen. It retries every 4 seconds |
+| A customer's message got no answer | The page asks the server what it has. If the message is missing, the text goes back into the box and the customer is told |
+| An older answer arrives after a newer one | It is dropped, so the list always matches the filters |
+
 ## One message, step by step
 
 1. `Service.receive` locks the conversation, so two quick messages cannot both book.

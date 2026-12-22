@@ -28,10 +28,13 @@ function icon(name) {
   return svg;
 }
 
+// Every answer from the server comes through here. No answer at all sets `offline`:
+// then nobody knows yet whether the server did it, and the page must not guess.
 async function api(path, body) {
-  const response = await fetch(path, body === undefined ? {} : {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-  });
+  const signal = AbortSignal.timeout?.(body === undefined ? 20e3 : 120e3); // a slow TMS may take over a minute
+  const response = await fetch(path, body === undefined ? { signal } : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+  }).catch(() => { throw Object.assign(new Error("No connection. Please try again."), { offline: true }); });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
@@ -40,6 +43,19 @@ async function api(path, body) {
     throw error;
   }
   return data;
+}
+
+// While the server works, the button says so and cannot be pressed twice. Returns the way back.
+function busy(button, text) {
+  const before = button.textContent;
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  button.textContent = text;
+  return () => {
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+    button.textContent = before;
+  };
 }
 
 // -- times ----------------------------------------------------------------------

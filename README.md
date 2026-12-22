@@ -45,7 +45,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 663 passed |
+| Unit tests, on SQLite and on PostgreSQL | 668 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -71,13 +71,22 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done |
 | M3 | Conversation agent, four languages, one reminder | Done |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
-| M5 | Ops console, human takeover, metrics | Done; dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone |
+| M5 | Ops console, human takeover, metrics | Done; dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
 | M6 | Safety: masking, no promises, STOP | Done. No AI provider is used, so no prompts exist yet |
 | | Polling the NDR feed, customer web chat | Done |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
 | G2 | Settings per brand: tone, languages, what the agent may do | Done; the **Brands** page in the console. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
+| Bonus | Voice call to customers who do not reply | Not built: it needs a paid telephony account. After one unanswered reminder the desk gets the case, and can call |
 | | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md), [running it](docs/operations.md) |
+
+## Where AI is used, and where it is not
+
+- **Used to build it.** Claude Code wrote the code, the tests and these documents. The log below says what, day by day.
+- **How that work was checked.** By running it: the tests, the 300 samples with and without failures, the real sandbox, and a browser on the live site. A second AI agent reviewed the confirm step and found a serious bug: "yes, thu evening" booked the old day.
+- **Not used to talk to customers.** Rules read each message (`app/understand.py`), not a language model. What we need from a message is small: a day, a time, an address, a yes or a no. Rules answer at once, cost nothing per message, send no personal data to anyone, and cannot invent a refund.
+- **What that costs.** Wording the rules have never seen was understood on first sight 73% to 80% of the time. Otherwise the agent asks again, and after three unclear messages a person takes over.
+- **When to add a model.** If the pilot shows many unclear messages: only for those, with names, phones and addresses masked, and still nothing written without the customer's yes.
 
 ## AI usage log
 
@@ -93,3 +102,4 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 23 Dec 2026 | Claude Code (Claude Opus) | Dashboard, sidebar, and light and dark themes for the console and the customer page, styled after my earlier project LogisticsOps-AI |
 | 23 Dec 2026 | Claude Code (Claude Opus) | Settings per brand: the Brands page, the formal tone in four languages, and the tests |
 | 23 Dec 2026 | Claude Code (Claude Opus) | A second agent reviewed the confirm step and found that "yes, thu evening" booked the old day. Now the agent asks again when a yes is not clear, and "don't cancel" or "yes, I want it" no longer confirms a return |
+| 23 Dec 2026 | Claude Code (Claude Opus) | Tested every screen with a slow, failing and disconnected server, and fixed what it showed: double sends, a lost customer message, a late answer replacing a newer list, and the chosen delivery slot jumping back |

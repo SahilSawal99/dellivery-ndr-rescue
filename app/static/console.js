@@ -41,11 +41,13 @@ function draw(node, data, build) {
   if (focused) node.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
 }
 
-function toast(text) {
+// kind: "" for done, "bad" for a failure (stays longer), "working" (stays until the outcome replaces it)
+function toast(text, kind = "") {
   $("toast").textContent = text;
-  $("toast").hidden = false;
+  $("toast").className = `toast ${kind}`;
+  $("toast").hidden = !text;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => { $("toast").hidden = true; }, 5000);
+  if (kind !== "working") toast.timer = setTimeout(() => { $("toast").hidden = true; }, kind ? 12e3 : 5e3);
 }
 
 function ask(title, text, yes, danger) {
@@ -59,13 +61,26 @@ function ask(title, text, yes, danger) {
 }
 
 function failed(error) {
-  if (error.status === 401) signedOut(); else toast(error.message);
+  if (error.status === 401) signedOut();
+  else toast(error.offline ? "The connection broke before an answer came. Check here whether it was done before you try again." : error.message, "bad");
 }
 
 // -- signing in -------------------------------------------------------------------
 
+// Only a clear "not signed in" shows the sign-in page. A server that does not answer is something else.
+async function start() {
+  try {
+    await api("/api/ops/metrics");
+    signedIn();
+  } catch (error) {
+    if (error.status === 401) return signedOut();
+    $("splash").textContent = `${error.offline ? "No connection." : "The server does not answer."} Trying again...`;
+    setTimeout(start, 4000);
+  }
+}
+
 async function signedOut() {
-  $("console").hidden = true;
+  $("splash").hidden = $("console").hidden = true;
   $("gate").hidden = false;
   $("password").focus();
   const { demo_password: demo, names } = await api("/api/ops/sign-in").catch(() => ({}));
@@ -75,56 +90,82 @@ async function signedOut() {
 }
 
 function signedIn() {
-  $("gate").hidden = true;
+  $("splash").hidden = $("gate").hidden = true;
   $("console").hidden = false;
   route();
 }
 
 // -- loading -----------------------------------------------------------------------
 
-async function refresh() {
-  if ($("console").hidden) return;
-  const asked = view.id;
+// Reads what the open page needs, and returns the function that shows it.
+async function load() {
+  const metrics = () => api(`/api/ops/metrics?source=${view.source}`);
+  if (view.page === "dashboard") {
+    const dashboard = await api(`/api/ops/dashboard?source=${view.source}`);
+    return () => drawDashboard(dashboard);
+  }
+  if (view.page === "brands") {
+    const [brands, m] = await Promise.all([api("/api/ops/brands"), metrics()]);
+    return () => { drawWaiting(m); drawBrands(brands); };
+  }
   const query = new URLSearchParams({ source: view.source, status: view.status, search: $("search").value });
   FILTERS.forEach((f) => query.set(f, $(f).value));
-  try {
-    if (view.page === "dashboard") {
-      drawDashboard(await api(`/api/ops/dashboard?source=${view.source}`));
-      return online(true);
-    }
-    if (view.page === "brands") {
-      const [brands, metrics] = await Promise.all([api("/api/ops/brands"), api(`/api/ops/metrics?source=${view.source}`)]);
-      drawWaiting(metrics);
-      drawBrands(brands);
-      return online(true);
-    }
-    const [list, metrics, talk] = await Promise.all([
-      api(`/api/ops/conversations?${query}`), api(`/api/ops/metrics?source=${view.source}`),
-      asked && api(`/api/ops/conversations/${asked}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
-    drawWaiting(metrics);
-    drawTabs(metrics);
+  const [list, m, talk] = await Promise.all([api(`/api/ops/conversations?${query}`), metrics(),
+    view.id && api(`/api/ops/conversations/${view.id}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
+  return () => {
+    drawWaiting(m);
+    drawTabs(m);
     drawList(list);
-    if (talk === "gone") { location.hash = "conversations"; toast("That conversation no longer exists."); } else if (talk && asked === view.id) drawTalk(talk);
-    online(true);
-  } catch (error) {
-    if (error.status === 401) return signedOut();
-    online(false);
-  }
+    if (talk === "gone") { location.hash = "conversations"; toast("That conversation no longer exists.", "bad"); } else if (talk) drawTalk(talk);
+  };
 }
 
-function online(works) {
-  if (refresh.lost === works) toast(works ? "Back online." : "Connection lost. Trying again...");
-  else if (!works && refresh.lost === undefined) toast("Connection lost. Trying again...");
-  refresh.lost = !works;
-  $("live").textContent = works ? "Live" : "No connection";
-  $("live").classList.toggle("off", !works);
+// The timer waits for an answer that is still on its way. A click does not: it asks again,
+// and the older answer is dropped when it comes, so the list always matches the filters.
+async function refresh(byTimer = false) {
+  if ($("console").hidden || (byTimer && refresh.running)) return;
+  const turn = refresh.turn = (refresh.turn || 0) + 1;
+  refresh.running = true;
+  let lost = null;
+  try {
+    const show = await load();
+    if (turn !== refresh.turn) return;
+    show();
+  } catch (error) {
+    if (turn !== refresh.turn) return;
+    lost = error;
+  }
+  refresh.running = false;
+  $("console").classList.remove("loading");
+  if (lost?.status === 401) return signedOut();
+  online(lost);
+}
+
+function reload() { // what is on screen no longer matches the choice, so it fades until the answer is here
+  $("console").classList.add("loading");
+  return refresh();
+}
+
+function online(error) {
+  if (error) {
+    const since = online.last ? ` What you see is from ${clock(online.last)}.` : "";
+    $("lost").textContent = `${error.offline ? "No connection." : "The server does not answer."}${since} Trying again...`;
+  } else {
+    if (!$("lost").hidden) toast("Back online.");
+    online.last = Date.now();
+  }
+  $("lost").hidden = !error;
+  $("live").textContent = error ? "Not updating" : "Live";
+  $("live").classList.toggle("off", Boolean(error));
 }
 
 // The page and the open conversation are part of the address, so reload and Back work.
 function route() {
   const place = location.hash.slice(1) || "dashboard";
   const id = place in PAGES ? null : place;
-  view.page = id ? "conversations" : place;
+  const page = id ? "conversations" : place;
+  if (page !== view.page) $("console").classList.add("loading");
+  view.page = page;
   $("sources").hidden = view.page === "brands"; // the settings are the same for both
   for (const page of Object.keys(PAGES)) {
     $(page).hidden = view.page !== page;
@@ -136,7 +177,7 @@ function route() {
     view.frame = "";
     $("side").dataset.version = "";
     $("side").replaceChildren();
-    $("talk").replaceChildren(id ? "" : el("div", { class: "nothing" }, el("strong", { text: "No conversation open" }), el("span", { text: "Pick one from the list to read it or take over." })));
+    $("talk").replaceChildren(id ? el("div", { class: "nothing" }, el("p", { class: "wait", text: "Opening the conversation..." })) : el("div", { class: "nothing" }, el("strong", { text: "No conversation open" }), el("span", { text: "Pick one from the list to read it or take over." })));
   }
   $("console").classList.toggle("show-talk", Boolean(id));
   $("console").classList.remove("show-side");
@@ -236,13 +277,14 @@ function editBrand(brand, examples) {
     event.preventDefault();
     const chosen = new FormData($("brand-form"));
     if (!chosen.has("language")) { $("brand-error").textContent = "Choose at least one language."; return; }
-    $("brand-save").disabled = true;
+    $("brand-error").textContent = "";
+    const ready = busy($("brand-save"), "Saving...");
     try {
       drawBrands(await api("/api/ops/brands", { name: brand.name, tone: chosen.get("tone"), languages: chosen.getAll("language"), actions: chosen.getAll("action") }));
       $("brand-dialog").close();
       toast(`Saved for ${brand.name}.`);
     } catch (error) { if (error.status === 401) { $("brand-dialog").close(); signedOut(); } else $("brand-error").textContent = error.message; }
-    $("brand-save").disabled = false;
+    ready();
   };
   $("brand-dialog").showModal();
 }
@@ -252,7 +294,7 @@ function drawTabs(m) {
   draw($("tabs"), [m.status, view.status], () => [["", "All", total], ...Object.entries(STATUS).map(([key, name]) => [key, name, m.status[key]])]
     .filter(([key, , count]) => count || !key || key === "needs_desk" || key === view.status).map(([key, name, count]) =>
     el("button", { "data-key": `tab-${key}`, "aria-pressed": String(view.status === key), class: key === "needs_desk" && count ? "alert" : "",
-      onclick: () => { view.status = key; refresh(); } }, document.createTextNode(name), el("b", { text: count }))));
+      onclick: () => { view.status = key; drawTabs(m); reload(); } }, document.createTextNode(name), el("b", { text: count }))));
 }
 
 function drawList({ total, conversations, brands }) {
@@ -273,13 +315,47 @@ function drawList({ total, conversations, brands }) {
 
 // -- one conversation ----------------------------------------------------------------------
 
-const act = async (path, body, done) => {
+// What the server is still working on, per conversation. Its buttons stay off until the answer
+// is here, also when the desk looks at another conversation in between.
+const running = new Map();
+const drafts = new Map(); // half-written messages, kept when the desk looks elsewhere
+const SLOW = { tms: "The TMS is slow. Still waiting for its answer, so nothing is confirmed yet.", us: "Still working. This takes longer than usual." };
+
+const doer = (name, text, doing, more = {}) => el("button", { text, "data-does": name, "data-label": text, "data-doing": doing, ...more });
+
+function showRunning() {
+  const now = running.get(view.id);
+  document.querySelectorAll("[data-does]").forEach((button) => {
+    const mine = button.dataset.does === now;
+    button.disabled = Boolean(now) || "wait" in button.dataset;
+    button.setAttribute("aria-busy", String(mine));
+    button.textContent = mine ? button.dataset.doing : button.dataset.label;
+  });
+  if ($("reply")) $("reply").readOnly = now === "send";
+}
+
+// Do one thing for the open conversation. Success is only shown once the server has confirmed it. Returns the error, if any.
+async function act(name, path, body = {}, done = "", slow = SLOW.us) {
+  const id = view.id;
+  if (running.has(id)) return new Error("busy");
+  running.set(id, name);
+  showRunning();
+  const waiting = setTimeout(() => toast(slow, "working"), 4000);
+  let problem = null;
   try {
-    drawTalk(await api(`/api/ops/conversations/${view.id}/${path}`, body || {}));
-    if (done) toast(done);
-    refresh();
-  } catch (error) { failed(error); refresh(); }
-};
+    const talk = await api(`/api/ops/conversations/${id}/${path}`, body);
+    if (id === view.id) drawTalk(talk);
+    toast(done);
+  } catch (error) {
+    problem = error;
+    if (error.confirm) toast(""); else failed(error);
+  }
+  clearTimeout(waiting);
+  running.delete(id);
+  showRunning();
+  refresh();
+  return problem;
+}
 
 function drawTalk(c) {
   const frame = `${c.id} ${c.status}`; // rebuilt only when the owner changes, so typing is never interrupted
@@ -290,41 +366,40 @@ function drawTalk(c) {
       el("header", {},
         el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = "conversations"; } }, icon("back")),
         el("div", {}, el("h2", { text: c.name || "Customer" }), el("p", { class: "soft small" }, el("span", { class: `slip ${c.status}`, text: label(STATUS, c.status) }), el("span", { class: "code", text: c.awb }))),
-        ours && el("button", { text: "Hand back", title: "Let the agent continue", onclick: () => act("hand-back", null, "The agent has the conversation again.") }),
+        ours && doer("hand-back", "Hand back", "Handing back...", { title: "Let the agent continue", onclick: () => act("hand-back", "hand-back", {}, "The agent has the conversation again.") }),
         el("a", { class: "button plain", href: `/chat/${c.id}`, target: "_blank", rel: "noopener", title: "See what the customer sees", "aria-label": "Open the customer's view" }, icon("open")),
         el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
       el("div", { id: "messages", class: "messages", role: "log", "aria-label": "Messages", tabindex: "0" }),
       ours ? composer(c) : el("div", { class: "foot" }, el("div", { class: "owner" },
         el("span", { text: c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? "The agent has asked for a person." : "The agent is handling this conversation." }),
-        c.status !== "opted_out" && el("button", { class: "main", text: "Take over", onclick: async () => { await act("take-over"); $("reply")?.focus(); } }))));
+        c.status !== "opted_out" && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: async () => { await act("take-over", "take-over"); $("reply")?.focus(); } }))));
   }
   drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => ({ agent: "Agent", desk: "Desk" })[m.from]);
   drawSide(c);
+  showRunning();
 }
 
 function composer(c) {
-  const box = el("textarea", { id: "reply", rows: "1", maxlength: "1000", placeholder: `Message ${c.name || "the customer"}`, "aria-label": "Message the customer" });
-  const form = el("form", { class: "composer foot", onsubmit: sendMessage }, box, el("button", { class: "main", text: "Send" }));
+  const box = el("textarea", { oninput: () => drafts.set(c.id, box.value), id: "reply", rows: "1", maxlength: "1000", placeholder: `Message ${c.name || "the customer"}`, "aria-label": "Message the customer" });
+  const form = el("form", { class: "composer foot", onsubmit: sendMessage }, box, doer("send", "Send", "Sending...", { class: "main" }));
+  box.value = drafts.get(c.id) || "";
   sendOnEnter(box);
   return form;
 }
 
 async function sendMessage(event) {
   event.preventDefault();
+  const id = view.id;
   const text = $("reply").value.trim();
-  if (!text) return;
-  const send = (sure) => api(`/api/ops/conversations/${view.id}/messages`, { text, sure });
-  try {
-    let c;
-    try { c = await send(false); } catch (error) {
-      if (!error.confirm) throw error;
-      if (!await ask("This mentions money off", "Nobody may promise a discount, a refund or free delivery. Send it only if you are saying no.", "Send anyway", true)) return $("reply").focus();
-      c = await send(true);
-    }
-    $("reply").value = "";
-    drawTalk(c);
-    $("reply")?.focus();
-  } catch (error) { failed(error); }
+  if (!text || running.has(id)) return;
+  let problem = await act("send", "messages", { text });
+  if (problem?.confirm && await ask("This mentions money off", "Nobody may promise a discount, a refund or free delivery. Send it only if you are saying no.", "Send anyway", true)) {
+    problem = await act("send", "messages", { text, sure: true });
+  }
+  if (!problem) drafts.delete(id);
+  if (id !== view.id || !$("reply")) return;
+  if (!problem) $("reply").value = "";
+  $("reply").focus();
 }
 
 function drawSide(c) {
@@ -333,18 +408,21 @@ function drawSide(c) {
       City: c.order.city, Language: label(LANGUAGE, c.language), "Next attempt": c.booked ? slotText(c.booked.date, c.booked.slot) : "Not booked" };
     if (c.done.includes("prepaid")) facts["To collect"] = `${rupees(c.order.amount)}, paying online`;
     const canAct = c.status === "human" && !c.done.includes("rto");
-    const slots = c.bookable.flatMap((d) => d.slots.map((slot) => el("option", { value: `${d.date} ${slot}`, text: slotText(d.date, slot) })));
-    const resolved = () => el("button", { type: "button", text: "Mark resolved", onclick: () => act("resolve", null, "Marked resolved.") });
+    const chosen = $("slot")?.value; // this part is redrawn when the timeline grows; the choice must survive that
+    const slots = c.bookable.flatMap((d) => d.slots.map((slot) => `${d.date} ${slot}`)).map((value) =>
+      el("option", { value, text: slotText(...value.split(" ")), selected: value === chosen ? "" : null }));
+    const wait = c.pending_writes.length ? "" : null; // the TMS has not confirmed the last change yet
+    const resolved = () => doer("resolve", "Mark resolved", "Saving...", { type: "button", onclick: () => act("resolve", "resolve", {}, "Marked resolved.") });
     return [
       el("h3", { text: "Shipment" }),
       el("dl", { class: "facts" }, ...Object.entries(facts).filter(([, v]) => v).flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])),
-      c.pending_writes.length && el("p", { class: "notice", text: "Waiting for the TMS to confirm a change. It is retried automatically, so please do not book it again." }),
+      c.pending_writes.length && el("p", { class: "notice", text: "Waiting for the TMS to confirm a change. It is retried automatically. You can book again once it is confirmed." }),
       c.status === "human" && el("h3", { text: "Act for the customer" }),
-      canAct && el("form", { class: "act", onsubmit: (event) => { event.preventDefault(); const [date, slot] = $("slot").value.split(" "); act("actions", { action: "reattempt", date, slot }, `Re-attempt booked for ${slotText(date, slot)}.`); } },
-        el("select", { id: "slot", "aria-label": "Day and time" }, ...slots),
-        el("button", { class: "main", text: "Book re-attempt" }),
-        el("button", { type: "button", class: "danger", text: "Return order", onclick: async () => {
-          if (await ask("Send this order back?", "The courier will return it to the brand, and it will not be delivered.", "Return order", true)) act("actions", { action: "rto" }, "Return confirmed.");
+      canAct && el("form", { class: "act", onsubmit: (event) => { event.preventDefault(); const [date, slot] = $("slot").value.split(" "); act("book", "actions", { action: "reattempt", date, slot }, `Re-attempt booked for ${slotText(date, slot)}.`, SLOW.tms); } },
+        el("select", { id: "slot", "data-key": "slot", "aria-label": "Day and time" }, ...slots),
+        doer("book", "Book re-attempt", "Booking in the TMS...", { class: "main", "data-wait": wait }),
+        doer("return", "Return order", "Returning...", { type: "button", class: "danger", "data-wait": wait, onclick: async () => {
+          if (await ask("Send this order back?", "The courier will return it to the brand, and it will not be delivered.", "Return order", true)) act("return", "actions", { action: "rto" }, "Return confirmed.", SLOW.tms);
         } }), resolved()),
       c.status === "human" && !canAct && el("div", { class: "act" }, resolved()),
       el("h3", { text: "Timeline" }),
@@ -365,11 +443,13 @@ function fill(select, all, names) {
 $("sign-in").addEventListener("submit", async (event) => {
   event.preventDefault();
   $("sign-in-error").textContent = "";
+  const ready = busy($("sign-in").querySelector(".main"), "Signing in...");
   try {
     await api("/api/ops/sign-in", { name: $("name").value, password: $("password").value });
     $("password").value = "";
     signedIn();
   } catch (error) { $("sign-in-error").textContent = error.message; $("password").select(); }
+  ready();
 });
 $("sign-out").addEventListener("click", () => api("/api/ops/sign-out", {}).then(signedOut, failed));
 function choose(kind, value) { // the pressed button in a group
@@ -379,14 +459,15 @@ function choose(kind, value) { // the pressed button in a group
 function chooseSource(source) {
   choose("source", source);
   view.status = "";
+  $("console").classList.add("loading");
   if (view.id) location.hash = "conversations"; else refresh();
 }
 document.querySelectorAll("[data-source]").forEach((button) => button.addEventListener("click", () => chooseSource(button.dataset.source)));
 document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups); }));
 $("brand-cancel").addEventListener("click", () => $("brand-dialog").close());
 $("see-tests").addEventListener("click", () => chooseSource("test"));
-FILTERS.forEach((f) => $(f).addEventListener("change", () => { $(f).classList.toggle("on", Boolean($(f).value)); refresh(); }));
-$("search").addEventListener("input", () => { clearTimeout(refresh.typing); refresh.typing = setTimeout(refresh, 250); });
+FILTERS.forEach((f) => $(f).addEventListener("change", () => { $(f).classList.toggle("on", Boolean($(f).value)); reload(); }));
+$("search").addEventListener("input", () => { clearTimeout(refresh.typing); refresh.typing = setTimeout(reload, 250); });
 $("list").addEventListener("keydown", (event) => { // arrow keys walk the list
   const next = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[event.key];
   const row = next && document.activeElement[next];
@@ -408,8 +489,8 @@ $("test-link").addEventListener("click", () => $("test-dialog").close());
 $("test-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = $("test-create");
-  button.disabled = true;
-  button.textContent = "Creating...";
+  const ready = busy(button, "Creating...");
+  const slow = setTimeout(() => { $("test-slow").hidden = false; }, 4000);
   $("test-error").textContent = "";
   try {
     const { id } = await api("/api/ops/test-shipments", { reason: $("test-reason").value, language: $("test-language").value });
@@ -421,12 +502,14 @@ $("test-form").addEventListener("submit", async (event) => {
     view.status = "";
     location.hash = id;
   } catch (error) { $("test-error").textContent = error.message; }
-  button.disabled = false;
-  button.textContent = "Create delivery";
+  clearTimeout(slow);
+  $("test-slow").hidden = true;
+  ready();
 });
 
 fill($("reason"), "All reasons", REASON);
 fill($("language"), "All languages", LANGUAGE);
 $("test-reason").replaceChildren(...Object.entries(REASON).map(([value, text]) => el("option", { value, text })));
-api("/api/ops/metrics").then(signedIn, signedOut);
-repeat(4, refresh);
+$("toast").addEventListener("click", () => { $("toast").hidden = true; });
+start();
+repeat(4, () => refresh(true));

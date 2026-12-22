@@ -1,9 +1,11 @@
 """The ops console: who may use it, takeover, the desk's own actions, metrics and polling."""
 import time
+from datetime import date, datetime
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app import dates
 from app.auth import Auth
 from app.config import Settings, load
 from app.costs import Prices
@@ -30,7 +32,6 @@ def web(chat):
 
 
 def day(text):
-    from datetime import date
     return date.fromisoformat(text)
 
 
@@ -289,6 +290,22 @@ def test_it_keeps_itself_awake_only_until_the_date():
     assert not stay_awake("https://x.example", "2026-12-20", visit)
     assert not stay_awake("", "2026-12-31", visit) and not stay_awake("https://x.example", "", visit)
     assert visited == ["https://x.example/health"]
+
+
+@pytest.mark.parametrize("hour, awake", [(0, False), (7, False), (8, True), (23, True)])
+def test_it_sleeps_at_night_to_save_free_hours(monkeypatch, hour, awake):
+    monkeypatch.setattr(dates, "now", lambda: datetime(2026, 12, 21, hour, 30, tzinfo=dates.IST))
+    assert stay_awake("https://x.example", "2026-12-31", lambda url, timeout: None) is awake
+
+
+def test_an_order_is_returned_only_once(chat, desk):
+    """Two quick clicks, or two people at the desk."""
+    desk.take_over(chat.id)
+    desk.act(chat.id, "rto")
+    for again in (lambda: desk.act(chat.id, "rto"), lambda: desk.act(chat.id, "reattempt", date(2026, 12, 23), "evening")):
+        with pytest.raises(NotAllowed, match="already going back"):
+            again()
+    assert chat.count("RTO_CONFIRMED") == 1 and chat.count("REATTEMPT_SCHEDULED") == 0
 
 
 def test_searching_by_awb_or_name(chat, desk):

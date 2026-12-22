@@ -34,6 +34,16 @@ button.danger.main { background: #b3263a; border-color: #b3263a; color: #fff; }
 button.link { min-height: 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 button:disabled { opacity: .55; cursor: default; }
 button.plain { border-color: transparent; background: none; }
+
+/* waiting for the server */
+button[aria-busy="true"] { opacity: .85; }
+button[aria-busy="true"]::before, .wait::before, .toast.working::before { content: ""; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn .8s linear infinite; }
+.wait { display: flex; align-items: center; gap: 9px; color: var(--soft); animation: appear .2s .3s both; } /* a quick answer never shows it */
+.splash { min-height: 100dvh; justify-content: center; }
+.list, .tabs b, .cards, .funnel, #activity, #matrix { transition: opacity .15s; }
+.loading :is(.list, .tabs b, .cards, .funnel, #activity, #matrix) { opacity: .45; transition-delay: .3s; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes appear { from { opacity: 0; } }
 input, select, textarea { min-height: 38px; min-width: 0; padding: 6px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 textarea { resize: none; field-sizing: content; max-height: 130px; line-height: 1.4; }
 ::placeholder { color: var(--soft); opacity: 1; }
@@ -168,6 +178,7 @@ tbody th { font-weight: 560; white-space: nowrap; }
 .act button { padding-inline: 8px; white-space: nowrap; }
 .act select, .act .main, .act button:only-of-type { grid-column: 1 / -1; }
 .notice { padding: 9px 13px; border-radius: 8px; background: var(--wash); color: var(--accent-text); font-size: 15.5px; }
+.side .notice { margin-top: 12px; }
 .route { list-style: none; }
 .route li { position: relative; padding: 0 0 15px 22px; }
 .route li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 2px solid var(--soft); }
@@ -185,6 +196,7 @@ tbody th { font-weight: 560; white-space: nowrap; }
 .bubble.person { background: var(--accent); color: var(--on-accent); }
 .bubble.person a { color: var(--on-accent); }
 .bubble small { display: block; font-size: 13px; opacity: .8; text-align: right; }
+.bubble.person small { opacity: 1; }
 .bubble.sending { opacity: .65; }
 .typing { display: flex; gap: 5px; padding: 14px; }
 .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); animation: wait 1.1s infinite alternate; }
@@ -227,6 +239,13 @@ dialog .option { display: grid; grid-template-columns: 20px minmax(0, 1fr); alig
 #brand-table { margin-top: 0; }
 #brand-table td:last-child { position: sticky; right: 0; padding-inline: 12px 0; background: var(--paper); } /* Edit stays in sight on a phone */
 .toast { position: fixed; z-index: 5; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 9px; background: var(--ink); color: var(--paper); box-shadow: 0 8px 30px var(--shade); }
+
+.toast { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.toast.bad { background: #b3263a; color: #fff; }
+body:has(.talk .foot) .toast { bottom: 84px; } /* never over the box you are typing in */
+.lost { padding: 7px 16px; background: var(--red); color: var(--red-ink); font-weight: 560; text-align: center; }
+body:has(> .lost:not([hidden])) { display: flex; flex-direction: column; height: 100dvh; } /* it pushes the page down and covers nothing */
+body:has(> .lost:not([hidden])) .console { flex: 1; min-height: 0; }
 
 @media (max-width: 1340px) {
   .panes, .panes:has(.side:empty) { grid-template-columns: 330px minmax(0, 1fr); }

@@ -14,6 +14,6 @@ services:
       - { key: OPS_PASSWORD, value: ndr-desk-demo }  # the public demo login in the README
       - { key: EVAL_HOOKS_ENABLED, value: "true" }
       - { key: SLEEPY_DATABASE, value: "true" }
-      - { key: KEEP_AWAKE_UNTIL, value: "2027-01-10" }  # after judging, let it sleep to save free hours
+      - { key: KEEP_AWAKE_UNTIL, value: "2027-01-31" }  # the contest's date: companies open the link until then
       - { key: MAX_AUTO_CONTACTS, value: "100" }
       - { key: RETENTION_DAYS, value: "90" }

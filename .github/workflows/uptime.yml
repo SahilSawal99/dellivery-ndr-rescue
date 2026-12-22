@@ -1,4 +1,5 @@
 # Is the live site working? GitHub emails the repository owner when this fails.
+# It also wakes the server in the morning, at 8:53 in India (see stay_awake in app/main.py).
 # Every 3 hours only: /ready wakes the database, whose free plan has limited hours.
 name: uptime
 on:

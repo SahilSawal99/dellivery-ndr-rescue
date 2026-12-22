@@ -30,6 +30,7 @@ log = logging.getLogger(__name__)
 
 STATIC = Path(__file__).parent / "static"
 WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS, TIDY_SECONDS = 30, 60, 10 * 60, 6 * 3600
+AWAKE_FROM = 8  # o'clock in India, until midnight
 THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 ran out
 MAX_BODY = 64 * 1024
 DEMO_PASSWORD = "ndr-desk-demo"  # noqa: S105 (public: it is in the README)
@@ -102,10 +103,12 @@ class Pace:
 def stay_awake(url: str, until: str, get=httpx.get) -> bool:
     """
     Visit our own public address, because a free Render service sleeps after 15
-    quiet minutes and takes a minute to wake. Only until the given date: hours
-    awake count against the 750 free ones, shared by the whole workspace.
+    quiet minutes and takes a minute to wake. Only in the daytime and until the
+    given date: hours awake count against the 750 free ones a month, shared by
+    the whole workspace, and when those run out Render stops every service in it.
+    The first visit of the day comes from .github/workflows/uptime.yml.
     """
-    if not url or not until or dates.today() > Date.fromisoformat(until):
+    if not url or not until or dates.today() > Date.fromisoformat(until) or dates.now().hour < AWAKE_FROM:
         return False
     get(f"{url}/health", timeout=30)
     return True

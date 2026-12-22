@@ -1,15 +1,19 @@
 const url = `/api/chat/${encodeURIComponent(location.pathname.split("/").pop())}`;
 const box = $("messages");
 let sending = false;
+let sent = 0; // counts messages, to drop an older answer that arrives late
+let newest = 0; // the last message we have seen
+let unsure = null; // a message we got no answer for
+let problem = ""; // what to tell the customer until they write again
 
 // The texts around the chat, in the customer's language.
 const WORDS = {
   en: { message: "Message", person: "You are chatting with a person from the delivery desk.", stopped: "You opted out. We will not message you again.",
-    slow: "Checking with our delivery system. This can take a few seconds.", unsure: "We could not tell if that was received. Checking...", offline: "No connection. Trying again...", fast: "Too many messages at once. Please wait a minute." },
+    slow: "Checking with our delivery system. This can take a few seconds.", unsure: "We could not tell if that was received. Checking...", lost: "Your last message did not reach us. Please send it again.", offline: "No connection. Trying again...", fast: "Too many messages at once. Please wait a minute." },
   hi: { message: "संदेश लिखें", person: "अब आप डिलीवरी डेस्क के एक व्यक्ति से बात कर रहे हैं।", stopped: "आपने संदेश बंद कर दिए हैं। हम आपको दोबारा संदेश नहीं भेजेंगे।",
-    slow: "हम अपने डिलीवरी सिस्टम में देख रहे हैं। कुछ सेकंड लग सकते हैं।", unsure: "पता नहीं चला कि आपका संदेश मिला या नहीं। देख रहे हैं...", offline: "इंटरनेट कनेक्शन नहीं है। फिर कोशिश कर रहे हैं...", fast: "एक साथ बहुत सारे संदेश आ गए। कृपया एक मिनट रुकें।" },
+    slow: "हम अपने डिलीवरी सिस्टम में देख रहे हैं। कुछ सेकंड लग सकते हैं।", unsure: "पता नहीं चला कि आपका संदेश मिला या नहीं। देख रहे हैं...", lost: "आपका पिछला संदेश हम तक नहीं पहुँचा। कृपया उसे दोबारा भेजें।", offline: "इंटरनेट कनेक्शन नहीं है। फिर कोशिश कर रहे हैं...", fast: "एक साथ बहुत सारे संदेश आ गए। कृपया एक मिनट रुकें।" },
   ta: { message: "செய்தி எழுதுங்கள்", person: "இப்போது டெலிவரி டெஸ்கில் உள்ள ஒருவருடன் பேசுகிறீர்கள்.", stopped: "நீங்கள் செய்திகளை நிறுத்திவிட்டீர்கள். இனி உங்களுக்கு செய்தி அனுப்ப மாட்டோம்.",
-    slow: "எங்கள் டெலிவரி சிஸ்டத்தில் பார்க்கிறோம். சில வினாடிகள் ஆகலாம்.", unsure: "உங்கள் செய்தி கிடைத்ததா என்று தெரியவில்லை. பார்க்கிறோம்...", offline: "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கிறோம்...", fast: "ஒரே நேரத்தில் பல செய்திகள் வந்துள்ளன. ஒரு நிமிடம் காத்திருக்கவும்." },
+    slow: "எங்கள் டெலிவரி சிஸ்டத்தில் பார்க்கிறோம். சில வினாடிகள் ஆகலாம்.", unsure: "உங்கள் செய்தி கிடைத்ததா என்று தெரியவில்லை. பார்க்கிறோம்...", lost: "உங்கள் கடைசி செய்தி எங்களுக்கு வரவில்லை. மீண்டும் அனுப்பவும்.", offline: "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கிறோம்...", fast: "ஒரே நேரத்தில் பல செய்திகள் வந்துள்ளன. ஒரு நிமிடம் காத்திருக்கவும்." },
 };
 const say = (key) => WORDS[document.documentElement.lang][key];
 
@@ -18,7 +22,17 @@ function notice(text) {
   $("notice").hidden = !text;
 }
 
+// We got no answer for a message. Now the server says what it has: if ours is missing, give the text back.
+function settle(chat) {
+  const arrived = chat.messages.some((m) => m.from === "customer" && m.id > unsure.after && m.text === unsure.text);
+  problem = arrived ? "" : "lost";
+  if (!arrived && !$("text").value) $("text").value = unsure.text;
+  unsure = null;
+}
+
 function show(chat) {
+  if (unsure) settle(chat);
+  newest = chat.messages.at(-1)?.id || 0;
   document.documentElement.lang = { hi: "hi", ta: "ta" }[chat.language] || "en";
   $("about").textContent = `${chat.brand}: ${chat.item}, ${rupees(chat.amount)}`;
   $("text").placeholder = say("message");
@@ -32,25 +46,31 @@ function show(chat) {
   }
   $("answers").hidden = !chat.suggestions.length;
   notice(chat.closed ? say("stopped")
-    : chat.with_person ? say("person") : "");
+    : problem ? say(problem) : chat.with_person ? say("person") : "");
 }
 
 async function refresh() {
-  if (sending) return;
+  if (sending || refresh.running) return;
+  refresh.running = true;
+  const before = sent;
   try {
     const chat = await api(url);
-    if (!sending) show(chat);
+    if (before === sent) show(chat);
   } catch (error) {
     if (error.status === 404) {
       $("composer").hidden = true;
       notice("This chat link is not valid. Please open the link from your message again.");
-    } else notice(say("offline"));
+    } else if (before === sent) notice(say("offline"));
   }
+  refresh.running = false;
 }
 
 async function send(text) {
   if (!text || sending) return;
   sending = true;
+  sent += 1;
+  unsure = null;
+  problem = "";
   $("answers").hidden = true;
   notice("");
   const waiting = typing();
@@ -62,8 +82,11 @@ async function send(text) {
   } catch (error) {
     waiting.remove();
     box.dataset.version = "stale"; // the next refresh shows what really arrived
-    notice(say(error.status === 429 ? "fast" : "unsure"));
-    if (error.status === 429) $("text").value = text; // it was not received, so give it back
+    if (error.status === 429) { // it was not received, so give it back
+      problem = "fast";
+      $("text").value = text;
+    } else unsure = { text, after: newest };
+    notice(say(problem || "unsure"));
   }
   clearTimeout(slow);
   sending = false;
@@ -78,5 +101,6 @@ $("composer").addEventListener("submit", (event) => {
   send(text);
 });
 sendOnEnter($("text"));
+box.append(typing()); // until the first answer
 refresh();
 repeat(3, refresh);
