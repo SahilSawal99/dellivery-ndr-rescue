@@ -15,7 +15,7 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 
 ## Render and Neon (what we use: no card needed)
 
-1. On [Neon](https://neon.com), create a free project and copy its connection string.
+1. On [Neon](https://neon.com), create a free project **in Singapore**, the region `render.yaml` uses, and copy its connection string.
 2. Open [this link](https://render.com/deploy?repo=https://github.com/SahilSawal99/dellivery-ndr-rescue). Render reads `render.yaml` and asks for `DATABASE_URL` and `TMS_API_KEY`.
 
 Three free-plan limits, and how we handle them:

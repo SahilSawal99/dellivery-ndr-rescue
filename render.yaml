@@ -4,6 +4,7 @@ services:
     name: dellivery-ndr-rescue
     runtime: docker
     plan: free
+    region: singapore  # next to the Neon database; far apart, every reply would be slow
     healthCheckPath: /health
     envVars:
       - { key: DATABASE_URL, sync: false }
