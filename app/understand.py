@@ -29,6 +29,8 @@ class Understanding:
     address_is_right: bool = False
     yes: bool = False
     no: bool = False
+    besides_yes: set[str] = field(default_factory=set)  # words that are neither a yes, nor polite, nor a day or time
+    keeps_order: bool = False            # "don't cancel"
     day: date | None = None
     slot: str | None = None
     any_time: bool = False               # "any time", "as soon as possible"
@@ -109,14 +111,14 @@ RTO_STRONG = _rx(
     r"return (?:it|this|the|my|order|parcel|kar\w*)|(?:take|send) it back|"
     r"order (?:hi )?nah?i?n? (?:kiya|diya|kia)|order (?:kiya|kia|diya) (?:hi )?nah?i?n?|nah?i?n? (?:mangwaya|mangaya|mangvaya)|maine nah?i?n? (?:kiya|mangaya)",
     r"मेरा (?:ऑर्डर |पार्सल )?नहीं है|என் (?:ஆர்டர்|பார்சல்) இல்ல|என்னுடையது இல்ல|ऑर्डर (?:ही )?नहीं|आर्डर (?:ही )?नहीं|नहीं मंगवाया|नहीं मंगाया|नहीं मँगवाया|रद्द|कैंसिल|कैंसल|लौटा|"
-    r"ஆர்டர் செய்யவில்லை|ஆர்டர் பண்ணல|ஆர்டர் பண்ணவில்லை|ஆர்டர் (?:பண்ணவே|செய்யவே) இல்லை|ரத்து|கேன்சல்|திருப்பி அனுப்ப|திரும்ப எடுத்து")
+    r"ஆர்டர் செய்யவில்லை|ஆர்டர் பண்ணல|ஆர்டர் பண்ணவில்லை|ஆர்டர் (?:பண்ணவே|செய்யவே) இல்லை|(?<![\u0B80-\u0BFF])ரத்து|கேன்சல்|திருப்பி அனுப்ப|திரும்ப எடுத்து")
 # These also appear next to a day: "nahi chahiye kal", "kal wapas bhejo" (= send it again).
 RTO_WEAK = _rx(
     r"(?:do not|don'?t|no longer|not) (?:want|need)(?! to)(?: it| this| the| them| anymore)*|not interested|"
     r"nah?i?n? (?:chahiye|chaiye|chahie|lena|lunga|lungi|leni)|mat bhej\w*|wapas (?:le|lo|kar|bhej)\w*",
     r"नहीं चाहिए|नहीं लेना|नहीं लूँग|नहीं लूंग|मत भेज|वापस|வேண்டாம்")
-NOT_RTO = _rx(r"(?:do not|don'?t|not|never|no need to) (?:cancel|return|refuse)\w*|cancel (?:mat|nahi|na) ?\w*|return (?:mat|nahi) ?\w*",
-              r"(?:रद्द|कैंसिल|कैंसल|वापस) मत|मत (?:रद्द|कैंसिल)|ரத்து செய்ய வேண்டாம்|ரத்து செய்யாதீர்கள்|கேன்சல் செய்ய வேண்டாம்")
+NOT_RTO = _rx(r"(?:do not|don'?t|not|never|no need to) (?:cancel|return|refuse)\w*|(?:do not|don'?t) want to (?:cancel|return)|(?:cancel|return|wapas) (?:mat|nahi|na) ?\w*",
+              r"(?:रद्द|कैंसिल|कैंसल|वापस) (?:मत|न(?![\u0900-\u097F])|नहीं)|ரத்து வேண்டாம்|திருப்பி அனுப்ப வேண்டாம்|திருப்பி அனுப்பாதீர்கள்|मत (?:रद्द|कैंसिल)|ரத்து செய்ய வேண்டாம்|ரத்து செய்யாதீர்கள்|கேன்சல் செய்ய வேண்டாம்")
 
 # "Why was my order cancelled?" asks about a return; it does not ask for one.
 ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)(?![a-z])[^.!]*(?:cancel|return|refus)[^.!]*\?|agar (?:return|cancel)|"
@@ -132,20 +134,46 @@ NOT_PREPAID = _rx(r"cash (?:mein |me )?(?:pay|de|du|dunga|dungi|hi)(?: \w+)?|(?:
 ADDRESS_RIGHT = _rx(r"address (?:is|hi|to|bilkul)? ?(?:\w+ )?(?:correct|right|sahi|same|fine|theek)(?! nah| nhi)(?: \w+)?|same address|(?:pata|address) (?:sahi|theek|wahi)(?! nah| nhi)",
                     "पता (?:सही|ठीक|वही)(?! नहीं)|முகவரி (?:சரி(?!யில்லை|யான)|அதே)")
 
-NO_PROBLEM = _rx("no (?:problem|issues?|worries)|koi baat nah?i?n?", "कोई बात नहीं|பரவாயில்லை")
-NO = _rx(r"no|nope|nah?i?n?|naa|wrong|galat|incorrect|not (?:right|correct|ok|okay)|vendam|illai", "नहीं|गलत|ग़लत|இல்ல|தவறு|வேண்டாம்")
+NO_PROBLEM = _rx("no (?:problem|issues?|worries)|not (?:a|any) problem|koi (?:baat|dikkat|problem|issue) nah?i?n?(?: hai)?", "कोई (?:बात|दिक्कत) नहीं|பரவாயில்லை")
+NO = _rx(r"no|nope|nah?i?n?|naa|wrong|galat|incorrect|not (?:right|correct|ok|okay|good)|vendam|illai", "👎|❌|नहीं|गलत|ग़लत|இல்ல|யில்ல|தவறு|வேண்டாம்")
 YES = _rx(r"y|yes+|yeah|yep|yup|ya|ok|okay|okey|k|correct|right|sure|confirm(?:ed)?|haa?n?|hanji|haanji|ji|sahi|theek|thik|"
-          r"done|fine|absolutely|definitely|of course|great|go ahead|perfect|aama|aamam|seri|sari|please do", "हाँ|हां|जी|सही|ठीक|ओके|बिल्कुल|ஆம்|ஆமா|சரி|ஓகே|👍|✅")
+          r"done|fine|absolutely|definitely|of course|great|go ahead|perfect|aama|aamam|seri|sari|please do", "हाँ|हां|जी|सही|ठीक|ओके|बिल्कुल|ஆம்|ஆமா|சரி|ஓகே|👍|👌|✅")
+
+# At the confirm step only a clear yes counts: every word must be on this list, or repeat the day and time.
+# Anything else ("yes, I won't be home", "haan ruko") may change the decision, so the agent asks again.
+PLAIN = set("""
+    y yes yess yesss yeah yep yup ok okay okey k kk correct right sure confirm confirmed confirming done fine absolutely definitely of course
+    great go ahead perfect please pls plz kindly do good alright cool nice works got that thats this is it its i im am we all set looks sounds
+    the and thanks thank you thx ty so much very bro brother bhai bhaiya bhaiyya sir madam mam maam dear anna
+    haan haa han ha hanji haanji ji sahi theek thik bilkul pakka accha acha hai hain hu hun hoon kar karo kardo kariye kijiye dijiye ko chalega chalegi rahega
+    dhanyavaad dhanyawad shukriya aama aamam aamaam seri sari nandri dhaan
+    हाँ हां हा जी सही ठीक ओके बिल्कुल बिलकुल पक्का अच्छा है हैं हूँ हूं धन्यवाद शुक्रिया कृपया कर दो दें दीजिए करो कीजिए कन्फर्म भाई भैया सर मैडम यह ये मैं को चलेगा रहेगा
+    ஆம் ஆமா ஆமாம் ஆமாங்க சரி சரிங்க சரிதான் ஓகே ஓகேங்க நன்றி நல்லது சரியானது கண்டிப்பாக உறுதி தயவுசெய்து அண்ணா சார் மேடம் இது தான்""".split())
+# Also fine when the question was about sending the order back.
+PLAIN_RETURN = set("cancel return back order parcel wapas रद्द कैंसिल कैंसल वापस ऑर्डर ரத்து கேன்சல் ஆர்டர்".split())
+RETURN_AGAIN = re.compile(r"(?:\w+ )?(?:i )?(?:do not|dont) (?:want|need)(?: it| this| the order)?|(?:\w+ )?nah?i?n? chahiye|(?:हाँ )?नहीं चाहिए|(?:ஆம் )?வேண்டாம்")
+# "I told you I did not order this": insisting is a yes to the return. The client's rule is not to argue.
+NEVER_ORDERED = _rx(r"never ordered|(?:did ?n'?t|did not) (?:order|place)(?:ed)?|not my (?:order|parcel)|maine (?:order )?nah?i?n? (?:kiya|mangaya|mangwaya)|"
+                    r"order (?:hi )?nah?i?n? kiya", "ऑर्डर (?:ही )?नहीं किया|नहीं मं?गवाया|नहीं मँगवाया|ஆர்டர் (?:செய்யவில்லை|பண்ணவில்லை|பண்ணல)")
+PAY_ONLINE = set("online pay payment upi link gpay phonepe paytm ऑनलाइन ஆன்லைனில்".split())
+# Fine next to a yes to a delivery, but not next to a yes to sending the order back.
+PLAIN_DELIVERY = set("""
+    home available free then book booked send deliver delivery come on time fast soon de dena
+    ghar bhej bhejo bhejna aao aana aa jao jaana main rahunga rahungi घर भेज भेजो भेजिए आओ आइए आ जाओ जाइए रहूँगा रहूंगा रहूँगी रहूंगी
+    வாங்க வாருங்கள் அனுப்புங்க அனுப்புங்கள் நேரத்துக்கு நேரத்திற்கு கொண்டு""".split())
+AT_HOME = re.compile(r"(?<![a-z])(?:ghar p(?:ar|e)|at home|(?:i )?(?:will|ill) be (?:at )?(?:there|here|home|available|free)|"
+                     r"(?:please )?call (?:me )?before (?:coming|you come|delivery|reaching))(?![a-z])|घर पर")
+ALSO_YES = re.compile(r"(?:(?:that ?i?s |sounds |looks |all )?(?:good|alright|cool|nice)|bilkul|pakka|ya+|chaleg[ai]|got it|fine with me|चलेगा)(?: (?:hai|sir|bro|bhai|thanks|thank you|ji))*")
 
 # -- days and slots -----------------------------------------------------------
 
 WEEKDAYS = [
-    _rx("mondays?|som(?:vaa?r|waa?r)", "सोमवार|திங்கள்|திங்கட்"),
-    _rx("tuesdays?|tues|mangal(?:vaa?r|waa?r)?", "मंगलवार|செவ்வாய்"),
-    _rx("wednesdays?|budh(?:vaa?r|waa?r)?", "बुधवार|புதன்"),
-    _rx("thursdays?|thurs|guru(?:vaa?r|waa?r)|brihaspati(?:vaa?r)?", "गुरुवार|गुरूवार|बृहस्पतिवार|வியாழ"),
-    _rx("fridays?|shukra(?:vaa?r|waa?r)", "शुक्रवार|வெள்ளி"),
-    _rx("saturdays?|shani(?:vaa?r|waa?r)", "शनिवार|சனி"),
+    _rx("mondays?|mon|som(?:vaa?r|waa?r)|thingal", "सोमवार|திங்கள்|திங்கட்"),
+    _rx("tuesdays?|tues?|mangal(?:vaa?r|waa?r)?|sevvaa?i", "मंगलवार|செவ்வாய்"),
+    _rx("wednesdays?|wed|budh(?:vaa?r|waa?r)?|(?:budh|puth)an", "बुधवार|புதன்"),
+    _rx("thursdays?|thu(?:rs?)?|thrs|guru(?:vaa?r|waa?r)|(?:veer|vir|bir)(?:vaa?r|waa?r)|brihaspati(?:vaa?r)?|v[iy]+[ay]*(?:zh|l)an", "गुरुवार|गुरूवार|वीरवार|बृहस्पतिवार|வியாழ"),
+    _rx("fridays?|fri|shukra(?:vaa?r|waa?r)|velli", "शुक्रवार|வெள்ளி"),
+    _rx("saturdays?|sat|shani(?:vaa?r|waa?r)|sani", "शनिवार|சனி"),
     _rx("sundays?|ravi(?:vaa?r|waa?r)|itwaa?r", "रविवार|इतवार|ஞாயிறு|ஞாயிற்று"),
 ]
 MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
@@ -172,6 +200,7 @@ NEGATION = _rx(r"not|can'?t|cannot|won'?t|will not|unavailable|nah?i?n?|mat|vend
 OR = _rx("or|ya", "या|அல்லது")
 ABOUT_DELIVERY = _rx(r"deliver\w*|come|send|bring|bhej\w*|aa+o?|aana|lao|laana|parcel|order|package|available|free|home|ghar|"
                      r"chahiye|rakh\w*|vaanga|anuppunga|re-?attempt|try", "भेज|आ जा|आइए|आना|डिलीवर|पार्सल|ऑर्डर|घर|வா|அனுப்ப|டெலிவரி|பார்சல்|வீட்ட")
+NOT_THERE = re.compile(r"(?:busy|away|unavailable|out|not (?:at )?(?:home|available|free|there|in))\s+(?:on |all )?$")  # "I am busy on" Wednesday
 QUESTION = re.compile(r"\?|(?<![a-z])(?:who|what|which|kaun|kya|kisne)(?![a-z])|कौन|क्या|யார்|என்ன")
 
 
@@ -249,7 +278,8 @@ def _find_day(text: str) -> date | None:
         take(pattern, today + timedelta(days=(weekday - today.weekday() - 1) % 7 + 1))
     # "kal ghar pe nahi tha" is about yesterday: Hindi uses one word for both.
     found = [f for f in found if not re.match(
-        r"\s*(?:\S+\s+){0,4}?(?:nah?i?n?|नहीं|busy|out|band|बाहर|बंद|bahar)\s*(?:tha|thi|the|था|थी|थे|aaya|आया)(?![a-z])", text[f[1]:])]
+        r"\s*(?:\S+\s+){0,4}?(?:nah?i?n?|नहीं|busy|out|band|बाहर|बंद|bahar)\s*(?:tha|thi|the|था|थी|थे|aaya|आया)(?![a-z])", text[f[1]:])
+             and not NOT_THERE.search(text[:f[0]])]
     return _pick(found, text, narrower=tuple(SLOT_WORDS.values()))
 
 
@@ -362,7 +392,8 @@ def offers_money(text: str) -> bool:
     return bool(DISCOUNT.search(normalise(text).lower()))
 
 
-COMMON = ("tomorrow", "morning", "evening", "afternoon", "address", "pincode", "landmark", "cancel", "discount", "refund")
+COMMON = ("tomorrow", "morning", "evening", "afternoon", "address", "pincode", "landmark", "cancel", "discount", "refund",
+          "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
 SHORT = {"mrng": "morning", "mng": "morning", "eve": "evening", "evng": "evening", "aftn": "afternoon", "addr": "address",
          "msg": "message", "msgs": "messages", "pls": "please", "plz": "please", "ordr": "order", "tmrw": "tomorrow", "tmr": "tomorrow"}
 
@@ -386,6 +417,21 @@ def normalise(text: str) -> str:
     # Hindi and Tamil digits to 0-9.
     return "".join(str(unicodedata.digit(c)) if c.isdigit() and not c.isascii() and unicodedata.digit(c, -1) >= 0 else c
                    for c in text).strip()
+
+
+def _besides_yes(text: str) -> set[str]:
+    if RETURN_AGAIN.fullmatch(re.sub(r"[^\w\s\u0900-\u0D7F]", "", text).strip()) or (NEVER_ORDERED.search(text) and "?" not in text):
+        return {"return"}
+    text = ADDRESS_RIGHT.sub(lambda m: m.group() if re.search("same|wahi|वही|அதே", m.group()) else " ", text).replace("'", "")
+    text = AT_HOME.sub(" home ", re.sub(r"(?<![a-z])with me(?![a-z])|^\s*ya+\W*$", " ", text))
+    by_then = {"by"} if "க்குள்" in text else set()  # "by evening" is not "in the evening"
+    for name, words in MONTHS_INDIC.items():
+        text = re.sub(words, name, text)
+    text = re.sub(rf"(?<!\d)\d{{1,2}}(?:st|nd|rd|th)?\s*(?:{MONTHS})[a-z]*", " ", text)
+    for pattern in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values()):
+        text = re.sub(rf"(?:{pattern.pattern})[\u0B80-\u0BFF]*", " ", text)  # Tamil adds endings: "மாலையில்"
+    left = set(re.findall(r"[\w\u0900-\u0D7F]+", text)) - PLAIN
+    return left | by_then | ({"?"} if "?" in text else set())
 
 
 def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bool = False) -> Understanding:
@@ -413,12 +459,14 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     if u.day and not u.slot and (QUESTION.search(rest) or re.search(r"kaun ?sa|kitne baje", rest)) and not ABOUT_DELIVERY.search(rest):
         u.day = None  # "Aaj match kaun jeeta?" names a day but not for a delivery
 
-    keeps_it = bool(NOT_RTO.search(rest))
+    u.keeps_order = bool(NOT_RTO.search(rest))
     without = ASKS_ABOUT_RTO.sub(" ", NOT_RTO.sub(" ", rest))
     u.rto = not u.stop and bool(RTO_STRONG.search(without) or (RTO_WEAK.search(without) and not (u.day or u.slot or u.address)))
     u.prepaid = bool(PREPAID.search(low)) and not NOT_PREPAID.search(low) and not u.already_paid
 
     answer = NO_PROBLEM.sub(" yes ", rest)
     u.no = bool(NO.search(answer)) and not u.rto
-    u.yes = (bool(YES.search(answer)) or keeps_it) and not u.no
+    u.yes = (bool(YES.search(answer)) or u.keeps_order) and not u.no
+    u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))
+    u.besides_yes = _besides_yes(answer)
     return u

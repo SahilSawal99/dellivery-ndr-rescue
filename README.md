@@ -45,7 +45,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 521 passed |
+| Unit tests, on SQLite and on PostgreSQL | 663 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -92,3 +92,4 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 22 Dec 2026 | Claude Code (Claude Opus) | Tested the live site; 267 new customer messages and the rule fixes they led to |
 | 23 Dec 2026 | Claude Code (Claude Opus) | Dashboard, sidebar, and light and dark themes for the console and the customer page, styled after my earlier project LogisticsOps-AI |
 | 23 Dec 2026 | Claude Code (Claude Opus) | Settings per brand: the Brands page, the formal tone in four languages, and the tests |
+| 23 Dec 2026 | Claude Code (Claude Opus) | A second agent reviewed the confirm step and found that "yes, thu evening" booked the old day. Now the agent asks again when a yes is not clear, and "don't cancel" or "yes, I want it" no longer confirms a return |

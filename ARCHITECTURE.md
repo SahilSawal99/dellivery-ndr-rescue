@@ -24,7 +24,7 @@ The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page 
 
 1. `Service.receive` locks the conversation, so two quick messages cannot both book.
 2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP".
-3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes.
+3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked.
 4. `Service._write` saves each write **with a new idempotency key**, then sends it.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
 

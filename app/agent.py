@@ -17,7 +17,7 @@ from typing import Any
 from . import dates
 from .brands import ACTIONS, STANDARD, Rules
 from .replies import BUTTON, SLOT, day_name, say, when
-from .understand import Understanding, understand
+from .understand import PAY_ONLINE, PLAIN_DELIVERY, PLAIN_RETURN, Understanding, understand
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
 NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
@@ -117,8 +117,13 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
     if not changed:
         if awaiting == "city" and u.yes:
             state["pin_ok_for_city"] = state["address"].get("pincode")
-        elif awaiting == "confirm" and (u.yes or (u.rto and state["rto"])):
+        elif awaiting == "confirm" and (u.yes or u.rto) and _clear_yes(state, u):
             return _confirmed(order, state, lang, rules)
+        elif awaiting == "confirm" and (u.yes or u.rto):
+            state["unclear"] += 1  # ask again rather than book what they may be correcting
+            if state["unclear"] >= MAX_UNCLEAR:
+                return Step([say("to_desk", lang)], status=NEEDS_DESK)
+            return Step([say("confirm", lang, summary=_summary(order, state, lang, rules))])
         elif awaiting == "confirm" and u.no:
             _clear(state)
             return Step([say("what_to_change", lang, rules.tone)])
@@ -140,6 +145,20 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
     if u.asks_discount:
         step.replies.insert(0, say("no_promise_short", lang))
     return step
+
+
+def _clear_yes(state: dict, u: Understanding) -> bool:
+    """A yes and nothing else. "Yes, I won't be home" has a yes in it, but must not book."""
+    extra = set(u.besides_yes)
+    if state["rto"]:
+        extra -= PLAIN_RETURN
+    elif not (state["prepaid"] and extra & {"pay", "payment"}):  # "yes, pay at home" is cash
+        extra -= PLAIN_DELIVERY
+    if state["prepaid"]:
+        extra -= PAY_ONLINE
+    if state["day"]:
+        extra.discard(str(date.fromisoformat(state["day"]).day))
+    return not extra
 
 
 def _confirmed(order: Order, state: dict, lang: str, rules: Rules) -> Step:
@@ -182,7 +201,7 @@ def _merge(state: dict, u: Understanding) -> bool:
             state["prepaid"] = True
         if u.address_is_right:
             state["address_ok"] = True
-        if u.is_request:
+        if u.is_request or u.keeps_order:
             state["rto"] = False
     return before != (state["day"], state["slot"], state["address"], state["prepaid"], state["rto"])
 
