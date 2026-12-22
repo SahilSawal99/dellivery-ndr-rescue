@@ -43,9 +43,9 @@ python -m evals.load_test 100 3                               # 100 customers at
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
 ```
 
-| Check | Result (22 Dec 2026) |
+| Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 488 passed |
+| Unit tests, on SQLite and on PostgreSQL | 489 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -71,7 +71,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done |
 | M3 | Conversation agent, four languages, one reminder | Done |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
-| M5 | Ops console, human takeover, metrics | Done; works on desktop, tablet and phone |
+| M5 | Ops console, human takeover, metrics | Done; dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone |
 | M6 | Safety: masking, no promises, STOP | Done. No AI provider is used, so no prompts exist yet |
 | | Polling the NDR feed, customer web chat | Done |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
@@ -90,3 +90,4 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 22 Dec 2026 | Claude Code (Claude Opus) | Cost per rescued shipment: looked up the prices, wrote the calculation, the monthly projection and `docs/cost.md` |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Production hardening: automatic checks, migrations, rate limits, logs, personal logins, deletion of old data, load test |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Tested the live site; 267 new customer messages and the rule fixes they led to |
+| 23 Dec 2026 | Claude Code (Claude Opus) | Dashboard, sidebar, and light and dark themes for the console and the customer page, styled after my earlier project LogisticsOps-AI |

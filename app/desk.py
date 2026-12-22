@@ -1,4 +1,5 @@
 """What the ops desk can see and do. Used by the console's API."""
+from collections.abc import Callable
 from datetime import date, datetime
 from statistics import median
 from typing import Any
@@ -11,6 +12,8 @@ from .costs import Prices, cost
 from .db import Conversation, Event, Message, TmsWrite, utc
 from .service import NotFound, Service
 from .understand import offers_money
+
+ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
 
 
 class NotAllowed(Exception):
@@ -100,6 +103,36 @@ class Desk:
                 "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
+
+    def dashboard(self, source: str = "pilot") -> dict[str, Any]:
+        """The metrics, the same results split by reason, language and brand, and what happened last."""
+        c = Conversation
+        with self.db.session() as s:
+            rows = s.execute(select(c.id, c.language, c.order["reason"].as_string(), c.order["brand"].as_string(),
+                                    c.customer_replied_at).where(c.source == source)).all()
+            ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
+                c.source == source, TmsWrite.status == "ok")).all()
+            # Left out: first contacts, which would push everything else off, and what a TMS line already says.
+            latest = s.execute(select(Event, c.order["name"].as_string(), c.order["brand"].as_string()).join(
+                Conversation, Event.conversation_id == c.id).where(
+                c.source == source, Event.type.not_in(ROUTINE)).order_by(Event.id.desc()).limit(5)).all()
+        returned = {i for i, action in ok if action == "rto"}
+        rescued = {i for i, action in ok if action == "reattempt"} - returned
+
+        def split(name: Callable) -> list[dict[str, Any]]:
+            groups: dict[str, dict[str, Any]] = {}
+            for row in rows:
+                group = groups.setdefault(name(row), {"name": name(row), "customers": 0, "replied": 0, "rescued": 0, "returned": 0})
+                group["customers"] += 1
+                group["replied"] += row.customer_replied_at is not None
+                group["rescued"] += row.id in rescued
+                group["returned"] += row.id in returned
+            return sorted(groups.values(), key=lambda g: (-g["customers"], g["name"]))
+
+        return {"metrics": self.metrics(source),
+                "groups": {"reason": split(lambda r: r[2]), "language": split(lambda r: r.language), "brand": split(lambda r: r[3])},
+                "activity": [{"id": e.id, "conversation_id": e.conversation_id, "name": name, "brand": brand,
+                              "event": e.type, "detail": e.detail, "at": iso(e.at)} for e, name, brand in latest]}
 
     # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 

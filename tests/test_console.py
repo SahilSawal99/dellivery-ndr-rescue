@@ -37,7 +37,7 @@ def day(text):
 # -- who may use it ------------------------------------------------------------
 
 def test_every_console_endpoint_needs_a_sign_in(web, chat):
-    for method, path in [("GET", "/conversations"), ("GET", "/metrics"), ("GET", f"/conversations/{chat.id}"),
+    for method, path in [("GET", "/conversations"), ("GET", "/metrics"), ("GET", "/dashboard"), ("GET", f"/conversations/{chat.id}"),
                          ("POST", f"/conversations/{chat.id}/messages"), ("POST", f"/conversations/{chat.id}/actions"),
                          ("POST", f"/conversations/{chat.id}/take-over"), ("POST", "/test-shipments")]:
         assert web.request(method, "/api/ops" + path, json={}).status_code == 401, path
@@ -176,6 +176,24 @@ def test_cost_per_rescue(chat, desk):
     assert (m["messages_sent"], m["handed_to_desk"], m["rescued"]) == (6, 1, 1)
     assert m["cost"] == {"running": 0.87, "desk_time": 17.5, "per_rescue": 0.87, "per_rescue_with_desk": 18.37}
     assert desk.metrics("test")["cost"]["running"] == 0
+
+
+def test_the_dashboard_splits_the_same_totals(chat, desk):
+    chat.says("tomorrow evening", "yes")
+    chat.tms.add("B2", "CUSTOMER_REFUSED", "ta", brand="Plum")
+    other, _ = chat.service.start("B2", "k")
+    for text in ("cancel it", "yes"):
+        chat.service.receive(other, text)
+    board = desk.dashboard()
+    assert board["groups"]["reason"] == [
+        {"name": "CUSTOMER_NOT_REACHABLE", "customers": 1, "replied": 1, "rescued": 1, "returned": 0},
+        {"name": "CUSTOMER_REFUSED", "customers": 1, "replied": 1, "rescued": 0, "returned": 1}]
+    for groups in board["groups"].values():
+        for total, part in (("contacted", "customers"), ("replied", "replied"), ("rescued", "rescued"), ("returned", "returned")):
+            assert sum(g[part] for g in groups) == board["metrics"][total]
+    assert [(a["event"], a["brand"]) for a in board["activity"]] == [("TMS_RTO_OK", "Plum"), ("TMS_REATTEMPT_OK", "Snitch")]
+    assert board["activity"][0]["conversation_id"] == other
+    assert desk.dashboard("test")["activity"] == [] and desk.dashboard("test")["groups"]["brand"] == []
 
 
 def test_prices_come_from_the_settings(monkeypatch):

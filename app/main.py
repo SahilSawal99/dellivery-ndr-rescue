@@ -307,6 +307,10 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def metrics(source: Literal["pilot", "test"] = "pilot") -> dict:
         return desk.metrics(source)
 
+    @ops.get("/dashboard")
+    def dashboard(source: Literal["pilot", "test"] = "pilot") -> dict:
+        return desk.dashboard(source)
+
     @ops.get("/conversations/{conversation_id}")
     def one_conversation(conversation_id: str) -> dict:
         return desk.conversation(conversation_id)

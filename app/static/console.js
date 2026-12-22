@@ -12,10 +12,16 @@ const EVENT = {
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
 };
 const FILTERS = ["reason", "language", "brand"];
-const view = { source: "pilot", status: "", id: undefined, frame: "" };
+const DOES = {
+  CUSTOMER_NOT_REACHABLE: "Asks which day and time suits them", ADDRESS_ISSUE: "Asks for the house number, a landmark and the pincode, then a day",
+  FUTURE_DELIVERY_REQUESTED: "Books the day they choose", CUSTOMER_REFUSED: "Asks if they still want it, and returns it if not",
+  COD_NOT_READY: "Offers online payment, or another day",
+};
+const view = { page: "", split: "reason", source: "pilot", status: "", id: undefined, frame: "" };
 
 const label = (names, key) => names[key] || key;
 const slotText = (date, slot) => `${new Date(date + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}, ${slot}`;
+const mood = (event) => event.endsWith("_OK") || event.endsWith("RESOLVED") ? "good" : event.endsWith("REJECTED") || event === "CONVERSATION_NEEDS_DESK" ? "bad" : "";
 const detail = (text) => /^\d{4}-\d\d-\d\d \w+$/.test(text) ? slotText(...text.split(" ")) : label({ ...REASON, ...LANGUAGE }, text);
 
 // Redraw a part of the page only when its data changed, and give the keyboard focus back.
@@ -75,25 +81,42 @@ async function refresh() {
   const query = new URLSearchParams({ source: view.source, status: view.status, search: $("search").value });
   FILTERS.forEach((f) => query.set(f, $(f).value));
   try {
+    if (view.page === "dashboard") {
+      drawDashboard(await api(`/api/ops/dashboard?source=${view.source}`));
+      return online(true);
+    }
     const [list, metrics, talk] = await Promise.all([
       api(`/api/ops/conversations?${query}`), api(`/api/ops/metrics?source=${view.source}`),
       asked && api(`/api/ops/conversations/${asked}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
-    drawFunnel(metrics);
+    drawWaiting(metrics);
     drawTabs(metrics);
     drawList(list);
-    if (talk === "gone") { location.hash = ""; toast("That conversation no longer exists."); } else if (talk && asked === view.id) drawTalk(talk);
-    if (refresh.lost) toast("Back online.");
-    refresh.lost = false;
+    if (talk === "gone") { location.hash = "conversations"; toast("That conversation no longer exists."); } else if (talk && asked === view.id) drawTalk(talk);
+    online(true);
   } catch (error) {
     if (error.status === 401) return signedOut();
-    if (!refresh.lost) toast("Connection lost. Trying again...");
-    refresh.lost = true;
+    online(false);
   }
 }
 
-// The open conversation is part of the address, so reload and Back work.
+function online(works) {
+  if (refresh.lost === works) toast(works ? "Back online." : "Connection lost. Trying again...");
+  else if (!works && refresh.lost === undefined) toast("Connection lost. Trying again...");
+  refresh.lost = !works;
+  $("live").textContent = works ? "Live" : "No connection";
+  $("live").classList.toggle("off", !works);
+}
+
+// The page and the open conversation are part of the address, so reload and Back work.
 function route() {
-  const id = location.hash.slice(1) || null;
+  const place = location.hash.slice(1) || "dashboard";
+  const id = ["dashboard", "conversations"].includes(place) ? null : place;
+  view.page = place === "dashboard" ? place : "conversations";
+  for (const page of ["dashboard", "conversations"]) {
+    $(page).hidden = view.page !== page;
+    if (view.page === page) $(`to-${page}`).setAttribute("aria-current", "page"); else $(`to-${page}`).removeAttribute("aria-current");
+  }
+  document.title = `${view.page === "dashboard" ? "Dashboard" : "Conversations"} | NDR desk`;
   if (id !== view.id) {
     view.id = id;
     view.frame = "";
@@ -117,24 +140,56 @@ function duration(minutes) {
 
 const money = (rs) => `₹${rs.toLocaleString("en-IN", rs < 10 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`;
 
-function drawFunnel(m) {
-  const stage = (name, value, percent, title, goal) => {
-    const bar = el("i");
-    requestAnimationFrame(() => { bar.style.width = `${percent}%`; });
-    return el("dl", { class: `stage ${goal ? "goal" : ""}`, title }, el("dt", { text: name }),
-      el("dd", {}, document.createTextNode(value), name !== "Contacted" && el("small", { text: `${Math.round(percent)}%` })), el("div", { class: "track" }, bar));
-  };
-  const fact = (name, value, title, small) => el("dl", { class: "fact", title }, el("dt", { text: name }), el("dd", {}, document.createTextNode(value), small && el("small", { text: small })));
+function bar(percent) {
+  const fill = el("i");
+  fill.style.width = `${percent}%`; // set here because the page forbids inline styles
+  return el("div", { class: "track", "aria-hidden": "true" }, fill);
+}
+const share = (part, whole) => whole ? Math.round((100 * part) / whole) : 0;
+
+function drawWaiting(m) {
+  $("waiting").textContent = m.status.needs_desk;
+  $("waiting").hidden = !m.status.needs_desk;
+}
+
+function drawDashboard({ metrics: m, groups, activity }) {
+  drawWaiting(m);
+  $("dashboard-about").textContent = view.source === "pilot" ? "Every customer the agent contacted after a failed delivery." : "Conversations started from “Try as a customer” and by automated tests.";
+  $("quiet").hidden = !(view.source === "pilot" && m.contacted && !m.replied);
   const { per_rescue: running, per_rescue_with_desk: withDesk } = m.cost;
-  draw($("funnel"), m, () => [
-    stage("Contacted", m.contacted, m.contacted ? 100 : 0, "Customers sent a first message"),
-    stage("Replied", m.replied, m.replied_percent, "Customers who wrote back"),
-    stage("Resolved", m.resolved, m.resolved_percent, "Reached an outcome the TMS accepted"),
-    stage("Rescued", m.rescued, m.rescued_percent, "Re-attempt booked and not returned. The sandbox does not report deliveries, so the real figure will be lower.", true),
-    fact("Cost per rescue", running === null ? "–" : money(running), `${m.messages_sent} messages at WhatsApp prices (this web chat is free) and ${m.handed_to_desk} cases for the desk, using estimated staff costs. Hosting is not included.`,
-      running === null ? "" : `${money(withDesk)} with desk time`),
-    fact("Time to resolve", duration(m.median_minutes_to_resolve), "Median, from first message to outcome"),
-    fact("Returned", m.returned, "Return confirmed")]);
+  const card = (name, value, note, more = {}) => el(more.onclick ? "button" : "div", { class: `card figure ${more.kind || ""}`, title: more.title, onclick: more.onclick, "data-key": more.onclick && name },
+    el("span", { class: "name", text: name }), el("span", { class: "value", text: value }), el("span", { class: "soft small", text: note }));
+  draw($("cards"), m, () => [
+    card("Rescued", m.rescued, `${Math.round(m.rescued_percent)}% of the customers contacted`, { title: "Re-attempt booked and not returned. The sandbox does not report deliveries, so the real figure will be lower." }),
+    card("Needs a person", m.status.needs_desk, m.status.needs_desk ? "Open the list" : "Nobody is waiting", { kind: m.status.needs_desk ? "urgent" : "", onclick: () => { view.status = "needs_desk"; location.hash = "conversations"; } }),
+    card("Cost per rescue", running === null ? "–" : money(running), running === null ? "Nothing rescued yet" : `${money(withDesk)} with desk time`,
+      { title: `${m.messages_sent} messages at WhatsApp prices (this web chat is free) and ${m.handed_to_desk} cases for the desk, using estimated staff costs. Hosting is not included.` }),
+    card("Time to resolve", duration(m.median_minutes_to_resolve), "Typical, from first message to outcome", { title: "Median" })]);
+
+  draw($("funnel"), m, () => [["Contacted", m.contacted], ["Replied", m.replied], ["Resolved", m.resolved], ["Rescued", m.rescued]].map(([name, count]) =>
+    el("div", { class: "step", title: `${name}: ${count} of ${m.contacted} customers, ${share(count, m.contacted)}%` },
+      el("span", { text: name }), bar(share(count, m.contacted)), el("b", { text: count }))).concat(
+    el("p", { class: "soft small", text: m.returned ? `${m.returned} sent back to the brand, as the customer asked.` : "No order was sent back." })));
+
+  draw($("activity"), [activity, Math.floor(Date.now() / 6e4)], () => activity.length ? activity.map((a) => el("button", { class: "event", "data-key": `event-${a.id}`, onclick: () => { location.hash = a.conversation_id; } },
+    el("span", { class: `dot ${mood(a.event)}` }),
+    el("span", {}, el("strong", { text: label(EVENT, a.event) }), el("span", { class: "soft small", text: [`${a.name || "Customer"}, ${a.brand}`, detail(a.detail)].filter(Boolean).join(", ") })),
+    el("time", { class: "soft small", datetime: a.at, text: ago(a.at) }))) : [el("p", { class: "soft", text: "Nothing has happened yet." })]);
+
+  drawMatrix(groups);
+}
+
+function drawMatrix(groups) {
+  drawMatrix.groups = groups;
+  const by = view.split;
+  const names = { reason: REASON, language: LANGUAGE, brand: {} }[by];
+  const part = (row, key) => el("td", {}, el("div", { class: "part", title: `${row[key]} of ${row.customers} customers` }, bar(share(row[key], row.customers)), el("span", { text: `${share(row[key], row.customers)}%` })));
+  draw($("matrix"), [by, groups[by]], () => groups[by].length ? [el("table", {},
+    el("thead", {}, el("tr", {}, ...[{ reason: "Why it failed", language: "Language", brand: "Brand" }[by], "Customers", "Replied", "Rescued", "Returned", by === "reason" && "What the agent does"]
+      .filter(Boolean).map((text, n) => el("th", { scope: "col", class: n === 1 || n === 4 ? "number" : "", text })))),
+    el("tbody", {}, ...groups[by].map((row) => el("tr", {}, el("th", { scope: "row", text: label(names, row.name) }), el("td", { class: "number", text: row.customers }), part(row, "replied"), part(row, "rescued"),
+      el("td", { class: "number", text: row.returned }), by === "reason" && el("td", { class: "soft", text: DOES[row.name] || "" })))))]
+    : [el("p", { class: "soft", text: "No customers yet." })]);
 }
 
 function drawTabs(m) {
@@ -178,7 +233,7 @@ function drawTalk(c) {
     const ours = c.status === "human";
     $("talk").replaceChildren(
       el("header", {},
-        el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = ""; } }, icon("back")),
+        el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = "conversations"; } }, icon("back")),
         el("div", {}, el("h2", { text: c.name || "Customer" }), el("p", { class: "soft small" }, el("span", { class: `slip ${c.status}`, text: label(STATUS, c.status) }), el("span", { class: "code", text: c.awb }))),
         ours && el("button", { text: "Hand back", title: "Let the agent continue", onclick: () => act("hand-back", null, "The agent has the conversation again.") }),
         el("a", { class: "button plain", href: `/chat/${c.id}`, target: "_blank", rel: "noopener", title: "See what the customer sees", "aria-label": "Open the customer's view" }, icon("open")),
@@ -238,7 +293,7 @@ function drawSide(c) {
         } }), resolved()),
       c.status === "human" && !canAct && el("div", { class: "act" }, resolved()),
       el("h3", { text: "Timeline" }),
-      el("ol", { class: "route" }, ...c.timeline.map((e) => el("li", { class: e.event.endsWith("_OK") ? "good" : e.event.endsWith("REJECTED") ? "bad" : "" }, document.createTextNode(label(EVENT, e.event)),
+      el("ol", { class: "route" }, ...c.timeline.map((e) => el("li", { class: mood(e.event) }, document.createTextNode(label(EVENT, e.event)),
         el("div", { class: "small soft", text: [`${dayLabel(e.at)} ${clock(e.at)}`, detail(e.detail)].filter(Boolean).join(", ") })))),
     ];
   });
@@ -262,12 +317,18 @@ $("sign-in").addEventListener("submit", async (event) => {
   } catch (error) { $("sign-in-error").textContent = error.message; $("password").select(); }
 });
 $("sign-out").addEventListener("click", () => api("/api/ops/sign-out", {}).then(signedOut, failed));
-document.querySelectorAll("[data-source]").forEach((button) => button.addEventListener("click", () => {
-  view.source = button.dataset.source;
+function choose(kind, value) { // the pressed button in a group
+  view[kind] = value;
+  document.querySelectorAll(`[data-${kind}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[kind] === value)));
+}
+function chooseSource(source) {
+  choose("source", source);
   view.status = "";
-  document.querySelectorAll("[data-source]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-  if (location.hash) location.hash = ""; else refresh();
-}));
+  if (view.id) location.hash = "conversations"; else refresh();
+}
+document.querySelectorAll("[data-source]").forEach((button) => button.addEventListener("click", () => chooseSource(button.dataset.source)));
+document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups); }));
+$("see-tests").addEventListener("click", () => chooseSource("test"));
 FILTERS.forEach((f) => $(f).addEventListener("change", () => { $(f).classList.toggle("on", Boolean($(f).value)); refresh(); }));
 $("search").addEventListener("input", () => { clearTimeout(refresh.typing); refresh.typing = setTimeout(refresh, 250); });
 $("list").addEventListener("keydown", (event) => { // arrow keys walk the list
@@ -300,9 +361,8 @@ $("test-form").addEventListener("submit", async (event) => {
     $("test-link").hidden = false;
     button.hidden = true;
     $("test-link").focus();
-    view.source = "test";
+    choose("source", "test");
     view.status = "";
-    document.querySelectorAll("[data-source]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.source === "test")));
     location.hash = id;
   } catch (error) { $("test-error").textContent = error.message; }
   button.disabled = false;
