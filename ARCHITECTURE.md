@@ -18,7 +18,7 @@ flowchart LR
     client <--> tms[Dellivery TMS]
 ```
 
-The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. Two background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, the other polls for new NDRs.
+The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. The quick-answer buttons on the customer's page come from `agent.suggestions` and are sent as ordinary messages, so tapping and typing follow the same rules. Two background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, the other polls for new NDRs.
 
 ## One message, step by step
 

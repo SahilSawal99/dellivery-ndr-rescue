@@ -8,6 +8,15 @@ from datetime import date
 
 LANGUAGES = ("en", "hinglish", "hi", "ta")
 
+# Buttons under the chat. Each is sent as an ordinary message, so the agent must
+# understand every one of them: tests/test_suggestions.py checks that it does.
+BUTTON = {
+    "yes": {"en": "Yes, correct", "hinglish": "Haan, sahi hai", "hi": "हाँ, सही है", "ta": "ஆம், சரி"},
+    "change": {"en": "No, change it", "hinglish": "Nahi, badalna hai", "hi": "नहीं, बदलना है", "ta": "இல்லை, மாற்ற வேண்டும்"},
+    "pay_online": {"en": "Pay online", "hinglish": "Online pay karna hai", "hi": "ऑनलाइन भुगतान करना है", "ta": "ஆன்லைனில் செலுத்துகிறேன்"},
+    "return": {"en": "Return the order", "hinglish": "Order nahi chahiye", "hi": "ऑर्डर नहीं चाहिए", "ta": "ஆர்டர் வேண்டாம்"},
+}
+
 SLOT = {
     "en": {"morning": "morning", "afternoon": "afternoon", "evening": "evening"},
     "hinglish": {"morning": "subah", "afternoon": "dopahar", "evening": "shaam"},
@@ -67,7 +76,7 @@ TEXT = {
         "en": "Your delivery is already booked for {when}. Would you like to change it?",
         "hinglish": "Aapki delivery {when} ke liye pehle se booked hai. Kya aap badalna chahte hain?",
         "hi": "आपकी डिलीवरी {when} के लिए पहले से बुक है। क्या आप बदलना चाहते हैं?",
-        "ta": "உங்கள் டெலிவரி {when} க்கு ஏற்கனவே பதிவாகியுள்ளது. மாற்ற வேண்டுமா?"},
+        "ta": "உங்கள் டெலிவரி {when}க்கு ஏற்கனவே பதிவாகியுள்ளது. மாற்ற வேண்டுமா?"},
 
     # -- asking for what is missing --
     "need_day": {
@@ -146,7 +155,7 @@ TEXT = {
     # -- after the TMS accepted it --
     "done_reattempt": {
         "en": "Done. Your delivery is booked for {when}.", "hinglish": "Ho gaya. Aapki delivery {when} ke liye booked hai.",
-        "hi": "हो गया। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "முடிந்தது. உங்கள் டெலிவரி {when} க்கு பதிவாகியுள்ளது."},
+        "hi": "हो गया। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "முடிந்தது. உங்கள் டெலிவரி {when}க்கு பதிவாகியுள்ளது."},
     "done_address": {
         "en": "Your address is updated.", "hinglish": "Aapka address update ho gaya hai.",
         "hi": "आपका पता अपडेट हो गया है।", "ta": "உங்கள் முகவரி புதுப்பிக்கப்பட்டது."},

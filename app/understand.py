@@ -149,6 +149,10 @@ WEEKDAYS = [
     _rx("sundays?|ravi(?:vaa?r|waa?r)|itwaa?r", "रविवार|इतवार|ஞாயிறு|ஞாயிற்று"),
 ]
 MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
+MONTHS_INDIC = {
+    "jan": "जनवरी|ஜனவரி", "feb": "फ़रवरी|फरवरी|பிப்ரவரி", "mar": "मार्च|மார்ச்", "apr": "अप्रैल|ஏப்ரல்", "may": "मई|மே(?![\u0B80-\u0BFF])",
+    "jun": "जून|ஜூன்", "jul": "जुलाई|ஜூலை", "aug": "अगस्त|ஆகஸ்ட்", "sep": "सितंबर|सितम्बर|செப்டம்பர்", "oct": "अक्टूबर|அக்டோபர்",
+    "nov": "नवंबर|नवम्बर|நவம்பர்", "dec": "दिसंबर|दिसम्बर|டிசம்பர்"}
 RELATIVE = [  # longest first: "day after tomorrow" contains "tomorrow"
     (2, _rx(r"day after (?:tomorrow|tmrw|tmr)|day after|overmorrow|parso+n?|naalai ?marunaal", "परसों|परसो|நாளை\\s*மறுநாள்|நாளை\\s*மறுதினம்|மறுநாள்")),
     (1, _rx("next day|agle din|tomm?orr?ow|tmrw|tmr|tom|2moro|kal|naalaikk?u|nalaikk?u|naalai|nalai", "अगले दिन|कल|அடுத்த நாள்|நாளைக்கு|நாளை")),
@@ -204,6 +208,8 @@ def _pick(found: list[tuple[int, int, object]], text: str, narrower: tuple[re.Pa
 
 
 def _find_day(text: str) -> date | None:
+    for name, words in MONTHS_INDIC.items():
+        text = re.sub(words, name, text)
     today, found, rest = dates.today(), [], text
 
     def take(pattern: re.Pattern, value) -> None:
@@ -233,10 +239,13 @@ def _find_day(text: str) -> date | None:
     take(re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?:/\d{2,4})?(?![\d/])"), lambda m: on(int(m[1]), int(m[2])))
     take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:tarikh|tareekh|तारीख|तारीख़|ஆம் தேதி|தேதி|(?:st|nd|rd|th)(?![a-z]))"), day_of_month)
     take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:days?|din|दिन|நாள்|நாட்கள்)"), lambda m: today + timedelta(days=int(m[1])))
+    dated = bool(found)
     take(LATER, today + timedelta(days=7))
     for offset, pattern in RELATIVE:
         take(pattern, today + timedelta(days=offset))
     for weekday, pattern in enumerate(WEEKDAYS):
+        if dated:
+            break  # "Monday 21 Dec" is that Monday; the weekday alone would mean the next one
         take(pattern, today + timedelta(days=(weekday - today.weekday() - 1) % 7 + 1))
     # "kal ghar pe nahi tha" is about yesterday: Hindi uses one word for both.
     found = [f for f in found if not re.match(

@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="robots" content="noindex">
-  <title>Your delivery</title>
+  <meta name="theme-color" content="#2b38a8">
+  <title>Your delivery | Dellivery</title>
   <link rel="icon" href="/static/icon.svg">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/common.js" defer></script>
@@ -12,13 +13,20 @@
 </head>
 <body>
   <main class="phone">
-    <header><h1>Dellivery</h1><p id="about">Your delivery</p></header>
-    <div id="messages" class="messages" role="log" aria-live="polite"></div>
-    <p id="notice" class="notice" role="status" hidden></p>
-    <form id="composer" class="composer">
-      <input id="text" autocomplete="off" maxlength="1000" placeholder="Type a message" aria-label="Your message">
-      <button class="main">Send</button>
-    </form>
+    <header>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg>
+      <h1>Dellivery</h1>
+      <p id="about">Your delivery</p>
+    </header>
+    <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Messages"></div>
+    <div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div id="answers" class="answers" role="group" aria-label="Quick answers" hidden></div>
+      <form id="composer" class="composer">
+        <textarea id="text" rows="1" maxlength="1000" placeholder="Message" aria-label="Your message" enterkeyhint="send"></textarea>
+        <button class="main" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
   </main>
 </body>
 </html>

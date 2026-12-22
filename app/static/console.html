@@ -5,64 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NDR desk | Dellivery</title>
   <link rel="icon" href="/static/icon.svg">
+  <link rel="preload" href="/static/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/common.js" defer></script>
   <script src="/static/console.js" defer></script>
 </head>
 <body>
-  <form id="sign-in" class="sign-in" hidden>
-    <h1>NDR desk</h1>
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required>
-    <button class="main">Sign in</button>
-    <p id="sign-in-error" class="small" role="alert"></p>
-  </form>
+  <main id="gate" class="gate" hidden>
+    <form id="sign-in">
+      <h1>NDR desk</h1>
+      <p class="soft">See every failed delivery, and step in where a customer needs a person.</p>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="main">Sign in</button>
+      <p id="sign-in-error" class="error" role="alert"></p>
+      <p id="hint" class="hint" hidden></p>
+    </form>
+  </main>
 
   <div id="console" class="console" hidden>
-    <header class="top">
+    <header class="bar">
       <h1>NDR desk</h1>
-      <select id="source" aria-label="Which conversations">
-        <option value="pilot">Pilot shipments</option>
-        <option value="test">Test conversations</option>
-      </select>
-      <button id="new-test">Try it as a customer</button>
-      <button id="sign-out">Sign out</button>
+      <div class="switch" role="group" aria-label="Which conversations">
+        <button data-source="pilot" aria-pressed="true">Pilot</button>
+        <button data-source="test" aria-pressed="false">Tests</button>
+      </div>
+      <button id="new-test">Try as a customer</button>
+      <button id="sign-out" class="plain">Sign out</button>
     </header>
-    <section id="metrics" class="metrics" aria-label="Metrics"></section>
+    <section id="funnel" class="funnel" aria-label="Results"></section>
     <main class="panes">
-      <section class="pane list" aria-label="Conversations">
+      <section class="queue" aria-label="Conversations">
+        <div id="tabs" class="tabs" role="group" aria-label="Status"></div>
         <div class="filters">
-          <input id="search" class="wide" type="search" placeholder="Search by AWB" aria-label="Search by AWB">
-          <select id="status" aria-label="Status"></select>
+          <input id="search" type="search" placeholder="Search by AWB or name" aria-label="Search by AWB or name">
           <select id="reason" aria-label="Reason"></select>
           <select id="language" aria-label="Language"></select>
           <select id="brand" aria-label="Brand"></select>
-          <p id="count" class="wide soft small" role="status"></p>
         </div>
-        <div id="list"></div>
+        <div id="list" class="list"></div>
       </section>
-      <section id="talk" class="pane talk" aria-label="Conversation">
-        <p class="empty">Choose a conversation from the list.</p>
-      </section>
-      <aside id="side" class="pane side" aria-label="Shipment"></aside>
+      <section id="talk" class="talk" aria-label="Conversation"></section>
+      <aside id="side" class="side" aria-label="Shipment"></aside>
     </main>
   </div>
 
-  <dialog id="test-dialog">
-    <form id="test-form" class="sign-in in-dialog">
-      <h1>Try it as a customer</h1>
-      <p class="small soft">Creates a failed delivery in the TMS sandbox. You can then answer as the customer and watch it here.</p>
+  <dialog id="test-dialog" aria-labelledby="test-title">
+    <form id="test-form">
+      <h2 id="test-title">Try as a customer</h2>
+      <p class="soft">This creates a failed delivery in the TMS sandbox. Answer it as the customer, and watch it here at the same time.</p>
       <label for="test-reason">What went wrong</label>
       <select id="test-reason"></select>
       <label for="test-language">Customer's language</label>
       <select id="test-language">
         <option value="en">English</option><option value="hi">Hindi</option><option value="ta">Tamil</option>
       </select>
-      <button id="test-create" class="main">Create it</button>
-      <a id="test-link" class="button main" target="_blank" rel="noopener" hidden>Open the customer's chat</a>
-      <button type="button" id="test-cancel">Close</button>
-      <p id="test-error" class="small" role="alert"></p>
+      <p id="test-error" class="error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" id="test-cancel">Close</button>
+        <button id="test-create" class="main">Create delivery</button>
+        <a id="test-link" class="button main" target="_blank" rel="noopener" hidden>Open the customer's chat</a>
+      </div>
     </form>
   </dialog>
+
+  <dialog id="ask" aria-labelledby="ask-title">
+    <form method="dialog">
+      <h2 id="ask-title"></h2>
+      <p id="ask-text" class="soft"></p>
+      <div class="buttons"><button value="">Cancel</button><button id="ask-yes" value="yes" class="main"></button></div>
+    </form>
+  </dialog>
+  <p id="toast" class="toast" role="status" hidden></p>
 </body>
 </html>

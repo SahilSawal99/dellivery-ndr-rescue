@@ -170,7 +170,7 @@ def test_the_customer_page_shows_the_chat_and_nothing_private(web, chat):
     assert "Test" in page.json()["messages"][0]["text"]
     assert not any(secret in page.text for secret in ("9876543210", "Civil Lines", "tms_api_key", chat.awb))
     sent = web.post(f"/api/chat/{chat.id}/messages", json={"text": "tomorrow evening"}).json()
-    assert sent["messages"][-2]["mine"] and "confirm" in sent["messages"][-1]["text"]
+    assert sent["messages"][-2]["from"] == "customer" and "confirm" in sent["messages"][-1]["text"]
     assert web.get("/api/chat/unknown").status_code == 404
 
 
@@ -251,3 +251,9 @@ def test_it_keeps_itself_awake_only_until_the_date():
     assert not stay_awake("https://x.example", "2026-12-20", visit)
     assert not stay_awake("", "2026-12-31", visit) and not stay_awake("https://x.example", "", visit)
     assert visited == ["https://x.example/health"]
+
+
+def test_searching_by_awb_or_name(chat, desk):
+    found = lambda text: desk.conversations(search=text)["total"]
+    assert found(chat.awb.lower()) == found("TEST") == 1
+    assert found("nobody") == found("%") == 0

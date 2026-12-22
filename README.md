@@ -17,7 +17,7 @@ set -a; source .env; set +a
 uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000/console. **Try it as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link.
+Open http://localhost:8000/console. **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link.
 
 Settings are listed in [.env.example](.env.example).
 
@@ -26,7 +26,7 @@ Settings are listed in [.env.example](.env.example).
 | Page | Login |
 |---|---|
 | Ops console, `/console` | Password `ndr-desk-demo` (no username) |
-| Customer chat, `/chat/{id}` | None. Create a link with **Try it as a customer** in the console |
+| Customer chat, `/chat/{id}` | None. Create a link with **Try as a customer** in the console |
 
 This password is public on purpose, so that anyone can review the project. It opens a demo that holds only made-up sandbox customers.
 
@@ -41,7 +41,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 441 passed |
+| Unit tests, on SQLite and on PostgreSQL | 467 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -64,7 +64,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done |
 | M3 | Conversation agent, four languages, one reminder | Done |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
-| M5 | Ops console, human takeover, metrics | Done |
+| M5 | Ops console, human takeover, metrics | Done; works on desktop, tablet and phone |
 | M6 | Safety: masking, no promises, STOP | Done. No AI provider is used, so no prompts exist yet |
 | | Polling the NDR feed, customer web chat | Done |
 | G1 | Scoring on the 300 samples | Done; cost per rescue not started |
@@ -79,4 +79,5 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 22 Dec 2026 | Claude Code (Claude Opus) | Studied the brief, data and sandbox. Wrote the TMS client, language rules, agent, service, tests, scoring scripts and these documents |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Ops console, customer chat page, polling, and testing them in a browser |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Checked the submission rules, tested on PostgreSQL, container and deployment steps |
+| 22 Dec 2026 | Claude Code (Claude Opus) | Redesigned the console and the customer page, added tap-to-answer buttons and Hindi and Tamil page texts, and tested them in a browser |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Tested the live site; 267 new customer messages and the rule fixes they led to |

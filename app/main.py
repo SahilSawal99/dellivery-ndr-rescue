@@ -32,6 +32,7 @@ log = logging.getLogger(__name__)
 STATIC = Path(__file__).parent / "static"
 WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS = 30, 60, 10 * 60
 MAX_BODY = 64 * 1024
+DEMO_PASSWORD = "ndr-desk-demo"  # printed in the README on purpose
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
 
@@ -204,8 +205,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @app.get("/api/chat/{conversation_id}")
     def chat_messages(conversation_id: str) -> dict:
         c = desk.conversation(conversation_id)
-        return {"brand": c["brand"], "item": c["order"]["item"], "closed": c["status"] == "opted_out",
-                "messages": [{"id": m["id"], "mine": m["sender"] == "customer", "text": m["text"], "at": m["at"]} for m in c["messages"]]}
+        return {"brand": c["brand"], "item": c["order"]["item"], "amount": c["order"]["amount"], "language": c["language"],
+                "closed": c["status"] == "opted_out", "with_person": c["status"] == "human", "suggestions": c["suggestions"],
+                "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 
     @app.post("/api/chat/{conversation_id}/messages")
     def chat_send(conversation_id: str, request: MessageRequest) -> dict:
@@ -213,6 +215,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return chat_messages(conversation_id)
 
     # -- ops console ----------------------------------------------------------------------
+
+    @app.get("/api/ops/sign-in")
+    def sign_in_hint() -> dict:
+        """Shows the public demo password on the sign-in page. Any other password is never shown."""
+        return {"demo_password": DEMO_PASSWORD if config.ops_password == DEMO_PASSWORD else None}
 
     @app.post("/api/ops/sign-in")
     def sign_in(body: SignIn, request: Request, response: Response) -> dict:

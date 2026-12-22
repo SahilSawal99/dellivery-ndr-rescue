@@ -6,7 +6,7 @@ from typing import Any
 from sqlalchemy import case, func, select
 
 from . import dates
-from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING
+from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, suggestions
 from .db import Conversation, Message, TmsWrite, utc
 from .service import NotFound, Service
 from .understand import offers_money
@@ -36,7 +36,9 @@ class Desk:
             if value:
                 query = query.where(column == value)
         if search:
-            query = query.where(Conversation.awb.ilike(f"%{search.strip()}%"))
+            term = search.strip()
+            query = query.where(Conversation.awb.icontains(term, autoescape=True)
+                                | Conversation.order["name"].as_string().icontains(term, autoescape=True))
         urgent = case((Conversation.status == NEEDS_DESK, 0), (Conversation.status == HUMAN, 1), else_=2)
         with self.db.session() as s:
             total = s.scalar(select(func.count()).select_from(query.subquery()))
@@ -53,7 +55,8 @@ class Desk:
             c = self._get(s, conversation_id)
             messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
             pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
-            detail = {**self._summary(c), "order": c.order, "pending_writes": list(pending),
+            detail = {**self._summary(c), "order": c.order,
+                      "suggestions": suggestions(Order(**c.order), c.state, c.status, c.language), "pending_writes": list(pending),
                       "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at)} for m in messages],
                       "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
         return {**detail, "timeline": self.service.timeline(detail["awb"])}

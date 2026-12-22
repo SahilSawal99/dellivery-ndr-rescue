@@ -1,6 +1,17 @@
-const id = location.pathname.split("/").pop();
-const url = `/api/chat/${encodeURIComponent(id)}`;
+const url = `/api/chat/${encodeURIComponent(location.pathname.split("/").pop())}`;
+const box = $("messages");
 let sending = false;
+
+// The texts around the chat, in the customer's language.
+const WORDS = {
+  en: { message: "Message", person: "You are chatting with a person from the delivery desk.", stopped: "You opted out. We will not message you again.",
+    slow: "Checking with our delivery system. This can take a few seconds.", unsure: "We could not tell if that was received. Checking...", offline: "No connection. Trying again..." },
+  hi: { message: "संदेश लिखें", person: "अब आप डिलीवरी डेस्क के एक व्यक्ति से बात कर रहे हैं।", stopped: "आपने संदेश बंद कर दिए हैं। हम आपको दोबारा संदेश नहीं भेजेंगे।",
+    slow: "हम अपने डिलीवरी सिस्टम में देख रहे हैं। कुछ सेकंड लग सकते हैं।", unsure: "पता नहीं चला कि आपका संदेश मिला या नहीं। देख रहे हैं...", offline: "इंटरनेट कनेक्शन नहीं है। फिर कोशिश कर रहे हैं..." },
+  ta: { message: "செய்தி எழுதுங்கள்", person: "இப்போது டெலிவரி டெஸ்கில் உள்ள ஒருவருடன் பேசுகிறீர்கள்.", stopped: "நீங்கள் செய்திகளை நிறுத்திவிட்டீர்கள். இனி உங்களுக்கு செய்தி அனுப்ப மாட்டோம்.",
+    slow: "எங்கள் டெலிவரி சிஸ்டத்தில் பார்க்கிறோம். சில வினாடிகள் ஆகலாம்.", unsure: "உங்கள் செய்தி கிடைத்ததா என்று தெரியவில்லை. பார்க்கிறோம்...", offline: "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கிறோம்..." },
+};
+const say = (key) => WORDS[document.documentElement.lang][key];
 
 function notice(text) {
   $("notice").textContent = text;
@@ -8,12 +19,20 @@ function notice(text) {
 }
 
 function show(chat) {
-  $("about").textContent = `Your ${chat.brand} order: ${chat.item}`;
-  drawMessages($("messages"), chat.messages.map((m) =>
-    el("div", { class: `bubble ${m.mine ? "right" : ""}` }, document.createTextNode(m.text), el("small", { text: clock(m.at) }))),
-    String(chat.messages.length));
+  document.documentElement.lang = { hi: "hi", ta: "ta" }[chat.language] || "en";
+  $("about").textContent = `${chat.brand}: ${chat.item}, ${rupees(chat.amount)}`;
+  $("text").placeholder = say("message");
+  drawMessages(box, chat.messages, (m) => m.from === "customer", (m) => m.from === "desk" && "Delivery desk");
   $("composer").hidden = chat.closed;
-  notice(chat.closed ? "You opted out. We will not send you any more messages." : "");
+  const answers = JSON.stringify(chat.suggestions);
+  if ($("answers").dataset.version !== answers) {
+    $("answers").dataset.version = answers;
+    $("answers").replaceChildren(...chat.suggestions.map((text) => el("button", { type: "button", text, onclick: () => send(text) })));
+    if (chat.suggestions.length) box.scrollTop = box.scrollHeight;
+  }
+  $("answers").hidden = !chat.suggestions.length;
+  notice(chat.closed ? say("stopped")
+    : chat.with_person ? say("person") : "");
 }
 
 async function refresh() {
@@ -22,31 +41,41 @@ async function refresh() {
     const chat = await api(url);
     if (!sending) show(chat);
   } catch (error) {
-    notice(error.status === 404 ? "This chat link is not valid." : "Connection lost. Trying again...");
-    if (error.status === 404) $("composer").hidden = true;
+    if (error.status === 404) {
+      $("composer").hidden = true;
+      notice("This chat link is not valid. Please open the link from your message again.");
+    } else notice(say("offline"));
   }
 }
 
-$("composer").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const text = $("text").value.trim();
+async function send(text) {
   if (!text || sending) return;
   sending = true;
-  $("text").value = "";
-  $("messages").append(el("div", { class: "bubble right", text }));
-  $("messages").scrollTop = $("messages").scrollHeight;
-  const slow = setTimeout(() => notice("Checking with our delivery system..."), 1500);
+  $("answers").hidden = true;
+  notice("");
+  const waiting = typing();
+  box.append(el("div", { class: "bubble right sending", text }), waiting);
+  box.scrollTop = box.scrollHeight;
+  const slow = setTimeout(() => notice(say("slow")), 4000);
   try {
-    const chat = await api(`${url}/messages`, { text });
-    clearTimeout(slow);
-    show(chat);
+    show(await api(`${url}/messages`, { text }));
   } catch {
-    clearTimeout(slow);
-    notice("We could not tell if that was received. The chat will update in a moment.");
+    waiting.remove();
+    box.dataset.version = "stale"; // the next refresh shows what really arrived
+    notice(say("unsure"));
   }
+  clearTimeout(slow);
   sending = false;
-  $("text").focus();
-});
+}
 
+$("composer").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (sending) return;
+  const text = $("text").value.trim();
+  $("text").value = "";
+  $("text").focus();
+  send(text);
+});
+sendOnEnter($("text"));
 refresh();
 repeat(3, refresh);

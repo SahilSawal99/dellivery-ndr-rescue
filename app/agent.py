@@ -14,7 +14,7 @@ from datetime import date
 from typing import Any, Callable
 
 from . import dates
-from .replies import SLOT, day_name, say, when
+from .replies import BUTTON, SLOT, day_name, say, when
 from .understand import Understanding, understand
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
@@ -277,6 +277,27 @@ def _writes(order: Order, state: dict) -> list[tuple[str, dict[str, Any]]]:
     if state["day"]:
         writes.append(("reattempt", {"date": state["day"], "slot": state["slot"], "note": "Confirmed by customer on chat"}))
     return writes
+
+
+def suggestions(order: Order, state: dict, status: str, lang: str) -> list[str]:
+    """Answers the customer can tap instead of typing, for the question just asked."""
+    if status not in (WAITING, RESOLVED, NEEDS_DESK) or "rto" in state["done"]:
+        return []
+    awaiting, days = state["awaiting"], dates.bookable_days()
+    button = lambda name: BUTTON[name][lang]
+    soon = [when(d, s, lang) for d in days[:2] for s in ("morning", "evening") if s in dates.open_slots(d)][:3]
+    if awaiting == "confirm":
+        return [button("yes"), button("change")]
+    if awaiting == "city":
+        return [button("yes")]
+    if awaiting == "day":
+        return [day_name(d, lang) for d in days]
+    if awaiting == "slot" and state["day"]:
+        return [SLOT[lang][s] for s in dates.open_slots(date.fromisoformat(state["day"]))]
+    if awaiting == "start" and not state["booked"]:
+        return {"ADDRESS_ISSUE": [], "COD_NOT_READY": [button("pay_online")] + soon[:2],
+                "CUSTOMER_REFUSED": soon[:2] + [button("return")]}.get(order.reason, soon)
+    return []
 
 
 # -- after the TMS answered ---------------------------------------------------------
