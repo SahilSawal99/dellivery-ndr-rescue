@@ -1,6 +1,7 @@
 """The web server. Endpoints are plain functions, so FastAPI runs each in a thread."""
 import logging
 import threading
+import time
 from contextlib import asynccontextmanager
 from datetime import date as Date, timedelta
 from pathlib import Path
@@ -60,9 +61,38 @@ class TestShipment(BaseModel):
     language: Literal["en", "hi", "ta"]
 
 
-def _every(seconds: int, stop: threading.Event, *jobs) -> None:
+class Pace:
+    """
+    Decides whether the background jobs should run now.
+
+    Normally always. With a "sleepy" database (Neon's free plan sleeps after 5
+    idle minutes and allows about 400 waking hours a month) asking every 30
+    seconds would keep it awake and use the month up in 17 days. So when nobody
+    has used the app for 15 minutes, the jobs run every half hour instead.
+    """
+    ACTIVE_FOR, IDLE_EVERY = 15 * 60, 30 * 60
+
+    def __init__(self, sleepy: bool, clock=time.monotonic) -> None:
+        self._sleepy, self._clock = sleepy, clock
+        self._used = clock()
+        self._ran: dict[str, float] = {}
+
+    def used(self) -> None:
+        self._used = self._clock()
+
+    def due(self, job: str) -> bool:
+        now = self._clock()
+        if self._sleepy and now - self._used > self.ACTIVE_FOR and now - self._ran.get(job, now - self.IDLE_EVERY) < self.IDLE_EVERY:
+            return False
+        self._ran[job] = now
+        return True
+
+
+def _every(seconds: int, stop: threading.Event, name: str, pace: Pace, *jobs) -> None:
     """Run the jobs for ever. One that fails is logged and tried again next time."""
     while not stop.wait(seconds):
+        if not pace.due(name):
+            continue
         for job in jobs:
             try:
                 job()
@@ -76,19 +106,19 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     service = service or Service(
         Database(config.database_url), lambda key: TmsClient(config.tms_base_url, key),
         timedelta(minutes=config.reminder_after_minutes))
-    desk, auth = Desk(service), Auth(config.ops_password, config.app_secret)
+    desk, auth, pace = Desk(service), Auth(config.ops_password, config.app_secret), Pace(config.sleepy_database)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         stop = threading.Event()
 
-        def background(seconds: int, *jobs) -> None:
-            threading.Thread(target=_every, args=(seconds, stop, *jobs), daemon=True).start()
+        def background(seconds: int, name: str, *jobs) -> None:
+            threading.Thread(target=_every, args=(seconds, stop, name, pace, *jobs), daemon=True).start()
 
         if config.worker_enabled:
-            background(WORKER_SECONDS, service.finish_pending_writes, service.send_due_reminders)
+            background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if config.tms_api_key:
-                background(POLL_SECONDS, lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
+                background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
         yield
         stop.set()
 
@@ -97,6 +127,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @app.middleware("http")
     async def limits_and_headers(request: Request, call_next):
+        if request.url.path.startswith("/api/"):
+            pace.used()
         if request.method == "POST":
             # Counted as it arrives, because some clients stream without a Content-Length.
             body = bytearray()
@@ -142,8 +174,14 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @app.get("/health")
     def health() -> dict:
-        with service.db.engine.connect():
-            return {"status": "ok"}
+        """For the host's frequent checks. Does not touch the database, so it can sleep."""
+        return {"status": "ok"}
+
+    @app.get("/ready")
+    def ready() -> dict:
+        with service.db.engine.connect() as connection:
+            connection.exec_driver_sql("SELECT 1")
+        return {"status": "ready", "database": service.db.engine.dialect.name}
 
     # -- the customer's chat. The long random id in the link is the key to it. ----------
 

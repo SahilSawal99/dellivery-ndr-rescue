@@ -1,5 +1,6 @@
 """Whole conversations through the real service, against the fake TMS."""
 import logging
+import os
 import re
 import threading
 from datetime import datetime, timedelta
@@ -9,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from app import dates
 from app.config import Settings
-from app.db import Database
+from app.db import Base, Database
 from app.main import create_app
 from app.masking import MaskingFilter, mask
 from app.replies import LANGUAGES, TEXT
@@ -21,13 +22,25 @@ TUE, WED, THU = "2026-12-22", "2026-12-23", "2026-12-24"
 ADDRESS = "Flat 302, Shanti Apartments, near SBI ATM, 411021"
 
 
+def clean_database(tmp_path) -> Database:
+    """SQLite by default. TEST_DATABASE_URL runs the same tests on PostgreSQL, wiping it each time."""
+    url = os.getenv("TEST_DATABASE_URL")
+    if not url:
+        return Database(f"sqlite:///{tmp_path}/t.db")
+    db = Database(url)
+    with db.engine.begin() as connection:
+        for table in reversed(Base.metadata.sorted_tables):
+            connection.execute(table.delete())
+    return db
+
+
 class Chat:
     def __init__(self, tmp_path, reason="CUSTOMER_NOT_REACHABLE", **ndr):
         self.tms = FakeTms()
         self.awb = self.tms.add("A1", reason, **ndr)
         self.client = TmsClient("http://tms", "k", transport=self.tms.transport,
                                 limiter=RateLimiter(10_000), sleep=lambda _: None)
-        self.service = Service(Database(f"sqlite:///{tmp_path}/t.db"), lambda _: self.client, timedelta(hours=1))
+        self.service = Service(clean_database(tmp_path), lambda _: self.client, timedelta(hours=1))
         self.id, self.opening = self.service.start(self.awb, "k")
 
     def says(self, *texts):

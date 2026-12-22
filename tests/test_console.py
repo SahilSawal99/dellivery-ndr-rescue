@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from app.auth import Auth
 from app.config import Settings
 from app.desk import Desk, NeedsConfirmation, NotAllowed
-from app.main import create_app
+from app.main import Pace, create_app
 from tests.test_conversations import TUE, WED, Chat
 
 
@@ -217,3 +217,27 @@ def test_a_poll_leaves_room_for_customers(chat):
     chat.tms.requests.clear()
     chat.service.poll_ndrs("k")
     assert len(chat.tms.requests) <= 13
+
+
+# -- a database that may sleep ----------------------------------------------------------------------
+
+def runs_in_a_day(sleepy, used_at=()):
+    now = [0.0]
+    pace, runs = Pace(sleepy, clock=lambda: now[0]), 0
+    for _ in range(24 * 120):
+        now[0] += 30
+        if now[0] in used_at:
+            pace.used()
+        runs += pace.due("job")
+    return runs
+
+
+def test_background_jobs_let_a_sleepy_database_sleep():
+    assert runs_in_a_day(sleepy=False) == 24 * 120
+    assert runs_in_a_day(sleepy=True) < 80
+    assert runs_in_a_day(sleepy=True, used_at=(36_000,)) > runs_in_a_day(sleepy=True) + 25  # busy again once used
+
+
+def test_health_checks(web):
+    assert web.get("/health").json() == {"status": "ok"}
+    assert web.get("/ready").json()["status"] == "ready"

@@ -18,6 +18,7 @@ class Settings:
     max_auto_contacts: int = 100
     ops_password: str = ""
     app_secret: str = "local-development"
+    sleepy_database: bool = False
 
 
 def load() -> Settings:
@@ -36,6 +37,7 @@ def load() -> Settings:
         max_auto_contacts=int(os.getenv("MAX_AUTO_CONTACTS", "100")),
         ops_password=os.getenv("OPS_PASSWORD", ""),
         app_secret=os.getenv("APP_SECRET", "local-development"),
+        sleepy_database=_flag("SLEEPY_DATABASE", "false"),
     )
 
 
