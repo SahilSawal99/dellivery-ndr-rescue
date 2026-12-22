@@ -19,6 +19,8 @@ class Settings:
     ops_password: str = ""
     app_secret: str = "local-development"
     sleepy_database: bool = False
+    keep_awake_until: str = ""
+    public_url: str = ""
 
 
 def load() -> Settings:
@@ -38,6 +40,8 @@ def load() -> Settings:
         ops_password=os.getenv("OPS_PASSWORD", ""),
         app_secret=os.getenv("APP_SECRET", "local-development"),
         sleepy_database=_flag("SLEEPY_DATABASE", "false"),
+        keep_awake_until=os.getenv("KEEP_AWAKE_UNTIL", ""),
+        public_url=os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/"),  # set by Render itself
     )
 
 

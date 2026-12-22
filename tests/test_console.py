@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from app.auth import Auth
 from app.config import Settings
 from app.desk import Desk, NeedsConfirmation, NotAllowed
-from app.main import Pace, create_app
+from app.main import Pace, create_app, stay_awake
 from tests.test_conversations import TUE, WED, Chat
 
 
@@ -241,3 +241,13 @@ def test_background_jobs_let_a_sleepy_database_sleep():
 def test_health_checks(web):
     assert web.get("/health").json() == {"status": "ok"}
     assert web.get("/ready").json()["status"] == "ready"
+
+
+def test_it_keeps_itself_awake_only_until_the_date():
+    """Tests run on 21 December 2026."""
+    visited = []
+    visit = lambda url, timeout: visited.append(url)
+    assert stay_awake("https://x.example", "2026-12-21", visit)
+    assert not stay_awake("https://x.example", "2026-12-20", visit)
+    assert not stay_awake("", "2026-12-31", visit) and not stay_awake("https://x.example", "", visit)
+    assert visited == ["https://x.example/health"]

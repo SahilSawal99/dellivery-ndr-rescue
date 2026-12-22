@@ -39,7 +39,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 173 passed |
+| Unit tests, on SQLite and on PostgreSQL | 174 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations | 8 correct |

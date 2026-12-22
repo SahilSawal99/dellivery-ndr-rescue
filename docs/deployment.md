@@ -13,20 +13,24 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
 | `SLEEPY_DATABASE` | `true` with Neon, `false` with a database that is always on |
 
-## Option A: Northflank (stays awake)
+## Render and Neon (what we use: no card needed)
 
-1. Create a project, then add a **PostgreSQL** addon.
-2. Add a **combined service** from this GitHub repo. Build type: Dockerfile. Port: 8000, public.
-3. Add the settings above, linking `DATABASE_URL` to the addon. Set the health check to `/health`.
+1. On [Neon](https://neon.com), create a free project and copy its connection string.
+2. Open [this link](https://render.com/deploy?repo=https://github.com/SahilSawal99/dellivery-ndr-rescue). Render reads `render.yaml` and asks for `DATABASE_URL` and `TMS_API_KEY`.
 
-Needs a payment card. The free plan covers 2 services and 1 database.
+Three free-plan limits, and how we handle them:
 
-## Option B: Render and Neon (no card for Neon, but it sleeps)
+- **Render sleeps after 15 quiet minutes and takes a minute to wake.** The server visits itself every 10 minutes until `KEEP_AWAKE_UNTIL`.
+- **Render gives 750 free hours a month to the whole workspace.** Staying awake only until 10 January leaves room for other services. After that the link still works, with a slow first visit.
+- **Neon allows about 400 waking hours a month.** `SLEEPY_DATABASE=true` slows the background jobs when nobody is using the app.
 
-1. Create a free project on Neon and copy its connection string.
-2. On Render: **New, Blueprint**, choose this repo. It reads `render.yaml`. Paste `DATABASE_URL` and `TMS_API_KEY`.
+Do not use Render's own free database: it expires after 30 days.
 
-A free Render service sleeps after 15 idle minutes and takes about a minute to wake. Render's 750 free hours a month are shared by every free service in the workspace, so two services kept awake would use them up and both would be suspended. Do not use Render's free database: it expires after 30 days.
+## Northflank (always on, but needs a card)
+
+1. Create a project and add a **PostgreSQL** addon.
+2. Add a **combined service** from this repo. Build type: Dockerfile. Port: 8000, public. Health check: `/health`.
+3. Add the settings above, with `DATABASE_URL` linked to the addon and `SLEEPY_DATABASE` set to `false`.
 
 ## Check it
 

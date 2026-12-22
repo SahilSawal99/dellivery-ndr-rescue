@@ -7,11 +7,13 @@ from datetime import date as Date, timedelta
 from pathlib import Path
 from typing import Literal
 
+import httpx
 from fastapi import APIRouter, Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import dates
 from .auth import COOKIE, HOURS, Auth
 from .config import Settings, settings
 from .db import Database
@@ -28,7 +30,7 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger(__name__)
 
 STATIC = Path(__file__).parent / "static"
-WORKER_SECONDS, POLL_SECONDS = 30, 60
+WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS = 30, 60, 10 * 60
 MAX_BODY = 64 * 1024
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
@@ -88,10 +90,22 @@ class Pace:
         return True
 
 
-def _every(seconds: int, stop: threading.Event, name: str, pace: Pace, *jobs) -> None:
+def stay_awake(url: str, until: str, get=httpx.get) -> bool:
+    """
+    Visit our own public address, because a free Render service sleeps after 15
+    quiet minutes and takes a minute to wake. Only until the given date: hours
+    awake count against the 750 free ones, shared by the whole workspace.
+    """
+    if not url or not until or dates.today() > Date.fromisoformat(until):
+        return False
+    get(f"{url}/health", timeout=30)
+    return True
+
+
+def _every(seconds: int, stop: threading.Event, name: str, pace: Pace | None, *jobs) -> None:
     """Run the jobs for ever. One that fails is logged and tried again next time."""
     while not stop.wait(seconds):
-        if not pace.due(name):
+        if pace and not pace.due(name):
             continue
         for job in jobs:
             try:
@@ -119,6 +133,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if config.tms_api_key:
                 background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
+        threading.Thread(target=_every, daemon=True, args=(
+            AWAKE_SECONDS, stop, "stay awake", None, lambda: stay_awake(config.public_url, config.keep_awake_until))).start()
         yield
         stop.set()
 
