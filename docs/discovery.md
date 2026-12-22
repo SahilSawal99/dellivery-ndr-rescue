@@ -57,7 +57,7 @@ One conversation per failed delivery that ends in a new slot, a corrected addres
 | **Polling speed.** 2,000 open events take 40 pages, over a minute of the limit | Poll steadily, and use the webhook as a hint because it drops events |
 | **Wrong pincodes.** The TMS accepts a Bengaluru pincode for a Pune address (we tested this) | Check length, serviceability and city, then read it back to the customer |
 | **Messaging someone who said STOP** | Blocked by phone number, across all their parcels, in our system as well as the TMS |
-| **Personal data reaching an AI provider** | Conversations are handled by our own rules. Any later AI use gets masked text only |
+| **Personal data reaching an AI provider** | Our own rules read every message first. Only unclear ones go to an AI model, with the customer's name, phone and address hidden, to companies that store nothing. A message that may hold an address never goes. It can be switched off |
 | **Language mistakes** | Everything is confirmed before it is written. Native speakers should review the Hindi and Tamil wording before launch |
 
 ## Questions for the client
@@ -66,3 +66,4 @@ One conversation per failed delivery that ends in a new slot, a corrected addres
 2. After an address is corrected, should we also book a slot? The TMS does not do it by itself, so we ask the customer for a day **(assumption)**.
 3. Which hours may we message customers? "Within 30 minutes" would mean night messages for late failures.
 4. Can the TMS tell us when a re-attempt is delivered? Without it we cannot prove a rescue.
+5. May unclear messages go to an outside AI provider, with the customer's details hidden? If not, we leave it off and more of them go to the desk.

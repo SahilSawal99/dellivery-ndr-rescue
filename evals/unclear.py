@@ -1,0 +1,127 @@
+"""
+Unclear messages: how many do the rules alone understand, and how many with the AI?
+
+    python -m evals.unclear                          # the rules alone, free
+    OPENROUTER_API_KEY=... python -m evals.unclear   # and with the AI, about Rs 1
+
+evals/unclear.jsonl has 30 meanings in 4 languages, worded to be hard. Claude Code
+wrote them before the rules and the prompt were finished, and neither was changed
+to fit them. Each says at which stage of the chat it comes and which next steps are right:
+
+    "+2 evening"  asks them to confirm that day and time     "return", "online"  asks them to confirm that
+    "slot? +2"    asks what time on that day                 "day?", "address?"  asks which one
+    "order"       says what the order is                     "money"             says it can promise no discount
+    "stop"        says how to stop the messages              "close", "person"   says sorry, or hands over
+    "again"       did not understand, and asks again
+"""
+import json
+import logging
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import date, datetime
+from pathlib import Path
+from statistics import median
+
+from app import agent, dates
+from app.agent import CLOSED, NEEDS_DESK, Order, WriteResult
+from app.config import settings
+from app.reader import Reader
+from app.replies import LANGUAGES, say
+
+FILE = Path(__file__).with_name("unclear.jsonl")
+NOW = datetime(2026, 12, 21, 10, 0, tzinfo=dates.IST)  # a Monday, so no Sunday in range
+BOOKED = {"date": "2026-12-22", "slot": "evening"}
+
+
+def rows() -> list[dict]:
+    return [json.loads(line) for line in FILE.read_text(encoding="utf-8").splitlines()]
+
+
+def at_stage(row: dict) -> tuple[Order, dict]:
+    """The start; after "tomorrow evening", so waiting for a yes; or after that yes."""
+    order = Order("Snitch", "Kurta", 399, row["reason"], "", "Pune", "108, Civil Lines", "Asha", "Rao")
+    state = agent.new_state() | {"awaiting": "start"}
+    if row["stage"] in ("confirm", "booked"):
+        agent.handle(order, state, "tomorrow evening", row["language"], lambda _: True)
+    if row["stage"] == "booked":
+        agent.finish(order, state, row["language"], [WriteResult("reattempt", "ok", BOOKED)])
+    return order, state
+
+
+def next_step(order: Order, before: dict, state: dict, step: agent.Step, lang: str) -> str:
+    """What the agent did, in the words of the file."""
+    if step.writes:
+        return f"wrote {step.writes[0][0]}"
+    if step.status in (NEEDS_DESK, CLOSED):
+        return "person" if step.status == NEEDS_DESK else "close"
+    said = {"again": say("redirect", lang, brand=order.brand), "money": say("no_promise_short", lang), "stop": say("opt_out_hint", lang),
+            "order": say("order_info", lang, brand=order.brand, item=order.item, amount=order.amount),
+            "all set": say("all_set", lang), "change?": say("what_to_change", lang)}
+    for name, text in said.items():
+        if step.replies[0].startswith(text):
+            return name
+    if state["awaiting"] in ("address", "line1"):
+        return "address?"
+    if {**state, "unclear": 0} == {**before, "unclear": 0}:
+        return "again"
+    if state["rto"] or state["prepaid"]:
+        return "return" if state["rto"] else "online"
+    if not state["day"]:
+        return "day?"
+    day = f"+{(date.fromisoformat(state['day']) - dates.today()).days}"
+    return f"{day} {state['slot']}" if state["slot"] else f"slot? {day}"
+
+
+def answer(row: dict, ask_ai=None) -> tuple[bool, str, str]:
+    """Was the next step right, what was it, and what did the AI read?"""
+    order, state = at_stage(row)
+    before = deepcopy(state)
+    step, lang = agent.handle(order, state, row["text"], row["language"], lambda _: True, ask_ai=ask_ai)
+    did = next_step(order, before, state, step, lang)
+    return did in row["right"], did, step.read_by_ai
+
+
+class Bills(logging.Handler):
+    """Collects the time and price that the reader logs for each reading."""
+    def __init__(self) -> None:
+        super().__init__()
+        self.all: list[dict] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        if fields := getattr(record, "fields", None):
+            self.all.append(fields)
+        else:
+            print(record.getMessage(), file=sys.stderr)
+
+
+def main() -> None:
+    dates.now = lambda: NOW
+    messages, bills = rows(), Bills()
+    results = {"rules alone": [answer(row) for row in messages]}
+    if settings.openrouter_api_key:
+        logging.getLogger("app.reader").addHandler(bills)
+        logging.getLogger("app.reader").setLevel(logging.INFO)
+        reader = Reader(settings.openrouter_api_key, settings.ai_model, len(messages))
+        with ThreadPoolExecutor(5) as pool:
+            results[f"with {settings.ai_model}"] = list(pool.map(
+                lambda n: answer(messages[n], lambda text, question: reader.read(str(n), text, question)), range(len(messages))))
+
+    for name, answers in results.items():
+        right = Counter(row["language"] for row, (ok, *_) in zip(messages, answers, strict=True) if ok)
+        total = Counter(row["language"] for row in messages)
+        print(f"{name}: {right.total()}/{total.total()}  " + "  ".join(f"{lang} {right[lang]}/{total[lang]}" for lang in LANGUAGES))
+        if "--wrong" in sys.argv:
+            for row, (ok, did, read) in zip(messages, answers, strict=True):
+                if not ok:
+                    print(f"  {row['stage']:8} {did:14} not {' or '.join(row['right']):22} {row['text']}{f'  (AI: {read})' if read else ''}")
+    if bills.all:
+        cost = sum(b["cost_usd"] or 0 for b in bills.all)
+        ms = sorted(b["ms"] for b in bills.all)
+        print(f"{len(ms)} readings, half within {median(ms) / 1000:.1f} s, the slowest {ms[-1] / 1000:.1f} s, "
+              f"{cost:.5f} US dollars in all, {cost / len(ms):.6f} each")
+
+
+if __name__ == "__main__":
+    main()

@@ -3,7 +3,8 @@ What did the customer say? Rules for English, Hinglish, Hindi and Tamil.
 
 `understand()` turns one message into an `Understanding`. It never decides what
 to do about it: that is agent.py. It has no AI and no network, so the same
-message always gives the same answer and every rule can be tested.
+message always gives the same answer and every rule can be tested. A message
+that is still `puzzling` afterwards may be read by an AI model: reader.py.
 """
 import re
 import unicodedata
@@ -34,7 +35,7 @@ class Understanding:
     yes: bool = False
     no: bool = False
     besides_yes: set[str] = field(default_factory=set)  # words that are neither a yes, nor polite, nor a day or time
-    keeps_order: bool = False            # "don't cancel"
+    keeps_order: bool = False            # "don't cancel", or the AI read that they still want it
     day: date | None = None
     slot: str | None = None
     any_time: bool = False               # "any time", "as soon as possible"
@@ -431,6 +432,15 @@ def find_address(text: str, city: str = "") -> tuple[dict[str, str], str]:
     if re.search(r"\d", line1) and re.search(r"[^\W\d_]", line1):
         found["line1"] = line1
     return found, " ".join(other)
+
+
+def may_hold_address(text: str) -> bool:
+    """
+    Could this hold an address, or any number? True when in doubt: a street or a
+    house name cannot be masked the way a phone number can.
+    """
+    low = normalise(text).lower()
+    return bool(re.search(r"\d", low) or ADDRESS_WORD.search(low) or any(pattern.search(low) for pattern in LANDMARK))
 
 
 def _tidy(part: str) -> str:

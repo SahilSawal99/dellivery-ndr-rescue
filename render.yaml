@@ -17,3 +17,4 @@ services:
       - { key: KEEP_AWAKE_UNTIL, value: "2027-01-31" }  # the contest's date: companies open the link until then
       - { key: MAX_AUTO_CONTACTS, value: "100" }
       - { key: RETENTION_DAYS, value: "90" }
+      # Optional, so not asked for here: add OPENROUTER_API_KEY in Render to let an AI read unclear messages.

@@ -14,6 +14,7 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
 | `MESSAGE_PRICE_RS`, `DESK_MINUTE_RS`, `DESK_MINUTES_PER_CASE` | Optional. Prices for the "Cost per rescue" figure; see [cost.md](cost.md) |
 | `SLEEPY_DATABASE` | `true` with Neon, `false` with a database that is always on |
+| `OPENROUTER_API_KEY` | Optional: lets an AI read the messages our rules cannot. See below |
 
 ## Render and Neon (what we use: no card needed)
 
@@ -30,6 +31,14 @@ Three free-plan limits, and how we handle them:
 
 Do not use Render's own free database: it expires after 30 days.
 
+## The AI reader (optional)
+
+1. On [OpenRouter](https://openrouter.ai/settings/keys), create a key for this app only, with a credit limit of a dollar or two. A reading costs about Rs 0.01.
+2. In Render, open the service, then **Environment**, and add `OPENROUTER_API_KEY`. It restarts by itself.
+3. `/ready` should now say `"ai_reader":"on"`. Run the live check below: it includes a message only the AI can understand.
+
+Remove the key, or set `AI_READINGS_PER_DAY=0`, to switch it off. `AI_MODEL` chooses another model. Never put the key in a file that is committed.
+
 ## Northflank (always on, but needs a card)
 
 1. Create a project and add a **PostgreSQL** addon.
@@ -39,6 +48,6 @@ Do not use Render's own free database: it expires after 30 days.
 ## Check it
 
 ```bash
-curl https://YOUR-URL/ready                       # {"status":"ready","database":"postgresql"}
-python -m evals.live_check https://YOUR-URL       # 8 conversations through the real TMS
+curl https://YOUR-URL/ready                       # {"status":"ready","database":"postgresql","ai_reader":"off"}
+python -m evals.live_check https://YOUR-URL       # 8 conversations through the real TMS, 9 with the AI
 ```

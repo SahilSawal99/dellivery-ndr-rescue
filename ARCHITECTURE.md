@@ -11,6 +11,8 @@ flowchart LR
     rules --> service[service.py<br/>saves, locks, sends]
     service --> agent[agent.py<br/>what to do]
     agent --> understand[understand.py<br/>what did they say?]
+    agent -. "only if unclear" .-> reader[reader.py<br/>asks an AI model]
+    reader <-.-> openrouter[OpenRouter]
     agent --> replies[replies.py<br/>what do we say?]
     poller[Background threads<br/>poll, retry, remind] --> service
     service --> db[(PostgreSQL)]
@@ -37,10 +39,28 @@ The screens never guess. A success message appears only after the server has con
 ## One message, step by step
 
 1. `Service.receive` locks the conversation, so two quick messages cannot both book.
-2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP".
-3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked.
+2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP". If it finds nothing it can use, an AI model may be asked what the message means (below).
+3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked. After three messages in a row that get us no further, a person takes over.
 4. `Service._write` saves each write **with a new idempotency key**, then sends it.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
+
+## The AI that reads unclear messages
+
+Optional: it is on when `OPENROUTER_API_KEY` is set. The rules read every message first. Only when they find nothing to act on, and there are words they do not know, does [reader.py](app/reader.py) ask a model.
+
+| Question | Answer |
+|---|---|
+| What is sent? | The message with the customer's name, street, phone and email hidden, our last question in English, and the dates to choose from |
+| What is never sent? | A message with a digit, an address word or a landmark in it, and anything written while we wait for an address |
+| What comes back? | One meaning from a list of 14, a day, and a time of day. Anything else is thrown away |
+| What can it cause? | A question to the customer, or a hand-over to a person. It never counts as a yes or as STOP, so it cannot change anything in the TMS |
+| What if it is slow or down? | We wait about 5 seconds, once. Then the rules answer as if it did not exist. After 3 failures in a row it is left alone for 5 minutes |
+| What if it is wrong? | The customer sees what we understood and says no. After three rounds a person takes over |
+| What limits the cost? | 10 readings a day for each conversation, 1,000 for the server, 20 at once, and the credit limit on the key |
+| Who may process it? | Only companies that store nothing and train on nothing. Every request demands it |
+| Who sees what it did? | The desk. The timeline says "Unclear message, read by AI" and what it made of it |
+
+**What hiding cannot catch:** somebody else's name, or a name in another script, in an ordinary sentence ("my brother Ravi will take it"). So before real customers use this, Dellivery has to agree to the provider.
 
 ## Settings per brand
 
@@ -55,7 +75,7 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 
 | Choice | Why | The price |
 |---|---|---|
-| Rules, not an AI model, decide and write | Same input, same result; testable; free; no personal data leaves | Unusual phrasing is missed. After three unclear messages a person takes over |
+| Rules first. An AI model only reads what they cannot, and never decides | Most messages get the same answer every time, at once, free, and never leave the server | Two ways to understand a message, so two to test. An unclear one takes a second or more longer |
 | Fixed reply texts | It cannot promise a refund, because no such sentence exists | Less natural than generated text |
 | Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
 | Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |
@@ -63,7 +83,7 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 | Ask for news every 3 to 4 seconds, no WebSockets | Survives dropped connections and needs nothing extra from the host | A few seconds of delay |
 | Console logins kept in a setting | No user table or reset emails to build for a small team. `OPS_USERS` gives each person a login and records who did what; the public demo uses one shared password | Adding a person means changing a setting. A large desk needs the company's single sign-on |
 | Two fixed tones, not free text per brand | A brand cannot type a promise into the agent's mouth, and every sentence is tested | A brand with its own voice needs its sentences added to `replies.py` |
-| One server process | Locks and the rate limiter live in memory | To run several, both must move to the database or Redis |
+| One server process | Locks, the rate limiter and the AI's daily count live in memory | To run several, they must move to the database or Redis |
 
 ## Finding new failures within the limit
 
@@ -73,6 +93,7 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 
 - **Customer:** only their own chat, through a link with a random 128-bit id. The page never receives the phone, address or AWB.
 - **Desk:** the console, after signing in. The cookie is signed and cannot be read by scripts. Ten wrong passwords in five minutes lock out that caller, not the desk.
+- **AI provider:** only unclear messages, with this customer's details hidden, and only when the key is set.
 - **Logs:** no phone numbers, emails, keys, chat links or database error texts.
 - **After 90 days:** nobody. Messages, names and addresses are deleted ([operations.md](docs/operations.md)).
 - **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Their bookings use the same safe write path as the agent's.

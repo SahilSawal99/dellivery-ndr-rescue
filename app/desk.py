@@ -15,7 +15,8 @@ from .replies import LANGUAGES, TONES, say
 from .service import NotFound, Service
 from .understand import offers_money
 
-ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
+ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ",
+           "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
 
 
 class NotAllowed(Exception):
@@ -89,9 +90,10 @@ class Desk:
                 Conversation.source == source, Message.sender == "agent").distinct()))
             sent = s.scalar(select(func.count(Message.id)).join(Conversation).where(
                 Conversation.source == source, Message.sender != "customer"))
+            ours = Event.conversation_id.in_(select(Conversation.id).where(Conversation.source == source))
             desk_cases = s.scalar(select(func.count(Event.conversation_id.distinct())).where(
-                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")),
-                Event.conversation_id.in_(select(Conversation.id).where(Conversation.source == source))))
+                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours))
+            ai_readings = s.scalar(select(func.count(Event.id)).where(Event.type == "AI_READ", ours))
         did = lambda action: {i for i, a in ok if a == action}
         returned, rescued = did("rto"), did("reattempt") - did("rto")
         minutes = [(utc(r.resolved_at) - utc(r.created_at)).total_seconds() / 60 for r in rows if r.resolved_at]
@@ -101,8 +103,8 @@ class Desk:
         return {"contacted": len(contacted), "replied": replied, "replied_percent": share(replied),
                 "resolved": resolved, "resolved_percent": share(resolved),
                 "rescued": len(rescued), "rescued_percent": share(len(rescued)), "returned": len(returned),
-                "messages_sent": sent, "handed_to_desk": desk_cases,
-                "cost": cost(self.prices, messages=sent, desk_cases=desk_cases, rescued=len(rescued)),
+                "messages_sent": sent, "handed_to_desk": desk_cases, "ai_readings": ai_readings,
+                "cost": cost(self.prices, messages=sent, desk_cases=desk_cases, rescued=len(rescued), ai_readings=ai_readings),
                 "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}

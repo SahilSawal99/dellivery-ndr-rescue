@@ -22,6 +22,7 @@ from .config import Settings, settings
 from .db import Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
 from .limits import Limit, caller
+from .reader import Reader
 from .service import NotFound, Service
 from .tms import TmsClient, TmsError
 
@@ -141,7 +142,10 @@ def _own_service(config: Settings) -> Service:
         raise RuntimeError("Set APP_SECRET to a long random string: it signs the logins and hides the phone numbers.")
     db = Database(config.database_url, create_tables=False)
     migrate.upgrade(db)
-    return Service(db, lambda key: TmsClient(config.tms_base_url, key), timedelta(minutes=config.reminder_after_minutes))
+    reader = None
+    if config.openrouter_api_key and config.ai_readings_per_day > 0:
+        reader = Reader(config.openrouter_api_key, config.ai_model, config.ai_readings_per_day)
+    return Service(db, lambda key: TmsClient(config.tms_base_url, key), timedelta(minutes=config.reminder_after_minutes), reader)
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
@@ -255,7 +259,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             raise HTTPException(503, "The database does not answer") from None
         if stuck:
             raise HTTPException(503, f"{stuck} TMS writes have waited over an hour")
-        return {"status": "ready", "database": service.db.engine.dialect.name}
+        ai = "off" if service.reader is None else "paused after errors" if service.reader.paused else "on"
+        return {"status": "ready", "database": service.db.engine.dialect.name, "ai_reader": ai}
 
     # -- the customer's chat. The long random id in the link is the key to it. ----------
 

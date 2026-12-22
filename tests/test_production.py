@@ -199,7 +199,7 @@ def test_old_conversations_lose_their_personal_data_but_not_their_result(tmp_pat
     with service.db.session() as s:
         stored = " ".join(str(v) for table in (Conversation, Message, TmsWrite) for row in s.scalars(select(table))
                           for v in vars(row).values()).lower()
-    assert not any(private in stored for private in ("sai krupa", "ganesh", "civil lines", "'test'"))
+    assert not any(private in stored for private in ("sai krupa", "ganesh", "civil lines", "'test'", "'person'"))
     after = desk.metrics()
     assert after["rescued"] == before["rescued"] == 1 and after["cost"] == before["cost"]
     with pytest.raises(NotFound):

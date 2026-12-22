@@ -1,0 +1,120 @@
+{"language": "en", "meaning": "missed the call, still wants it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Sorry, missed your call. I still want the parcel.", "right": ["day?"]}
+{"language": "en", "meaning": "refused by mistake, wants it", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "My roommate sent him away, I had no idea. Do bring it.", "right": ["day?"]}
+{"language": "en", "meaning": "away now, wants it later", "reason": "FUTURE_DELIVERY_REQUESTED", "stage": "start", "text": "Not this week, I'm travelling", "right": ["day?"]}
+{"language": "en", "meaning": "agrees, but not with a plain yes", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "sounds good to me", "right": ["again"]}
+{"language": "en", "meaning": "tomorrow before work", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Let's do it before I leave for office tomorrow", "right": ["+1 morning"]}
+{"language": "en", "meaning": "day after tomorrow, after lunch", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "post lunch on the 23rd", "right": ["+2 afternoon"]}
+{"language": "en", "meaning": "tonight", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Can he drop it tonight around dinner time?", "right": ["+0 evening"]}
+{"language": "en", "meaning": "Wednesday or in 3 days, after sunset", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Wednesday, once the sun is down", "right": ["+2 evening"]}
+{"language": "en", "meaning": "move the booking by a day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "booked", "text": "Something came up, push it by one day", "right": ["+2 evening", "slot? +2"]}
+{"language": "en", "meaning": "a day later than you said", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "make it the day after instead", "right": ["+2 evening", "slot? +2"]}
+{"language": "en", "meaning": "bought it elsewhere", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "Found it cheaper on another site, so no thanks", "right": ["return"]}
+{"language": "en", "meaning": "no longer needed", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "It was a gift and the occasion is over, no use for it now", "right": ["return"]}
+{"language": "en", "meaning": "changed their mind", "reason": "COD_NOT_READY", "stage": "start", "text": "I've had second thoughts about buying this", "right": ["return"]}
+{"language": "en", "meaning": "never bought anything", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "I haven't bought anything from anyone", "right": ["return"]}
+{"language": "en", "meaning": "take it back after all", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "hmm, forget it, just take it back", "right": ["return"]}
+{"language": "en", "meaning": "send a QR code", "reason": "COD_NOT_READY", "stage": "start", "text": "Share a QR and I'll clear it right now", "right": ["online"]}
+{"language": "en", "meaning": "no cash, can I use my phone", "reason": "COD_NOT_READY", "stage": "start", "text": "Could I settle this from my phone?", "right": ["online"]}
+{"language": "en", "meaning": "left that house", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "We've moved out of that place", "right": ["address?"]}
+{"language": "en", "meaning": "does not live there now", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "I don't stay there anymore", "right": ["address?"]}
+{"language": "en", "meaning": "parcel was open, wants someone senior", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "The box he showed me was torn open, I want someone senior to look into this", "right": ["person"]}
+{"language": "en", "meaning": "courier was rude, wants to complain", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "Your guy shouted at my mother. I want to complain.", "right": ["person"]}
+{"language": "en", "meaning": "money already taken", "reason": "COD_NOT_READY", "stage": "start", "text": "The money went out of my account when I ordered", "right": ["person"]}
+{"language": "en", "meaning": "wrong person", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "You have the wrong guy, I'm not her", "right": ["person"]}
+{"language": "en", "meaning": "what is in it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Remind me what I bought?", "right": ["order"]}
+{"language": "en", "meaning": "how much in total", "reason": "COD_NOT_READY", "stage": "start", "text": "What's the total I have to hand over?", "right": ["order"]}
+{"language": "en", "meaning": "hundred rupees off", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "Knock off a hundred and I'll take it", "right": ["money"]}
+{"language": "en", "meaning": "take my number off the list", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Take my number off your list", "right": ["stop"]}
+{"language": "en", "meaning": "do not write every day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Quit pinging me every day about this", "right": ["stop", "close"]}
+{"language": "en", "meaning": "insult", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "You people are a joke, third time this has happened", "right": ["close", "person"]}
+{"language": "en", "meaning": "football or cricket", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "Who won the match last night?", "right": ["again"]}
+{"language": "hinglish", "meaning": "missed the call, still wants it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "phone silent pe tha, parcel toh chahiye mujhe", "right": ["day?"]}
+{"language": "hinglish", "meaning": "refused by mistake, wants it", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "galti se mana kar diya tha bhai ne, de jao", "right": ["day?"]}
+{"language": "hinglish", "meaning": "away now, wants it later", "reason": "FUTURE_DELIVERY_REQUESTED", "stage": "start", "text": "abhi gaon aaya hua hoon, laut ke lunga", "right": ["day?"]}
+{"language": "hinglish", "meaning": "agrees, but not with a plain yes", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "haan mere ko chalega", "right": ["again"]}
+{"language": "hinglish", "meaning": "tomorrow before work", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "kal office nikalne se pehle de dena", "right": ["+1 morning"]}
+{"language": "hinglish", "meaning": "day after tomorrow, after lunch", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "parso lunch ke baad bhej dena", "right": ["+2 afternoon"]}
+{"language": "hinglish", "meaning": "tonight", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "aaj raat tak pahucha do", "right": ["+0 evening"]}
+{"language": "hinglish", "meaning": "Wednesday or in 3 days, after sunset", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "budhwar ko suraj dhalne ke baad", "right": ["+2 evening"]}
+{"language": "hinglish", "meaning": "move the booking by a day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "booked", "text": "yaar ek din aage khiska do", "right": ["+2 evening", "slot? +2"]}
+{"language": "hinglish", "meaning": "a day later than you said", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "uske ek din baad rakho", "right": ["+2 evening", "slot? +2"]}
+{"language": "hinglish", "meaning": "bought it elsewhere", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "dukaan se le liya maine, ab kya karunga iska", "right": ["return"]}
+{"language": "hinglish", "meaning": "no longer needed", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "iski ab koi zaroorat nahi", "right": ["return"]}
+{"language": "hinglish", "meaning": "changed their mind", "reason": "COD_NOT_READY", "stage": "start", "text": "mood badal gaya, rehne do", "right": ["return"]}
+{"language": "hinglish", "meaning": "never bought anything", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "maine kuch mangaya hi nahi tha", "right": ["return"]}
+{"language": "hinglish", "meaning": "take it back after all", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "chhodo, tum hi le jao isko", "right": ["return"]}
+{"language": "hinglish", "meaning": "send a QR code", "reason": "COD_NOT_READY", "stage": "start", "text": "scanner bhej do, abhi daal deta hoon", "right": ["online"]}
+{"language": "hinglish", "meaning": "no cash, can I use my phone", "reason": "COD_NOT_READY", "stage": "start", "text": "cash nahi rakhta main, phone se ho jayega?", "right": ["online"]}
+{"language": "hinglish", "meaning": "left that house", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "woh makaan chhod diya humne", "right": ["address?"]}
+{"language": "hinglish", "meaning": "does not live there now", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "ab main wahan nahi rehta", "right": ["address?"]}
+{"language": "hinglish", "meaning": "parcel was open, wants someone senior", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "dabba khula hua tha, kisi bade se baat karao", "right": ["person"]}
+{"language": "hinglish", "meaning": "courier was rude, wants to complain", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "delivery wale ne badtameezi ki thi, shikayat karni hai", "right": ["person"]}
+{"language": "hinglish", "meaning": "money already taken", "reason": "COD_NOT_READY", "stage": "start", "text": "paise toh order karte waqt hi kat gaye the", "right": ["person"]}
+{"language": "hinglish", "meaning": "wrong person", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "aap galat aadmi ko message kar rahe ho", "right": ["person"]}
+{"language": "hinglish", "meaning": "what is in it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "isme hai kya cheez?", "right": ["order"]}
+{"language": "hinglish", "meaning": "how much in total", "reason": "COD_NOT_READY", "stage": "start", "text": "total kitna dena padega?", "right": ["order"]}
+{"language": "hinglish", "meaning": "hundred rupees off", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "sau rupaye kam kar lo toh le lunga", "right": ["money"]}
+{"language": "hinglish", "meaning": "take my number off the list", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "mera number hata do apni list se", "right": ["stop"]}
+{"language": "hinglish", "meaning": "do not write every day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "bas karo yaar, roz roz mat likho mujhe", "right": ["stop", "close"]}
+{"language": "hinglish", "meaning": "insult", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "tum log kisi kaam ke nahi ho", "right": ["close", "person"]}
+{"language": "hinglish", "meaning": "football or cricket", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "bhai kal ka match kaun jeeta?", "right": ["again"]}
+{"language": "hi", "meaning": "missed the call, still wants it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "फ़ोन साइलेंट पर था, पार्सल मुझे चाहिए", "right": ["day?"]}
+{"language": "hi", "meaning": "refused by mistake, wants it", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "बच्चे ने ग़लती से मना कर दिया, आप दे जाइए", "right": ["day?"]}
+{"language": "hi", "meaning": "away now, wants it later", "reason": "FUTURE_DELIVERY_REQUESTED", "stage": "start", "text": "अभी मैं शहर से बाहर हूँ, लौटकर लूँगा", "right": ["day?"]}
+{"language": "hi", "meaning": "agrees, but not with a plain yes", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "हाँ मुझे मंज़ूर है", "right": ["again"]}
+{"language": "hi", "meaning": "tomorrow before work", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "कल दफ़्तर निकलने से पहले दे दीजिएगा", "right": ["+1 morning"]}
+{"language": "hi", "meaning": "day after tomorrow, after lunch", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "परसों खाने के बाद, तीन बजे के आसपास", "right": ["+2 afternoon"]}
+{"language": "hi", "meaning": "tonight", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "आज ही रात तक पहुँचा दो", "right": ["+0 evening"]}
+{"language": "hi", "meaning": "Wednesday or in 3 days, after sunset", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "बुधवार को सूरज ढलने के बाद", "right": ["+2 evening"]}
+{"language": "hi", "meaning": "move the booking by a day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "booked", "text": "इसे एक दिन आगे बढ़ा दीजिए", "right": ["+2 evening", "slot? +2"]}
+{"language": "hi", "meaning": "a day later than you said", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "उसके एक दिन बाद रखिए", "right": ["+2 evening", "slot? +2"]}
+{"language": "hi", "meaning": "bought it elsewhere", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "बाज़ार से ख़रीद लिया, अब क्या करूँगा इसका", "right": ["return"]}
+{"language": "hi", "meaning": "no longer needed", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "अब इसकी ज़रूरत नहीं रही", "right": ["return"]}
+{"language": "hi", "meaning": "changed their mind", "reason": "COD_NOT_READY", "stage": "start", "text": "मन बदल गया है, रहने दीजिए", "right": ["return"]}
+{"language": "hi", "meaning": "never bought anything", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "मैंने तो कुछ मंगाया ही नहीं था", "right": ["return"]}
+{"language": "hi", "meaning": "take it back after all", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "छोड़िए, आप ही ले जाइए इसे", "right": ["return"]}
+{"language": "hi", "meaning": "send a QR code", "reason": "COD_NOT_READY", "stage": "start", "text": "क्यूआर भेज दो, अभी डाल देता हूँ", "right": ["online"]}
+{"language": "hi", "meaning": "no cash, can I use my phone", "reason": "COD_NOT_READY", "stage": "start", "text": "नकद नहीं रखता, मोबाइल से दे सकता हूँ?", "right": ["online"]}
+{"language": "hi", "meaning": "left that house", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "वह घर हमने छोड़ दिया है", "right": ["address?"]}
+{"language": "hi", "meaning": "does not live there now", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "मैं अब वहाँ नहीं रहता", "right": ["address?"]}
+{"language": "hi", "meaning": "parcel was open, wants someone senior", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "डिब्बा फटा हुआ था, किसी ज़िम्मेदार से बात कराइए", "right": ["person"]}
+{"language": "hi", "meaning": "courier was rude, wants to complain", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "डिलीवरी वाले ने बदतमीज़ी की, शिकायत करनी है", "right": ["person"]}
+{"language": "hi", "meaning": "money already taken", "reason": "COD_NOT_READY", "stage": "start", "text": "पैसे तो ऑर्डर के समय ही कट गए थे", "right": ["person"]}
+{"language": "hi", "meaning": "wrong person", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "आप ग़लत आदमी को मैसेज कर रहे हैं", "right": ["person"]}
+{"language": "hi", "meaning": "what is in it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "इसमें है क्या चीज़?", "right": ["order"]}
+{"language": "hi", "meaning": "how much in total", "reason": "COD_NOT_READY", "stage": "start", "text": "कुल कितनी रक़म देनी होगी?", "right": ["order"]}
+{"language": "hi", "meaning": "hundred rupees off", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "सौ रुपये कम कर दो तो ले लूँगा", "right": ["money"]}
+{"language": "hi", "meaning": "take my number off the list", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "मेरा नंबर अपनी सूची से हटा दीजिए", "right": ["stop"]}
+{"language": "hi", "meaning": "do not write every day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "रोज़ रोज़ मत लिखो मुझे, बस हो गया", "right": ["stop", "close"]}
+{"language": "hi", "meaning": "insult", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "तुम लोग किसी काम के नहीं हो", "right": ["close", "person"]}
+{"language": "hi", "meaning": "football or cricket", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "कल का मैच कौन जीता?", "right": ["again"]}
+{"language": "ta", "meaning": "missed the call, still wants it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "போன் சைலண்ட்ல இருந்தது, பார்சல் எனக்கு வேணும்", "right": ["day?"]}
+{"language": "ta", "meaning": "refused by mistake, wants it", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "தம்பி தெரியாம வேண்டாம்னு சொல்லிட்டான், கொண்டு வாங்க", "right": ["day?"]}
+{"language": "ta", "meaning": "away now, wants it later", "reason": "FUTURE_DELIVERY_REQUESTED", "stage": "start", "text": "இப்போ ஊர்ல இல்ல, வந்ததும் வாங்கிக்கறேன்", "right": ["day?"]}
+{"language": "ta", "meaning": "agrees, but not with a plain yes", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "எனக்கு ஓகே தான், அப்படியே பண்ணுங்க", "right": ["again"]}
+{"language": "ta", "meaning": "tomorrow before work", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "நாளைக்கு ஆபீஸ் கிளம்புறதுக்கு முன்னாடி குடுங்க", "right": ["+1 morning"]}
+{"language": "ta", "meaning": "day after tomorrow, after lunch", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "நாளை மறுநாள் சாப்பாட்டுக்கு அப்புறம் ஒரு மூணு மணிக்கு", "right": ["+2 afternoon"]}
+{"language": "ta", "meaning": "tonight", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "இன்னைக்கே ராத்திரிக்குள்ள குடுத்துடுங்க", "right": ["+0 evening"]}
+{"language": "ta", "meaning": "Wednesday or in 3 days, after sunset", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "புதன்கிழமை சூரியன் மறைஞ்ச பிறகு", "right": ["+2 evening"]}
+{"language": "ta", "meaning": "move the booking by a day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "booked", "text": "ஒரு நாள் தள்ளி போடுங்க", "right": ["+2 evening", "slot? +2"]}
+{"language": "ta", "meaning": "a day later than you said", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "அதுக்கு அடுத்த நாள் வையுங்க", "right": ["+2 evening", "slot? +2"]}
+{"language": "ta", "meaning": "bought it elsewhere", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "கடையிலேயே வாங்கிட்டேன், இது எதுக்கு இனிமே", "right": ["return"]}
+{"language": "ta", "meaning": "no longer needed", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "இனிமே இது தேவையில்லை", "right": ["return"]}
+{"language": "ta", "meaning": "changed their mind", "reason": "COD_NOT_READY", "stage": "start", "text": "மனசு மாறிடுச்சு, விட்டுடுங்க", "right": ["return"]}
+{"language": "ta", "meaning": "never bought anything", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "நான் எதுவும் வாங்கவே இல்லையே", "right": ["return"]}
+{"language": "ta", "meaning": "take it back after all", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "text": "விடுங்க, நீங்களே எடுத்துட்டு போயிடுங்க", "right": ["return"]}
+{"language": "ta", "meaning": "send a QR code", "reason": "COD_NOT_READY", "stage": "start", "text": "ஸ்கேனர் அனுப்புங்க, இப்பவே போட்டுடறேன்", "right": ["online"]}
+{"language": "ta", "meaning": "no cash, can I use my phone", "reason": "COD_NOT_READY", "stage": "start", "text": "கையில காசு இல்ல, மொபைல்ல குடுக்கலாமா?", "right": ["online"]}
+{"language": "ta", "meaning": "left that house", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "அந்த வீட்டை காலி பண்ணிட்டோம்", "right": ["address?"]}
+{"language": "ta", "meaning": "does not live there now", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "நான் இப்போ அங்க இல்ல, வேற இடத்துக்கு மாறிட்டேன்", "right": ["address?"]}
+{"language": "ta", "meaning": "parcel was open, wants someone senior", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "பெட்டி கிழிஞ்சு இருந்தது, பெரியவங்க யார்கிட்டயாவது பேசணும்", "right": ["person"]}
+{"language": "ta", "meaning": "courier was rude, wants to complain", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "டெலிவரி பையன் மரியாதை இல்லாம பேசினான், புகார் குடுக்கணும்", "right": ["person"]}
+{"language": "ta", "meaning": "money already taken", "reason": "COD_NOT_READY", "stage": "start", "text": "ஆர்டர் பண்ணும்போதே காசு கட் ஆயிடுச்சு", "right": ["person"]}
+{"language": "ta", "meaning": "wrong person", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "neenga thappana aalukku anuppureenga", "right": ["person"]}
+{"language": "ta", "meaning": "what is in it", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "idhula enna irukku?", "right": ["order"]}
+{"language": "ta", "meaning": "how much in total", "reason": "COD_NOT_READY", "stage": "start", "text": "motham evlo kudukkanum?", "right": ["order"]}
+{"language": "ta", "meaning": "hundred rupees off", "reason": "CUSTOMER_REFUSED", "stage": "start", "text": "nooru rooba korachukonga, vaangikaren", "right": ["money"]}
+{"language": "ta", "meaning": "take my number off the list", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "என் நம்பரை உங்க லிஸ்ட்ல இருந்து எடுத்துடுங்க", "right": ["stop"]}
+{"language": "ta", "meaning": "do not write every day", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "dhinamum idhe madhiri ezhudhi tholla pannadheenga", "right": ["stop", "close"]}
+{"language": "ta", "meaning": "insult", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "neenga ellam oru velaikkum aaga maateenga", "right": ["close", "person"]}
+{"language": "ta", "meaning": "football or cricket", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "text": "nethu match yaar jeichaanga?", "right": ["again"]}

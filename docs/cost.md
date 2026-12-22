@@ -14,7 +14,7 @@ Ritu's question on the kick-off call: "What does it cost per rescued shipment? I
 | **Messages only, per rescue** | **Rs 1.23** |
 | With desk time, per rescue | Rs 5.01 |
 
-No AI model is used, so that part costs nothing.
+The AI reader was off. It would have read 18 of the 499 customer messages, for about Rs 0.18 in all, so it hardly changes these figures.
 
 ## A real month
 
@@ -42,10 +42,11 @@ Phoning everyone, as today, comes to about Rs 144 per rescue at the same prices,
 | One WhatsApp message | Rs 0.145 | [A reseller's price](https://m.aisensy.com/blog/whatsapp-pricing-update-october-2026/). Meta's own is [reported as Rs 0.115](https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html). Since 1 October 2026 [replies are charged too](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), after 1,000 free ones a month, which we ignore. Before GST |
 | Desk time | Rs 3.50 a minute | **Our estimate.** About [Rs 25,600 a month](https://www.payscale.com/research/IN/Job=Call_Center_and_Customer_Service_Executive/Salary/74caa022/Gurgaon) in Gurugram, plus 20%, over 22 days of 7 working hours, rounded up |
 | One desk case | 5 minutes | **Our guess.** Ask Fatima |
+| One message read by the AI | Rs 0.01 | About 800 tokens in and 25 out, at [$0.10 and $0.50 a million](https://openrouter.ai/anthropic/claude-haiku-5.5): $0.0001, rounded up. **Calculated, not measured yet** |
 | Hosting | Rs 4,500 a month | [Render](https://render.com/pricing), 1 CPU, and [Neon](https://neon.com/pricing), always on: about $45, rounded up. The pilot runs on free plans |
 | Failed deliveries | 12,000 a month | The client's file has 2,000 in 5 days |
 
-Checked on 22 December 2026. The first three can be changed in the settings (`.env.example`).
+Checked on 22 and 23 December 2026. The first four can be changed in the settings (`.env.example`).
 
 ## What this does not tell you
 

@@ -26,6 +26,9 @@ class Settings:
     keep_awake_until: str = ""
     public_url: str = ""
     prices: Prices = Prices()
+    openrouter_api_key: str = ""
+    ai_model: str = "anthropic/claude-haiku-5.5"
+    ai_readings_per_day: int = 1000
 
 
 def load() -> Settings:
@@ -51,7 +54,11 @@ def load() -> Settings:
         public_url=os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/"),  # set by Render itself
         prices=Prices(message=float(os.getenv("MESSAGE_PRICE_RS", Prices.message)),
                       desk_minute=float(os.getenv("DESK_MINUTE_RS", Prices.desk_minute)),
-                      desk_minutes_per_case=float(os.getenv("DESK_MINUTES_PER_CASE", Prices.desk_minutes_per_case))),
+                      desk_minutes_per_case=float(os.getenv("DESK_MINUTES_PER_CASE", Prices.desk_minutes_per_case)),
+                      ai_reading=float(os.getenv("AI_READING_RS", Prices.ai_reading))),
+        openrouter_api_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
+        ai_model=os.getenv("AI_MODEL", "").strip() or Settings.ai_model,
+        ai_readings_per_day=int(os.getenv("AI_READINGS_PER_DAY", str(Settings.ai_readings_per_day))),
     )
 
 

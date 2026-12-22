@@ -5,7 +5,7 @@
 | Look at | It tells you |
 |---|---|
 | `/health` | The server is up. Render restarts it when this fails |
-| `/ready` | The database answers and no TMS write has been stuck for over an hour. Otherwise 503, with the reason |
+| `/ready` | The database answers and no TMS write has been stuck for over an hour. Otherwise 503, with the reason. It also says whether the AI reader is on, off or paused |
 | [The uptime check](../.github/workflows/uptime.yml) | Asks the live `/ready` every 3 hours. GitHub emails the owner when it fails |
 | The console | **Needs a person** should not keep growing |
 
@@ -20,6 +20,8 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | `/ready` says the database does not answer | Check Neon's status and its monthly hours |
 | A bad version went live | Render, Events, **Rollback** to the one before. Then fix it on GitHub |
 | A password leaked | Change `OPS_PASSWORD` or `OPS_USERS` on Render. Everyone using the old one is signed out |
+| `/ready` says the AI reader is paused | Customers still get answers, from the rules. Search the log for `AI reading failed`: 401 is a wrong key, 402 no credit, 403 the key's limit, 503 no provider that stores nothing. It tries again by itself every 5 minutes |
+| The AI misunderstands people | Nothing is booked without their yes, and the timeline shows what it read. Add the message to `evals/unclear.jsonl` and run `python -m evals.unclear --wrong`. `AI_READINGS_PER_DAY=0` switches it off |
 | The agent says something wrong | Take over in the console. Add the customer's words to `tests/test_wording.py`, then fix the rule |
 
 ## People
@@ -29,6 +31,8 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 ## Personal data
 
 After `RETENTION_DAYS` (90) without activity, a conversation's messages, name, address and TMS key are deleted. Its outcome stays, so the metrics do not change. An opted-out number is kept for ever, but only as a keyed hash. **Do not change `APP_SECRET`** once real customers have opted out: their hashes would no longer match.
+
+With the AI reader on, unclear messages leave this server, with the customer's name, street, phone and email hidden. The providers may not store them. [What it sees, and what hiding cannot catch](../ARCHITECTURE.md#the-ai-that-reads-unclear-messages).
 
 ## Changing the tables
 

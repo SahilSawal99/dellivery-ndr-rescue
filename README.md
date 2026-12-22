@@ -38,6 +38,7 @@ This password is public on purpose, so that anyone can review the project. It op
 pytest                                                       # unit tests, no network
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
+python -m evals.unclear                                      # 120 unclear messages: the rules alone, and with the AI if there is a key
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
 python -m evals.load_test 100 3                               # 100 customers at once, the TMS taking 3 seconds
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
@@ -45,16 +46,18 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 668 passed |
+| Unit tests, on SQLite and on PostgreSQL | 860 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
 | 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 3.4 s, health check in under 0.1 s |
 | New wording, on first sight | 73%, 72%, then 80% right in three batches |
+| 120 unclear messages, worded to be hard, rules alone | 17 correct: this is what the AI reader is for |
+| The same 120 with the AI reader | **Not measured yet**: it needs an OpenRouter key |
 
 Every push runs the tests on both databases, the migrations, the load test, a container start, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
 
-The 300 samples are **not** independent proof: they were read while writing the rules. The honest number is the last row: messages the rules had never seen. Each miss was then fixed and kept in `tests/test_wording.py`. A miss costs an extra question, because nothing is written without a yes.
+The 300 samples are **not** independent proof: they were read while writing the rules. The honest numbers are in the last rows: messages the rules had never seen. Each miss in the three batches was then fixed and kept in `tests/test_wording.py`; the 120 are kept unfixed, to measure the AI. A miss costs an extra question, because nothing is written without a yes.
 
 ## Test hooks
 
@@ -72,7 +75,8 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M3 | Conversation agent, four languages, one reminder | Done |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
 | M5 | Ops console, human takeover, metrics | Done; dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
-| M6 | Safety: masking, no promises, STOP | Done. No AI provider is used, so no prompts exist yet |
+| M6 | Safety: masking, no promises, STOP | Done. Names, phones and addresses are hidden in logs and from the AI, and a message that may hold an address is never sent to it |
+| | AI reader for messages the rules cannot understand | Built and tested without a real model. Off on the live site until a key is set; `/ready` says which |
 | | Polling the NDR feed, customer web chat | Done |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
 | G2 | Settings per brand: tone, languages, what the agent may do | Done; the **Brands** page in the console. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
@@ -84,9 +88,11 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 
 - **Used to build it.** Claude Code wrote the code, the tests and these documents. The log below says what, day by day.
 - **How that work was checked.** By running it: the tests, the 300 samples with and without failures, the real sandbox, and a browser on the live site. A second AI agent reviewed the confirm step and found a serious bug: "yes, thu evening" booked the old day.
-- **Not used to talk to customers.** Rules read each message (`app/understand.py`), not a language model. What we need from a message is small: a day, a time, an address, a yes or a no. Rules answer at once, cost nothing per message, send no personal data to anyone, and cannot invent a refund.
-- **What that costs.** Wording the rules have never seen was understood on first sight 73% to 80% of the time. Otherwise the agent asks again, and after three unclear messages a person takes over.
-- **When to add a model.** If the pilot shows many unclear messages: only for those, with names, phones and addresses masked, and still nothing written without the customer's yes.
+- **Rules read every message first** (`app/understand.py`). What we need from a message is small: a day, a time, an address, a yes or a no. Rules answer at once, cost nothing, send nothing to anyone, and give the same answer every time.
+- **An AI model reads only what the rules cannot** (`app/reader.py`: Claude Haiku 5.5, through OpenRouter). It picks one meaning from a fixed list, such as "wants it delivered, Tuesday, evening". Our code then asks the customer to confirm.
+- **Why then, and not always.** Claude Code wrote 40 unclear messages to decide this. In 24 of the rules' 27 mistakes they had understood nothing at all, and they know when that happens. In the 300 samples, 481 of 499 customer messages never need the AI.
+- **Not used to write replies, to say yes, or to stop messages.** Replies are fixed sentences, so none can promise a refund. A reading never counts as a yes or as STOP, so it cannot change anything in the TMS. A test tries every answer the model can give at every stage of a conversation.
+- **It may fail.** After about 5 seconds the rules carry on alone. [How it is limited, and what it sees](ARCHITECTURE.md#the-ai-that-reads-unclear-messages).
 
 ## AI usage log
 
@@ -103,3 +109,4 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 23 Dec 2026 | Claude Code (Claude Opus) | Settings per brand: the Brands page, the formal tone in four languages, and the tests |
 | 23 Dec 2026 | Claude Code (Claude Opus) | A second agent reviewed the confirm step and found that "yes, thu evening" booked the old day. Now the agent asks again when a yes is not clear, and "don't cancel" or "yes, I want it" no longer confirms a return |
 | 23 Dec 2026 | Claude Code (Claude Opus) | Tested every screen with a slow, failing and disconnected server, and fixed what it showed: double sends, a lost customer message, a late answer replacing a newer list, and the chosen delivery slot jumping back |
+| 23 Dec 2026 | Claude Code (Claude Opus) | The AI reader, its tests, and the 160 unclear messages behind the numbers above. Writing them also showed gaps in the rules, now fixed: "reschedule" and "when will it come?" were not understood, "leave me alone" then "ok" would have opted someone out, and "कहाँ" (where) was read as "हाँ" (yes) |

@@ -16,6 +16,11 @@ class Limit:
         self._lock = threading.Lock()
 
     def check(self, key: str = "") -> None:
+        if seconds := self.wait(key):
+            raise HTTPException(429, "Too many requests. Please wait a moment.", {"Retry-After": str(seconds)})
+
+    def wait(self, key: str = "") -> int:
+        """Count this call and return 0, or return how many seconds until one is allowed."""
         now = self._clock()
         with self._lock:
             if len(self._calls) > 10_000:  # forget the keys that have gone quiet
@@ -24,9 +29,9 @@ class Limit:
             while calls and now - calls[0] >= self._seconds:
                 calls.popleft()
             if len(calls) >= self._count:
-                wait = int(self._seconds - (now - calls[0])) + 1
-                raise HTTPException(429, "Too many requests. Please wait a moment.", {"Retry-After": str(wait)})
+                return int(self._seconds - (now - calls[0])) + 1
             calls.append(now)
+            return 0
 
 
 def caller(request: Request) -> str:

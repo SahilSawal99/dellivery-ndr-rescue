@@ -2,7 +2,7 @@ const STATUS = { needs_desk: "Needs a person", waiting: "In progress", human: "W
 const REASON = { CUSTOMER_NOT_REACHABLE: "Not reachable", ADDRESS_ISSUE: "Address problem", FUTURE_DELIVERY_REQUESTED: "Asked for later", CUSTOMER_REFUSED: "Refused", COD_NOT_READY: "Cash not ready" };
 const LANGUAGE = { en: "English", hinglish: "Hinglish", hi: "Hindi", ta: "Tamil" };
 const EVENT = {
-  NDR_RECEIVED: "Delivery failed", CUSTOMER_CONTACTED: "Customer contacted", REMINDER_SENT: "Reminder sent",
+  NDR_RECEIVED: "Delivery failed", CUSTOMER_CONTACTED: "Customer contacted", REMINDER_SENT: "Reminder sent", AI_READ: "Unclear message, read by AI",
   TMS_REATTEMPT_OK: "Re-attempt booked", TMS_ADDRESS_OK: "Address updated", TMS_PREPAID_OK: "Switched to online payment",
   TMS_RTO_OK: "Return confirmed", TMS_OPT_OUT_OK: "Opt-out recorded in the TMS", TMS_REATTEMPT_REJECTED: "TMS refused the re-attempt",
   TMS_ADDRESS_REJECTED: "TMS refused the address", TMS_PREPAID_REJECTED: "TMS refused the payment change", TMS_RTO_REJECTED: "TMS refused the return",
@@ -218,7 +218,7 @@ function drawDashboard({ metrics: m, groups, activity }) {
     card("Rescued", m.rescued, `${Math.round(m.rescued_percent)}% of the customers contacted`, { title: "Re-attempt booked and not returned. The sandbox does not report deliveries, so the real figure will be lower." }),
     card("Needs a person", m.status.needs_desk, m.status.needs_desk ? "Open the list" : "Nobody is waiting", { kind: m.status.needs_desk ? "urgent" : "", onclick: () => { view.status = "needs_desk"; location.hash = "conversations"; } }),
     card("Cost per rescue", running === null ? "–" : money(running), running === null ? "Nothing rescued yet" : `${money(withDesk)} with desk time`,
-      { title: `${m.messages_sent} messages at WhatsApp prices (this web chat is free) and ${m.handed_to_desk} cases for the desk, using estimated staff costs. Hosting is not included.` }),
+      { title: `${m.messages_sent} messages at WhatsApp prices (this web chat is free), ${m.ai_readings} unclear messages read by AI, and ${m.handed_to_desk} cases for the desk, using estimated staff costs. Hosting is not included.` }),
     card("Time to resolve", duration(m.median_minutes_to_resolve), "Typical, from first message to outcome", { title: "Median" })]);
 
   draw($("funnel"), m, () => [["Contacted", m.contacted], ["Replied", m.replied], ["Resolved", m.resolved], ["Rescued", m.rescued]].map(([name, count]) =>

@@ -4,7 +4,8 @@ the TMS. This is the closest we can get to the contest's own tests.
 
     python -m evals.live_check http://localhost:8000
 
-Creates its own sandbox key and its own test shipments.
+Creates its own sandbox key and its own test shipments. If the server says its
+AI reader is on, one more customer writes something only the AI can understand.
 """
 import sys
 import uuid
@@ -40,6 +41,9 @@ SCENARIOS = [
      lambda s: s["status"] == "NDR" and s["payment_mode"] == "COD"),
 ]
 
+FOR_THE_AI = ("en: unclear, read by the AI", "CUSTOMER_NOT_REACHABLE", "en",
+              [f"{'three' if (LAST - dates.today()).days == 3 else 'two'} sleeps from now, once the sun is down", "yes"], SCENARIOS[0][4])
+
 
 def booked(shipment: dict) -> int:
     return sum(e["event"] == "REATTEMPT_SCHEDULED" for e in shipment["timeline"])
@@ -47,6 +51,7 @@ def booked(shipment: dict) -> int:
 
 def main() -> int:
     server = httpx.Client(base_url=sys.argv[1], timeout=120)
+    ai = server.get("/ready").raise_for_status().json().get("ai_reader", "off")
     key = httpx.post(f"{TMS}/v1/sandbox/tenants", json={"name": f"live-check-{uuid.uuid4().hex[:6]}"}, timeout=30).json()["api_key"]
     tms = TmsClient(TMS, key)
 
@@ -62,10 +67,10 @@ def main() -> int:
         return ok, f"\n{'PASS' if ok else 'FAIL'}  {name}\n" + "\n".join(lines)
 
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(play, SCENARIOS))
+        results = list(pool.map(play, SCENARIOS + ([FOR_THE_AI] if ai == "on" else [])))
     for _, text in results:
         print(text)
-    print(f"\n{sum(ok for ok, _ in results)}/{len(results)} correct in the real TMS")
+    print(f"\n{sum(ok for ok, _ in results)}/{len(results)} correct in the real TMS. AI reader: {ai}")
     return 0 if all(ok for ok, _ in results) else 1
 
 

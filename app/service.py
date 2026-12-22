@@ -5,6 +5,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
+from functools import partial
 
 from sqlalchemy import func, select, update
 
@@ -13,6 +14,7 @@ from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Orde
 from .brands import STANDARD, Rules
 from .db import BrandSettings, Conversation, Database, Event, Message, OptOut, TmsWrite, utc
 from .masking import hash_phone
+from .reader import Reader
 from .replies import LANGUAGES, say
 from .tms import TmsClient, TmsRejected, TmsUnavailable
 from .understand import understand
@@ -26,8 +28,8 @@ class NotFound(Exception):
 
 
 class Service:
-    def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta) -> None:
-        self.db, self._make_tms, self.reminder_after = db, make_tms, reminder_after
+    def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta, reader: Reader | None = None) -> None:
+        self.db, self._make_tms, self.reminder_after, self.reader = db, make_tms, reminder_after, reader
         self._clients: dict[str, TmsClient] = {}
         # One message at a time per conversation: two quick replies must not both book.
         self._locks: defaultdict[str, threading.Lock] = defaultdict(threading.Lock)
@@ -71,10 +73,11 @@ class Service:
                 raise NotFound(awb)
             shipment = tms.get_shipment(awb)
             customer, items = ndr["customer"], ndr.get("items") or [{}]
+            first_name, *other_names = (customer.get("name") or "").split() or [""]
             order = Order(brand=ndr["brand"], item=items[0].get("name", "your item"), amount=ndr["cod_amount"],
                           reason=ndr["reason_code"], remark=ndr.get("courier_remark") or "",
                           city=ndr["address"]["city"], line1=ndr["address"]["line1"],
-                          name=customer["name"].split()[0] if customer.get("name") else "", standard_rules=standard_rules)
+                          name=first_name, surname=" ".join(other_names), standard_rules=standard_rules)
             language = customer.get("preferred_language")
             language = language if language in LANGUAGES else None
             state = agent.new_state()
@@ -115,12 +118,16 @@ class Service:
                 rules = self.rules(s, order)
 
             state, tms = dict(c.state), self.tms(c.tms_api_key)
-            step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms), rules)
+            ask_ai = partial(self.reader.read, conversation_id) if self.reader else None
+            step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms), rules, ask_ai)
+            read_by_ai = step.read_by_ai
             if step.writes:
                 step = agent.finish(order, state, language, self._write(c, step.writes), rules)
 
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
+                if read_by_ai:
+                    self._event(s, c, "AI_READ", read_by_ai)
                 if step.status != c.status:
                     self._event(s, c, f"CONVERSATION_{step.status.upper()}", step.note)
                 c.state, c.language, c.status = state, language, step.status
@@ -290,7 +297,7 @@ class Service:
             old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.tms_api_key != "")).all()
             for c in old:
                 c.tms_api_key = ""
-                c.order = {**c.order, "name": "", "line1": ""}
+                c.order = {**c.order, "name": "", "surname": "", "line1": ""}
                 c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
                 if c.status in (WAITING, NEEDS_DESK, HUMAN):
                     c.status = CLOSED

@@ -17,6 +17,8 @@ from typing import Any
 
 from . import dates
 from .brands import ACTIONS, STANDARD, Rules
+from .masking import mask
+from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
 from .understand import (
     PAY_ONLINE,
@@ -25,6 +27,7 @@ from .understand import (
     PLAIN_STOP,
     SAYS_STOP,
     Understanding,
+    may_hold_address,
     understand,
 )
 
@@ -33,6 +36,12 @@ NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
 
 MAX_UNCLEAR = 3  # messages in a row that got us no further; then a person takes over
 NOTES = {"prepaid": "Online payment", "address": "Address change", "rto": "Return"}
+
+# Everything a reading by the AI can change. "yes" and "stop" are left out on purpose: those two write
+# to the TMS, so they must be the customer's own words. Nothing here can cause a write by itself.
+FROM_AI = {"deliver": "keeps_order", "another_time": "new_time", "return": "rto", "pay_online": "prepaid", "new_address": "new_address",
+           "person": "wants_human", "already_paid": "already_paid", "wrong_number": "wrong_number", "which_order": "asks_which_order",
+           "discount": "asks_discount", "stop_messages": "asks_to_stop", "angry": "abuse", "refuses": "no"}
 
 # First three digits of the pincode for each pilot city, as in the NDR data.
 CITY_PINS = {"Mumbai": "400", "Delhi": "110", "Bengaluru": "560", "Jaipur": "302", "Pune": "411",
@@ -48,7 +57,8 @@ class Order:
     remark: str
     city: str
     line1: str
-    name: str = ""
+    name: str = ""  # the first name, to greet them with
+    surname: str = ""  # only to hide it from the AI
     standard_rules: bool = False  # from the test hooks: ignore the brand's settings
 
 
@@ -58,6 +68,7 @@ class Step:
     writes: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
     status: str = WAITING
     note: str = ""  # for the desk, in the timeline
+    read_by_ai: str = ""  # what the AI made of the message, for the timeline
 
 
 def new_state() -> dict[str, Any]:
@@ -90,12 +101,19 @@ def opening(order: Order, language: str | None, booked: dict | None, rules: Rule
 # -- one customer message -------------------------------------------------------
 
 def handle(order: Order, state: dict, text: str, language: str, is_serviceable: Callable[[str], bool],
-           rules: Rules = STANDARD) -> tuple[Step, str]:
+           rules: Rules = STANDARD, ask_ai: Callable[[str, str], Reading | None] | None = None) -> tuple[Step, str]:
     u = understand(text, brand=order.brand, city=order.city,
                    expects_address=order.reason == "ADDRESS_ISSUE" or bool(state["address"]))
     lang = rules.language(u.language or language)
     if state["awaiting"] == "stop" and u.besides_yes & SAYS_STOP and u.besides_yes <= PLAIN_STOP:
         u.stop = True  # "band karo", in answer to "Reply STOP to stop these messages"
+    clear = state["awaiting"] == "confirm" and u.yes and _clear_yes(state, u)
+    reading = None
+    if ask_ai and u.puzzling and not clear and _may_leave(order, state, text):
+        hidden = (order.name, *order.surname.split(), order.line1)
+        reading = ask_ai(mask(text, hidden), _question(order, state, "en", rules))
+    if reading:
+        u = _from_ai(reading, u)
     no_online = u.prepaid and "prepaid" not in rules.actions
     if no_online:
         u.prepaid = False
@@ -109,7 +127,26 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
             step = Step([say("to_desk", lang)], status=NEEDS_DESK)
     if no_online and step.replies and step.status in (WAITING, RESOLVED):
         step.replies.insert(0, say("no_prepaid", lang))
+    step.read_by_ai = str(reading or "")
     return step, lang
+
+
+def _may_leave(order: Order, state: dict, text: str) -> bool:
+    """May this message go to the AI? Never while we wait for an address, nor when it may hold one."""
+    waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "landmark", "pincode", "city")
+                           or (state["awaiting"] == "start" and order.reason == "ADDRESS_ISSUE"))
+    return not waiting_for_address and not may_hold_address(text)
+
+
+def _from_ai(reading: Reading, by_rules: Understanding) -> Understanding:
+    if reading.intent not in FROM_AI:
+        return by_rules  # the AI is not sure either
+    u = Understanding(language=by_rules.language, besides_yes={"read by AI"})  # so it never passes for a clear yes
+    setattr(u, FROM_AI[reading.intent], True)
+    if reading.intent in ("deliver", "pay_online", "new_address"):
+        u.day, u.slot = reading.day, reading.slot
+    u.yes = by_rules.yes and reading.intent == "deliver"  # the customer's own yes, when the AI read the same
+    return u
 
 
 def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
