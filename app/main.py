@@ -97,9 +97,14 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @app.middleware("http")
     async def limits_and_headers(request: Request, call_next):
-        length = request.headers.get("content-length", "")
-        if request.method == "POST" and (not length.isdigit() or int(length) > MAX_BODY):
-            return JSONResponse({"detail": "Request body missing or too large"}, 413)
+        if request.method == "POST":
+            # Counted as it arrives, because some clients stream without a Content-Length.
+            body = bytearray()
+            async for chunk in request.stream():
+                body += chunk
+                if len(body) > MAX_BODY:
+                    return JSONResponse({"detail": "Request body too large"}, 413)
+            request._body = bytes(body)  # where Starlette keeps a body that was already read
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"  # chat links are private

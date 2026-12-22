@@ -176,7 +176,15 @@ def test_the_customer_page_shows_the_chat_and_nothing_private(web, chat):
 
 def test_pages_forbid_foreign_scripts_and_huge_bodies(web, chat):
     assert "default-src 'self'" in web.get("/console").headers["content-security-policy"]
-    assert web.post(f"/api/chat/{chat.id}/messages", content=b"x" * 70_000).status_code == 413
+    url = f"/api/chat/{chat.id}/messages"
+    assert web.post(url, content=b"x" * 70_000).status_code == 413
+    assert web.post(url, content=iter([b"x" * 50_000] * 3)).status_code == 413
+
+
+def test_a_request_streamed_without_a_length_is_accepted(web, chat):
+    parts = iter([b'{"text": "tomorrow', b' evening"}'])
+    sent = web.post(f"/api/chat/{chat.id}/messages", content=parts, headers={"content-type": "application/json"})
+    assert sent.status_code == 200 and "confirm" in sent.json()["messages"][-1]["text"]
 
 
 # -- polling --------------------------------------------------------------------------------------
