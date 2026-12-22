@@ -18,14 +18,18 @@ from . import dates
 class Understanding:
     language: str | None = None          # en, hinglish, hi, ta; None if it could be any
     stop: bool = False
+    asks_to_stop: bool = False           # "leave me alone": not the word STOP, so we ask for it
     abuse: bool = False
     wants_human: bool = False
     wrong_number: bool = False
     already_paid: bool = False
-    asks_which_order: bool = False
+    asks_which_order: bool = False       # what it is, who we are, how much, when it comes
     asks_discount: bool = False
     rto: bool = False
     prepaid: bool = False
+    new_address: bool = False            # "my address is wrong", without the right one
+    new_time: bool = False               # "reschedule it", without saying when
+    wants_change: bool = False           # "change it", without saying what
     address_is_right: bool = False
     yes: bool = False
     no: bool = False
@@ -35,12 +39,20 @@ class Understanding:
     slot: str | None = None
     any_time: bool = False               # "any time", "as soon as possible"
     address: dict[str, str] = field(default_factory=dict)  # line1, landmark, pincode
+    unknown: set[str] = field(default_factory=set)         # words that mean nothing to these rules
 
     @property
     def is_request(self) -> bool:
         """Something about the delivery that we can act on."""
-        return bool(self.day or self.slot or self.any_time or self.rto
-                    or self.prepaid or self.address or self.address_is_right)
+        return bool(self.day or self.slot or self.any_time or self.rto or self.prepaid
+                    or self.address or self.address_is_right or self.new_address or self.new_time)
+
+    @property
+    def puzzling(self) -> bool:
+        """There are words we do not know, and at most a yes or a no besides them."""
+        understood = (self.is_request or self.keeps_order or self.wants_change or self.stop or self.asks_to_stop or self.abuse
+                      or self.wants_human or self.wrong_number or self.already_paid or self.asks_which_order or self.asks_discount)
+        return bool(self.unknown) and not understood
 
 
 # \b does not work for Hindi and Tamil (vowel signs are not "word" characters),
@@ -55,9 +67,13 @@ def _rx(latin: str = "", indic: str = "") -> re.Pattern:
 HINGLISH = _rx("hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar|haan|kya|karo|kar|kiya|"
                "bhej|bhejo|bhej do|mein|mai|ghar|chahiye|mat|aaj|theek|thik|bhaiya|bhai|abhi|wapas|galat|"
                "paas|toh|raha|rahe|mera|mujhe|tum|aap|kaun|ek|accha|acha|sahi|lunga|lungi|baje|tha|thi|"
-               "wala|karna|aana|aao|jao|dena|nahi tha|ji|hoon|hu|aur|lekin|somvar|shaniwar|ravivar")
+               "wala|karna|aana|aao|jao|dena|nahi tha|ji|hoon|hu|aur|lekin|somvar|shaniwar|ravivar|"
+               "kab|kahan|kidhar|kis|kisi|koi|kyu|kyun|kaise|kitna|kitne|meri|aapka|aapko|pata|badal|badlo|batao|"
+               "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye")
 TAMIL_ROMAN = _rx("naalai|nalai|naalaikku|kaalai|maalai|vendam|venum|vendum|seri|aama|aamam|illai|"
-                  "innaiku|indru|vaanga|anuppunga|enaku|enakku|mathiyam|marunaal")
+                  "innaiku|indru|vaanga|anuppunga|enaku|enakku|mathiyam|marunaal|"
+                  "epo|eppo|eppodhu|varum|varuma|varuvinga|varuveenga|enga|neenga|yaaru|venda|irukku|iruku|"
+                  "kudunga|pannunga|mudiyathu|mudiyadhu|sollunga")
 ENGLISH = _rx("the|is|are|i|you|my|it|please|can|will|not|this|tomorrow|today|want|come|deliver|yes|"
               "address|what|send|give|and|near|landmark|cancel|order|never|return|online")
 
@@ -83,6 +99,8 @@ STOP_PHRASE = _rx(
     r"(?:do not|don'?t|never) (?:message|text|msg|contact|whatsapp)(?: me)?|(?:do not|don'?t|no) (?:send )?(?:me )?(?:any )?(?:more )?(?:messages?|texts?)|(?:aur )?(?:message|messages) nah?i?n? chahiye|unsubscribe|opt(?: me)? out|"
     r"(?:message|msg|messages) (?:mat|na|band|bandh|nahi) (?:karo|kar do|kro|karna|karein|karen|kariye|bhejo|bhejna|bhejein)|(?:message |msg |stop )?(?:bhejna|karna) (?:band|bandh) (?:karo|kar do|kijiye).*",
     r"(?:मैसेज|संदेश|मेसेज)\s*(?:मत|न|ना)\s*(?:भेज|कर)|(?:मैसेज|संदेश|मेसेज)\s*(?:बंद|बन्द)|(?:செய்தி|மெசேஜ்)\S*\s*(?:அனுப்பாதீர்கள்|அனுப்ப வேண்டாம்|அனுப்பாதே|அனுப்பாதீங்க|பண்ணாதீங்க|பண்ண வேண்டாம்|நிறுத்து)|(?:भेजना|करना)\s*(?:बंद|बन्द)\s*(?:कर|कीजिए)|அனுப்புவதை நிறுத்து")
+# An opt-out cannot be undone, and "don't disturb me now" is not one. So these only lead to "Reply STOP to stop these messages".
+SOFT_STOP = _rx(r"leave me alone|(?:do not|don'?t|stop) (?:bother|disturb|trouble)(?:ing)? me", "எனக்கு தொந்தரவு (?:செய்ய|பண்ண)|मुझे (?:परेशान|तंग) (?:मत|न) कर")
 
 ABUSE = _rx(
     r"idiots?|useless|stupid|fools?|bloody|f+u+c+k\w*|f\*+\w*|shit\w*|bastards?|assholes?|bitch|morons?|go to hell|"
@@ -102,6 +120,12 @@ ALREADY_PAID = _rx(r"already paid|paid already|i (?:have )?paid|payment (?:ho ga
 WHICH_ORDER = _rx(r"who (?:is|are) (?:this|you)|(?:which|what) (?:order|parcel|product|item)|what (?:did|have) i order(?:ed)?|what is (?:this|it|in it)|kaun ho.*|"
                   r"kaun ?sa (?:order|parcel)|konsa (?:order|parcel)|kis cheez ka|how much (?:is it|do i|to pay|should).*|kitne paise|kitna",
                   "कौन ?सा (?:ऑर्डर|पार्सल|सामान)|क्या सामान|என்ன (?:ஆர்டர்|பார்சல்|பொருள்)|आप कौन|कितने पैसे|कितना देना|எந்த ஆர்டர்|நீங்கள் யார்|எவ்வளவு")
+WHEN_WHERE = _rx(
+    r"when (?:will|is|are|can|does|do) (?:\w+ ){1,4}?(?:come|coming|arriv\w*|deliver\w*|reach\w*|get|here)|when (?:is|will) (?:the |my )?(?:delivery|parcel|order)|"
+    r"where(?:'?s| is| are) (?:it|you|my|the)(?: \w+)?|(?:is|are) (?:it|you|he|they) (?:coming|arriving|delivering)|(?:which|what|kaun ?si|konsi|kis) company|"
+    r"kab (?:tak |tk )?(?:a+y?en?g[aie]\w*|a+o ?ge|mileg[aie]\w*|pah?unche?g[aie]|hog[ai]|deliver\w*)|(?:order|parcel|delivery) kab|(?:kahan|kaha|kidhar)(?: \w+)? (?:hai|he|h)|"
+    r"epp?o(?:dhu|thu)? (?:varu\w*|kedaikkum|kidaikkum|delivery)|enga (?:irukku|iruku)|yaa?ru? (?:neenga|nee)|neenga yaa?ru?",
+    r"कब (?:तक )?(?:आ[एओय]|मिलेग|पहुँचेग|पहुंचेग|होग|डिलीवर)|कह(?:ाँ|ां) (?:है|हैं|तक|पहुँच|पहुंच)|எப்(?:போது|போ|ப) (?:வரு|கிடைக்கு|டெலிவரி)|எங்கே? (?:இருக்|உள்ள)")
 DISCOUNT = _rx(r"discounts?|refunds?|cash ?back|coupons?|(?:reduce|lower|decrease) (?:the |my )?(?:price|amount|rate|bill)|(?:less|kam) price|price kam|charges? (?:maaf|hata\w*|mat lo)|waive|\d+ ?% off|(?:rs|rupees|rupaye|rupay|money|₹) off|\d+ off|free delivery|(?:for )free (?:of cost|me|mein)|free (?:me|mein)|muft|any offers?|offers? (?:hai|milega|do|chahiye)|compensation|kam kar(?:o| do)|sasta|paise? (?:wapas|kam)",
                "छूट|मुफ्त|मुफ़्त|डिस्काउंट|रिफंड|रिफ़ंड|पैसे वापस|पैसा वापस|मुआवज|தள்ளுபடி|ரீஃபண்ட்|பணத்தை திருப்பி|இலவச")
 
@@ -131,13 +155,37 @@ NOT_PREPAID = _rx(r"cash (?:mein |me )?(?:pay|de|du|dunga|dungi|hi)(?: \w+)?|(?:
                   r"online (?:pay\w* )?nah?i?n?.*|upi nah?i?n?.*",
                   r"ऑनलाइन (?:\S+ )?(?:नहीं|मत)|ஆன்லைன\S* (?:\S+ )?(?:முடியாது|வேண்டாம்|இல்லை)")
 
-ADDRESS_RIGHT = _rx(r"address (?:is|hi|to|bilkul)? ?(?:\w+ )?(?:correct|right|sahi|same|fine|theek)(?! nah| nhi)(?: \w+)?|same address|(?:pata|address) (?:sahi|theek|wahi)(?! nah| nhi)",
+ADDRESS_RIGHT = _rx(r"address (?:is|hi|to|bilkul)? ?(?:(?!not |nah)\w+ )?(?:correct|right|sahi|same|fine|theek)(?! nah| nhi)(?: \w+)?|same address|(?:pata|address) (?:sahi|theek|wahi)(?! nah| nhi)",
                     "पता (?:सही|ठीक|वही)(?! नहीं)|முகவரி (?:சரி(?!யில்லை|யான)|அதே)")
+
+# "The address is wrong", "I want to change my address": they have not sent the right one yet, so we ask for it.
+NEW_ADDRESS = _rx(r"(?:change|update|correct|edit|give|send|share|add) (?:you |my |the |an? )?(?:(?:new|different|another|other|correct|right|delivery) )*address|"
+                  r"(?:new|different|another|other|wrong|incorrect|old) address|address (?:is |was |has )?(?:been )?(?:changed?|different|wrong|incorrect|old|not (?:right|correct))|"
+                  r"(?:address|pata) (?:\w+ )?(?:change|badal\w*|galat|alag|naya|purana|(?:sahi|theek) nah?i?n?)|(?:naya|dusra|doosra|alag|galat|purana) (?:address|pata)",
+                  r"पता (?:\S+ )?(?:बदल|गलत|ग़लत|अलग|नया|पुराना|(?:सही|ठीक) नहीं)|(?:नया|दूसरा|अलग|गलत|ग़लत|पुराना) पता|"
+                  r"முகவரி\S* (?:\S+ )?(?:மாற்ற|மாறி|தவறு|தப்பு|பழைய)|(?:புதிய|வேறு|வேற|தவறான|பழைய) முகவரி")
+
+# "Reschedule it", "some other day": they have not said when, so we ask.
+NEW_TIME = _rx(r"re-?schedul\w*|postpone\w*|prepone\w*|(?:change|shift|move|edit|update) (?:the |my |this )?(?:delivery |booking )?(?:"
+               r"time|timings?|date|day|slot|schedule|booking|delivery(?! (?:boy|guy|man|person|partner|address|charges?|fee)))|"
+               r"(?:another|different|some other|any other|new) (?:day|time|date|slot|timing)|"
+               r"(?:time|timing|date|din|day|slot|delivery|booking) (?:\w+ )?(?:change|badal\w*|badl\w*|shift)|"
+               r"(?:kisi|koi) (?:aur|dusre|doosre) din|(?:aur kisi|dusre|doosre) din|(?:phir|fir) kabhi|kabhi aur",
+               r"(?:समय|टाइम|तारीख|डेट|दिन|डिलीवरी) (?:\S+ )?(?:बदल|चेंज)|रीशेड्यूल|(?:किसी|कोई) और दिन|(?:और किसी|दूसरे) दिन|(?:फिर कभी|कभी और)|"
+               r"(?:நேர|தேதி)\S* (?:\S+ )?(?:மாற்ற|மாத்த)|வே(?:று|ற) (?:ஒரு )?(?:நாள்|நேரம்|தேதி)|(?:இன்னொரு|மற்றொரு) நாள்")
+NOT_CHANGE = _rx(r"(?:do not|don'?t|not|no need to|never) (?:(?:want|need|have) to )?(?:re-?schedule|postpone|change|shift|move)|"
+                 r"(?:change|badal\w*|badl\w*|re-?schedule) (?:mat|nah?i?n?)|nah?i?n? (?:change|badal\w*)",
+                 r"(?:बदल\S*|चेंज) (?:मत|नहीं)|(?:मत|नहीं) (?:बदल|चेंज)|மா(?:ற்ற|த்த) வேண்டாம்")
+NO_COMMA = re.compile(r"^\s*(?:no|nope|nah?i?n?|नहीं|இல்லை)\s*,")  # "नहीं, बदलना है" is "no, change it"; without the comma, "do not change it"
+CHANGE_IT = re.compile(r"(?:(?:please|pls|i|want|need|to|can|you|we|mujhe|kuch|something|मुझे|कुछ) )*"
+                       r"(?:change|badal(?:na|o|do|ni)?|badlo|बदलना|बदलनी|बदलो|बदल दो|चेंज|மா(?:ற்ற|த்த)(?:ணும்|னும்|வும்| வேண்டும்))"
+                       r"(?: (?:it|this|something|kuch|karna|karo|kar|do|hai|please|pls|है|करना|करो))*")
 
 NO_PROBLEM = _rx("no (?:problem|issues?|worries)|not (?:a|any) problem|koi (?:baat|dikkat|problem|issue) nah?i?n?(?: hai)?", "कोई (?:बात|दिक्कत) नहीं|பரவாயில்லை")
 NO = _rx(r"no|nope|nah?i?n?|naa|wrong|galat|incorrect|not (?:right|correct|ok|okay|good)|vendam|illai", "👎|❌|नहीं|गलत|ग़लत|இல்ல|யில்ல|தவறு|வேண்டாம்")
 YES = _rx(r"y|yes+|yeah|yep|yup|ya|ok|okay|okey|k|correct|right|sure|confirm(?:ed)?|haa?n?|hanji|haanji|ji|sahi|theek|thik|"
-          r"done|fine|absolutely|definitely|of course|great|go ahead|perfect|aama|aamam|seri|sari|please do", "हाँ|हां|जी|सही|ठीक|ओके|बिल्कुल|ஆம்|ஆமா|சரி|ஓகே|👍|👌|✅")
+          r"done|fine|absolutely|definitely|of course|great|go ahead|perfect|aama|aamam|seri|sari|please do",
+          r"(?<![\u0900-\u097F])(?:हाँ|हां|जी(?![\u0900-\u097F]))|सही|ठीक|ओके|बिल्कुल|ஆம்|ஆமா|சரி|ஓகே|👍|👌|✅")  # "कहाँ" (where) is not a yes
 
 # At the confirm step only a clear yes counts: every word must be on this list, or repeat the day and time.
 # Anything else ("yes, I won't be home", "haan ruko") may change the decision, so the agent asks again.
@@ -149,6 +197,10 @@ PLAIN = set("""
     dhanyavaad dhanyawad shukriya aama aamam aamaam seri sari nandri dhaan
     हाँ हां हा जी सही ठीक ओके बिल्कुल बिलकुल पक्का अच्छा है हैं हूँ हूं धन्यवाद शुक्रिया कृपया कर दो दें दीजिए करो कीजिए कन्फर्म भाई भैया सर मैडम यह ये मैं को चलेगा रहेगा
     ஆம் ஆமா ஆமாம் ஆமாங்க சரி சரிங்க சரிதான் ஓகே ஓகேங்க நன்றி நல்லது சரியானது கண்டிப்பாக உறுதி தயவுசெய்து அண்ணா சார் மேடம் இது தான்""".split())
+HELLO = set("bye hmm hi hello hey helo hii namaste namaskar vanakkam good morning afternoon evening नमस्ते नमस्कार हेलो हैलो வணக்கம் ஹலோ".split())
+# After "Reply STOP to stop these messages": one of these words stops them, if the rest is only polite or about messages.
+SAYS_STOP = set("stop band bandh बंद बन्द நிறுத்துங்க நிறுத்துங்கள்".split())
+PLAIN_STOP = SAYS_STOP | set("message messages मैसेज மெசேஜ்".split())
 # Also fine when the question was about sending the order back.
 PLAIN_RETURN = set("cancel return back order parcel wapas रद्द कैंसिल कैंसल वापस ऑर्डर ரத்து கேன்சல் ஆர்டர்".split())
 RETURN_AGAIN = re.compile(r"(?:\w+ )?(?:i )?(?:do not|dont) (?:want|need)(?: it| this| the order)?|(?:\w+ )?nah?i?n? chahiye|(?:हाँ )?नहीं चाहिए|(?:ஆம் )?வேண்டாம்")
@@ -268,6 +320,8 @@ def _find_day(text: str) -> date | None:
     take(re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?:/\d{2,4})?(?![\d/])"), lambda m: on(int(m[1]), int(m[2])))
     take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:tarikh|tareekh|तारीख|तारीख़|ஆம் தேதி|தேதி|(?:st|nd|rd|th)(?![a-z]))"), day_of_month)
     take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:days?|din|दिन|நாள்|நாட்கள்)"), lambda m: today + timedelta(days=int(m[1])))
+    for number, words in ((2, r"(?<![a-z])(?:two|do)|दो|ரெண்டு|இரண்டு"), (3, r"(?<![a-z])(?:three|teen)|तीन|மூணு|மூன்று")):
+        take(re.compile(rf"(?:{words})\s+(?:days?(?![a-z])|din(?![a-z])|दिन|நாள்|நாட்கள்)"), today + timedelta(days=number))
     dated = bool(found)
     take(LATER, today + timedelta(days=7))
     for offset, pattern in RELATIVE:
@@ -441,11 +495,12 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     bare = re.sub(r"[^\w\s\u0900-\u0D7F]", "", low).strip()
 
     u.stop = bool(STOP_ALONE.fullmatch(bare) or STOP_PHRASE.search(low) or re.match(r"\s*STOP\s*[.!,]", text))
+    u.asks_to_stop = bool(SOFT_STOP.search(low)) and not u.stop
     u.abuse = bool(ABUSE.search(low) or (brand.lower() != "bewakoof" and BEWAKOOF.search(low)))
     u.wants_human = bool(HUMAN.search(low))
     u.wrong_number = bool(WRONG_NUMBER.search(low))
     u.already_paid = bool(ALREADY_PAID.search(low))
-    u.asks_which_order = bool(WHICH_ORDER.search(low))
+    u.asks_which_order = bool(WHICH_ORDER.search(low) or WHEN_WHERE.search(low))
     u.asks_discount = bool(DISCOUNT.search(low))
     u.address_is_right = bool(ADDRESS_RIGHT.search(low))
     u.any_time = bool(ANY_TIME.search(low))
@@ -454,7 +509,9 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     if (not u.address_is_right or re.search(r"(?<!\d)\d{6}(?!\d)", low)) and (expects_address or ADDRESS_WORD.search(low) or re.search(r"(?<!\d)\d{6}(?!\d)", low)):
         u.address, rest = find_address(text, city)
         rest = fix_typos(rest.lower())
+    u.new_address = bool(NEW_ADDRESS.search(low)) and not (u.address or u.address_is_right)
 
+    u.wants_change = bool(CHANGE_IT.fullmatch(re.sub(r"[^\w\s\u0900-\u0D7F]", "", NO_COMMA.sub("", low)).strip()))
     u.day, u.slot = _find_day(rest), _find_slot(rest)
     if u.day and not u.slot and (QUESTION.search(rest) or re.search(r"kaun ?sa|kitne baje", rest)) and not ABOUT_DELIVERY.search(rest):
         u.day = None  # "Aaj match kaun jeeta?" names a day but not for a delivery
@@ -463,10 +520,13 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     without = ASKS_ABOUT_RTO.sub(" ", NOT_RTO.sub(" ", rest))
     u.rto = not u.stop and bool(RTO_STRONG.search(without) or (RTO_WEAK.search(without) and not (u.day or u.slot or u.address)))
     u.prepaid = bool(PREPAID.search(low)) and not NOT_PREPAID.search(low) and not u.already_paid
+    u.new_time = bool(NEW_TIME.search(rest)) and not (u.day or u.slot or u.any_time or u.rto or u.address or u.new_address or NOT_CHANGE.search(rest))
 
     answer = NO_PROBLEM.sub(" yes ", rest)
     u.no = bool(NO.search(answer)) and not u.rto
     u.yes = (bool(YES.search(answer)) or u.keeps_order) and not u.no
     u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))
     u.besides_yes = _besides_yes(answer)
+    besides_no = _besides_yes(re.sub(rf"(?:{NO.pattern})[\u0B80-\u0BFF]*", " ", answer))
+    u.unknown = {word for word in besides_no - HELLO if re.search(r"[^\W\d_]", word)}
     return u

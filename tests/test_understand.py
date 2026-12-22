@@ -124,6 +124,31 @@ def test_no(text):
     assert u.no and not u.yes
 
 
+@pytest.mark.parametrize("wanted, texts", [
+    ("new_time", ["reschedule", "can we change the time?", "please postpone", "not tomorrow, some other day", "time change karna hai",
+                  "kisi aur din aana", "phir kabhi", "डिलीवरी का दिन बदल दो", "किसी और दिन आना", "நேரத்தை மாற்ற வேண்டும்", "வேறு நாள் வாங்க"]),
+    ("wants_change", ["change it", "I want to change it", "No, change it", "Nahi, badalna hai", "नहीं, बदलना है", "இல்லை, மாற்ற வேண்டும்"]),
+    ("new_address", ["I want to change my address", "address is not correct", "pata badalna hai", "मेरा पता गलत है", "முகவரி தவறு"]),
+    ("asks_to_stop", ["leave me alone", "please don't bother me again", "मुझे परेशान मत करो"]),
+    ("asks_which_order", ["when will it come?", "where is my parcel", "kab aayega?", "mera order kahan hai", "कब आएगा?", "मेरा पार्सल कहाँ है",
+                          "எப்போ வரும்?", "eppo varum", "yaaru neenga?", "aap log kaunsi company se ho"]),
+    (None, ["don't change the time", "no need to reschedule", "नहीं बदलना है", "nahi badalna hai", "change the delivery boy",
+            "the other day he was rude", "come when I am home", "when you come please call", "address is correct", "पता सही है"]),
+])
+def test_asking_for_something_without_saying_what(wanted, texts):
+    """They want another time or address, or an answer, but give us nothing to book."""
+    names = {"new_time", "wants_change", "new_address", "asks_to_stop", "asks_which_order"}
+    for text in texts:
+        u = understand(text)
+        assert {name for name in names if getattr(u, name)} == ({wanted} if wanted else set()), text
+        assert not (u.stop or u.day or u.slot or u.rto), text
+
+
+@pytest.mark.parametrize("text", ["मेरा पार्सल कहाँ है", "यहाँ मत आना", "आज मैच कौन जीता?"])
+def test_a_yes_inside_another_hindi_word_is_not_a_yes(text):
+    assert not understand(text).yes
+
+
 def test_a_brand_name_is_not_an_insult():
     assert not understand("Where is my Bewakoof parcel", brand="Bewakoof").abuse
     assert understand("bewakoof ho kya", brand="Plum").abuse
@@ -136,7 +161,9 @@ def test_off_topic_is_not_a_request(text):
 
 @pytest.mark.parametrize("text, language", [
     ("kal shaam ko", "hinglish"), ("tomorrow evening", "en"), ("कल शाम", "hi"), ("நாளை", "ta"), ("naalai", "ta"),
-    ("ok", None), ("411021", None), ("STOP", None),
+    ("ok", None), ("411021", None), ("STOP", None), ("when will it come", "en"),
+    ("kab aayega?", "hinglish"), ("order kab ayega", "hinglish"), ("pata badal do", "hinglish"),
+    ("eppo varum", "ta"), ("neenga yaaru", "ta"), ("venda", "ta"),
 ])
 def test_language(text, language):
     assert understand(text).language == language

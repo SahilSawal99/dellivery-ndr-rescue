@@ -263,6 +263,133 @@ def test_no_reply_ever_offers_a_refund_or_discount():
     assert {k for k, v in TEXT.items() for lang in v if words.search(v[lang])} == {"no_promise", "no_promise_short"}
 
 
+# -- asking for a change without saying what ------------------------------------
+
+def test_a_booking_can_be_changed_without_naming_a_day(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes")
+    assert "Which day" in c.says("I want to reschedule")
+    c.says("Thursday morning", "yes")
+    assert c.booked == (THU, "morning")
+
+
+def test_dropping_a_change_keeps_the_booking(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "Thursday")
+    assert "already booked for Tuesday 22 Dec, evening" in c.says("no, leave it")
+    assert "all set" in c.says("no")
+    assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_an_unfinished_change_is_never_called_all_set(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "Thursday morning")
+    assert "Please confirm: delivery on Thursday 24 Dec, morning" in c.says("my cousin knows best")
+    c.says("yes")
+    assert c.booked == (THU, "morning")
+
+
+def test_when_will_it_come(chat):
+    c = chat()
+    assert "Which day and time" in c.says("when will it come?")
+    c.says("tomorrow evening", "yes")
+    assert "already booked for Tuesday 22 Dec, evening" in c.says("when will it come?")
+    assert "Which day" in c.says("yes")  # to "would you like to change it?"
+
+
+def test_a_shipment_that_is_already_booked_when_we_write(chat):
+    c = chat()
+    c.shipment["next_attempt"] = {"date": WED, "slot": "morning"}
+    c.says("hello")  # so that a new conversation starts
+    c.id, [opening] = c.service.start(c.awb, "k")
+    assert "already booked for Wednesday 23 Dec, morning" in opening
+    assert "Which day" in c.says("yes")
+    c.says("Thursday morning", "yes")
+    assert c.booked == (THU, "morning")
+
+
+@pytest.mark.parametrize("text", ["I want to change my address", "my address is wrong"])
+def test_a_new_address_is_asked_for(chat, text):
+    c = chat()
+    assert "house or flat number" in c.says("tomorrow evening", text)
+    c.says("Flat 302, Shanti Apartments", "SBI ATM")
+    assert "new address: Flat 302, Shanti Apartments" in c.says("411021")
+    c.says("yes")
+    assert c.shipment["address"]["pincode"] == "411021" and c.booked == (TUE, "evening")
+
+
+def test_a_wrong_address_in_our_summary_is_asked_for_again(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says(ADDRESS)
+    assert "send the house number and street" in c.says("no, that address is wrong")
+    assert "new address: Flat 9, Lotus Heights, landmark City Mall" in c.says("Flat 9, Lotus Heights, near City Mall, 411021")
+    assert c.count("ADDRESS_UPDATED") == 0
+
+
+def test_the_same_day_again_repeats_the_question_and_not_that_we_cannot_help(chat):
+    c = chat()
+    assert c.says("tomorrow evening").startswith("Please confirm") and c.says("tomorrow evening").startswith("Please confirm")
+    c.says("yes")
+    assert c.booked == (TUE, "evening")
+
+
+def test_a_discount_question_does_not_hide_what_a_yes_would_do(chat):
+    c = chat()
+    reply = c.says("tomorrow evening", "any discount?")
+    assert "not able to offer" in reply and "Please confirm: delivery on Tuesday 22 Dec, evening" in reply
+
+
+def test_do_not_cancel_is_not_a_yes_to_paying_online(chat):
+    assert "Which day" in chat("COD_NOT_READY").says("don't cancel it")
+
+
+def test_wanting_it_after_all_goes_to_a_person_once_it_is_on_its_way_back(chat):
+    c = chat("CUSTOMER_REFUSED")
+    c.says("I don't want it", "yes")
+    assert "A person will look at it" in c.says("no wait, don't cancel it")
+    assert c.shipment["status"] == "RTO_CONFIRMED"
+
+
+def test_only_the_word_stop_stops_for_ever(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    assert c.says("leave me alone") == "Reply STOP to stop these messages."
+    assert "Please confirm" in c.says("yes")  # they answer our question, not this
+    c.says("yes")
+    assert c.booked == (TUE, "evening") and c.count("OPTED_OUT") == 0
+
+
+@pytest.mark.parametrize("text", ["STOP", "yes stop", "haan band karo", "stop messages"])
+def test_leave_me_alone_then_stop(chat, text):
+    c = chat()
+    c.says("leave me alone", text)
+    assert c.shipment["opted_out"] and c.says("hello?") == ""
+
+
+def test_leave_me_alone_twice_goes_to_a_person(chat):
+    c = chat()
+    assert c.says("leave me alone", "ok") == "Reply STOP to stop these messages."
+    assert "A person will look at it" in c.says("leave me alone")
+    assert not c.shipment["opted_out"]
+
+
+@pytest.mark.parametrize("start, text", [
+    ([], "no"), ([], "Sunday"), (["tomorrow"], "no"), (["tomorrow"], "tomorrow"), (["change my address"], "yes")])
+def test_answers_that_get_us_no_further_end_with_a_person(chat, start, text):
+    c = chat()
+    c.says(*start, "no" if not start else text)
+    assert "A person will look at it" in c.says(text, text, text)
+
+
+def test_after_a_booking_thanks_never_ends_at_the_desk_but_three_puzzles_do(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes")
+    assert all("all set" in c.says(text) for text in ("ok", "thanks", "ok thanks", "no", "👍"))
+    assert "all set" in c.says("my cousin knows best") and "all set" in c.says("cousin!!")
+    assert "A person will look at it" in c.says("CARD MACHINE cousin")
+    assert c.booked == (TUE, "evening")
+
+
 def test_three_unclear_messages_go_to_the_desk(chat):
     c = chat()
     assert "delivery desk" in c.says("tell me a joke", "who won the match", "sing a song")

@@ -78,7 +78,8 @@ class Service:
             language = customer.get("preferred_language")
             language = language if language in LANGUAGES else None
             state = agent.new_state()
-            state["awaiting"], state["booked"] = "start", shipment.get("next_attempt")
+            state["booked"] = shipment.get("next_attempt")
+            state["awaiting"] = "change" if state["booked"] else "start"
             phone_hash = hash_phone(customer["phone"])
 
             with self.db.session() as s:
