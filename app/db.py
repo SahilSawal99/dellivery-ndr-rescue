@@ -77,6 +77,17 @@ class Event(Base):
     at: Mapped[datetime]
 
 
+class BrandSettings(Base):
+    """One brand's choices (brands.py). No row: the standard ones."""
+    __tablename__ = "brand_settings"
+    brand: Mapped[str] = mapped_column(String(100), primary_key=True)
+    tone: Mapped[str] = mapped_column(String(10))
+    languages: Mapped[list] = mapped_column(JSON)
+    actions: Mapped[list] = mapped_column(JSON)
+    changed_at: Mapped[datetime]
+    changed_by: Mapped[str] = mapped_column(String(30), default="")  # empty for the shared login
+
+
 class OptOut(Base):
     __tablename__ = "opt_outs"
     phone_hash: Mapped[str] = mapped_column(String(64), primary_key=True)

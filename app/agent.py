@@ -15,6 +15,7 @@ from datetime import date
 from typing import Any
 
 from . import dates
+from .brands import ACTIONS, STANDARD, Rules
 from .replies import BUTTON, SLOT, day_name, say, when
 from .understand import Understanding, understand
 
@@ -22,6 +23,7 @@ WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
 NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
 
 MAX_UNCLEAR = 3  # then a person takes over
+NOTES = {"prepaid": "Online payment", "address": "Address change", "rto": "Return"}
 
 # First three digits of the pincode for each pilot city, as in the NDR data.
 CITY_PINS = {"Mumbai": "400", "Delhi": "110", "Bengaluru": "560", "Jaipur": "302", "Pune": "411",
@@ -38,6 +40,7 @@ class Order:
     city: str
     line1: str
     name: str = ""
+    standard_rules: bool = False  # from the test hooks: ignore the brand's settings
 
 
 @dataclass
@@ -45,6 +48,7 @@ class Step:
     replies: list[str] = field(default_factory=list)
     writes: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
     status: str = WAITING
+    note: str = ""  # for the desk, in the timeline
 
 
 def new_state() -> dict[str, Any]:
@@ -53,14 +57,23 @@ def new_state() -> dict[str, Any]:
             "unclear": 0, "done": [], "booked": None}
 
 
-def opening(order: Order, language: str | None, booked: dict | None) -> str:
-    lang = language or "en"
-    parts = [say("hello", lang, name=order.name, brand=order.brand, item=order.item, amount=order.amount)]
+def _ask(order: Order, lang: str, rules: Rules) -> str:
+    """The first question for this reason, without offering what the agent may not do."""
+    key = f"ask_{order.reason}"
+    for reason, action in (("COD_NOT_READY", "prepaid"), ("CUSTOMER_REFUSED", "rto")):
+        if order.reason == reason and action not in rules.actions:
+            key += f"_without_{action}"
+    return say(key, lang)
+
+
+def opening(order: Order, language: str | None, booked: dict | None, rules: Rules = STANDARD) -> str:
+    lang = rules.language(language or "en")
+    parts = [say("hello", lang, rules.tone, name=order.name, brand=order.brand, item=order.item, amount=order.amount)]
     if booked:
         parts.append(say("already_booked", lang, when=when(date.fromisoformat(booked["date"]), booked["slot"], lang)))
     else:
-        parts.append(say(f"ask_{order.reason}", lang))
-    if language is None:
+        parts.append(_ask(order, lang, rules))
+    if language is None and rules.languages == STANDARD.languages:
         parts.append(say("any_language", "en"))
     return " ".join(parts + [say("opt_out_hint", lang)])
 
@@ -68,15 +81,21 @@ def opening(order: Order, language: str | None, booked: dict | None) -> str:
 # -- one customer message -------------------------------------------------------
 
 def handle(order: Order, state: dict, text: str, language: str,
-           is_serviceable: Callable[[str], bool]) -> tuple[Step, str]:
+           is_serviceable: Callable[[str], bool], rules: Rules = STANDARD) -> tuple[Step, str]:
     u = understand(text, brand=order.brand, city=order.city,
                    expects_address=order.reason == "ADDRESS_ISSUE" or bool(state["address"]))
-    lang = u.language or language
-    return _decide(order, state, text, u, lang, is_serviceable), lang
+    lang = rules.language(u.language or language)
+    no_online = u.prepaid and "prepaid" not in rules.actions
+    if no_online:
+        u.prepaid = False
+    step = _decide(order, state, text, u, lang, is_serviceable, rules, no_online)
+    if no_online and step.replies and step.status in (WAITING, RESOLVED):
+        step.replies.insert(0, say("no_prepaid", lang))
+    return step, lang
 
 
 def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
-            is_serviceable: Callable[[str], bool]) -> Step:
+            is_serviceable: Callable[[str], bool], rules: Rules, no_online: bool) -> Step:
     if u.stop:
         return Step(writes=[("opt_out", {})], status=OPTED_OUT)
     if u.already_paid or u.wrong_number or (u.wants_human and not u.is_request):
@@ -85,8 +104,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         # The TMS would accept a new booking here, but the parcel may be on its way back.
         if u.is_request and not u.rto:
             return Step([say("to_desk", lang)], status=NEEDS_DESK)
-        return Step([say("done_rto", lang)], status=RESOLVED)
-    if u.abuse and not u.is_request:
+        return Step([say("done_rto", lang, rules.tone)], status=RESOLVED)
+    if u.abuse and not (u.is_request or no_online):
         _clear(state)
         return Step([say("close_politely", lang)], status=CLOSED)
 
@@ -99,29 +118,41 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         if awaiting == "city" and u.yes:
             state["pin_ok_for_city"] = state["address"].get("pincode")
         elif awaiting == "confirm" and (u.yes or (u.rto and state["rto"])):
-            return Step(writes=_writes(order, state))
+            return _confirmed(order, state, lang, rules)
         elif awaiting == "confirm" and u.no:
             _clear(state)
-            return Step([say("what_to_change", lang)])
-        elif awaiting == "start" and u.yes and order.reason == "COD_NOT_READY":
+            return Step([say("what_to_change", lang, rules.tone)])
+        elif awaiting == "start" and u.yes and order.reason == "COD_NOT_READY" and "prepaid" in rules.actions:
             state["prepaid"] = True
         elif awaiting == "start" and u.no and order.reason == "CUSTOMER_REFUSED":
             state["rto"] = True
         elif u.asks_discount:
-            return Step([say("no_promise", lang)])
+            if "rto" in rules.actions:
+                return Step([say("no_promise", lang)])
+            return Step([f"{say('no_promise_short', lang)} {say('need_day', lang, days=_days(lang))}"])
         elif state["done"] or state["booked"]:
-            return Step([say("all_set", lang)], status=RESOLVED)
-        elif not (u.yes or u.no or u.address_is_right):
-            return _off_topic(order, state, u, lang)
+            return Step([say("all_set", lang, rules.tone)], status=RESOLVED)
+        elif not (u.yes or u.no or u.address_is_right or no_online):
+            return _off_topic(order, state, u, lang, rules)
 
     state["unclear"] = 0
-    step = _next(order, state, lang, is_serviceable)
+    step = _next(order, state, lang, is_serviceable, rules)
     if u.asks_discount:
         step.replies.insert(0, say("no_promise_short", lang))
     return step
 
 
-def _off_topic(order: Order, state: dict, u: Understanding, lang: str) -> Step:
+def _confirmed(order: Order, state: dict, lang: str, rules: Rules) -> Step:
+    """They said yes. Write it, or give it to a person if any part of it needs one for this brand."""
+    writes = _writes(order, state)
+    needs_person = [action for action, _ in writes if action in ACTIONS and action not in rules.actions]
+    if not needs_person:
+        return Step(writes=writes)
+    state["awaiting"] = None
+    return Step([say("to_desk", lang)], status=NEEDS_DESK, note=f"{NOTES[needs_person[0]]}: this brand wants a person to do it")
+
+
+def _off_topic(order: Order, state: dict, u: Understanding, lang: str, rules: Rules) -> Step:
     if u.asks_which_order:
         about = say("order_info", lang, brand=order.brand, item=order.item, amount=order.amount)
     else:
@@ -129,7 +160,7 @@ def _off_topic(order: Order, state: dict, u: Understanding, lang: str) -> Step:
         if state["unclear"] >= MAX_UNCLEAR:
             return Step([say("to_desk", lang)], status=NEEDS_DESK)
         about = say("redirect", lang, brand=order.brand)
-    return Step([f"{about} {say(f'ask_{order.reason}', lang)}"])
+    return Step([f"{about} {_ask(order, lang, rules)}"])
 
 
 def _merge(state: dict, u: Understanding) -> bool:
@@ -183,7 +214,7 @@ def _clear(state: dict) -> None:
 
 # -- what to ask or confirm next --------------------------------------------------
 
-def _next(order: Order, state: dict, lang: str, is_serviceable: Callable[[str], bool]) -> Step:
+def _next(order: Order, state: dict, lang: str, is_serviceable: Callable[[str], bool], rules: Rules) -> Step:
     if not state["rto"]:
         question = _address_question(order, state, lang, is_serviceable) or _time_question(state, lang)
         if question:
@@ -191,9 +222,9 @@ def _next(order: Order, state: dict, lang: str, is_serviceable: Callable[[str], 
         if (state["booked"] and not state["address"] and not state["prepaid"]
                 and state["booked"] == {"date": state["day"], "slot": state["slot"]}):
             _clear(state)
-            return Step([_done_reattempt(state, lang)], status=RESOLVED)
+            return Step([_done_reattempt(state, lang, rules)], status=RESOLVED)
     state["awaiting"] = "confirm"
-    return Step([say("confirm", lang, summary=_summary(order, state, lang))])
+    return Step([say("confirm", lang, summary=_summary(order, state, lang, rules))])
 
 
 def _address_question(order: Order, state: dict, lang: str, is_serviceable: Callable[[str], bool]) -> str | None:
@@ -252,9 +283,9 @@ def _days(lang: str) -> str:
     return ", ".join(day_name(d, lang) for d in dates.bookable_days())
 
 
-def _summary(order: Order, state: dict, lang: str) -> str:
+def _summary(order: Order, state: dict, lang: str, rules: Rules) -> str:
     if state["rto"]:
-        return say("part_rto", lang)
+        return say("part_rto" if "rto" in rules.actions else "part_rto_without_rto", lang)
     parts = []
     if state["address"]:
         parts.append(say("part_address", lang, **state["address"]))
@@ -280,7 +311,7 @@ def _writes(order: Order, state: dict) -> list[tuple[str, dict[str, Any]]]:
     return writes
 
 
-def suggestions(order: Order, state: dict, status: str, lang: str) -> list[str]:
+def suggestions(order: Order, state: dict, status: str, lang: str, rules: Rules = STANDARD) -> list[str]:
     """Answers the customer can tap instead of typing, for the question just asked."""
     if status not in (WAITING, RESOLVED, NEEDS_DESK) or "rto" in state["done"]:
         return []
@@ -296,7 +327,7 @@ def suggestions(order: Order, state: dict, status: str, lang: str) -> list[str]:
     if awaiting == "slot" and state["day"]:
         return [SLOT[lang][s] for s in dates.open_slots(date.fromisoformat(state["day"]))]
     if awaiting == "start" and not state["booked"]:
-        return {"ADDRESS_ISSUE": [], "COD_NOT_READY": [button("pay_online")] + soon[:2],
+        return {"ADDRESS_ISSUE": [], "COD_NOT_READY": [button("pay_online")] + soon[:2] if "prepaid" in rules.actions else soon,
                 "CUSTOMER_REFUSED": soon[:2] + [button("return")]}.get(order.reason, soon)
     return []
 
@@ -312,7 +343,7 @@ class WriteResult:
     code: str = ""
 
 
-def finish(order: Order, state: dict, lang: str, results: list[WriteResult]) -> Step:
+def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rules: Rules = STANDARD) -> Step:
     said: list[str] = []
     for r in results:
         if r.action == "opt_out":
@@ -327,13 +358,13 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult]) -> 
             state["done"].append(r.action)
         if r.action == "reattempt":
             state["booked"] = {"date": r.payload["date"], "slot": r.payload["slot"]}
-            said.append(_done_reattempt(state, lang))
+            said.append(_done_reattempt(state, lang, rules))
         elif r.action == "prepaid":
             said.append(say("done_prepaid", lang, link=r.response.get("payment_link") or ""))
         else:
             if r.action == "rto":
                 state["booked"] = None
-            said.append(say(f"done_{r.action}", lang))
+            said.append(say(f"done_{r.action}", lang, rules.tone))
     _clear(state)
     if "rto" not in state["done"] and not state["booked"]:
         said.append(say("when_to_come", lang, days=_days(lang)))
@@ -341,9 +372,9 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult]) -> 
     return Step([" ".join(said)], status=RESOLVED)
 
 
-def _done_reattempt(state: dict, lang: str) -> str:
+def _done_reattempt(state: dict, lang: str, rules: Rules) -> str:
     booked = state["booked"]
-    return say("done_reattempt", lang, when=when(date.fromisoformat(booked["date"]), booked["slot"], lang))
+    return say("done_reattempt", lang, rules.tone, when=when(date.fromisoformat(booked["date"]), booked["slot"], lang))
 
 
 def _rejected(state: dict, lang: str, r: WriteResult, said: list[str]) -> Step:

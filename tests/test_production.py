@@ -13,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from app import migrate
 from app.auth import Auth
 from app.config import Settings
-from app.db import Base, Conversation, Database, Message, OptOut, TmsWrite
+from app.db import Base, BrandSettings, Conversation, Database, Message, OptOut, TmsWrite
 from app.desk import Desk, NotAllowed
 from app.limits import Limit
 from app.logs import JsonFormatter
@@ -142,6 +142,7 @@ def test_migrations_build_the_same_tables_as_the_code(tmp_path):
 
 def test_a_database_from_before_migrations_keeps_its_data(tmp_path):
     db = Database(f"sqlite:///{tmp_path}/old.db")
+    BrandSettings.__table__.drop(db.engine)  # came later, in 0002
     with db.session() as s:
         s.add(OptOut(phone_hash="x", at=Chat(tmp_path).service._now()))
     migrate.upgrade(db)

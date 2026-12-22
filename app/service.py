@@ -10,7 +10,8 @@ from sqlalchemy import func, select, update
 
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
-from .db import Conversation, Database, Event, Message, OptOut, TmsWrite, utc
+from .brands import STANDARD, Rules
+from .db import BrandSettings, Conversation, Database, Event, Message, OptOut, TmsWrite, utc
 from .masking import hash_phone
 from .replies import LANGUAGES, say
 from .tms import TmsClient, TmsRejected, TmsUnavailable
@@ -47,7 +48,8 @@ class Service:
 
     # -- starting ---------------------------------------------------------------
 
-    def start(self, awb: str, api_key: str, *, ndr: dict | None = None, source: str = "pilot") -> tuple[str, list[str]]:
+    def start(self, awb: str, api_key: str, *, ndr: dict | None = None, source: str = "pilot",
+              standard_rules: bool = False) -> tuple[str, list[str]]:
         """
         Open the conversation for a shipment's NDR and return the first message.
 
@@ -72,7 +74,7 @@ class Service:
             order = Order(brand=ndr["brand"], item=items[0].get("name", "your item"), amount=ndr["cod_amount"],
                           reason=ndr["reason_code"], remark=ndr.get("courier_remark") or "",
                           city=ndr["address"]["city"], line1=ndr["address"]["line1"],
-                          name=customer["name"].split()[0] if customer.get("name") else "")
+                          name=customer["name"].split()[0] if customer.get("name") else "", standard_rules=standard_rules)
             language = customer.get("preferred_language")
             language = language if language in LANGUAGES else None
             state = agent.new_state()
@@ -80,17 +82,18 @@ class Service:
             phone_hash = hash_phone(customer["phone"])
 
             with self.db.session() as s:
+                rules = self.rules(s, order)
                 opted_out = shipment.get("opted_out") or (source == "pilot" and s.get(OptOut, phone_hash))
                 returned = shipment["status"] == "RTO_CONFIRMED"
                 conversation = Conversation(
                     awb=awb, ndr_id=ndr["ndr_id"], source=source, tms_api_key=api_key, phone_hash=phone_hash, order=asdict(order), state=state,
-                    language=language or "en", created_at=self._now(), updated_at=self._now(),
+                    language=rules.language(language or "en"), created_at=self._now(), updated_at=self._now(),
                     status=OPTED_OUT if opted_out else CLOSED if returned else WAITING)
                 s.add(conversation)
                 s.flush()
                 self._event(s, conversation, "NDR_RECEIVED", order.reason)
                 if conversation.status == WAITING:
-                    self._say(s, conversation, agent.opening(order, language, state["booked"]))
+                    self._say(s, conversation, agent.opening(order, language, state["booked"], rules))
                     self._event(s, conversation, "CUSTOMER_CONTACTED", conversation.language)
                 return conversation.id, self._agent_texts(s, conversation.id)
 
@@ -107,16 +110,18 @@ class Service:
                 c.customer_replied_at = c.updated_at = self._now()
                 if c.status == OPTED_OUT or (c.status == HUMAN and not understand(text).stop):
                     return []  # opted out: never again. Human: the desk is talking, but STOP still counts.
+                order = Order(**c.order)
+                rules = self.rules(s, order)
 
-            order, state, tms = Order(**c.order), dict(c.state), self.tms(c.tms_api_key)
-            step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms))
+            state, tms = dict(c.state), self.tms(c.tms_api_key)
+            step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms), rules)
             if step.writes:
-                step = agent.finish(order, state, language, self._write(c, step.writes))
+                step = agent.finish(order, state, language, self._write(c, step.writes), rules)
 
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
                 if step.status != c.status:
-                    self._event(s, c, f"CONVERSATION_{step.status.upper()}")
+                    self._event(s, c, f"CONVERSATION_{step.status.upper()}", step.note)
                 c.state, c.language, c.status = state, language, step.status
                 if step.status == RESOLVED and c.resolved_at is None:
                     c.resolved_at = self._now()
@@ -230,7 +235,8 @@ class Service:
                     continue
                 if c.reminded_at is None:
                     c.reminded_at = self._now()
-                    self._say(s, c, say("reminder", c.language, brand=c.order["brand"]))
+                    rules = self.rules(s, Order(**c.order))
+                    self._say(s, c, say("reminder", rules.language(c.language), rules.tone, brand=c.order["brand"]))
                     self._event(s, c, "REMINDER_SENT")
                 else:
                     c.status, c.updated_at = NEEDS_DESK, self._now()
@@ -292,6 +298,12 @@ class Service:
             s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
             s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
         return len(old)
+
+    @staticmethod
+    def rules(s, order: Order) -> Rules:
+        """The brand's settings as they are now, so a change counts from the customer's next message."""
+        row = None if order.standard_rules else s.get(BrandSettings, order.brand)
+        return Rules(row.tone, tuple(row.languages), tuple(row.actions)) if row else STANDARD
 
     # -- small helpers --------------------------------------------------------------------
 

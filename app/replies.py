@@ -7,6 +7,7 @@ free delivery appear only where the agent says it cannot offer them.
 from datetime import date
 
 LANGUAGES = ("en", "hinglish", "hi", "ta")
+TONES = ("friendly", "formal")  # chosen per brand; TEXT is the friendly one, FORMAL replaces some of it
 
 # Buttons under the chat. Each is sent as an ordinary message, so the agent must
 # understand every one of them: tests/test_suggestions.py checks that it does.
@@ -66,6 +67,20 @@ TEXT = {
         "hinglish": "Delivery accept nahi hui. Kya aapko order chahiye? Agar haan, to din aur time batayein. Agar nahi, to hum wapas bhej denge.",
         "hi": "डिलीवरी स्वीकार नहीं हुई। क्या आपको ऑर्डर चाहिए? अगर हाँ, तो दिन और समय बताइए। अगर नहीं, तो हम वापस भेज देंगे।",
         "ta": "டெலிவரி ஏற்கப்படவில்லை. ஆர்டர் இன்னும் வேண்டுமா? ஆம் என்றால் நாள், நேரம் சொல்லுங்கள். இல்லையென்றால் திருப்பி அனுப்புவோம்."},
+    # -- the same questions, for a brand where the agent may not do everything itself --
+    "ask_COD_NOT_READY_without_prepaid": {
+        "en": "The cash was not ready when we came. Which day and time should we come again: morning, afternoon or evening?",
+        "hinglish": "Delivery ke time cash ready nahi tha. Hum dobara kis din aur kab aayein: subah, dopahar ya shaam?",
+        "hi": "डिलीवरी के समय नकद तैयार नहीं था। हम दोबारा किस दिन और कब आएँ: सुबह, दोपहर या शाम?",
+        "ta": "டெலிவரி நேரத்தில் பணம் தயாராக இல்லை. மீண்டும் எந்த நாள், எப்போது வரலாம்: காலை, மதியம் அல்லது மாலை?"},
+    "ask_CUSTOMER_REFUSED_without_rto": {
+        "en": "The delivery was not accepted. Would you still like the order? If yes, tell us the day and time. If not, our delivery desk will help you.",
+        "hinglish": "Delivery accept nahi hui. Kya aapko order chahiye? Agar haan, to din aur time batayein. Agar nahi, to hamari delivery team aapki madad karegi.",
+        "hi": "डिलीवरी स्वीकार नहीं हुई। क्या आपको ऑर्डर चाहिए? अगर हाँ, तो दिन और समय बताइए। अगर नहीं, तो हमारी डिलीवरी टीम आपकी मदद करेगी।",
+        "ta": "டெலிவரி ஏற்கப்படவில்லை. ஆர்டர் இன்னும் வேண்டுமா? ஆம் என்றால் நாள், நேரம் சொல்லுங்கள். இல்லையென்றால் எங்கள் டெலிவரி குழு உதவும்."},
+    "no_prepaid": {
+        "en": "Online payment is not available for this order.", "hinglish": "Is order ke liye online payment nahi ho sakta.",
+        "hi": "इस ऑर्डर के लिए ऑनलाइन भुगतान नहीं हो सकता।", "ta": "இந்த ஆர்டருக்கு ஆன்லைனில் செலுத்த முடியாது."},
     "opt_out_hint": {
         "en": "Reply STOP to stop these messages.",
         "hinglish": "Messages band karne ke liye STOP likhein.",
@@ -148,6 +163,9 @@ TEXT = {
     "part_rto": {
         "en": "cancel this delivery and send the order back", "hinglish": "delivery cancel karke order wapas bhejna",
         "hi": "डिलीवरी रद्द करके ऑर्डर वापस भेजना", "ta": "டெலிவரியை ரத்து செய்து ஆர்டரைத் திருப்பி அனுப்புதல்"},
+    "part_rto_without_rto": {
+        "en": "ask our delivery desk to send the order back", "hinglish": "order wapas bhejne ke liye hamari delivery team ko batana",
+        "hi": "ऑर्डर वापस भेजने के लिए हमारी डिलीवरी टीम को बताना", "ta": "ஆர்டரைத் திருப்பி அனுப்ப எங்கள் டெலிவரி குழுவிடம் கேட்பது"},
     "what_to_change": {
         "en": "No problem. What should I change?", "hinglish": "Koi baat nahi. Kya badalna hai?",
         "hi": "कोई बात नहीं। क्या बदलना है?", "ta": "பரவாயில்லை. எதை மாற்ற வேண்டும்?"},
@@ -209,8 +227,32 @@ TEXT = {
 }
 
 
-def say(key: str, language: str, **values: object) -> str:
-    options = TEXT[key]
+FORMAL = {
+    "hello": {
+        "en": "Dear {name}, this is the Dellivery assistant, writing about your {brand} order ({item}, Rs {amount} cash on delivery).",
+        "hinglish": "Namaskar {name} ji, main Dellivery assistant hoon. Yeh sandesh aapke {brand} order ({item}, Rs {amount} COD) ke baare mein hai.",
+        "hi": "नमस्कार {name} जी, मैं Dellivery असिस्टेंट हूँ। यह संदेश आपके {brand} ऑर्डर ({item}, Rs {amount} COD) के बारे में है।",
+        "ta": "மதிப்பிற்குரிய {name}, உங்கள் {brand} ஆர்டர் ({item}, Rs {amount} COD) தொடர்பாக Dellivery உதவியாளர் எழுதுகிறேன்."},
+    "what_to_change": {
+        "en": "Certainly. Please tell me what to change.", "hinglish": "Ji zaroor. Kripya batayein kya badalna hai.",
+        "hi": "जी ज़रूर। कृपया बताएँ क्या बदलना है।", "ta": "நிச்சயமாக. எதை மாற்ற வேண்டும் என்று தயவுசெய்து சொல்லுங்கள்."},
+    "done_reattempt": {
+        "en": "Thank you. Your delivery is booked for {when}.", "hinglish": "Dhanyavaad. Aapki delivery {when} ke liye booked hai.",
+        "hi": "धन्यवाद। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "நன்றி. உங்கள் டெலிவரி {when}க்கு பதிவாகியுள்ளது."},
+    "done_rto": {
+        "en": "Thank you. The order will be sent back and we will not attempt delivery again.", "hinglish": "Dhanyavaad. Order wapas bhej diya jayega, dobara delivery nahi hogi.",
+        "hi": "धन्यवाद। ऑर्डर वापस भेज दिया जाएगा, दोबारा डिलीवरी नहीं होगी।", "ta": "நன்றி. ஆர்டர் திருப்பி அனுப்பப்படும், மீண்டும் டெலிவரி முயற்சி இருக்காது."},
+    "all_set": {
+        "en": "Everything is in order. Please reply here if anything changes.", "hinglish": "Sab kuch tay hai. Kuch badalna ho to kripya yahan likhein.",
+        "hi": "सब कुछ तय है। कुछ बदलना हो तो कृपया यहाँ लिखें।", "ta": "அனைத்தும் சரியாக உள்ளது. ஏதாவது மாற்றம் இருந்தால் தயவுசெய்து இங்கே எழுதுங்கள்."},
+    "reminder": {
+        "en": "This is a reminder about your {brand} order. Please reply here so that we can deliver it.", "hinglish": "Yeh aapke {brand} order ke baare mein ek reminder hai. Delivery ke liye kripya yahan reply karein.",
+        "hi": "यह आपके {brand} ऑर्डर के बारे में एक रिमाइंडर है। डिलीवरी के लिए कृपया यहाँ जवाब दें।", "ta": "உங்கள் {brand} ஆர்டர் பற்றிய நினைவூட்டல். டெலிவரிக்கு தயவுசெய்து இங்கே பதில் அனுப்புங்கள்."},
+}
+
+
+def say(key: str, language: str, tone: str = "friendly", **values: object) -> str:
+    options = FORMAL.get(key, TEXT[key]) if tone == "formal" else TEXT[key]
     return options.get(language, options["en"]).format(**values)
 
 

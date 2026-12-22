@@ -12,6 +12,13 @@ const EVENT = {
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
 };
 const FILTERS = ["reason", "language", "brand"];
+const PAGES = { dashboard: "Dashboard", conversations: "Conversations", brands: "Brands" };
+const TONE = { friendly: "Friendly", formal: "Formal" };
+const MAY = {
+  prepaid: { name: "Offer online payment", off: "Off: it is not offered.", on: "Offered", no: "Not offered" },
+  address: { name: "Change the address", off: "Off: it collects the address, and a person changes it.", on: "Agent", no: "A person" },
+  rto: { name: "Return the order", off: "Off: a person decides.", on: "Agent", no: "A person" },
+};
 const DOES = {
   CUSTOMER_NOT_REACHABLE: "Asks which day and time suits them", ADDRESS_ISSUE: "Asks for the house number, a landmark and the pincode, then a day",
   FUTURE_DELIVERY_REQUESTED: "Books the day they choose", CUSTOMER_REFUSED: "Asks if they still want it, and returns it if not",
@@ -85,6 +92,12 @@ async function refresh() {
       drawDashboard(await api(`/api/ops/dashboard?source=${view.source}`));
       return online(true);
     }
+    if (view.page === "brands") {
+      const [brands, metrics] = await Promise.all([api("/api/ops/brands"), api(`/api/ops/metrics?source=${view.source}`)]);
+      drawWaiting(metrics);
+      drawBrands(brands);
+      return online(true);
+    }
     const [list, metrics, talk] = await Promise.all([
       api(`/api/ops/conversations?${query}`), api(`/api/ops/metrics?source=${view.source}`),
       asked && api(`/api/ops/conversations/${asked}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
@@ -110,13 +123,14 @@ function online(works) {
 // The page and the open conversation are part of the address, so reload and Back work.
 function route() {
   const place = location.hash.slice(1) || "dashboard";
-  const id = ["dashboard", "conversations"].includes(place) ? null : place;
-  view.page = place === "dashboard" ? place : "conversations";
-  for (const page of ["dashboard", "conversations"]) {
+  const id = place in PAGES ? null : place;
+  view.page = id ? "conversations" : place;
+  $("sources").hidden = view.page === "brands"; // the settings are the same for both
+  for (const page of Object.keys(PAGES)) {
     $(page).hidden = view.page !== page;
     if (view.page === page) $(`to-${page}`).setAttribute("aria-current", "page"); else $(`to-${page}`).removeAttribute("aria-current");
   }
-  document.title = `${view.page === "dashboard" ? "Dashboard" : "Conversations"} | NDR desk`;
+  document.title = `${PAGES[view.page]} | NDR desk`;
   if (id !== view.id) {
     view.id = id;
     view.frame = "";
@@ -190,6 +204,47 @@ function drawMatrix(groups) {
     el("tbody", {}, ...groups[by].map((row) => el("tr", {}, el("th", { scope: "row", text: label(names, row.name) }), el("td", { class: "number", text: row.customers }), part(row, "replied"), part(row, "rescued"),
       el("td", { class: "number", text: row.returned }), by === "reason" && el("td", { class: "soft", text: DOES[row.name] || "" })))))]
     : [el("p", { class: "soft", text: "No customers yet." })]);
+}
+
+// -- settings per brand ------------------------------------------------------------------
+
+function drawBrands({ brands, examples }) {
+  draw($("brand-table"), brands, () => brands.length ? [el("table", {},
+    el("thead", {}, el("tr", {}, ...["Brand", "Tone", "Answers in", "Online payment", "Address changes", "Returns", ""].map((text) => el("th", { scope: "col", text })))),
+    el("tbody", {}, ...brands.map((b) => el("tr", {}, el("th", { scope: "row", text: b.name }), el("td", { text: TONE[b.tone] }),
+      el("td", { text: b.languages.length === Object.keys(LANGUAGE).length ? "All four languages" : b.languages.map((l) => LANGUAGE[l]).join(", ") }),
+      ...Object.entries(MAY).map(([action, may]) => el("td", {}, b.actions.includes(action) ? may.on : el("span", { class: "slip", text: may.no }))),
+      el("td", { class: "number" }, el("button", { text: "Edit", "data-key": `edit-${b.name}`, "aria-label": `Edit ${b.name}`, title: b.changed_at && `Changed ${dayLabel(b.changed_at)}${b.changed_by && ` by ${b.changed_by}`}`, onclick: () => editBrand(b, examples) }))))))]
+    : [el("p", { class: "soft", text: "A brand appears here with its first failed delivery." })]);
+}
+
+function option(type, name, value, checked, title, note) {
+  return el("label", { class: "option" }, el("input", { type, name, value, checked: checked ? "" : null }), el("span", {}, el("strong", { text: title }), note && el("span", { class: "soft small", text: note })));
+}
+
+function editBrand(brand, examples) {
+  const show = (b) => {
+    $("brand-tones").replaceChildren(...Object.entries(TONE).map(([tone, name]) => option("radio", "tone", tone, b.tone === tone, name, examples[tone].replace("{brand}", brand.name))));
+    $("brand-languages").replaceChildren(...Object.entries(LANGUAGE).map(([key, name]) => option("checkbox", "language", key, b.languages.includes(key), name)));
+    $("brand-actions").replaceChildren(...Object.entries(MAY).map(([key, may]) => option("checkbox", "action", key, b.actions.includes(key), may.name, may.off)));
+  };
+  show(brand);
+  $("brand-title").textContent = brand.name;
+  $("brand-error").textContent = "";
+  $("brand-standard").onclick = () => show({ tone: "friendly", languages: Object.keys(LANGUAGE), actions: Object.keys(MAY) });
+  $("brand-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const chosen = new FormData($("brand-form"));
+    if (!chosen.has("language")) { $("brand-error").textContent = "Choose at least one language."; return; }
+    $("brand-save").disabled = true;
+    try {
+      drawBrands(await api("/api/ops/brands", { name: brand.name, tone: chosen.get("tone"), languages: chosen.getAll("language"), actions: chosen.getAll("action") }));
+      $("brand-dialog").close();
+      toast(`Saved for ${brand.name}.`);
+    } catch (error) { if (error.status === 401) { $("brand-dialog").close(); signedOut(); } else $("brand-error").textContent = error.message; }
+    $("brand-save").disabled = false;
+  };
+  $("brand-dialog").showModal();
 }
 
 function drawTabs(m) {
@@ -328,6 +383,7 @@ function chooseSource(source) {
 }
 document.querySelectorAll("[data-source]").forEach((button) => button.addEventListener("click", () => chooseSource(button.dataset.source)));
 document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups); }));
+$("brand-cancel").addEventListener("click", () => $("brand-dialog").close());
 $("see-tests").addEventListener("click", () => chooseSource("test"));
 FILTERS.forEach((f) => $(f).addEventListener("change", () => { $(f).classList.toggle("on", Boolean($(f).value)); refresh(); }));
 $("search").addEventListener("input", () => { clearTimeout(refresh.typing); refresh.typing = setTimeout(refresh, 250); });

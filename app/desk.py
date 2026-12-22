@@ -8,8 +8,10 @@ from sqlalchemy import case, func, select
 
 from . import dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, suggestions
+from .brands import ACTIONS, STANDARD
 from .costs import Prices, cost
-from .db import Conversation, Event, Message, TmsWrite, utc
+from .db import BrandSettings, Conversation, Event, Message, TmsWrite, utc
+from .replies import LANGUAGES, TONES, say
 from .service import NotFound, Service
 from .understand import offers_money
 
@@ -59,8 +61,9 @@ class Desk:
             c = self._get(s, conversation_id)
             messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
             pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
+            order = Order(**c.order)
             detail = {**self._summary(c), "order": c.order,
-                      "suggestions": suggestions(Order(**c.order), c.state, c.status, c.language), "pending_writes": list(pending),
+                      "suggestions": suggestions(order, c.state, c.status, c.language, self.service.rules(s, order)), "pending_writes": list(pending),
                       "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at)} for m in messages],
                       "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
         return {**detail, "timeline": self.service.timeline(detail["awb"])}
@@ -133,6 +136,31 @@ class Desk:
                 "groups": {"reason": split(lambda r: r[2]), "language": split(lambda r: r.language), "brand": split(lambda r: r[3])},
                 "activity": [{"id": e.id, "conversation_id": e.conversation_id, "name": name, "brand": brand,
                               "event": e.type, "detail": e.detail, "at": iso(e.at)} for e, name, brand in latest]}
+
+    # -- settings per brand ---------------------------------------------------------
+
+    def brands(self) -> dict[str, Any]:
+        """Every brand we have had a customer for, with its settings, and how each tone sounds."""
+        with self.db.session() as s:
+            names = s.scalars(select(Conversation.order["brand"].as_string()).distinct()).all()
+            saved = {row.brand: row for row in s.scalars(select(BrandSettings))}
+        return {"brands": [self._brand(name, saved.get(name)) for name in sorted({*names, *saved}, key=str.lower)],
+                "examples": {tone: say("hello", "en", tone, name="Asha", brand="{brand}", item="Kurta", amount=399) for tone in TONES}}
+
+    @staticmethod
+    def _brand(name: str, row: BrandSettings | None) -> dict[str, Any]:
+        rules = row or STANDARD
+        return {"name": name, "tone": rules.tone, "languages": list(rules.languages), "actions": list(rules.actions),
+                "changed_at": iso(row.changed_at) if row else None, "changed_by": row.changed_by if row else ""}
+
+    def set_brand(self, name: str, tone: str, languages: list[str], actions: list[str], by: str = "") -> None:
+        if name not in {brand["name"] for brand in self.brands()["brands"]}:
+            raise NotFound(name)
+        languages, actions = [x for x in LANGUAGES if x in languages], [x for x in ACTIONS if x in actions]
+        if tone not in TONES or not languages:
+            raise NotAllowed("Choose a tone and at least one language.")
+        with self.service._lock(f"brand:{name}"), self.db.session() as s:
+            s.merge(BrandSettings(brand=name, tone=tone, languages=languages, actions=actions, changed_at=self.service._now(), changed_by=by))
 
     # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 

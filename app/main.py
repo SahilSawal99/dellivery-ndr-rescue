@@ -60,6 +60,13 @@ class DeskAction(BaseModel):
     slot: Literal["morning", "afternoon", "evening"] | None = None
 
 
+class BrandChoice(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    tone: Literal["friendly", "formal"]
+    languages: list[Literal["en", "hinglish", "hi", "ta"]] = Field(min_length=1, max_length=4)
+    actions: list[Literal["prepaid", "address", "rto"]] = Field(max_length=3)
+
+
 class TestShipment(BaseModel):
     reason: Reason
     language: Literal["en", "hi", "ta"]
@@ -311,6 +318,15 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def dashboard(source: Literal["pilot", "test"] = "pilot") -> dict:
         return desk.dashboard(source)
 
+    @ops.get("/brands")
+    def brands() -> dict:
+        return desk.brands()
+
+    @ops.post("/brands")
+    def set_brand(body: BrandChoice, by: str = Depends(signed_in)) -> dict:
+        desk.set_brand(body.name, body.tone, body.languages, body.actions, by)
+        return desk.brands()
+
     @ops.get("/conversations/{conversation_id}")
     def one_conversation(conversation_id: str) -> dict:
         return desk.conversation(conversation_id)
@@ -354,7 +370,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         def eval_start(request: StartRequest, http: Request) -> dict:
             per_caller.check(caller(http))
             try:
-                conversation_id, texts = service.start(request.awb, request.tms_api_key, source="test")
+                conversation_id, texts = service.start(request.awb, request.tms_api_key, source="test", standard_rules=True)
             except TmsError as exc:
                 log.warning("could not read the NDR: %s", exc)
                 raise HTTPException(502, "The TMS did not return the NDR") from None

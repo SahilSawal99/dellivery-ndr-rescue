@@ -35,8 +35,9 @@
       <nav aria-label="Pages">
         <a id="to-dashboard" href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13.5 4H20v4.500h-6.500zM13.5 11.500H20V20h-6.500zM4 14h7v6H4z"/></svg>Dashboard</a>
         <a id="to-conversations" href="#conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.500L5 19.500V16H4z"/></svg>Conversations<b id="waiting" hidden></b></a>
+        <a id="to-brands" href="#brands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>Brands</a>
       </nav>
-      <div class="switch" role="group" aria-label="Which customers">
+      <div id="sources" class="switch" role="group" aria-label="Which customers">
         <button data-source="pilot" aria-pressed="true">Pilot</button>
         <button data-source="test" aria-pressed="false">Tests</button>
       </div>
@@ -61,6 +62,12 @@
           <button data-split="reason" aria-pressed="true">Reason</button><button data-split="language" aria-pressed="false">Language</button><button data-split="brand" aria-pressed="false">Brand</button></div></div>
         <div id="matrix" class="scroll" tabindex="0" role="region" aria-label="Results table"></div>
       </section>
+    </main>
+    <main id="brands" class="dashboard" hidden>
+      <h1>Brands</h1>
+      <p class="soft">How the agent speaks for each brand, and what it may do without a person. A change counts from the customer's next message.</p>
+      <section class="card"><div id="brand-table" class="scroll" tabindex="0" role="region" aria-label="Settings per brand"></div></section>
+      <p class="soft small below">For every brand, the agent asks for a yes before it changes anything, never promises money, and stops at STOP. The contest's automated tests always use the standard settings.</p>
     </main>
     <main id="conversations" class="panes" hidden>
       <section class="queue" aria-label="Conversations">
@@ -93,6 +100,21 @@
         <button type="button" id="test-cancel">Close</button>
         <button id="test-create" class="main">Create delivery</button>
         <a id="test-link" class="button main" target="_blank" rel="noopener" hidden>Open the customer's chat</a>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="brand-dialog" aria-labelledby="brand-title">
+    <form id="brand-form">
+      <h2 id="brand-title"></h2>
+      <fieldset><legend>Tone</legend><div id="brand-tones"></div></fieldset>
+      <fieldset><legend>Answers in</legend><div id="brand-languages" class="pair"></div></fieldset>
+      <fieldset><legend>The agent may</legend><div id="brand-actions"></div></fieldset>
+      <p id="brand-error" class="error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" id="brand-standard" class="link">Standard settings</button>
+        <button type="button" id="brand-cancel">Cancel</button>
+        <button id="brand-save" class="main">Save</button>
       </div>
     </form>
   </dialog>

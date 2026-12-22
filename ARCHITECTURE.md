@@ -28,6 +28,15 @@ The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page 
 4. `Service._write` saves each write **with a new idempotency key**, then sends it.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
 
+## Settings per brand
+
+Each brand can choose a tone, the languages the agent answers in, and whether the agent may offer online payment, change an address or confirm a return ([brands.py](app/brands.py)). They are read with every message, so a change counts at once.
+
+- **Off means a person does it.** The agent still collects the details and asks for a yes, then passes the case to the desk with the reason. Online payment is the exception: it is simply not offered.
+- **Every language is still understood.** A Tamil message to a brand without Tamil is acted on, and answered in English.
+- **Not a setting:** STOP, no promises about money, and a yes before every write.
+- **The contest's test hooks always use the standard settings.** The demo password is public, so a visitor's choice must not change those results.
+
 ## Trade-offs
 
 | Choice | Why | The price |
@@ -39,6 +48,7 @@ The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page 
 | Plain threads, no async | Easier to read and reason about | Fewer simultaneous conversations per server; enough for a pilot |
 | Ask for news every 3 to 4 seconds, no WebSockets | Survives dropped connections and needs nothing extra from the host | A few seconds of delay |
 | Console logins kept in a setting | No user table or reset emails to build for a small team. `OPS_USERS` gives each person a login and records who did what; the public demo uses one shared password | Adding a person means changing a setting. A large desk needs the company's single sign-on |
+| Two fixed tones, not free text per brand | A brand cannot type a promise into the agent's mouth, and every sentence is tested | A brand with its own voice needs its sentences added to `replies.py` |
 | One server process | Locks and the rate limiter live in memory | To run several, both must move to the database or Redis |
 
 ## Finding new failures within the limit
@@ -102,6 +112,13 @@ erDiagram
         string conversation_id
         string type
         string detail "no personal data"
+    }
+    brand_settings {
+        string brand PK "no row: the standard settings"
+        string tone
+        json languages
+        json actions "what the agent may do"
+        string changed_by
     }
     opt_outs {
         string phone_hash PK

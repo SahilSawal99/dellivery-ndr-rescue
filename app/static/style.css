@@ -215,6 +215,17 @@ dialog form { display: grid; gap: 12px; }
 dialog h2 { font-size: 21px; font-weight: 660; line-height: 1.25; }
 dialog label { font-weight: 560; margin-bottom: -7px; }
 dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+#brand-dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; }
+#brand-standard { margin-right: auto; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 640; margin-bottom: 4px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; }
+dialog .option { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 11px; margin: 0; padding: 7px 0; font-weight: 400; cursor: pointer; }
+.option input { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; accent-color: var(--bar); }
+.option strong { font-weight: 560; } .option strong + span { display: block; line-height: 1.35; }
+.dashboard > .below { margin-top: 12px; }
+#brand-table { margin-top: 0; }
+#brand-table td:last-child { position: sticky; right: 0; padding-inline: 12px 0; background: var(--paper); } /* Edit stays in sight on a phone */
 .toast { position: fixed; z-index: 5; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 9px; background: var(--ink); color: var(--paper); box-shadow: 0 8px 30px var(--shade); }
 
 @media (max-width: 1340px) {
@@ -231,7 +242,8 @@ dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top
 }
 @media (max-width: 760px) {
   .nav { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
-  .nav nav { order: 5; flex: 1 0 100%; } .nav nav a { flex: 1; justify-content: center; gap: 8px; } .nav nav b { margin: 0; }
+  .nav nav { order: 5; flex: 1 0 100%; } .nav nav a { flex: 1 1 auto; justify-content: center; gap: 7px; padding: 0 9px; } .nav nav a svg { display: none; }
+  #brand-table th[scope="row"] { white-space: normal; min-width: 96px; } .nav nav b { margin: 0; }
   .nav .main { order: 1; margin-left: auto; padding: 6px 11px; } .foot-of-nav { order: 2; margin: 0; } .nav > .switch { order: 6; flex: 1 0 100%; }
   .brand strong { display: none; }
   .dashboard { padding: 16px 12px 28px; } .cards, .two { gap: 10px; } .card { padding: 14px; } .figure .value { font-size: 29px; }
