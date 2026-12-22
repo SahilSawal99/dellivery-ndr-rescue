@@ -1,4 +1,5 @@
 """Whole conversations through the real service, against the fake TMS."""
+import json
 import logging
 import os
 import re
@@ -11,9 +12,10 @@ from fastapi.testclient import TestClient
 from app import dates
 from app.config import Settings
 from app.db import Base, Database
+from app.logs import JsonFormatter
 from app.main import create_app
-from app.masking import MaskingFilter, mask
-from app.replies import LANGUAGES, TEXT
+from app.masking import mask
+from app.replies import TEXT
 from app.service import Service
 from app.tms import RateLimiter, TmsClient
 from evals.fake_tms import FakeTms
@@ -334,5 +336,4 @@ def test_masking():
     text = "Kavya Sharma, 108 Civil Lines, +91 98765 43210, k@x.com, Bearer abc123"
     assert mask(text, known=["Kavya Sharma", "108 Civil Lines"]) == "[PERSONAL], [PERSONAL], [PHONE], [EMAIL], Bearer [KEY]"
     record = logging.LogRecord("x", logging.INFO, "", 0, "call %s", ("9876543210",), None)
-    MaskingFilter().filter(record)
-    assert record.getMessage() == "call [PHONE]"
+    assert json.loads(JsonFormatter().format(record))["message"] == "call [PHONE]"

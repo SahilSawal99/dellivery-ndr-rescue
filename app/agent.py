@@ -9,9 +9,10 @@ Nothing is written until the customer has confirmed it, and nothing is called
 done until the TMS has said so. `state` is a small dict stored with the
 conversation: the decision being built up, and what is already done.
 """
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any, Callable
+from typing import Any
 
 from . import dates
 from .replies import BUTTON, SLOT, day_name, say, when

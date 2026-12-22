@@ -1,0 +1,15 @@
+# Is the live site working? GitHub emails the repository owner when this fails.
+# Every 3 hours only: /ready wakes the database, whose free plan has limited hours.
+name: uptime
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+permissions: {}
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors --max-time 90 https://dellivery-ndr-rescue-ilg3.onrender.com/ready

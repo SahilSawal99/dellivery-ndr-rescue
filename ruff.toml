@@ -1,0 +1,18 @@
+line-length = 150
+target-version = "py313"
+extend-exclude = ["app/migrations/versions"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "RUF100"]
+ignore = [
+    "E731", "C408",  # short named lambdas, and dict(name=value) where it reads better
+    "S311",  # random is used for retry waits, not for secrets
+    "B008",  # FastAPI's Depends(...) in a signature
+]
+
+[lint.per-file-ignores]
+"app/replies.py" = ["E501"]  # sentences
+"app/understand.py" = ["E501"]  # word lists
+"tests/test_wording.py" = ["E501"]
+"tests/*" = ["S", "B018"]
+"evals/*" = ["S"]

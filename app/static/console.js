@@ -6,6 +6,7 @@ const EVENT = {
   TMS_REATTEMPT_OK: "Re-attempt booked", TMS_ADDRESS_OK: "Address updated", TMS_PREPAID_OK: "Switched to online payment",
   TMS_RTO_OK: "Return confirmed", TMS_OPT_OUT_OK: "Opt-out recorded in the TMS", TMS_REATTEMPT_REJECTED: "TMS refused the re-attempt",
   TMS_ADDRESS_REJECTED: "TMS refused the address", TMS_PREPAID_REJECTED: "TMS refused the payment change", TMS_RTO_REJECTED: "TMS refused the return",
+  DESK_WROTE: "Desk wrote to the customer", DESK_ASKED_FOR_REATTEMPT: "Desk asked for a re-attempt", DESK_ASKED_FOR_RETURN: "Desk asked for a return",
   DESK_TOOK_OVER: "Desk took over", DESK_HANDED_BACK: "Handed back to the agent", DESK_RESOLVED: "Marked resolved by the desk",
   CONVERSATION_NEEDS_DESK: "Passed to the desk", CONVERSATION_RESOLVED: "Resolved", CONVERSATION_CLOSED: "Closed politely",
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
@@ -54,9 +55,10 @@ async function signedOut() {
   $("console").hidden = true;
   $("gate").hidden = false;
   $("password").focus();
-  const { demo_password: demo } = await api("/api/ops/sign-in").catch(() => ({}));
+  const { demo_password: demo, names } = await api("/api/ops/sign-in").catch(() => ({}));
+  $("name").hidden = $("name-label").hidden = !names;
   $("hint").hidden = !demo;
-  if (demo) $("hint").replaceChildren("Reviewing the project? The demo password is ", el("strong", { text: demo }));
+  if (demo) $("hint").replaceChildren("Reviewing the project? The demo password is ", el("strong", { text: demo }), names ? " (leave the name empty)." : "");
 }
 
 function signedIn() {
@@ -254,7 +256,7 @@ $("sign-in").addEventListener("submit", async (event) => {
   event.preventDefault();
   $("sign-in-error").textContent = "";
   try {
-    await api("/api/ops/sign-in", { password: $("password").value });
+    await api("/api/ops/sign-in", { name: $("name").value, password: $("password").value });
     $("password").value = "";
     signedIn();
   } catch (error) { $("sign-in-error").textContent = error.message; $("password").select(); }

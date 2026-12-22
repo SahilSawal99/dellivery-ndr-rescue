@@ -1,5 +1,7 @@
 # Dellivery NDR Rescue
 
+[![checks](https://github.com/SahilSawal99/dellivery-ndr-rescue/actions/workflows/checks.yml/badge.svg)](https://github.com/SahilSawal99/dellivery-ndr-rescue/actions/workflows/checks.yml)
+
 An agent that chats with customers whose delivery failed, fixes the problem in English, Hinglish, Hindi or Tamil, and writes the result to the Dellivery TMS without ever double-booking.
 
 **Live:** https://dellivery-ndr-rescue-ilg3.onrender.com (console password: `ndr-desk-demo`)
@@ -37,16 +39,20 @@ pytest                                                       # unit tests, no ne
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
+python -m evals.load_test 100 3                               # 100 customers at once, the TMS taking 3 seconds
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
 ```
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 469 passed |
+| Unit tests, on SQLite and on PostgreSQL | 488 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
+| 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 3.4 s, health check in under 0.1 s |
 | New wording, on first sight | 73%, 72%, then 80% right in three batches |
+
+Every push runs the tests on both databases, the migrations, the load test, a container start, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
 
 The 300 samples are **not** independent proof: they were read while writing the rules. The honest number is the last row: messages the rules had never seen. Each miss was then fixed and kept in `tests/test_wording.py`. A miss costs an extra question, because nothing is written without a yes.
 
@@ -71,7 +77,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
 | G2 | Settings per brand | Not started |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
-| | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md) |
+| | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md), [running it](docs/operations.md) |
 
 ## AI usage log
 
@@ -82,4 +88,5 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 22 Dec 2026 | Claude Code (Claude Opus) | Checked the submission rules, tested on PostgreSQL, container and deployment steps |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Redesigned the console and the customer page, added tap-to-answer buttons and Hindi and Tamil page texts, and tested them in a browser |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Cost per rescued shipment: looked up the prices, wrote the calculation, the monthly projection and `docs/cost.md` |
+| 22 Dec 2026 | Claude Code (Claude Opus) | Production hardening: automatic checks, migrations, rate limits, logs, personal logins, deletion of old data, load test |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Tested the live site; 267 new customer messages and the rule fixes they led to |

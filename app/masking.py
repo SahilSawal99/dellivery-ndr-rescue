@@ -1,10 +1,9 @@
 """Removes personal data from text before it reaches a log or an AI provider."""
 import hashlib
 import hmac
-import logging
 import os
 import re
-from typing import Iterable
+from collections.abc import Iterable
 
 PHONE = re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -26,9 +25,3 @@ def hash_phone(phone: str) -> str:
     """
     digits = re.sub(r"\D", "", phone)[-10:]
     return hmac.new(os.getenv("APP_SECRET", "local-development").encode(), digits.encode(), hashlib.sha256).hexdigest()
-
-
-class MaskingFilter(logging.Filter):
-    def filter(self, record: logging.LogRecord) -> bool:
-        record.msg, record.args = mask(record.getMessage()), ()
-        return True

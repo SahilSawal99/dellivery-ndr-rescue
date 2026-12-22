@@ -3,36 +3,36 @@ import logging
 import threading
 import time
 from contextlib import asynccontextmanager
-from datetime import date as Date, timedelta
+from datetime import date as Date
+from datetime import timedelta
 from pathlib import Path
 from typing import Literal
 
+import anyio.to_thread
 import httpx
 from fastapi import APIRouter, Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from sqlalchemy.exc import SQLAlchemyError
 
-from . import dates
+from . import dates, logs, migrate
 from .auth import COOKIE, HOURS, Auth
 from .config import Settings, settings
 from .db import Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
-from .masking import MaskingFilter
+from .limits import Limit, caller
 from .service import NotFound, Service
 from .tms import TmsClient, TmsError
 
-handler = logging.StreamHandler()
-handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
-handler.addFilter(MaskingFilter())
-logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
-logging.getLogger("httpx").setLevel(logging.WARNING)
+logs.set_up()
 log = logging.getLogger(__name__)
 
 STATIC = Path(__file__).parent / "static"
-WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS = 30, 60, 10 * 60
+WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS, TIDY_SECONDS = 30, 60, 10 * 60, 6 * 3600
+THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 ran out
 MAX_BODY = 64 * 1024
-DEMO_PASSWORD = "ndr-desk-demo"  # printed in the README on purpose
+DEMO_PASSWORD = "ndr-desk-demo"  # noqa: S105 (public: it is in the README)
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
 
@@ -50,6 +50,7 @@ class DeskMessage(MessageRequest):
 
 
 class SignIn(BaseModel):
+    name: str = Field("", max_length=30)
     password: str = Field(max_length=200)
 
 
@@ -103,39 +104,58 @@ def stay_awake(url: str, until: str, get=httpx.get) -> bool:
     return True
 
 
-def _every(seconds: int, stop: threading.Event, name: str, pace: Pace | None, *jobs) -> None:
+def _every(seconds: int, stop: threading.Event, name: str, pace: Pace | None, db: Database, *jobs) -> None:
     """Run the jobs for ever. One that fails is logged and tried again next time."""
     while not stop.wait(seconds):
         if pace and not pace.due(name):
             continue
-        for job in jobs:
-            try:
-                job()
-            except TmsError as exc:
-                log.warning("background job stopped by the TMS: %s", exc)
-            except Exception:
-                log.exception("background job failed")
+        try:
+            with db.only_one(name) as ours:
+                for job in jobs if ours else ():
+                    _run(name, job)
+        except Exception:
+            log.exception("background job failed: %s", name)
+
+
+def _run(name: str, job) -> None:
+    try:
+        job()
+    except TmsError as exc:
+        log.warning("background job stopped by the TMS: %s: %s", name, exc)
+    except Exception:
+        log.exception("background job failed: %s", name)
+
+
+def _own_service(config: Settings) -> Service:
+    if config.database_url.startswith("postgres") and config.app_secret in ("", "local-development", "change-me"):
+        raise RuntimeError("Set APP_SECRET to a long random string: it signs the logins and hides the phone numbers.")
+    db = Database(config.database_url, create_tables=False)
+    migrate.upgrade(db)
+    return Service(db, lambda key: TmsClient(config.tms_base_url, key), timedelta(minutes=config.reminder_after_minutes))
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
-    service = service or Service(
-        Database(config.database_url), lambda key: TmsClient(config.tms_base_url, key),
-        timedelta(minutes=config.reminder_after_minutes))
-    desk, auth, pace = Desk(service, config.prices), Auth(config.ops_password, config.app_secret), Pace(config.sleepy_database)
+    service = service or _own_service(config)
+    desk, pace = Desk(service, config.prices), Pace(config.sleepy_database)
+    auth = Auth(config.ops_password, config.app_secret, config.ops_users)
+    per_chat, per_caller, for_everyone = Limit(60), Limit(300), Limit(10)  # a minute
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
+        anyio.to_thread.current_default_thread_limiter().total_tokens = THREADS
         stop = threading.Event()
 
         def background(seconds: int, name: str, *jobs) -> None:
-            threading.Thread(target=_every, args=(seconds, stop, name, pace, *jobs), daemon=True).start()
+            threading.Thread(target=_every, args=(seconds, stop, name, pace, service.db, *jobs), daemon=True).start()
 
         if config.worker_enabled:
+            if config.retention_days:
+                background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days))
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if config.tms_api_key:
                 background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
         threading.Thread(target=_every, daemon=True, args=(
-            AWAKE_SECONDS, stop, "stay awake", None, lambda: stay_awake(config.public_url, config.keep_awake_until))).start()
+            AWAKE_SECONDS, stop, "stay awake", None, service.db, lambda: stay_awake(config.public_url, config.keep_awake_until))).start()
         yield
         stop.set()
 
@@ -143,6 +163,22 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     app.state.service = service
 
     @app.middleware("http")
+    async def log_and_catch(request: Request, call_next):
+        """One log line per request, and a readable answer when something unexpected breaks."""
+        request_id, started = logs.new_request_id(), time.monotonic()
+        logs.request_id.set(request_id)
+        try:
+            response = await limits_and_headers(request, call_next)
+        except Exception:
+            log.exception("request failed")
+            response = JSONResponse({"detail": f"Something went wrong. Please try again. Reference: {request_id}"}, 500)
+        response.headers["X-Request-ID"] = request_id
+        path = getattr(request.scope.get("route"), "path", "")  # never the real address: it can hold a chat's key
+        if path not in ("/health", "/static"):
+            log.info("request", extra={"fields": {"method": request.method, "route": path or "unknown", "status": response.status_code,
+                                                  "ms": round(1000 * (time.monotonic() - started))}})
+        return response
+
     async def limits_and_headers(request: Request, call_next):
         if request.url.path.startswith("/api/"):
             pace.used()
@@ -157,6 +193,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"  # chat links are private
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        # Pages and scripts are checked for a newer version each time, so a deploy never mixes old with new.
+        response.headers["Cache-Control"] = ("no-store" if request.url.path.startswith("/api/") else
+                                             "public, max-age=31536000" if request.url.path.endswith(".woff2") else "no-cache")
         if not request.url.path.startswith("/docs"):
             response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
         return response
@@ -190,14 +231,20 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return FileResponse(STATIC / "chat.html")
 
     @app.get("/health")
-    def health() -> dict:
-        """For the host's frequent checks. Does not touch the database, so it can sleep."""
+    async def health() -> dict:
+        """For the host's frequent checks. Needs no thread and no database, so a slow TMS cannot make us look dead."""
         return {"status": "ok"}
 
     @app.get("/ready")
     def ready() -> dict:
-        with service.db.engine.connect() as connection:
-            connection.exec_driver_sql("SELECT 1")
+        """For monitoring: 503 if the database is gone or a TMS write has waited too long."""
+        try:
+            stuck = service.stuck_writes()
+        except SQLAlchemyError:
+            log.exception("the database does not answer")
+            raise HTTPException(503, "The database does not answer") from None
+        if stuck:
+            raise HTTPException(503, f"{stuck} TMS writes have waited over an hour")
         return {"status": "ready", "database": service.db.engine.dialect.name}
 
     # -- the customer's chat. The long random id in the link is the key to it. ----------
@@ -205,12 +252,15 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @app.get("/api/chat/{conversation_id}")
     def chat_messages(conversation_id: str) -> dict:
         c = desk.conversation(conversation_id)
+        if c["forgotten"]:
+            raise NotFound(conversation_id)
         return {"brand": c["brand"], "item": c["order"]["item"], "amount": c["order"]["amount"], "language": c["language"],
                 "closed": c["status"] == "opted_out", "with_person": c["status"] == "human", "suggestions": c["suggestions"],
                 "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 
     @app.post("/api/chat/{conversation_id}/messages")
     def chat_send(conversation_id: str, request: MessageRequest) -> dict:
+        per_chat.check(conversation_id)
         service.receive(conversation_id, request.text)
         return chat_messages(conversation_id)
 
@@ -218,25 +268,28 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @app.get("/api/ops/sign-in")
     def sign_in_hint() -> dict:
-        """Shows the public demo password on the sign-in page. Any other password is never shown."""
-        return {"demo_password": DEMO_PASSWORD if config.ops_password == DEMO_PASSWORD else None}
+        """What the sign-in page should show: a name field, and the public demo password. Never any other password."""
+        return {"names": auth.has_names, "demo_password": DEMO_PASSWORD if config.ops_password == DEMO_PASSWORD else None}
 
     @app.post("/api/ops/sign-in")
     def sign_in(body: SignIn, request: Request, response: Response) -> dict:
         if not auth.enabled:
             raise HTTPException(503, "The console has no password yet. Set OPS_PASSWORD on the server.")
-        if auth.too_many_tries():
+        if auth.too_many_tries(caller(request)):
             raise HTTPException(429, "Too many wrong passwords. Try again in 5 minutes.")
-        cookie = auth.sign_in(body.password)
+        cookie = auth.sign_in(body.password, body.name, caller(request))
         if cookie is None:
-            raise HTTPException(401, "Wrong password.")
+            raise HTTPException(401, "Wrong name or password." if auth.has_names else "Wrong password.")
         https = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
         response.set_cookie(COOKIE, cookie, max_age=HOURS * 3600, httponly=True, samesite="strict", secure=https)
         return {"ok": True}
 
-    def signed_in(ops_session: str | None = Cookie(None)) -> None:
-        if not auth.valid(ops_session):
+    def signed_in(ops_session: str | None = Cookie(None)) -> str:
+        """Who is asking. Every console endpoint below needs it."""
+        name = auth.who(ops_session)
+        if name is None:
             raise HTTPException(401, "Please sign in.")
+        return name
 
     ops = APIRouter(prefix="/api/ops", dependencies=[Depends(signed_in)])
 
@@ -259,18 +312,19 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/messages")
-    def desk_message(conversation_id: str, body: DeskMessage) -> dict:
-        desk.send(conversation_id, body.text, body.sure)
+    def desk_message(conversation_id: str, body: DeskMessage, by: str = Depends(signed_in)) -> dict:
+        desk.send(conversation_id, body.text, body.sure, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/actions")
-    def desk_action(conversation_id: str, body: DeskAction) -> dict:
-        desk.act(conversation_id, body.action, body.date, body.slot)
+    def desk_action(conversation_id: str, body: DeskAction, by: str = Depends(signed_in)) -> dict:
+        desk.act(conversation_id, body.action, body.date, body.slot, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/{step}")
-    def change_owner(conversation_id: str, step: Literal["take-over", "hand-back", "resolve"]) -> dict:
-        {"take-over": desk.take_over, "hand-back": desk.hand_back, "resolve": desk.resolve}[step](conversation_id)
+    def change_owner(conversation_id: str, step: Literal["take-over", "hand-back", "resolve"],
+                     by: str = Depends(signed_in)) -> dict:
+        {"take-over": desk.take_over, "hand-back": desk.hand_back, "resolve": desk.resolve}[step](conversation_id, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/test-shipments")
@@ -278,6 +332,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         """Create a fresh failed delivery in the sandbox and contact the customer at once."""
         if not config.tms_api_key:
             raise NotAllowed("Set TMS_API_KEY on the server to create test shipments.")
+        for_everyone.check()  # they all share our 30 TMS requests a minute
         try:
             ndr = service.tms(config.tms_api_key).create_test_ndr(body.reason, body.language, "Asha Kumar")
             conversation_id, _ = service.start(ndr["awb"], config.tms_api_key, ndr=ndr, source="test")
@@ -292,7 +347,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     if config.eval_hooks_enabled:
         @app.post("/api/eval/conversations")
-        def eval_start(request: StartRequest) -> dict:
+        def eval_start(request: StartRequest, http: Request) -> dict:
+            per_caller.check(caller(http))
             try:
                 conversation_id, texts = service.start(request.awb, request.tms_api_key, source="test")
             except TmsError as exc:
@@ -302,6 +358,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
         @app.post("/api/eval/conversations/{conversation_id}/messages")
         def eval_message(conversation_id: str, request: MessageRequest) -> dict:
+            per_chat.check(conversation_id)
             return {"messages": [{"text": t} for t in service.receive(conversation_id, request.text)]}
 
     return app

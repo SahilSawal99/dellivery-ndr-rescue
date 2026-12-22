@@ -1,0 +1,92 @@
+"""
+Many customers at once while the TMS is slow. Uses the pretend TMS, so it cannot harm the sandbox.
+
+    python -m evals.load_test [customers] [seconds the TMS takes]
+
+TEST_DATABASE_URL runs it on PostgreSQL (its tables are filled, so use a throwaway one).
+"""
+import os
+import sys
+import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
+
+import httpx
+import uvicorn
+
+from app.config import Settings
+from app.db import Database
+from app.main import create_app
+from app.service import Service
+from app.tms import RateLimiter, TmsClient
+from evals.fake_tms import FakeTms
+
+PORT = 8098
+
+
+class SlowTms(httpx.BaseTransport):
+    def __init__(self, fake: FakeTms) -> None:
+        self.fake, self.seconds = fake, 0.0
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        time.sleep(self.seconds)
+        return self.fake.transport.handle_request(request)
+
+
+def main() -> int:
+    customers = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+    fake = FakeTms()
+    tms = SlowTms(fake)
+    client = TmsClient("http://tms", "k", transport=tms, limiter=RateLimiter(10**6))
+    url = os.getenv("TEST_DATABASE_URL") or f"sqlite:///{tempfile.mkdtemp()}/load.db"
+    service = Service(Database(url), lambda _: client, timedelta(hours=1))
+    chats = [service.start(fake.add(f"L{n}"), "k")[0] for n in range(customers)]
+    tms.seconds = float(sys.argv[2]) if len(sys.argv) > 2 else 3.0
+
+    server = uvicorn.Server(uvicorn.Config(create_app(Settings("http://tms", "", False, 60, False), service), port=PORT, log_level="error"))
+    threading.Thread(target=server.run, daemon=True).start()
+    while not server.started:
+        time.sleep(0.05)
+
+    # A connection for each customer. Sharing one client made the test itself the slow part.
+    browsers = {c: httpx.Client(base_url=f"http://127.0.0.1:{PORT}", timeout=120) for c in [*chats, "monitor"]}
+    with ThreadPoolExecutor(customers + 1) as pool:
+        def timed(call) -> tuple[float, int]:
+            started = time.monotonic()
+            status = call().status_code
+            return time.monotonic() - started, status
+
+        def say(text: str) -> list[tuple[float, int]]:
+            return list(pool.map(lambda c: timed(lambda: browsers[c].post(f"/api/chat/{c}/messages", json={"text": text})), chats))
+
+        asked = say("tomorrow evening")  # needs no TMS
+        done = threading.Event()
+
+        def watch() -> list[tuple[float, int]]:
+            seen = []
+            while not done.wait(0.2):
+                seen.append(timed(lambda: browsers["monitor"].get("/health")))
+            return seen
+        watching = pool.submit(watch)
+        booked = say("yes")  # each waits for the TMS
+        done.set()
+        health = watching.result()
+    server.should_exit = True
+
+    def show(name: str, calls: list[tuple[float, int]]) -> None:
+        times = sorted(t for t, _ in calls)
+        print(f"{name:34} typical {times[len(times) // 2]:.2f} s, slowest {times[-1]:.2f} s, failed {sum(s != 200 for _, s in calls)}")
+
+    print(f"{customers} customers at once, TMS taking {tms.seconds:.0f} s, {service.db.engine.dialect.name}")
+    show("a question (no TMS)", asked)
+    show("a booking (waits for the TMS)", booked)
+    show("health check during the bookings", health)
+    bookings = [len(fake.events(f"L{n}", "REATTEMPT_SCHEDULED")) for n in range(customers)]
+    print(f"booked exactly once: {bookings.count(1)}/{customers}")
+    return 0 if bookings == [1] * customers and all(s == 200 for _, s in asked + booked + health) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,218 @@
+"""What keeps the service safe and debuggable in real use: logs, limits, logins, migrations, old data."""
+import json
+import logging
+import threading
+from datetime import timedelta
+
+import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+from sqlalchemy import inspect, select, update
+from sqlalchemy.exc import IntegrityError
+
+from app import migrate
+from app.auth import Auth
+from app.config import Settings
+from app.db import Base, Conversation, Database, Message, OptOut, TmsWrite
+from app.desk import Desk, NotAllowed
+from app.limits import Limit
+from app.logs import JsonFormatter
+from app.main import _every, create_app
+from app.service import NotFound
+from tests.test_conversations import Chat
+
+USERS = "fatima=long-password-1, ritu=long-password-2"
+
+
+@pytest.fixture
+def chat(tmp_path):
+    return Chat(tmp_path)
+
+
+def server(chat, **settings):
+    config = Settings("http://tms", "sqlite://", True, 60, False, tms_api_key="k", app_secret="s", **settings)
+    return TestClient(create_app(config, service=chat.service), raise_server_exceptions=False)
+
+
+# -- logs -------------------------------------------------------------------------
+
+def lines(caplog):
+    return [json.loads(JsonFormatter().format(r)) for r in caplog.records]
+
+
+def test_the_log_never_shows_a_chat_link(chat, caplog):
+    with caplog.at_level(logging.INFO), server(chat) as web:
+        web.get(f"/api/chat/{chat.id}")
+        web.get(f"/chat/{chat.id}")
+    logged = lines(caplog)
+    assert {"/api/chat/{conversation_id}", "/chat/{conversation_id}"} <= {line.get("route") for line in logged}
+    ours = [line for line in logged if line["logger"].startswith("app")]
+    assert ours and chat.id not in json.dumps(ours)
+
+
+def test_an_unexpected_error_gives_a_reference_that_is_in_the_log(chat, caplog, monkeypatch):
+    def broken(*_):
+        raise RuntimeError("no luck for 9876543210")
+    monkeypatch.setattr(chat.service, "receive", broken)
+    with server(chat) as web:
+        answer = web.post(f"/api/chat/{chat.id}/messages", json={"text": "hi"})
+    reference = answer.headers["x-request-id"]
+    assert answer.status_code == 500 and reference in answer.json()["detail"] and "luck" not in answer.text
+    failure = next(r for r in caplog.records if r.exc_info)
+    text = JsonFormatter().format(failure)
+    assert "RuntimeError" in text and "[PHONE]" in text and "9876543210" not in text
+
+
+def test_a_database_error_does_not_log_what_the_customer_wrote(chat):
+    with pytest.raises(IntegrityError) as error, chat.service.db.session() as s:
+        s.add(Message(conversation_id=chat.id, sender="customer", text="my secret address", at=None))
+    failed = logging.LogRecord("x", logging.ERROR, "", 0, "request failed", (), (error.type, error.value, error.tb))
+    logged = JsonFormatter().format(failed)
+    assert "my secret address" not in logged and "IntegrityError" in logged and "test_production.py" in logged
+
+
+# -- limits -------------------------------------------------------------------------
+
+def test_a_limit_lets_calls_through_again_later():
+    now = [0.0]
+    limit = Limit(2, 60, clock=lambda: now[0])
+    limit.check("a"), limit.check("a"), limit.check("b")
+    with pytest.raises(HTTPException) as refused:
+        limit.check("a")
+    assert refused.value.status_code == 429 and refused.value.headers["Retry-After"] == "61"
+    now[0] = 60.0
+    limit.check("a")
+
+
+def test_one_chat_cannot_flood_the_server(chat):
+    chat.says("STOP")  # opted out: stored, but not answered, so this is quick
+    with server(chat) as web:
+        codes = [web.post(f"/api/chat/{chat.id}/messages", json={"text": "x"}).status_code for _ in range(61)]
+    assert codes[:60] == [200] * 60 and codes[60] == 429
+
+
+# -- logins --------------------------------------------------------------------------
+
+def test_each_person_has_a_login_and_their_name_is_kept(chat):
+    with server(chat, ops_password="shared-demo", ops_users=USERS) as web:
+        assert web.get("/api/ops/sign-in").json() == {"names": True, "demo_password": None}
+        assert web.post("/api/ops/sign-in", json={"name": "fatima", "password": "long-password-2"}).status_code == 401
+        assert web.post("/api/ops/sign-in", json={"name": "Fatima", "password": "long-password-1"}).status_code == 200
+        base = f"/api/ops/conversations/{chat.id}"
+        web.post(f"{base}/take-over")
+        web.post(f"{base}/messages", json={"text": "Hello"})
+        timeline = web.post(f"{base}/actions", json={"action": "rto"}).json()["timeline"]
+    assert [e["event"] for e in timeline if e["detail"] == "by fatima"] == ["DESK_TOOK_OVER", "DESK_WROTE", "DESK_ASKED_FOR_RETURN"]
+
+
+def test_a_name_in_a_cookie_cannot_be_swapped():
+    auth = Auth("", "secret", USERS)
+    cookie = auth.sign_in("long-password-1", "fatima")
+    assert auth.who(cookie) == "fatima"
+    assert auth.who(cookie.replace("fatima", "ritu")) is None and auth.who(cookie.removesuffix(".fatima")) is None
+    assert Auth("", "secret", "ritu=long-password-2").who(cookie) is None  # fatima left
+
+
+def test_guessing_locks_out_the_guesser_not_the_desk():
+    auth = Auth("right", "secret")
+    for _ in range(10):
+        auth.sign_in("wrong", caller="stranger")
+    assert auth.too_many_tries("stranger") and not auth.too_many_tries("desk")
+
+
+@pytest.mark.parametrize("users", ["fatima", "fatima=short", "Fatima Khan=long-password-1", "a.b=long-password-1"])
+def test_a_badly_written_user_list_stops_the_server(users):
+    with pytest.raises(ValueError):
+        Auth("", "secret", users)
+
+
+# -- database ---------------------------------------------------------------------------
+
+def shape(db):
+    found = inspect(db.engine)
+    return {t: sorted(c["name"] for c in found.get_columns(t)) for t in found.get_table_names() if t != "alembic_version"}
+
+
+def test_migrations_build_the_same_tables_as_the_code(tmp_path):
+    db = Database(f"sqlite:///{tmp_path}/new.db", create_tables=False)
+    migrate.upgrade(db)
+    migrate.upgrade(db)  # every start runs it
+    assert shape(db) == {t.name: sorted(c.name for c in t.columns) for t in Base.metadata.sorted_tables}
+
+
+def test_a_database_from_before_migrations_keeps_its_data(tmp_path):
+    db = Database(f"sqlite:///{tmp_path}/old.db")
+    with db.session() as s:
+        s.add(OptOut(phone_hash="x", at=Chat(tmp_path).service._now()))
+    migrate.upgrade(db)
+    with db.session() as s:
+        assert s.get(OptOut, "x")
+    assert "alembic_version" in inspect(db.engine).get_table_names()
+
+
+def test_a_real_database_needs_a_real_secret():
+    with pytest.raises(RuntimeError, match="APP_SECRET"):
+        create_app(Settings("http://tms", "postgresql+psycopg://nowhere/x", False, 60, False))
+
+
+def test_only_one_server_runs_a_background_job(chat):
+    db, runs = chat.service.db, []
+    with db.only_one("reminders") as first, db.only_one("reminders") as second, db.only_one("polling") as other:
+        assert first and other
+        assert second == (db.engine.dialect.name == "sqlite")  # SQLite is for one server anyway
+    with db.only_one("reminders") as again:
+        assert again
+    stop = threading.Event()
+
+    def job():
+        runs.append(1)
+        if len(runs) == 1:
+            raise RuntimeError("the first run fails")
+        stop.set()
+    _every(0, stop, "test", None, db, job)
+    assert len(runs) == 2  # a failure does not end the job
+
+
+# -- monitoring ------------------------------------------------------------------------------
+
+def test_ready_reports_a_write_that_is_stuck(chat):
+    with server(chat) as web:
+        assert web.get("/ready").status_code == 200
+        with chat.service.db.session() as s:
+            s.add(TmsWrite(conversation_id=chat.id, awb="A1", action="rto", payload={}, created_at=chat.service._now() - timedelta(hours=2)))
+        assert web.get("/ready").status_code == 503
+
+
+# -- old personal data ----------------------------------------------------------------------------
+
+def test_old_conversations_lose_their_personal_data_but_not_their_result(tmp_path):
+    chat = Chat(tmp_path, "ADDRESS_ISSUE")
+    chat.says("flat 12 sai krupa society, near ganesh mandir, 411001", "yes", "tomorrow evening", "yes")
+    desk, service = Desk(chat.service), chat.service
+    before = desk.metrics()
+    assert service.forget_old(90) == 0
+    with service.db.session() as s:
+        s.execute(update(Conversation).values(updated_at=service._now() - timedelta(days=91)))
+    assert service.forget_old(90) == 1 and service.forget_old(90) == 0
+
+    with service.db.session() as s:
+        stored = " ".join(str(v) for table in (Conversation, Message, TmsWrite) for row in s.scalars(select(table))
+                          for v in vars(row).values()).lower()
+    assert not any(private in stored for private in ("sai krupa", "ganesh", "civil lines", "'test'"))
+    after = desk.metrics()
+    assert after["rescued"] == before["rescued"] == 1 and after["cost"] == before["cost"]
+    with pytest.raises(NotFound):
+        service.receive(chat.id, "hello?")
+    with pytest.raises(NotAllowed):
+        desk.take_over(chat.id)
+    with server(chat) as web:
+        assert web.get(f"/api/chat/{chat.id}").status_code == 404
+
+
+def test_stop_is_remembered_after_the_conversation_is_forgotten(chat):
+    chat.says("STOP")
+    with chat.service.db.session() as s:
+        s.execute(update(Conversation).values(updated_at=chat.service._now() - timedelta(days=91)))
+    chat.service.forget_old(90)
+    chat.tms.add("B2")  # the same phone number
+    assert chat.service.start("B2", "k")[1] == []

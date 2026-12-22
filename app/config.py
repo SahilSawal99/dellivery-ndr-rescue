@@ -19,7 +19,9 @@ class Settings:
     tms_api_key: str = ""
     max_auto_contacts: int = 100
     ops_password: str = ""
-    app_secret: str = "local-development"
+    ops_users: str = ""
+    retention_days: int = 90
+    app_secret: str = "local-development"  # noqa: S105 (main.py refuses it with a real database)
     sleepy_database: bool = False
     keep_awake_until: str = ""
     public_url: str = ""
@@ -41,6 +43,8 @@ def load() -> Settings:
         tms_api_key=os.getenv("TMS_API_KEY", ""),
         max_auto_contacts=int(os.getenv("MAX_AUTO_CONTACTS", "100")),
         ops_password=os.getenv("OPS_PASSWORD", ""),
+        ops_users=os.getenv("OPS_USERS", ""),
+        retention_days=int(os.getenv("RETENTION_DAYS", "90")),
         app_secret=os.getenv("APP_SECRET", "local-development"),
         sleepy_database=_flag("SLEEPY_DATABASE", "false"),
         keep_awake_until=os.getenv("KEEP_AWAKE_UNTIL", ""),

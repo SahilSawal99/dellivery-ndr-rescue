@@ -5,11 +5,11 @@ let sending = false;
 // The texts around the chat, in the customer's language.
 const WORDS = {
   en: { message: "Message", person: "You are chatting with a person from the delivery desk.", stopped: "You opted out. We will not message you again.",
-    slow: "Checking with our delivery system. This can take a few seconds.", unsure: "We could not tell if that was received. Checking...", offline: "No connection. Trying again..." },
+    slow: "Checking with our delivery system. This can take a few seconds.", unsure: "We could not tell if that was received. Checking...", offline: "No connection. Trying again...", fast: "Too many messages at once. Please wait a minute." },
   hi: { message: "संदेश लिखें", person: "अब आप डिलीवरी डेस्क के एक व्यक्ति से बात कर रहे हैं।", stopped: "आपने संदेश बंद कर दिए हैं। हम आपको दोबारा संदेश नहीं भेजेंगे।",
-    slow: "हम अपने डिलीवरी सिस्टम में देख रहे हैं। कुछ सेकंड लग सकते हैं।", unsure: "पता नहीं चला कि आपका संदेश मिला या नहीं। देख रहे हैं...", offline: "इंटरनेट कनेक्शन नहीं है। फिर कोशिश कर रहे हैं..." },
+    slow: "हम अपने डिलीवरी सिस्टम में देख रहे हैं। कुछ सेकंड लग सकते हैं।", unsure: "पता नहीं चला कि आपका संदेश मिला या नहीं। देख रहे हैं...", offline: "इंटरनेट कनेक्शन नहीं है। फिर कोशिश कर रहे हैं...", fast: "एक साथ बहुत सारे संदेश आ गए। कृपया एक मिनट रुकें।" },
   ta: { message: "செய்தி எழுதுங்கள்", person: "இப்போது டெலிவரி டெஸ்கில் உள்ள ஒருவருடன் பேசுகிறீர்கள்.", stopped: "நீங்கள் செய்திகளை நிறுத்திவிட்டீர்கள். இனி உங்களுக்கு செய்தி அனுப்ப மாட்டோம்.",
-    slow: "எங்கள் டெலிவரி சிஸ்டத்தில் பார்க்கிறோம். சில வினாடிகள் ஆகலாம்.", unsure: "உங்கள் செய்தி கிடைத்ததா என்று தெரியவில்லை. பார்க்கிறோம்...", offline: "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கிறோம்..." },
+    slow: "எங்கள் டெலிவரி சிஸ்டத்தில் பார்க்கிறோம். சில வினாடிகள் ஆகலாம்.", unsure: "உங்கள் செய்தி கிடைத்ததா என்று தெரியவில்லை. பார்க்கிறோம்...", offline: "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கிறோம்...", fast: "ஒரே நேரத்தில் பல செய்திகள் வந்துள்ளன. ஒரு நிமிடம் காத்திருக்கவும்." },
 };
 const say = (key) => WORDS[document.documentElement.lang][key];
 
@@ -59,10 +59,11 @@ async function send(text) {
   const slow = setTimeout(() => notice(say("slow")), 4000);
   try {
     show(await api(`${url}/messages`, { text }));
-  } catch {
+  } catch (error) {
     waiting.remove();
     box.dataset.version = "stale"; // the next refresh shows what really arrived
-    notice(say("unsure"));
+    notice(say(error.status === 429 ? "fast" : "unsure"));
+    if (error.status === 429) $("text").value = text; // it was not received, so give it back
   }
   clearTimeout(slow);
   sending = false;

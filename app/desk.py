@@ -66,7 +66,7 @@ class Desk:
     def _summary(c: Conversation) -> dict[str, Any]:
         return {"id": c.id, "awb": c.awb, "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
                 "language": c.language, "status": c.status, "booked": c.state["booked"], "done": c.state["done"],
-                "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
+                "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
 
     def metrics(self, source: str = "pilot") -> dict[str, Any]:
         """
@@ -101,18 +101,18 @@ class Desk:
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
 
-    # -- acting --------------------------------------------------------------------
+    # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 
-    def take_over(self, conversation_id: str) -> None:
-        self._set_status(conversation_id, HUMAN, "DESK_TOOK_OVER")
+    def take_over(self, conversation_id: str, by: str = "") -> None:
+        self._set_status(conversation_id, HUMAN, "DESK_TOOK_OVER", by)
 
-    def hand_back(self, conversation_id: str) -> None:
-        self._set_status(conversation_id, WAITING, "DESK_HANDED_BACK", only_from=HUMAN)
+    def hand_back(self, conversation_id: str, by: str = "") -> None:
+        self._set_status(conversation_id, WAITING, "DESK_HANDED_BACK", by, only_from=HUMAN)
 
-    def resolve(self, conversation_id: str) -> None:
-        self._set_status(conversation_id, RESOLVED, "DESK_RESOLVED", only_from=HUMAN)
+    def resolve(self, conversation_id: str, by: str = "") -> None:
+        self._set_status(conversation_id, RESOLVED, "DESK_RESOLVED", by, only_from=HUMAN)
 
-    def send(self, conversation_id: str, text: str, sure: bool = False) -> None:
+    def send(self, conversation_id: str, text: str, sure: bool = False, by: str = "") -> None:
         text = text.strip()
         if not text:
             raise NotAllowed("Write a message first.")
@@ -123,8 +123,11 @@ class Desk:
             self._must_be_ours(c)
             c.updated_at = self.service._now()
             s.add(Message(conversation_id=c.id, sender="desk", text=text[:1000], at=c.updated_at))
+            if by:
+                self.service._event(s, c, "DESK_WROTE", f"by {by}")
 
-    def act(self, conversation_id: str, action: str, day: date | None = None, slot: str | None = None) -> None:
+    def act(self, conversation_id: str, action: str, day: date | None = None, slot: str | None = None,
+            by: str = "") -> None:
         """Book a re-attempt or confirm a return, through the same safe write path as the agent."""
         if action == "reattempt":
             if day not in dates.bookable_days() or slot not in dates.open_slots(day):
@@ -140,6 +143,8 @@ class Desk:
                 self._must_be_ours(c)
                 if action == "reattempt" and c.state["booked"] == {"date": payload["date"], "slot": slot}:
                     raise NotAllowed("That slot is already booked.")
+                if by:
+                    self.service._event(s, c, "DESK_ASKED_FOR_RETURN" if action == "rto" else "DESK_ASKED_FOR_REATTEMPT", f"by {by}")
             result = self.service._write(c, [(action, payload)])[0]
             if result.outcome == "ok":
                 self.service._remember(conversation_id, action, payload)
@@ -151,11 +156,13 @@ class Desk:
             else:
                 raise NotAllowed(f"The TMS refused it ({result.code}).")
 
-    def _set_status(self, conversation_id: str, status: str, event: str, only_from: str | None = None) -> None:
+    def _set_status(self, conversation_id: str, status: str, event: str, by: str = "", only_from: str | None = None) -> None:
         with self.service._lock(conversation_id), self.db.session() as s:
             c = self._get(s, conversation_id)
             if c.status == OPTED_OUT:
                 raise NotAllowed("This customer opted out. Nobody may message them.")
+            if c.forgotten:
+                raise NotAllowed("This conversation is too old. Its details were deleted.")
             if only_from:
                 self._must_be_ours(c)
             if c.status == status:
@@ -163,7 +170,7 @@ class Desk:
             c.status, c.updated_at = status, self.service._now()
             if status == RESOLVED:
                 c.resolved_at = c.resolved_at or c.updated_at
-            self.service._event(s, c, event)
+            self.service._event(s, c, event, f"by {by}" if by else "")
 
     @staticmethod
     def _must_be_ours(c: Conversation) -> None:

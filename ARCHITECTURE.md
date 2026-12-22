@@ -18,7 +18,7 @@ flowchart LR
     client <--> tms[Dellivery TMS]
 ```
 
-The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. The quick-answer buttons on the customer's page come from `agent.suggestions` and are sent as ordinary messages, so tapping and typing follow the same rules. Two background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, the other polls for new NDRs.
+The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. The quick-answer buttons on the customer's page come from `agent.suggestions` and are sent as ordinary messages, so tapping and typing follow the same rules. Background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, one polls for new NDRs, and one deletes old personal data. Each takes a database lock first, so two servers never do the same job at once.
 
 ## One message, step by step
 
@@ -38,7 +38,7 @@ The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page 
 | Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |
 | Plain threads, no async | Easier to read and reason about | Fewer simultaneous conversations per server; enough for a pilot |
 | Ask for news every 3 to 4 seconds, no WebSockets | Survives dropped connections and needs nothing extra from the host | A few seconds of delay |
-| One shared console password | Enough for a pilot and for judging | No record of which person acted. A real rollout needs a login each |
+| Console logins kept in a setting | No user table or reset emails to build for a small team. `OPS_USERS` gives each person a login and records who did what; the public demo uses one shared password | Adding a person means changing a setting. A large desk needs the company's single sign-on |
 | One server process | Locks and the rate limiter live in memory | To run several, both must move to the database or Redis |
 
 ## Finding new failures within the limit
@@ -48,7 +48,9 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 ## Who can see what
 
 - **Customer:** only their own chat, through a link with a random 128-bit id. The page never receives the phone, address or AWB.
-- **Desk:** the console, after signing in. The cookie is signed and cannot be read by scripts.
+- **Desk:** the console, after signing in. The cookie is signed and cannot be read by scripts. Ten wrong passwords in five minutes lock out that caller, not the desk.
+- **Logs:** no phone numbers, emails, keys, chat links or database error texts.
+- **After 90 days:** nobody. Messages, names and addresses are deleted ([operations.md](docs/operations.md)).
 - **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Their bookings use the same safe write path as the agent's.
 
 ## What the TMS really does (tested on the sandbox)

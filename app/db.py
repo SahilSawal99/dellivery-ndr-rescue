@@ -1,9 +1,9 @@
 """Tables. Times are stored in UTC."""
 import uuid
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine, func, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -34,6 +34,11 @@ class Conversation(Base):
     resolved_at: Mapped[datetime | None]
     updated_at: Mapped[datetime] = mapped_column(index=True)
 
+    @property
+    def forgotten(self) -> bool:
+        """Its personal data was deleted (Service.forget_old), so the chat is over."""
+        return not self.tms_api_key
+
 
 class Message(Base):
     __tablename__ = "messages"
@@ -57,7 +62,7 @@ class TmsWrite(Base):
     action: Mapped[str] = mapped_column(String(20))
     payload: Mapped[dict]
     idempotency_key: Mapped[str] = mapped_column(String(64), unique=True, default=new_id)
-    status: Mapped[str] = mapped_column(String(12), index=True, default="pending")  # ok, rejected, replaced
+    status: Mapped[str] = mapped_column(String(12), index=True, default="pending")  # ok, rejected, replaced, expired
     created_at: Mapped[datetime]
 
 
@@ -79,11 +84,14 @@ class OptOut(Base):
 
 
 class Database:
-    def __init__(self, url: str) -> None:
-        options = {"connect_args": {"timeout": 30}} if url.startswith("sqlite") else {"pool_pre_ping": True}
-        self.engine = create_engine(url, **options)
+    def __init__(self, url: str, create_tables: bool = True) -> None:
+        """Tests let this create the tables. The server uses migrate.py instead, which can also change them."""
+        options = {"connect_args": {"timeout": 30}} if url.startswith("sqlite") else {"pool_pre_ping": True, "max_overflow": 15}
+        # hide_parameters: a database error must not print a customer's message into the log
+        self.engine = create_engine(url, hide_parameters=True, **options)
         self._sessions = sessionmaker(self.engine, expire_on_commit=False)
-        Base.metadata.create_all(self.engine)
+        if create_tables:
+            Base.metadata.create_all(self.engine)
 
     @contextmanager
     def session(self):
@@ -91,7 +99,20 @@ class Database:
         with self._sessions.begin() as s:
             yield s
 
+    @contextmanager
+    def only_one(self, job: str):
+        """
+        Yields True for one server at a time. During a deploy the old and the new
+        server overlap for a moment, and both would send the same reminder.
+        PostgreSQL drops the lock by itself if the server dies.
+        """
+        if self.engine.dialect.name != "postgresql":
+            yield True
+            return
+        with self.engine.begin() as connection:
+            yield connection.scalar(select(func.pg_try_advisory_xact_lock(func.hashtext(job))))
+
 
 def utc(value: datetime) -> datetime:
     """SQLite hands back times without a zone; they are UTC."""
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value
+    return value.replace(tzinfo=UTC) if value.tzinfo is None else value

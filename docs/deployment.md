@@ -10,6 +10,7 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 | `TMS_API_KEY` | From `POST /v1/sandbox/tenants` on the TMS sandbox |
 | `APP_SECRET` | A long random string: `openssl rand -hex 32` |
 | `OPS_PASSWORD` | `ndr-desk-demo`, the public demo login in the README |
+| `OPS_USERS`, `RETENTION_DAYS` | Optional. A login for each person, and when old personal data is deleted; see [operations.md](operations.md) |
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
 | `MESSAGE_PRICE_RS`, `DESK_MINUTE_RS`, `DESK_MINUTES_PER_CASE` | Optional. Prices for the "Cost per rescue" figure; see [cost.md](cost.md) |
 | `SLEEPY_DATABASE` | `true` with Neon, `false` with a database that is always on |
@@ -18,6 +19,8 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 
 1. On [Neon](https://neon.com), create a free project **in Singapore**, the region `render.yaml` uses, and copy its connection string.
 2. Open [this link](https://render.com/deploy?repo=https://github.com/SahilSawal99/dellivery-ndr-rescue). Render reads `render.yaml` and asks for `DATABASE_URL` and `TMS_API_KEY`.
+
+Render deploys a new version only after the checks on GitHub pass. The server updates its own tables when it starts.
 
 Three free-plan limits, and how we handle them:
 

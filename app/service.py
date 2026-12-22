@@ -2,9 +2,9 @@
 import logging
 import threading
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import asdict
-from datetime import datetime, timedelta, timezone
-from typing import Callable
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select, update
 
@@ -13,8 +13,8 @@ from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Orde
 from .db import Conversation, Database, Event, Message, OptOut, TmsWrite, utc
 from .masking import hash_phone
 from .replies import LANGUAGES, say
-from .understand import understand
 from .tms import TmsClient, TmsRejected, TmsUnavailable
+from .understand import understand
 
 log = logging.getLogger(__name__)
 MAX_MESSAGE = 1000
@@ -36,6 +36,8 @@ class Service:
     def tms(self, api_key: str) -> TmsClient:
         with self._guard:
             if api_key not in self._clients:
+                if len(self._clients) >= 500:  # the test hooks accept any key, so do not keep them all
+                    self._clients.pop(next(iter(self._clients)))
                 self._clients[api_key] = self._make_tms(api_key)
             return self._clients[api_key]
 
@@ -99,7 +101,7 @@ class Service:
         with self._lock(conversation_id):
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
-                if c is None:
+                if c is None or c.forgotten:
                     raise NotFound(conversation_id)
                 s.add(Message(conversation_id=c.id, sender="customer", text=text[:MAX_MESSAGE], at=self._now()))
                 c.customer_replied_at = c.updated_at = self._now()
@@ -197,6 +199,12 @@ class Service:
                     self._remember(conversation_id, row.action, row.payload)
         return completed
 
+    def stuck_writes(self) -> int:
+        """Writes the background job has not been able to finish for an hour. Someone should look."""
+        with self.db.session() as s:
+            return s.scalar(select(func.count(TmsWrite.id)).where(
+                TmsWrite.status == "pending", TmsWrite.created_at < self._now() - timedelta(hours=1)))
+
     def _remember(self, conversation_id: str, action: str, payload: dict) -> None:
         """Tell the agent about a write it did not make itself in this turn."""
         with self.db.session() as s:
@@ -263,6 +271,28 @@ class Service:
             seen = set(s.scalars(select(Conversation.ndr_id).where(Conversation.ndr_id.in_([r["ndr_id"] for r in rows]))))
         return [r for r in rows if r["ndr_id"] not in seen]
 
+    def forget_old(self, days: int) -> int:
+        """
+        Remove personal data from conversations untouched for this many days:
+        what was said, names, addresses, and the TMS key. What is left (reason,
+        outcome, times) keeps the metrics right. Opt-outs are kept for ever, as
+        a keyed hash, because STOP has no end date.
+        """
+        cutoff = self._now() - timedelta(days=days)
+        with self.db.session() as s:
+            old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.tms_api_key != "")).all()
+            for c in old:
+                c.tms_api_key = ""
+                c.order = {**c.order, "name": "", "line1": ""}
+                c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
+                if c.status in (WAITING, NEEDS_DESK, HUMAN):
+                    c.status = CLOSED
+            ids = [c.id for c in old]
+            s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]"))
+            s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
+            s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
+        return len(old)
+
     # -- small helpers --------------------------------------------------------------------
 
     def timeline(self, awb: str) -> list[dict]:
@@ -272,7 +302,7 @@ class Service:
 
     @staticmethod
     def _now() -> datetime:
-        return dates.now().astimezone(timezone.utc)
+        return dates.now().astimezone(UTC)
 
     def _say(self, s, c: Conversation, text: str) -> None:
         s.add(Message(conversation_id=c.id, sender="agent", text=text, at=self._now()))
