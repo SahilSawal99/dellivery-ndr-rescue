@@ -2,6 +2,8 @@
 
 An agent that chats with customers whose delivery failed, fixes the problem in English, Hinglish, Hindi or Tamil, and writes the result to the Dellivery TMS without ever double-booking.
 
+**Live:** https://dellivery-ndr-rescue-ilg3.onrender.com (console password: `ndr-desk-demo`)
+
 Built for India AI Open, Round 2 (Forward Deployed Engineer).
 Read [docs/discovery.md](docs/discovery.md) for the problem and [ARCHITECTURE.md](ARCHITECTURE.md) for the design.
 
@@ -39,12 +41,13 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 174 passed |
+| Unit tests, on SQLite and on PostgreSQL | 441 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
-| Real TMS sandbox, 8 conversations | 8 correct |
+| Real TMS sandbox, 8 conversations on the live site | 8 correct |
+| New wording, on first sight | 73%, 72%, then 80% right in three batches |
 
-The 300 samples are **not** independent proof: they were read while writing the rules. `tests/test_understand.py` and `tests/test_conversations.py` hold messages written separately.
+The 300 samples are **not** independent proof: they were read while writing the rules. The honest number is the last row: messages the rules had never seen. Each miss was then fixed and kept in `tests/test_wording.py`. A miss costs an extra question, because nothing is written without a yes.
 
 ## Test hooks
 
@@ -67,7 +70,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | G1 | Scoring on the 300 samples | Done; cost per rescue not started |
 | G2 | Settings per brand | Not started |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
-| | Deployment | Container tested on PostgreSQL; [steps](docs/deployment.md). Not live yet |
+| | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md) |
 
 ## AI usage log
 
@@ -76,3 +79,4 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 22 Dec 2026 | Claude Code (Claude Opus) | Studied the brief, data and sandbox. Wrote the TMS client, language rules, agent, service, tests, scoring scripts and these documents |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Ops console, customer chat page, polling, and testing them in a browser |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Checked the submission rules, tested on PostgreSQL, container and deployment steps |
+| 22 Dec 2026 | Claude Code (Claude Opus) | Tested the live site; 267 new customer messages and the rule fixes they led to |
