@@ -14,6 +14,8 @@ TMS (NDR events)                                  customer (chat, or the test ho
                             app/db.py   conversations, messages, tms_writes, events, opt_outs
 ```
 
+The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. Two background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, the other polls for new NDRs.
+
 ## One message, step by step
 
 1. `Service.receive` locks the conversation, so two quick messages cannot both book.
@@ -31,7 +33,19 @@ TMS (NDR events)                                  customer (chat, or the test ho
 | Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
 | Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |
 | Plain threads, no async | Easier to read and reason about | Fewer simultaneous conversations per server; enough for a pilot |
+| Ask for news every 3 to 4 seconds, no WebSockets | Survives dropped connections and needs nothing extra from the host | A few seconds of delay |
+| One shared console password | Enough for a pilot and for judging | No record of which person acted. A real rollout needs a login each |
 | One server process | Locks and the rate limiter live in memory | To run several, both must move to the database or Redis |
+
+## Finding new failures within the limit
+
+The TMS adds new NDRs to the **last** page. Each minute the poller reads that page, plus one page of the backlog, and contacts up to 10 customers. That is about 13 requests, which leaves 17 for customers who are replying. At this rate the 2,000 old events take over three hours, so "within 30 minutes" holds for new failures, not for the backlog.
+
+## Who can see what
+
+- **Customer:** only their own chat, through a link with a random 128-bit id. The page never receives the phone, address or AWB.
+- **Desk:** the console, after signing in. The cookie is signed and cannot be read by scripts.
+- **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Their bookings use the same safe write path as the agent's.
 
 ## What the TMS really does (tested on the sandbox)
 

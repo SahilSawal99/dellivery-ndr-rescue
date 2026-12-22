@@ -10,8 +10,12 @@ Read [docs/discovery.md](docs/discovery.md) for the problem and [ARCHITECTURE.md
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-EVAL_HOOKS_ENABLED=true uvicorn app.main:app --port 8000
+cp .env.example .env      # then fill in TMS_API_KEY and OPS_PASSWORD
+set -a; source .env; set +a
+uvicorn app.main:app --port 8000
 ```
+
+Open http://localhost:8000/console. **Try it as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link.
 
 Settings are listed in [.env.example](.env.example).
 
@@ -26,7 +30,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests | 151 passed |
+| Unit tests | 170 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations | 8 correct |
@@ -47,10 +51,10 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M1 | Discovery note | Done |
 | M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done |
 | M3 | Conversation agent, four languages, one reminder | Done |
-| M4 | Write-back and timeline | Write-back done; timeline is stored but has no screen yet |
-| M5 | Ops console, human takeover, metrics | Not started |
+| M4 | Write-back and timeline | Done; timeline shown in the console |
+| M5 | Ops console, human takeover, metrics | Done |
 | M6 | Safety: masking, no promises, STOP | Done. No AI provider is used, so no prompts exist yet |
-| | Polling the NDR feed, customer web chat | Not started |
+| | Polling the NDR feed, customer web chat | Done |
 | G1 | Scoring on the 300 samples | Done; cost per rescue not started |
 | G2 | Settings per brand | Not started |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
@@ -61,3 +65,4 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | Date | Tool | Used for |
 |---|---|---|
 | 22 Dec 2026 | Claude Code (Claude Opus) | Studied the brief, data and sandbox. Wrote the TMS client, language rules, agent, service, tests, scoring scripts and these documents |
+| 22 Dec 2026 | Claude Code (Claude Opus) | Ops console, customer chat page, polling, and testing them in a browser |

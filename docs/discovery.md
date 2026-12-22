@@ -32,7 +32,7 @@ What the 2,000 events show:
 | Contacted within 30 minutes | not measured | every NDR | Failed attempt to first message |
 | Cost per rescued shipment | not measured | under Rs 10 | All running costs / shipments delivered after we stepped in |
 
-A shipment counts as **rescued** only when it is delivered, not when a slot is booked. The sandbox does not report deliveries, so until it does the console will say "resolved" and "re-attempt booked" and not claim more.
+A shipment is truly **rescued** only when it is delivered. The sandbox does not report deliveries, so the console counts a rescue when the TMS has accepted our re-attempt and the parcel was not returned. That is an upper limit on the real figure, and the console says so.
 
 **Week 1 of a real rollout:** reply rate by language, wrong bookings (target zero), opt-out rate, share handed to the desk, and a person reading 50 conversations a day.
 
