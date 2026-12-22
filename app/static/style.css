@@ -66,10 +66,10 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 .switch button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgb(21 26 53 / .16); }
 
 /* the funnel: each bar is a share of the customers contacted */
-.funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto; gap: 0 26px; padding: 12px 18px 14px; border-bottom: 1px solid var(--line); }
+.funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(3, auto); gap: 0 26px; padding: 12px 18px 14px; border-bottom: 1px solid var(--line); }
 .stage dt, .fact dt { color: var(--soft); font-size: 14.5px; }
 .stage dd, .fact dd { display: flex; align-items: baseline; gap: 8px; font-size: 27px; line-height: 1.2; font-weight: 640; font-variant-numeric: tabular-nums; }
-.stage dd small { font-size: 15px; font-weight: 400; color: var(--soft); }
+.stage dd small, .fact dd small { font-size: 15px; font-weight: 400; color: var(--soft); }
 .track { height: 7px; margin-top: 6px; border-radius: 4px; background: var(--ground); overflow: hidden; }
 .track i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--carbon); transition: width .5s ease; }
 .stage.goal .track i { background: var(--green-ink); }
@@ -178,9 +178,9 @@ dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top
 }
 @media (max-width: 760px) {
   .bar { flex-wrap: wrap; padding: 9px 14px; }
-  .funnel { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; padding: 10px 14px 12px; }
-  .stage dd { font-size: 22px; } .stage dd small { display: none; }
-  .fact { grid-column: span 2; padding: 0; border: 0; } .fact dd { font-size: 18px; }
+  .funnel { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px 8px; padding: 10px 14px 12px; }
+  .stage { grid-column: span 3; } .stage dd { font-size: 22px; } .stage dd small { display: none; }
+  .fact { grid-column: span 4; padding: 0; border: 0; } .fact dd { font-size: 18px; flex-wrap: wrap; gap: 0 6px; } .fact dd small { font-size: 13.5px; }
   .panes { display: block; }
   .queue, .talk { height: 100%; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

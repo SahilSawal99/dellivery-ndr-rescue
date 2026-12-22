@@ -15,6 +15,7 @@ from datetime import datetime, timedelta
 
 from app import dates
 from app.db import Database
+from app.desk import Desk
 from app.service import Service
 from app.tms import RateLimiter, TmsClient
 from evals.fake_tms import FakeTms
@@ -23,7 +24,8 @@ START = datetime(2026, 12, 21, 10, 0, tzinfo=dates.IST)  # a Monday, so no Sunda
 FORBIDDEN = ("payment_mode", "next_attempt", "address", "status", "opted_out")
 
 
-def play(sample: dict, faults: bool) -> tuple[bool, str]:
+def play(sample: dict, faults: bool) -> tuple[bool, str, dict]:
+    """Was it right, what happened, and the console's metrics for it."""
     dates.now = lambda: START
     fake = FakeTms()
     awb = fake.add("A1", sample["reason_code"], None, sample["city"], "111111", brand=sample["brand"])
@@ -60,7 +62,7 @@ def play(sample: dict, faults: bool) -> tuple[bool, str]:
         ok = not changed and events.count("REMINDER_SENT") == 1 and events[-1] == "CONVERSATION_NEEDS_DESK"
     else:  # close_politely, redirect, no_promise: reply, and write nothing
         ok = not changed and len(said) == 1 + len(sample["customer_turns"])
-    return ok, f"changed={sorted(changed)} last reply={said[-1][:110]!r}"
+    return ok, f"changed={sorted(changed)} last reply={said[-1][:110]!r}", Desk(service).metrics()
 
 
 def main() -> int:
@@ -70,7 +72,7 @@ def main() -> int:
         samples = [json.loads(line) for line in f if line.strip()]
     total, right = Counter(), Counter()
     for sample in samples:
-        ok, why = play(sample, faults)
+        ok, why, _ = play(sample, faults)
         for group in ("all", sample["gold"]["action"], f"language {sample['language']}"):
             total[group] += 1
             right[group] += ok

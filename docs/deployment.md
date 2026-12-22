@@ -11,6 +11,7 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 | `APP_SECRET` | A long random string: `openssl rand -hex 32` |
 | `OPS_PASSWORD` | `ndr-desk-demo`, the public demo login in the README |
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
+| `MESSAGE_PRICE_RS`, `DESK_MINUTE_RS`, `DESK_MINUTES_PER_CASE` | Optional. Prices for the "Cost per rescue" figure; see [cost.md](cost.md) |
 | `SLEEPY_DATABASE` | `true` with Neon, `false` with a database that is always on |
 
 ## Render and Neon (what we use: no card needed)

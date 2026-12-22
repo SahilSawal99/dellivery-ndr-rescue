@@ -121,7 +121,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     service = service or Service(
         Database(config.database_url), lambda key: TmsClient(config.tms_base_url, key),
         timedelta(minutes=config.reminder_after_minutes))
-    desk, auth, pace = Desk(service), Auth(config.ops_password, config.app_secret), Pace(config.sleepy_database)
+    desk, auth, pace = Desk(service, config.prices), Auth(config.ops_password, config.app_secret), Pace(config.sleepy_database)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):

@@ -113,6 +113,8 @@ function duration(minutes) {
   return minutes < 90 ? `${Math.round(minutes)} min` : `${(minutes / 60).toFixed(1)} h`;
 }
 
+const money = (rs) => `₹${rs.toLocaleString("en-IN", rs < 10 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`;
+
 function drawFunnel(m) {
   const stage = (name, value, percent, title, goal) => {
     const bar = el("i");
@@ -120,12 +122,15 @@ function drawFunnel(m) {
     return el("dl", { class: `stage ${goal ? "goal" : ""}`, title }, el("dt", { text: name }),
       el("dd", {}, document.createTextNode(value), name !== "Contacted" && el("small", { text: `${Math.round(percent)}%` })), el("div", { class: "track" }, bar));
   };
-  const fact = (name, value, title) => el("dl", { class: "fact", title }, el("dt", { text: name }), el("dd", { text: value }));
+  const fact = (name, value, title, small) => el("dl", { class: "fact", title }, el("dt", { text: name }), el("dd", {}, document.createTextNode(value), small && el("small", { text: small })));
+  const { per_rescue: running, per_rescue_with_desk: withDesk } = m.cost;
   draw($("funnel"), m, () => [
     stage("Contacted", m.contacted, m.contacted ? 100 : 0, "Customers sent a first message"),
     stage("Replied", m.replied, m.replied_percent, "Customers who wrote back"),
     stage("Resolved", m.resolved, m.resolved_percent, "Reached an outcome the TMS accepted"),
     stage("Rescued", m.rescued, m.rescued_percent, "Re-attempt booked and not returned. The sandbox does not report deliveries, so the real figure will be lower.", true),
+    fact("Cost per rescue", running === null ? "–" : money(running), `${m.messages_sent} messages at WhatsApp prices (this web chat is free) and ${m.handed_to_desk} cases for the desk, using estimated staff costs. Hosting is not included.`,
+      running === null ? "" : `${money(withDesk)} with desk time`),
     fact("Time to resolve", duration(m.median_minutes_to_resolve), "Median, from first message to outcome"),
     fact("Returned", m.returned, "Return confirmed")]);
 }

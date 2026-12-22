@@ -30,7 +30,7 @@ What the 2,000 events show:
 | Re-attempt success | not given; ask Karan | above 70% | Delivered / re-attempts we booked |
 | Median time to resolve | not given | under 2 hours | First message to outcome accepted by the TMS |
 | Contacted within 30 minutes | not measured | every NDR | Failed attempt to first message |
-| Cost per rescued shipment | not measured | under Rs 10 | All running costs / shipments delivered after we stepped in |
+| Cost per rescued shipment | about Rs 144 ([our estimate](cost.md)) | under Rs 10, before desk time | Messages, AI and hosting / shipments delivered after we stepped in. Desk time is shown beside it |
 
 A shipment is truly **rescued** only when it is delivered. The sandbox does not report deliveries, so the console counts a rescue when the TMS has accepted our re-attempt and the parcel was not returned. That is an upper limit on the real figure, and the console says so.
 

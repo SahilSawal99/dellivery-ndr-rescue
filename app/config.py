@@ -2,6 +2,8 @@
 import os
 from dataclasses import dataclass
 
+from .costs import Prices
+
 
 def _flag(name: str, default: str) -> bool:
     return os.getenv(name, default).strip().lower() in {"1", "true", "yes", "on"}
@@ -21,6 +23,7 @@ class Settings:
     sleepy_database: bool = False
     keep_awake_until: str = ""
     public_url: str = ""
+    prices: Prices = Prices()
 
 
 def load() -> Settings:
@@ -42,6 +45,9 @@ def load() -> Settings:
         sleepy_database=_flag("SLEEPY_DATABASE", "false"),
         keep_awake_until=os.getenv("KEEP_AWAKE_UNTIL", ""),
         public_url=os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/"),  # set by Render itself
+        prices=Prices(message=float(os.getenv("MESSAGE_PRICE_RS", Prices.message)),
+                      desk_minute=float(os.getenv("DESK_MINUTE_RS", Prices.desk_minute)),
+                      desk_minutes_per_case=float(os.getenv("DESK_MINUTES_PER_CASE", Prices.desk_minutes_per_case))),
     )
 
 

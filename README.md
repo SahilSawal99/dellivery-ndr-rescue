@@ -36,12 +36,13 @@ This password is public on purpose, so that anyone can review the project. It op
 pytest                                                       # unit tests, no network
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
+python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
 ```
 
 | Check | Result (22 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 467 passed |
+| Unit tests, on SQLite and on PostgreSQL | 469 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -67,7 +68,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M5 | Ops console, human takeover, metrics | Done; works on desktop, tablet and phone |
 | M6 | Safety: masking, no promises, STOP | Done. No AI provider is used, so no prompts exist yet |
 | | Polling the NDR feed, customer web chat | Done |
-| G1 | Scoring on the 300 samples | Done; cost per rescue not started |
+| G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
 | G2 | Settings per brand | Not started |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
 | | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md) |
@@ -80,4 +81,5 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | 22 Dec 2026 | Claude Code (Claude Opus) | Ops console, customer chat page, polling, and testing them in a browser |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Checked the submission rules, tested on PostgreSQL, container and deployment steps |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Redesigned the console and the customer page, added tap-to-answer buttons and Hindi and Tamil page texts, and tested them in a browser |
+| 22 Dec 2026 | Claude Code (Claude Opus) | Cost per rescued shipment: looked up the prices, wrote the calculation, the monthly projection and `docs/cost.md` |
 | 22 Dec 2026 | Claude Code (Claude Opus) | Tested the live site; 267 new customer messages and the rule fixes they led to |

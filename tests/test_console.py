@@ -5,7 +5,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.auth import Auth
-from app.config import Settings
+from app.config import Settings, load
+from app.costs import Prices
 from app.desk import Desk, NeedsConfirmation, NotAllowed
 from app.main import Pace, create_app, stay_awake
 from tests.test_conversations import TUE, WED, Chat
@@ -161,6 +162,25 @@ def test_metrics_count_a_rescue_only_when_it_is_booked_and_not_returned(chat, de
     m = desk.metrics()
     assert (m["contacted"], m["replied"], m["resolved"], m["rescued"], m["returned"]) == (4, 3, 3, 1, 2)
     assert m["rescued_percent"] == 25.0
+
+
+def test_cost_per_rescue(chat, desk):
+    assert desk.metrics()["cost"]["per_rescue"] is None  # nothing rescued yet: no figure, not zero
+    chat.says("tomorrow evening", "yes")  # greeting, question, booked: 3 messages
+    chat.tms.add("B2")
+    other, _ = chat.service.start("B2", "k")  # a 4th message
+    chat.service.receive(other, "I want to talk to a person")  # the 5th, and a case for the desk
+    desk.take_over(other)  # the same case, so not counted twice
+    desk.send(other, "Hello, how can I help?")  # the 6th
+    m = desk.metrics()
+    assert (m["messages_sent"], m["handed_to_desk"], m["rescued"]) == (6, 1, 1)
+    assert m["cost"] == {"running": 0.87, "desk_time": 17.5, "per_rescue": 0.87, "per_rescue_with_desk": 18.37}
+    assert desk.metrics("test")["cost"]["running"] == 0
+
+
+def test_prices_come_from_the_settings(monkeypatch):
+    monkeypatch.setenv("MESSAGE_PRICE_RS", "0.2")
+    assert load().prices == Prices(message=0.2)
 
 
 # -- the customer's page ------------------------------------------------------------------------
