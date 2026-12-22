@@ -314,6 +314,11 @@ def _tidy(part: str) -> str:
 
 # -- everything together ------------------------------------------------------
 
+def offers_money(text: str) -> bool:
+    """Does this text mention a discount, refund or free delivery? Used to warn the desk."""
+    return bool(DISCOUNT.search(normalise(text).lower()))
+
+
 def normalise(text: str) -> str:
     text = unicodedata.normalize("NFC", text).replace("’", "'").replace("\u200b", "").replace("\ufeff", "")
     # Hindi and Tamil digits to 0-9.

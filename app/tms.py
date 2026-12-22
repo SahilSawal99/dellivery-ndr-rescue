@@ -160,6 +160,22 @@ class TmsClient:
                     yield row
             page = result.get("next_page")
 
+    def newest_page(self, page: int | None = None) -> tuple[list[dict[str, Any]], int]:
+        """
+        One page of open NDRs, newest first, and its page number. The TMS adds
+        new NDRs at the END of its list, so the newest are on the last page.
+        """
+        if page is None:
+            total = self._request("GET", "/v1/ndr", params={"status": "open", "page": 1, "per_page": 1})["total"]
+            page = max(1, -(-total // 50))
+        rows = self._request("GET", "/v1/ndr", params={"status": "open", "page": page, "per_page": 50})
+        return list(reversed(rows.get("data") or [])), page
+
+    def create_test_ndr(self, reason: str, language: str, name: str) -> dict[str, Any]:
+        """Sandbox only: a fresh failed delivery to try the agent on."""
+        return self._request("POST", "/v1/sandbox/ndr",
+                             body={"reason_code": reason, "language": language, "customer_name": name})
+
     def get_shipment(self, awb: str) -> dict[str, Any]:
         return self._request("GET", f"/v1/shipments/{awb}")
 

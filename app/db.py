@@ -19,6 +19,8 @@ class Conversation(Base):
     __tablename__ = "conversations"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
     awb: Mapped[str] = mapped_column(String(64), index=True)
+    ndr_id: Mapped[str] = mapped_column(String(64), index=True)
+    source: Mapped[str] = mapped_column(String(10), index=True)  # "pilot", or "test" from the test hooks
     # Needed to finish writes later. Never logged and never returned by the API.
     tms_api_key: Mapped[str] = mapped_column(String(200))
     phone_hash: Mapped[str] = mapped_column(String(64), index=True)
@@ -30,6 +32,7 @@ class Conversation(Base):
     customer_replied_at: Mapped[datetime | None]
     reminded_at: Mapped[datetime | None]
     resolved_at: Mapped[datetime | None]
+    updated_at: Mapped[datetime] = mapped_column(index=True)
 
 
 class Message(Base):

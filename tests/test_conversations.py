@@ -227,7 +227,7 @@ def test_stop_covers_the_customers_other_parcels(chat):
     c.tms.add("A2")
     c.says("STOP")
     assert c.service.start("A2", "k")[1] == []
-    assert c.service.start("A2", "k", check_phone_opt_out=False)[1] != []
+    assert c.service.start("A2", "k", source="test")[1] != []
 
 
 def test_an_angry_customer_with_a_real_request_is_still_helped(chat):

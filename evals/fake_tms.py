@@ -61,12 +61,15 @@ class FakeTms:
 
     def _route(self, request: httpx.Request) -> tuple[int, dict]:
         path, query = request.url.path, request.url.params
+        if path == "/v1/sandbox/ndr":
+            body = json.loads(request.content)
+            return 201, self.ndrs[self.add(f"T{len(self.ndrs)}", body["reason_code"], body["language"])]
         if path == "/v1/ndr":
             rows = list(self.ndrs.values())
             if awb := query.get("awb"):
                 return 200, {"data": [r for r in rows if r["awb"] == awb], "next_page": None}
             page, size = int(query.get("page", 1)), int(query.get("per_page", 50))
-            return 200, {"data": rows[(page - 1) * size: page * size],
+            return 200, {"total": len(rows), "data": rows[(page - 1) * size: page * size],
                          "next_page": page + 1 if page * size < len(rows) else None}
         if m := re.fullmatch(r"/v1/pincodes/(\w+)", path):
             pin = m[1]

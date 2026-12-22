@@ -1,0 +1,211 @@
+"""The ops console: who may use it, takeover, the desk's own actions, metrics and polling."""
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.auth import Auth
+from app.config import Settings
+from app.desk import Desk, NeedsConfirmation, NotAllowed
+from app.main import create_app
+from tests.test_conversations import TUE, WED, Chat
+
+
+@pytest.fixture
+def chat(tmp_path):
+    return Chat(tmp_path)
+
+
+@pytest.fixture
+def desk(chat):
+    return Desk(chat.service)
+
+
+@pytest.fixture
+def web(chat):
+    config = Settings("http://tms", "sqlite://", False, 60, False, tms_api_key="k", ops_password="right", app_secret="s")
+    with TestClient(create_app(config, service=chat.service)) as client:
+        yield client
+
+
+def day(text):
+    from datetime import date
+    return date.fromisoformat(text)
+
+
+# -- who may use it ------------------------------------------------------------
+
+def test_every_console_endpoint_needs_a_sign_in(web, chat):
+    for method, path in [("GET", "/conversations"), ("GET", "/metrics"), ("GET", f"/conversations/{chat.id}"),
+                         ("POST", f"/conversations/{chat.id}/messages"), ("POST", f"/conversations/{chat.id}/actions"),
+                         ("POST", f"/conversations/{chat.id}/take-over"), ("POST", "/test-shipments")]:
+        assert web.request(method, "/api/ops" + path, json={}).status_code == 401, path
+
+
+def test_signing_in(web):
+    assert web.post("/api/ops/sign-in", json={"password": "wrong"}).status_code == 401
+    cookie = web.post("/api/ops/sign-in", json={"password": "right"}).headers["set-cookie"].lower()
+    assert "httponly" in cookie and "samesite=strict" in cookie
+    assert web.get("/api/ops/conversations").json()["total"] == 1
+
+
+def test_guessing_the_password_is_stopped(web):
+    codes = [web.post("/api/ops/sign-in", json={"password": f"guess{n}"}).status_code for n in range(12)]
+    assert codes[9:] == [401, 429, 429]
+
+
+def test_a_cookie_cannot_be_forged_or_extended(monkeypatch):
+    auth = Auth("right", "secret")
+    cookie = auth.sign_in("right")
+    expires, signature = cookie.split(".")
+    assert auth.valid(cookie)
+    assert not auth.valid(f"{int(expires) + 999}.{signature}")
+    assert not Auth("changed", "secret").valid(cookie)
+    now = time.time()
+    monkeypatch.setattr(time, "time", lambda: now + 13 * 3600)
+    assert not auth.valid(cookie)
+
+
+def test_without_a_password_the_console_stays_closed():
+    auth = Auth("", "secret")
+    assert auth.sign_in("") is None and not auth.valid("1.x") and not auth.enabled
+
+
+# -- takeover ---------------------------------------------------------------------
+
+def test_the_agent_is_silent_while_the_desk_has_it(chat, desk):
+    desk.take_over(chat.id)
+    desk.send(chat.id, "Hello, this is Fatima from the delivery desk.")
+    assert chat.says("tomorrow evening") == ""
+    assert chat.booked is None
+    desk.hand_back(chat.id)
+    chat.says("tomorrow evening", "yes")
+    assert chat.booked == (TUE, "evening")
+
+
+def test_stop_still_works_while_the_desk_has_it(chat, desk):
+    desk.take_over(chat.id)
+    assert "opted out" in chat.says("STOP")
+    assert chat.shipment["opted_out"]
+    for action in (lambda: desk.send(chat.id, "wait"), lambda: desk.take_over(chat.id), lambda: desk.act(chat.id, "rto")):
+        with pytest.raises(NotAllowed, match="opted out"):
+            action()
+
+
+def test_the_desk_must_take_over_before_writing(chat, desk):
+    with pytest.raises(NotAllowed, match="Take over"):
+        desk.send(chat.id, "hi")
+    with pytest.raises(NotAllowed, match="Take over"):
+        desk.act(chat.id, "reattempt", day(TUE), "evening")
+
+
+def test_the_desk_is_warned_before_promising_money(chat, desk):
+    desk.take_over(chat.id)
+    with pytest.raises(NeedsConfirmation):
+        desk.send(chat.id, "I can give you 10% discount")
+    desk.send(chat.id, "Sorry, no discount is possible", sure=True)
+    assert desk.conversation(chat.id)["messages"][-1]["sender"] == "desk"
+
+
+# -- the desk's own writes ------------------------------------------------------------
+
+def test_the_desk_books_once_even_if_the_response_is_lost(chat, desk):
+    desk.take_over(chat.id)
+    chat.tms.faults = ["lost"]
+    desk.act(chat.id, "reattempt", day(TUE), "evening")
+    with pytest.raises(NotAllowed, match="already booked"):
+        desk.act(chat.id, "reattempt", day(TUE), "evening")
+    assert chat.booked == (TUE, "evening") and chat.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_the_desk_cannot_book_a_sunday(chat, desk):
+    desk.take_over(chat.id)
+    with pytest.raises(NotAllowed):
+        desk.act(chat.id, "reattempt", day("2026-12-27"), "evening")
+
+
+def test_the_agent_knows_what_the_desk_booked(chat, desk):
+    desk.take_over(chat.id)
+    desk.act(chat.id, "reattempt", day(WED), "morning")
+    desk.hand_back(chat.id)
+    assert "Wednesday 23 Dec, morning" in chat.says("Wednesday morning")
+    assert chat.count("REATTEMPT_SCHEDULED") == 1
+
+
+# -- list and metrics --------------------------------------------------------------------
+
+def test_filters_and_people_first(chat, desk):
+    chat.tms.add("B2", "ADDRESS_ISSUE", "ta", brand="Plum")
+    other, _ = chat.service.start("B2", "k")
+    chat.says("I want to talk to a person")
+    assert [c["awb"] for c in desk.conversations()["conversations"]] == ["A1", "B2"]
+    assert desk.conversations(status="needs_desk")["total"] == 1
+    assert desk.conversations(brand="Plum")["conversations"][0]["id"] == other
+    assert desk.conversations(reason="ADDRESS_ISSUE", language="ta")["total"] == 1
+    assert desk.conversations(search="b2")["total"] == 1
+    assert desk.conversations(source="test")["total"] == 0
+
+
+def test_metrics_count_a_rescue_only_when_it_is_booked_and_not_returned(chat, desk):
+    ids = [chat.id]
+    for awb in ("B2", "B3", "B4"):
+        chat.tms.add(awb)
+        ids.append(chat.service.start(awb, "k")[0])
+    say = chat.service.receive
+    for text in ("tomorrow evening", "yes"):
+        say(ids[0], text)
+        say(ids[1], text)
+    for text in ("cancel it", "yes"):
+        say(ids[1], text)
+        say(ids[2], text)
+    m = desk.metrics()
+    assert (m["contacted"], m["replied"], m["resolved"], m["rescued"], m["returned"]) == (4, 3, 3, 1, 2)
+    assert m["rescued_percent"] == 25.0
+
+
+# -- the customer's page ------------------------------------------------------------------------
+
+def test_the_customer_page_shows_the_chat_and_nothing_private(web, chat):
+    page = web.get(f"/api/chat/{chat.id}")
+    assert "Test" in page.json()["messages"][0]["text"]
+    assert not any(secret in page.text for secret in ("9876543210", "Civil Lines", "tms_api_key", chat.awb))
+    sent = web.post(f"/api/chat/{chat.id}/messages", json={"text": "tomorrow evening"}).json()
+    assert sent["messages"][-2]["mine"] and "confirm" in sent["messages"][-1]["text"]
+    assert web.get("/api/chat/unknown").status_code == 404
+
+
+def test_pages_forbid_foreign_scripts_and_huge_bodies(web, chat):
+    assert "default-src 'self'" in web.get("/console").headers["content-security-policy"]
+    assert web.post(f"/api/chat/{chat.id}/messages", content=b"x" * 70_000).status_code == 413
+
+
+# -- polling --------------------------------------------------------------------------------------
+
+def test_polling_contacts_the_newest_first_and_nobody_twice(chat):
+    for n in range(119):
+        chat.tms.add(f"N{n:03}")
+    service = chat.service
+    assert service.poll_ndrs("k", per_run=5) == 5
+    contacted = {c["awb"] for c in Desk(service).conversations()["conversations"]} - {"A1"}
+    assert contacted == {"N118", "N117", "N116", "N115", "N114"}
+    chat.tms.add("FRESH")
+    service.poll_ndrs("k", per_run=1)
+    assert Desk(service).conversations(search="FRESH")["total"] == 1
+    for _ in range(8):  # a round that finds a finished page contacts nobody and moves to an older one
+        service.poll_ndrs("k", per_run=50, max_contacts=1000)
+    assert Desk(service).conversations()["total"] == 121
+
+
+def test_polling_stops_at_the_contact_limit(chat):
+    for n in range(30):
+        chat.tms.add(f"N{n}")
+    assert chat.service.poll_ndrs("k", per_run=10, max_contacts=4) == 3
+    assert chat.service.poll_ndrs("k", per_run=10, max_contacts=4) == 0
+
+
+def test_a_poll_leaves_room_for_customers(chat):
+    for n in range(200):
+        chat.tms.add(f"N{n}")
+    chat.tms.requests.clear()
+    chat.service.poll_ndrs("k")
+    assert len(chat.tms.requests) <= 13

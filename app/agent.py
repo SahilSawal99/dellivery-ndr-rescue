@@ -309,6 +309,8 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult]) -> 
         elif r.action == "prepaid":
             said.append(say("done_prepaid", lang, link=r.response.get("payment_link") or ""))
         else:
+            if r.action == "rto":
+                state["booked"] = None
             said.append(say(f"done_{r.action}", lang))
     _clear(state)
     if "rto" not in state["done"] and not state["booked"]:

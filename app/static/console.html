@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NDR desk | Dellivery</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/console.js" defer></script>
+</head>
+<body>
+  <form id="sign-in" class="sign-in" hidden>
+    <h1>NDR desk</h1>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="main">Sign in</button>
+    <p id="sign-in-error" class="small" role="alert"></p>
+  </form>
+
+  <div id="console" class="console" hidden>
+    <header class="top">
+      <h1>NDR desk</h1>
+      <select id="source" aria-label="Which conversations">
+        <option value="pilot">Pilot shipments</option>
+        <option value="test">Test conversations</option>
+      </select>
+      <button id="new-test">Try it as a customer</button>
+      <button id="sign-out">Sign out</button>
+    </header>
+    <section id="metrics" class="metrics" aria-label="Metrics"></section>
+    <main class="panes">
+      <section class="pane list" aria-label="Conversations">
+        <div class="filters">
+          <input id="search" class="wide" type="search" placeholder="Search by AWB" aria-label="Search by AWB">
+          <select id="status" aria-label="Status"></select>
+          <select id="reason" aria-label="Reason"></select>
+          <select id="language" aria-label="Language"></select>
+          <select id="brand" aria-label="Brand"></select>
+          <p id="count" class="wide soft small" role="status"></p>
+        </div>
+        <div id="list"></div>
+      </section>
+      <section id="talk" class="pane talk" aria-label="Conversation">
+        <p class="empty">Choose a conversation from the list.</p>
+      </section>
+      <aside id="side" class="pane side" aria-label="Shipment"></aside>
+    </main>
+  </div>
+
+  <dialog id="test-dialog">
+    <form id="test-form" class="sign-in in-dialog">
+      <h1>Try it as a customer</h1>
+      <p class="small soft">Creates a failed delivery in the TMS sandbox. You can then answer as the customer and watch it here.</p>
+      <label for="test-reason">What went wrong</label>
+      <select id="test-reason"></select>
+      <label for="test-language">Customer's language</label>
+      <select id="test-language">
+        <option value="en">English</option><option value="hi">Hindi</option><option value="ta">Tamil</option>
+      </select>
+      <button id="test-create" class="main">Create it</button>
+      <a id="test-link" class="button main" target="_blank" rel="noopener" hidden>Open the customer's chat</a>
+      <button type="button" id="test-cancel">Close</button>
+      <p id="test-error" class="small" role="alert"></p>
+    </form>
+  </dialog>
+</body>
+</html>

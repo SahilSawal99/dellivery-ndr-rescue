@@ -6,13 +6,14 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
 from .db import Conversation, Database, Event, Message, OptOut, TmsWrite, utc
 from .masking import hash_phone
 from .replies import LANGUAGES, say
+from .understand import understand
 from .tms import TmsClient, TmsRejected, TmsUnavailable
 
 log = logging.getLogger(__name__)
@@ -30,6 +31,7 @@ class Service:
         # One message at a time per conversation: two quick replies must not both book.
         self._locks: defaultdict[str, threading.Lock] = defaultdict(threading.Lock)
         self._guard = threading.Lock()
+        self._backlog_page: int | None = None
 
     def tms(self, api_key: str) -> TmsClient:
         with self._guard:
@@ -43,13 +45,13 @@ class Service:
 
     # -- starting ---------------------------------------------------------------
 
-    def start(self, awb: str, api_key: str, *, check_phone_opt_out: bool = True) -> tuple[str, list[str]]:
+    def start(self, awb: str, api_key: str, *, ndr: dict | None = None, source: str = "pilot") -> tuple[str, list[str]]:
         """
         Open the conversation for a shipment's NDR and return the first message.
 
         A customer who opted out gets a conversation with no messages. The
-        sandbox gives every test NDR the same phone number, so the test hook
-        turns the phone check off and relies on the shipment's own flag.
+        sandbox gives every test NDR the same phone number, so conversations
+        from the test hooks (source "test") use only the shipment's own flag.
         """
         with self._lock(f"start:{awb}"):
             with self.db.session() as s:
@@ -60,7 +62,7 @@ class Service:
                     return existing.id, self._agent_texts(s, existing.id)  # do not greet twice
 
             tms = self.tms(api_key)
-            ndr = tms.get_ndr(awb)
+            ndr = ndr or tms.get_ndr(awb)
             if ndr is None:
                 raise NotFound(awb)
             shipment = tms.get_shipment(awb)
@@ -76,11 +78,11 @@ class Service:
             phone_hash = hash_phone(customer["phone"])
 
             with self.db.session() as s:
-                opted_out = shipment.get("opted_out") or (check_phone_opt_out and s.get(OptOut, phone_hash))
+                opted_out = shipment.get("opted_out") or (source == "pilot" and s.get(OptOut, phone_hash))
                 returned = shipment["status"] == "RTO_CONFIRMED"
                 conversation = Conversation(
-                    awb=awb, tms_api_key=api_key, phone_hash=phone_hash, order=asdict(order), state=state,
-                    language=language or "en", created_at=self._now(),
+                    awb=awb, ndr_id=ndr["ndr_id"], source=source, tms_api_key=api_key, phone_hash=phone_hash, order=asdict(order), state=state,
+                    language=language or "en", created_at=self._now(), updated_at=self._now(),
                     status=OPTED_OUT if opted_out else CLOSED if returned else WAITING)
                 s.add(conversation)
                 s.flush()
@@ -100,9 +102,9 @@ class Service:
                 if c is None:
                     raise NotFound(conversation_id)
                 s.add(Message(conversation_id=c.id, sender="customer", text=text[:MAX_MESSAGE], at=self._now()))
-                c.customer_replied_at = self._now()
-                if c.status in (OPTED_OUT, HUMAN):
-                    return []  # opted out: never again. Human: the desk is talking.
+                c.customer_replied_at = c.updated_at = self._now()
+                if c.status == OPTED_OUT or (c.status == HUMAN and not understand(text).stop):
+                    return []  # opted out: never again. Human: the desk is talking, but STOP still counts.
 
             order, state, tms = Order(**c.order), dict(c.state), self.tms(c.tms_api_key)
             step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms))
@@ -116,7 +118,7 @@ class Service:
                 c.state, c.language, c.status = state, language, step.status
                 if step.status == RESOLVED and c.resolved_at is None:
                     c.resolved_at = self._now()
-                if step.status == OPTED_OUT and s.get(OptOut, c.phone_hash) is None:
+                if step.status == OPTED_OUT and c.source == "pilot" and s.get(OptOut, c.phone_hash) is None:
                     s.add(OptOut(phone_hash=c.phone_hash, at=self._now()))
                 for reply in step.replies:
                     self._say(s, c, reply)
@@ -192,16 +194,19 @@ class Service:
                     if self._send(c, row).outcome != "ok":
                         break
                     completed += 1
-                    self._remember(conversation_id, row)
+                    self._remember(conversation_id, row.action, row.payload)
         return completed
 
-    def _remember(self, conversation_id: str, row: TmsWrite) -> None:
+    def _remember(self, conversation_id: str, action: str, payload: dict) -> None:
+        """Tell the agent about a write it did not make itself in this turn."""
         with self.db.session() as s:
             c = s.get(Conversation, conversation_id)
             state = dict(c.state)
-            state["done"] = sorted({*state["done"], row.action} - {"opt_out"})
-            if row.action == "reattempt":
-                state["booked"] = {"date": row.payload["date"], "slot": row.payload["slot"]}
+            state["done"] = sorted({*state["done"], action} - {"opt_out"})
+            if action == "reattempt":
+                state["booked"] = {"date": payload["date"], "slot": payload["slot"]}
+            elif action == "rto":
+                state["booked"] = None
             c.state = state
 
     def send_due_reminders(self) -> int:
@@ -220,10 +225,43 @@ class Service:
                     self._say(s, c, say("reminder", c.language, brand=c.order["brand"]))
                     self._event(s, c, "REMINDER_SENT")
                 else:
-                    c.status = NEEDS_DESK
+                    c.status, c.updated_at = NEEDS_DESK, self._now()
                     self._event(s, c, "CONVERSATION_NEEDS_DESK", "no reply after one reminder")
                 count += 1
         return count
+
+    def poll_ndrs(self, api_key: str, *, per_run: int = 10, max_contacts: int = 100) -> int:
+        """
+        Contact customers with a new failed delivery, newest first.
+
+        Two pages a run: the last one, where new NDRs appear, and one from the
+        backlog, moving towards older ones. With `per_run` contacts this uses
+        about 13 of the 30 requests a minute, leaving the rest for customers
+        who are replying.
+        """
+        with self.db.session() as s:
+            contacted = s.scalar(select(func.count()).select_from(Conversation).where(Conversation.source == "pilot"))
+        budget, started = min(per_run, max_contacts - contacted), 0
+        if budget <= 0:
+            return 0
+        tms = self.tms(api_key)
+        rows, last_page = tms.newest_page()
+        if self._backlog_page is None or self._backlog_page >= last_page:
+            self._backlog_page = last_page - 1
+        if self._backlog_page >= 1:
+            backlog, _ = tms.newest_page(self._backlog_page)
+            if not self._unseen(backlog):
+                self._backlog_page = max(1, self._backlog_page - 1)
+            rows += backlog
+        for ndr in self._unseen(rows)[:budget]:
+            self.start(ndr["awb"], api_key, ndr=ndr)
+            started += 1
+        return started
+
+    def _unseen(self, rows: list[dict]) -> list[dict]:
+        with self.db.session() as s:
+            seen = set(s.scalars(select(Conversation.ndr_id).where(Conversation.ndr_id.in_([r["ndr_id"] for r in rows]))))
+        return [r for r in rows if r["ndr_id"] not in seen]
 
     # -- small helpers --------------------------------------------------------------------
 
@@ -238,6 +276,7 @@ class Service:
 
     def _say(self, s, c: Conversation, text: str) -> None:
         s.add(Message(conversation_id=c.id, sender="agent", text=text, at=self._now()))
+        c.updated_at = self._now()
         s.flush()
 
     def _event(self, s, c: Conversation, kind: str, detail: str = "") -> None:

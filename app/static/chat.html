@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your delivery</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/chat.js" defer></script>
+</head>
+<body>
+  <main class="phone">
+    <header><h1>Dellivery</h1><p id="about">Your delivery</p></header>
+    <div id="messages" class="messages" role="log" aria-live="polite"></div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <form id="composer" class="composer">
+      <input id="text" autocomplete="off" maxlength="1000" placeholder="Type a message" aria-label="Your message">
+      <button class="main">Send</button>
+    </form>
+  </main>
+</body>
+</html>

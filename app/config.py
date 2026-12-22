@@ -14,6 +14,10 @@ class Settings:
     eval_hooks_enabled: bool
     reminder_after_minutes: int
     worker_enabled: bool
+    tms_api_key: str = ""
+    max_auto_contacts: int = 100
+    ops_password: str = ""
+    app_secret: str = "local-development"
 
 
 def load() -> Settings:
@@ -28,6 +32,10 @@ def load() -> Settings:
         eval_hooks_enabled=_flag("EVAL_HOOKS_ENABLED", "false"),
         reminder_after_minutes=int(os.getenv("REMINDER_AFTER_MINUTES", "60")),
         worker_enabled=_flag("WORKER_ENABLED", "true"),
+        tms_api_key=os.getenv("TMS_API_KEY", ""),
+        max_auto_contacts=int(os.getenv("MAX_AUTO_CONTACTS", "100")),
+        ops_password=os.getenv("OPS_PASSWORD", ""),
+        app_secret=os.getenv("APP_SECRET", "local-development"),
     )
 
 

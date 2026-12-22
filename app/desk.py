@@ -1,0 +1,173 @@
+"""What the ops desk can see and do. Used by the console's API."""
+from datetime import date, datetime
+from statistics import median
+from typing import Any
+
+from sqlalchemy import case, func, select
+
+from . import dates
+from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING
+from .db import Conversation, Message, TmsWrite, utc
+from .service import NotFound, Service
+from .understand import offers_money
+
+
+class NotAllowed(Exception):
+    """The desk asked for something that must not happen. The text is shown to them."""
+
+
+class NeedsConfirmation(Exception):
+    """Allowed, but the desk has to say they are sure."""
+
+
+class Desk:
+    def __init__(self, service: Service) -> None:
+        self.service, self.db = service, service.db
+
+    # -- reading ------------------------------------------------------------------
+
+    def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
+                      search: str = "", source: str = "pilot", limit: int = 100) -> dict[str, Any]:
+        """The live list: cases that need a person first, then the most recent."""
+        query = select(Conversation).where(Conversation.source == source)
+        for column, value in ((Conversation.status, status), (Conversation.language, language),
+                              (Conversation.order["reason"].as_string(), reason),
+                              (Conversation.order["brand"].as_string(), brand)):
+            if value:
+                query = query.where(column == value)
+        if search:
+            query = query.where(Conversation.awb.ilike(f"%{search.strip()}%"))
+        urgent = case((Conversation.status == NEEDS_DESK, 0), (Conversation.status == HUMAN, 1), else_=2)
+        with self.db.session() as s:
+            total = s.scalar(select(func.count()).select_from(query.subquery()))
+            rows = s.scalars(query.order_by(urgent, Conversation.updated_at.desc()).limit(limit)).all()
+            newest = select(func.max(Message.id)).where(Message.conversation_id.in_([c.id for c in rows])).group_by(Message.conversation_id)
+            last = {m.conversation_id: m for m in s.scalars(select(Message).where(Message.id.in_(newest)))}
+            brands = s.scalars(select(Conversation.order["brand"].as_string()).where(Conversation.source == source).distinct())
+            return {"total": total, "brands": sorted(brands), "conversations": [
+                {**self._summary(c), "last_message": {"sender": last[c.id].sender, "text": last[c.id].text[:140]} if c.id in last else None}
+                for c in rows]}
+
+    def conversation(self, conversation_id: str) -> dict[str, Any]:
+        with self.db.session() as s:
+            c = self._get(s, conversation_id)
+            messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
+            pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
+            detail = {**self._summary(c), "order": c.order, "pending_writes": list(pending),
+                      "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at)} for m in messages],
+                      "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
+        return {**detail, "timeline": self.service.timeline(detail["awb"])}
+
+    @staticmethod
+    def _summary(c: Conversation) -> dict[str, Any]:
+        return {"id": c.id, "awb": c.awb, "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
+                "language": c.language, "status": c.status, "booked": c.state["booked"], "done": c.state["done"],
+                "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
+
+    def metrics(self, source: str = "pilot") -> dict[str, Any]:
+        """
+        "Rescued" here means the TMS accepted a re-attempt from us and the parcel
+        was not returned. The sandbox never reports a delivery, so this is an
+        upper limit on the real figure, and the console says so.
+        """
+        with self.db.session() as s:
+            rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at,
+                                    Conversation.customer_replied_at).where(Conversation.source == source)).all()
+            ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
+                Conversation.source == source, TmsWrite.status == "ok")).all()
+            contacted = set(s.scalars(select(Message.conversation_id).join(Conversation).where(
+                Conversation.source == source, Message.sender == "agent").distinct()))
+        did = lambda action: {i for i, a in ok if a == action}
+        returned, rescued = did("rto"), did("reattempt") - did("rto")
+        minutes = [(utc(r.resolved_at) - utc(r.created_at)).total_seconds() / 60 for r in rows if r.resolved_at]
+        share = lambda part: round(100 * part / len(contacted), 1) if contacted else 0.0
+        resolved = sum(r.resolved_at is not None for r in rows)
+        replied = sum(r.customer_replied_at is not None for r in rows)
+        return {"contacted": len(contacted), "replied": replied, "replied_percent": share(replied),
+                "resolved": resolved, "resolved_percent": share(resolved),
+                "rescued": len(rescued), "rescued_percent": share(len(rescued)), "returned": len(returned),
+                "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
+                "status": {name: sum(r.status == name for r in rows) for name in
+                           (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
+
+    # -- acting --------------------------------------------------------------------
+
+    def take_over(self, conversation_id: str) -> None:
+        self._set_status(conversation_id, HUMAN, "DESK_TOOK_OVER")
+
+    def hand_back(self, conversation_id: str) -> None:
+        self._set_status(conversation_id, WAITING, "DESK_HANDED_BACK", only_from=HUMAN)
+
+    def resolve(self, conversation_id: str) -> None:
+        self._set_status(conversation_id, RESOLVED, "DESK_RESOLVED", only_from=HUMAN)
+
+    def send(self, conversation_id: str, text: str, sure: bool = False) -> None:
+        text = text.strip()
+        if not text:
+            raise NotAllowed("Write a message first.")
+        if offers_money(text) and not sure:
+            raise NeedsConfirmation("This mentions a discount, refund or free delivery. Nobody may promise those. Send it anyway?")
+        with self.service._lock(conversation_id), self.db.session() as s:
+            c = self._get(s, conversation_id)
+            self._must_be_ours(c)
+            c.updated_at = self.service._now()
+            s.add(Message(conversation_id=c.id, sender="desk", text=text[:1000], at=c.updated_at))
+
+    def act(self, conversation_id: str, action: str, day: date | None = None, slot: str | None = None) -> None:
+        """Book a re-attempt or confirm a return, through the same safe write path as the agent."""
+        if action == "reattempt":
+            if day not in dates.bookable_days() or slot not in dates.open_slots(day):
+                raise NotAllowed("That day or time cannot be booked.")
+            payload = {"date": day.isoformat(), "slot": slot, "note": "Booked by the NDR desk"}
+        elif action == "rto":
+            payload = {"reason": "Confirmed by the NDR desk"}
+        else:
+            raise NotAllowed("Unknown action.")
+        with self.service._lock(conversation_id):
+            with self.db.session() as s:
+                c = self._get(s, conversation_id)
+                self._must_be_ours(c)
+                if action == "reattempt" and c.state["booked"] == {"date": payload["date"], "slot": slot}:
+                    raise NotAllowed("That slot is already booked.")
+            result = self.service._write(c, [(action, payload)])[0]
+            if result.outcome == "ok":
+                self.service._remember(conversation_id, action, payload)
+                with self.db.session() as s:
+                    c = self._get(s, conversation_id)
+                    c.resolved_at = c.resolved_at or self.service._now()
+            elif result.outcome == "unknown":
+                raise NotAllowed("The TMS did not confirm it. It will be retried automatically; do not book it again.")
+            else:
+                raise NotAllowed(f"The TMS refused it ({result.code}).")
+
+    def _set_status(self, conversation_id: str, status: str, event: str, only_from: str | None = None) -> None:
+        with self.service._lock(conversation_id), self.db.session() as s:
+            c = self._get(s, conversation_id)
+            if c.status == OPTED_OUT:
+                raise NotAllowed("This customer opted out. Nobody may message them.")
+            if only_from:
+                self._must_be_ours(c)
+            if c.status == status:
+                return
+            c.status, c.updated_at = status, self.service._now()
+            if status == RESOLVED:
+                c.resolved_at = c.resolved_at or c.updated_at
+            self.service._event(s, c, event)
+
+    @staticmethod
+    def _must_be_ours(c: Conversation) -> None:
+        if c.status == OPTED_OUT:
+            raise NotAllowed("This customer opted out. Nobody may message them.")
+        if c.status != HUMAN:
+            raise NotAllowed("Take over the conversation first.")
+
+    @staticmethod
+    def _get(s, conversation_id: str) -> Conversation:
+        c = s.get(Conversation, conversation_id)
+        if c is None:
+            raise NotFound(conversation_id)
+        return c
+
+
+def iso(value: datetime) -> str:
+    return utc(value).isoformat()
