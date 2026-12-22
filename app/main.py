@@ -2,7 +2,7 @@
 import logging
 import threading
 import time
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from datetime import date as Date
 from datetime import timedelta
 from pathlib import Path
@@ -31,7 +31,7 @@ log = logging.getLogger(__name__)
 
 STATIC = Path(__file__).parent / "static"
 WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS, TIDY_SECONDS = 30, 60, 10 * 60, 6 * 3600
-AWAKE_FROM = 8  # o'clock in India, until midnight
+NIGHT_ENDS = 8  # o'clock in India; it starts at midnight
 THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 ran out
 MAX_BODY = 64 * 1024
 DEMO_PASSWORD = "ndr-desk-demo"  # noqa: S105 (public: it is in the README)
@@ -101,27 +101,28 @@ class Pace:
         return True
 
 
-def stay_awake(url: str, until: str, get=httpx.get) -> bool:
+def stay_awake(url: str, until: str, get=httpx.get, nights_until: str = "") -> bool:
     """
     Visit our own public address, because a free Render service sleeps after 15
-    quiet minutes and takes a minute to wake. Only in the daytime and until the
-    given date: hours awake count against the 750 free ones a month, shared by
-    the whole workspace, and when those run out Render stops every service in it.
-    The first visit of the day comes from .github/workflows/uptime.yml.
+    quiet minutes and takes a minute to wake. Not for ever, and at night only up
+    to an earlier date: hours awake count against the 750 free ones a month,
+    shared by the whole workspace, and when those run out Render stops every
+    service in it. After a night asleep, .github/workflows/uptime.yml wakes us.
     """
-    if not url or not until or dates.today() > Date.fromisoformat(until) or dates.now().hour < AWAKE_FROM:
+    over = lambda last_day: not last_day or dates.today() > Date.fromisoformat(last_day)
+    if not url or over(until) or (dates.now().hour < NIGHT_ENDS and over(nights_until)):
         return False
     get(f"{url}/health", timeout=30)
     return True
 
 
-def _every(seconds: int, stop: threading.Event, name: str, pace: Pace | None, db: Database, *jobs) -> None:
-    """Run the jobs for ever. One that fails is logged and tried again next time."""
+def _every(seconds: int, stop: threading.Event, name: str, pace: Pace | None, db: Database | None, *jobs) -> None:
+    """Run the jobs for ever. One that fails is logged and tried again next time. With a database, only one server runs them."""
     while not stop.wait(seconds):
         if pace and not pace.due(name):
             continue
         try:
-            with db.only_one(name) as ours:
+            with db.only_one(name) if db else nullcontext(True) as ours:
                 for job in jobs if ours else ():
                     _run(name, job)
         except Exception:
@@ -168,8 +169,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if config.tms_api_key:
                 background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
-        threading.Thread(target=_every, daemon=True, args=(
-            AWAKE_SECONDS, stop, "stay awake", None, service.db, lambda: stay_awake(config.public_url, config.keep_awake_until))).start()
+        threading.Thread(target=_every, daemon=True, args=(  # without the database: asking it would keep it awake too
+            AWAKE_SECONDS, stop, "stay awake", None, None,
+            lambda: stay_awake(config.public_url, config.keep_awake_until, nights_until=config.keep_awake_nights_until))).start()
         yield
         stop.set()
 

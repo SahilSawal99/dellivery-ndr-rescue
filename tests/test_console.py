@@ -1,11 +1,12 @@
 """The ops console: who may use it, takeover, the desk's own actions, metrics and polling."""
+import threading
 import time
 from datetime import date, datetime
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app import dates
+from app import dates, main
 from app.auth import Auth
 from app.config import Settings, load
 from app.costs import Prices
@@ -296,6 +297,25 @@ def test_it_keeps_itself_awake_only_until_the_date():
 def test_it_sleeps_at_night_to_save_free_hours(monkeypatch, hour, awake):
     monkeypatch.setattr(dates, "now", lambda: datetime(2026, 12, 21, hour, 30, tzinfo=dates.IST))
     assert stay_awake("https://x.example", "2026-12-31", lambda url, timeout: None) is awake
+
+
+@pytest.mark.parametrize("nights_until, awake", [("2026-12-21", True), ("2026-12-20", False), ("", False)])
+def test_it_stays_awake_at_night_too_until_the_results(monkeypatch, nights_until, awake):
+    monkeypatch.setattr(dates, "now", lambda: datetime(2026, 12, 21, 3, 0, tzinfo=dates.IST))
+    visit = lambda url, timeout: None
+    assert stay_awake("https://x.example", "2026-12-31", visit, nights_until=nights_until) is awake
+    assert not stay_awake("https://x.example", "2026-12-20", visit, nights_until="2026-12-31")
+
+
+def test_staying_awake_does_not_wake_the_database(chat, monkeypatch):
+    """The lock that the other jobs take would do that every 10 minutes, and its free hours are limited."""
+    visited, asked = threading.Event(), []
+    monkeypatch.setattr(main, "AWAKE_SECONDS", 0.01)
+    monkeypatch.setattr(main, "stay_awake", lambda *_, **__: visited.set())
+    monkeypatch.setattr(chat.service.db, "only_one", asked.append)
+    with TestClient(create_app(Settings("http://tms", "sqlite://", False, 60, False), service=chat.service)):
+        assert visited.wait(5)
+    assert not asked
 
 
 def test_an_order_is_returned_only_once(chat, desk):

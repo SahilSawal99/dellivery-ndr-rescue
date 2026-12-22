@@ -24,6 +24,7 @@ class Settings:
     app_secret: str = "local-development"  # noqa: S105 (main.py refuses it with a real database)
     sleepy_database: bool = False
     keep_awake_until: str = ""
+    keep_awake_nights_until: str = ""
     public_url: str = ""
     prices: Prices = Prices()
     openrouter_api_key: str = ""
@@ -51,6 +52,7 @@ def load() -> Settings:
         app_secret=os.getenv("APP_SECRET", "local-development"),
         sleepy_database=_flag("SLEEPY_DATABASE", "false"),
         keep_awake_until=os.getenv("KEEP_AWAKE_UNTIL", ""),
+        keep_awake_nights_until=os.getenv("KEEP_AWAKE_NIGHTS_UNTIL", ""),
         public_url=os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/"),  # set by Render itself
         prices=Prices(message=float(os.getenv("MESSAGE_PRICE_RS", Prices.message)),
                       desk_minute=float(os.getenv("DESK_MINUTE_RS", Prices.desk_minute)),

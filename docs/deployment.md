@@ -25,8 +25,8 @@ Render deploys a new version only after the checks on GitHub pass. The server up
 
 Three free-plan limits, and how we handle them:
 
-- **Render sleeps after 15 quiet minutes and takes a minute to wake.** The server visits itself every 10 minutes from 8 am to midnight in India, until `KEEP_AWAKE_UNTIL`. The [uptime check](../.github/workflows/uptime.yml) wakes it in the morning. At night the first visit is slow.
-- **Render gives 750 free hours a month to the whole workspace.** When they run out, Render stops every service in it until the next month. January has 744 hours, so staying awake day and night would leave 6 for anything else. Days only is about 500. After 31 January the link still works, with a slow first visit.
+- **Render sleeps after 15 quiet minutes and takes a minute to wake.** The server visits itself every 10 minutes: day and night until `KEEP_AWAKE_NIGHTS_UNTIL` (11 January, the results), then from 8 am to midnight in India until `KEEP_AWAKE_UNTIL` (31 January). After a night asleep, the [uptime check](../.github/workflows/uptime.yml) or the first visitor wakes it.
+- **Render gives 750 free hours a month to the whole workspace.** When they run out, Render stops every service in it until the next month. January has 744 hours, so day and night all month would leave 6 for anything else. This way it uses about 584. After 31 January the link still works, with a slow first visit.
 - **Neon allows about 400 waking hours a month.** `SLEEPY_DATABASE=true` slows the background jobs when nobody is using the app.
 
 Do not use Render's own free database: it expires after 30 days.
