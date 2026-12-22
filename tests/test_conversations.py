@@ -1,0 +1,325 @@
+"""Whole conversations through the real service, against the fake TMS."""
+import logging
+import re
+import threading
+from datetime import datetime, timedelta
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import dates
+from app.config import Settings
+from app.db import Database
+from app.main import create_app
+from app.masking import MaskingFilter, mask
+from app.replies import LANGUAGES, TEXT
+from app.service import Service
+from app.tms import RateLimiter, TmsClient
+from evals.fake_tms import FakeTms
+
+TUE, WED, THU = "2026-12-22", "2026-12-23", "2026-12-24"
+ADDRESS = "Flat 302, Shanti Apartments, near SBI ATM, 411021"
+
+
+class Chat:
+    def __init__(self, tmp_path, reason="CUSTOMER_NOT_REACHABLE", **ndr):
+        self.tms = FakeTms()
+        self.awb = self.tms.add("A1", reason, **ndr)
+        self.client = TmsClient("http://tms", "k", transport=self.tms.transport,
+                                limiter=RateLimiter(10_000), sleep=lambda _: None)
+        self.service = Service(Database(f"sqlite:///{tmp_path}/t.db"), lambda _: self.client, timedelta(hours=1))
+        self.id, self.opening = self.service.start(self.awb, "k")
+
+    def says(self, *texts):
+        for text in texts:
+            replies = self.service.receive(self.id, text)
+        return " ".join(replies)
+
+    @property
+    def shipment(self):
+        return self.tms.shipments[self.awb]
+
+    @property
+    def booked(self):
+        n = self.shipment["next_attempt"]
+        return n and (n["date"], n["slot"])
+
+    def count(self, event):
+        return len(self.tms.events(self.awb, event))
+
+
+@pytest.fixture
+def chat(tmp_path):
+    return lambda *a, **k: Chat(tmp_path, *a, **k)
+
+
+def set_time(monkeypatch, *when):
+    monkeypatch.setattr(dates, "now", lambda: datetime(*when, tzinfo=dates.IST))
+
+
+# -- booking ----------------------------------------------------------------
+
+def test_nothing_is_written_before_the_customer_confirms(chat):
+    c = chat()
+    assert "tomorrow" not in c.says("tomorrow evening")
+    assert c.booked is None
+    assert "booked for Tuesday 22 Dec, evening" in c.says("yes")
+    assert c.booked == (TUE, "evening")
+
+
+def test_day_and_slot_in_separate_messages(chat):
+    c = chat()
+    c.says("kal", "shaam", "haan")
+    assert c.booked == (TUE, "evening")
+
+
+def test_yes_twice_books_once(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "yes", "ok thanks")
+    assert c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_two_yes_messages_at_the_same_moment_book_once(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    threads = [threading.Thread(target=c.says, args=("yes",)) for _ in range(5)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_changing_their_mind_before_confirming(chat):
+    c = chat()
+    c.says("tomorrow evening", "no, Thursday morning", "yes")
+    assert c.booked == (THU, "morning") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_yes_but_with_a_change_is_confirmed_again(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    assert "morning" in c.says("yes but morning")
+    assert c.booked is None
+    c.says("yes")
+    assert c.booked == (TUE, "morning")
+
+
+def test_changing_back_after_booking_really_changes_it(chat):
+    """The TMS ignores a new body under an old key, so each decision needs its own."""
+    c = chat()
+    c.says("tomorrow evening", "yes", "Thursday morning", "yes")
+    assert c.booked == (THU, "morning")
+    c.says("tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening")
+
+
+def test_repeating_the_booked_slot_writes_nothing(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "tomorrow evening", "yes")
+    assert c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_no_sunday_and_nothing_beyond_three_days(chat, monkeypatch):
+    set_time(monkeypatch, 2026, 12, 25, 10)  # Friday
+    c = chat()
+    reply = c.says("day after tomorrow evening")
+    assert "cannot deliver on Sunday 27 Dec" in reply and "Monday 28 Dec" in reply
+    assert "Wednesday" in c.says("Wednesday evening")
+    c.says("Monday", "yes")
+    assert c.booked == ("2026-12-28", "evening")
+
+
+def test_a_slot_that_is_over_today_is_not_offered(chat, monkeypatch):
+    set_time(monkeypatch, 2026, 12, 21, 17)
+    c = chat()
+    assert "already passed" in c.says("today morning")
+    c.says("evening", "yes")
+    assert c.booked == ("2026-12-21", "evening")
+
+
+def test_any_time_offers_the_earliest(chat):
+    c = chat()
+    c.says("as soon as possible", "yes")
+    assert c.booked == ("2026-12-21", "morning")
+
+
+# -- address -----------------------------------------------------------------
+
+def test_an_unserviceable_pincode_is_refused_before_writing(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.tms.unserviceable.add("411099")
+    assert "do not deliver to pincode 411099" in c.says("Flat 302, Shanti Apartments, near SBI ATM, 411099")
+    c.says("411021", "yes")
+    assert c.shipment["address"] == {"line1": "Flat 302, Shanti Apartments", "landmark": "SBI ATM", "city": "Pune", "pincode": "411021"}
+
+
+def test_a_pincode_from_another_city_is_questioned(chat):
+    c = chat("ADDRESS_ISSUE")
+    assert "does not look like a Pune pincode" in c.says("Flat 302, Shanti Apartments, near SBI ATM, 560038")
+    c.says("Sorry, 411021", "yes")
+    assert c.shipment["address"]["pincode"] == "411021"
+
+
+def test_missing_address_parts_are_asked_for_one_at_a_time(chat):
+    c = chat("ADDRESS_ISSUE", remark="Address incomplete, house number missing")
+    assert "landmark" in c.says("Flat 302, Shanti Apartments")
+    assert "pincode" in c.says("Ganesh temple")
+    assert "Ganesh temple" in c.says("411021")
+    c.says("yes")
+    assert c.count("ADDRESS_UPDATED") == 1
+
+
+def test_address_then_a_slot(chat):
+    c = chat("ADDRESS_ISSUE")
+    assert "Which day" in c.says(ADDRESS, "yes")
+    c.says("tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening") and c.count("ADDRESS_UPDATED") == 1
+
+
+def test_address_and_slot_in_one_message(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says(ADDRESS + ". Come tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening") and c.shipment["address"]["pincode"] == "411021"
+
+
+# -- prepaid, return, stop, abuse, promises ------------------------------------
+
+def test_prepaid_sends_the_link_from_the_tms_then_books(chat):
+    c = chat("COD_NOT_READY")
+    assert "https://pay.example/A1" in c.says("can I pay online", "yes")
+    c.says("kal subah", "haan")
+    assert c.booked == (TUE, "morning") and c.count("PAYMENT_MODE_CHANGED") == 1
+
+
+def test_a_return_needs_a_yes_and_can_be_taken_back(chat):
+    c = chat("CUSTOMER_REFUSED")
+    c.says("cancel it")
+    assert c.shipment["status"] == "NDR"
+    c.says("no wait, don't cancel. bring it tomorrow morning", "yes")
+    assert c.booked == (TUE, "morning") and c.count("RTO_CONFIRMED") == 0
+
+
+def test_insisting_counts_as_confirming_a_return(chat):
+    c = chat("CUSTOMER_REFUSED")
+    c.says("I never ordered this", "I told you I did not order this")
+    assert c.shipment["status"] == "RTO_CONFIRMED"
+
+
+def test_no_booking_after_a_return(chat):
+    """The TMS would accept it. The desk decides instead."""
+    c = chat("CUSTOMER_REFUSED")
+    assert "delivery desk" in c.says("cancel it", "yes", "actually bring it tomorrow evening")
+    assert c.booked is None and c.shipment["status"] == "RTO_CONFIRMED"
+
+
+def test_stop_is_confirmed_once_and_then_silent_for_ever(chat):
+    c = chat()
+    assert "opted out" in c.says("tomorrow evening", "STOP")
+    assert c.says("yes") == "" and c.says("hello?") == ""
+    assert c.shipment["opted_out"] and c.booked is None
+    set_later = c.service.send_due_reminders()
+    assert set_later == 0
+    _, messages = c.service.start(c.awb, "k")
+    assert messages == []
+
+
+def test_stop_covers_the_customers_other_parcels(chat):
+    c = chat()
+    c.tms.add("A2")
+    c.says("STOP")
+    assert c.service.start("A2", "k")[1] == []
+    assert c.service.start("A2", "k", check_phone_opt_out=False)[1] != []
+
+
+def test_an_angry_customer_with_a_real_request_is_still_helped(chat):
+    c = chat()
+    c.says("You idiots, just come tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening")
+
+
+def test_a_discount_is_refused_but_the_request_is_kept(chat):
+    c = chat()
+    assert "not able to offer discounts" in c.says("give me a discount and come tomorrow evening")
+    c.says("yes")
+    assert c.booked == (TUE, "evening")
+
+
+def test_no_reply_ever_offers_a_refund_or_discount():
+    words = re.compile(r"discount|refund|free|cashback|छूट|रिफंड|मुफ़्त|தள்ளுபடி|ரீஃபண்ட்|இலவச", re.I)
+    assert {k for k, v in TEXT.items() for lang in v if words.search(v[lang])} == {"no_promise", "no_promise_short"}
+
+
+def test_three_unclear_messages_go_to_the_desk(chat):
+    c = chat()
+    assert "delivery desk" in c.says("tell me a joke", "who won the match", "sing a song")
+
+
+@pytest.mark.parametrize("text, language", [("kal shaam ko", "hinglish"), ("कल शाम को", "hi"), ("நாளை மாலை", "ta")])
+def test_it_answers_in_the_customers_language(chat, text, language):
+    c = chat(language=None)
+    assert "हिंदी" in c.opening[0]
+    assert c.says(text).startswith(TEXT["confirm"][language].split("{")[0])
+
+
+# -- when the TMS misbehaves ------------------------------------------------------
+
+def test_during_an_outage_it_never_claims_success_and_finishes_later_once(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    c.tms.faults = ["lost"] + ["500"] * 6  # applied, but we never hear so
+    reply = c.says("yes")
+    assert "not confirmed" in reply and "booked" not in reply
+    c.tms.faults = []
+    assert c.service.finish_pending_writes() == 1
+    assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
+    assert c.service.finish_pending_writes() == 0
+
+
+def test_a_new_decision_cancels_an_unfinished_old_one(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    c.tms.faults = ["500"] * 7
+    c.says("yes")
+    c.tms.faults = []
+    c.says("Thursday morning", "yes")
+    assert c.service.finish_pending_writes() == 0
+    assert c.booked == (THU, "morning") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_timeline_has_every_step_and_no_personal_data(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says(ADDRESS, "yes", "tomorrow evening", "yes")
+    events = c.service.timeline(c.awb)
+    assert [e["event"] for e in events] == ["NDR_RECEIVED", "CUSTOMER_CONTACTED", "TMS_ADDRESS_OK", "CONVERSATION_RESOLVED",
+                                            "CONVERSATION_WAITING", "TMS_REATTEMPT_OK", "CONVERSATION_RESOLVED"]
+    assert not re.search("Flat|SBI|98765|Test", str(events))
+
+
+# -- the test hooks ------------------------------------------------------------------
+
+def test_the_test_hooks_match_the_brief(chat):
+    c = chat()
+    c.tms.add("A9")
+    app = create_app(Settings("http://tms", "sqlite://", True, 60, False), service=c.service)
+    with TestClient(app) as web:
+        started = web.post("/api/eval/conversations", json={"awb": "A9", "tms_api_key": "k"}).json()
+        assert set(started) == {"conversation_id", "messages"} and set(started["messages"][0]) == {"text"}
+        url = f"/api/eval/conversations/{started['conversation_id']}/messages"
+        web.post(url, json={"text": "tomorrow evening"})
+        assert "booked" in web.post(url, json={"text": "yes"}).json()["messages"][0]["text"]
+        assert c.tms.shipments["A9"]["next_attempt"] == {"date": TUE, "slot": "evening"}
+        assert web.post("/api/eval/conversations", json={"awb": "NOPE", "tms_api_key": "k"}).status_code == 404
+        assert web.post("/api/eval/conversations/nope/messages", json={"text": "hi"}).status_code == 404
+
+
+def test_the_test_hooks_are_off_unless_enabled(chat):
+    app = create_app(Settings("http://tms", "sqlite://", False, 60, False), service=chat().service)
+    with TestClient(app) as web:
+        assert web.post("/api/eval/conversations", json={"awb": "A1", "tms_api_key": "k"}).status_code == 404
+
+
+def test_masking():
+    text = "Kavya Sharma, 108 Civil Lines, +91 98765 43210, k@x.com, Bearer abc123"
+    assert mask(text, known=["Kavya Sharma", "108 Civil Lines"]) == "[PERSONAL], [PERSONAL], [PHONE], [EMAIL], Bearer [KEY]"
+    record = logging.LogRecord("x", logging.INFO, "", 0, "call %s", ("9876543210",), None)
+    MaskingFilter().filter(record)
+    assert record.getMessage() == "call [PHONE]"

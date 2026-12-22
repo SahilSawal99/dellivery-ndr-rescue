@@ -1,0 +1,249 @@
+"""Joins the agent to the database and the TMS."""
+import logging
+import threading
+from collections import defaultdict
+from dataclasses import asdict
+from datetime import datetime, timedelta, timezone
+from typing import Callable
+
+from sqlalchemy import select, update
+
+from . import agent, dates
+from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
+from .db import Conversation, Database, Event, Message, OptOut, TmsWrite, utc
+from .masking import hash_phone
+from .replies import LANGUAGES, say
+from .tms import TmsClient, TmsRejected, TmsUnavailable
+
+log = logging.getLogger(__name__)
+MAX_MESSAGE = 1000
+
+
+class NotFound(Exception):
+    pass
+
+
+class Service:
+    def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta) -> None:
+        self.db, self._make_tms, self.reminder_after = db, make_tms, reminder_after
+        self._clients: dict[str, TmsClient] = {}
+        # One message at a time per conversation: two quick replies must not both book.
+        self._locks: defaultdict[str, threading.Lock] = defaultdict(threading.Lock)
+        self._guard = threading.Lock()
+
+    def tms(self, api_key: str) -> TmsClient:
+        with self._guard:
+            if api_key not in self._clients:
+                self._clients[api_key] = self._make_tms(api_key)
+            return self._clients[api_key]
+
+    def _lock(self, name: str) -> threading.Lock:
+        with self._guard:
+            return self._locks[name]
+
+    # -- starting ---------------------------------------------------------------
+
+    def start(self, awb: str, api_key: str, *, check_phone_opt_out: bool = True) -> tuple[str, list[str]]:
+        """
+        Open the conversation for a shipment's NDR and return the first message.
+
+        A customer who opted out gets a conversation with no messages. The
+        sandbox gives every test NDR the same phone number, so the test hook
+        turns the phone check off and relies on the shipment's own flag.
+        """
+        with self._lock(f"start:{awb}"):
+            with self.db.session() as s:
+                existing = s.scalars(select(Conversation).where(
+                    Conversation.awb == awb, Conversation.status == WAITING,
+                    Conversation.customer_replied_at.is_(None))).first()
+                if existing and existing.tms_api_key == api_key:
+                    return existing.id, self._agent_texts(s, existing.id)  # do not greet twice
+
+            tms = self.tms(api_key)
+            ndr = tms.get_ndr(awb)
+            if ndr is None:
+                raise NotFound(awb)
+            shipment = tms.get_shipment(awb)
+            customer, items = ndr["customer"], ndr.get("items") or [{}]
+            order = Order(brand=ndr["brand"], item=items[0].get("name", "your item"), amount=ndr["cod_amount"],
+                          reason=ndr["reason_code"], remark=ndr.get("courier_remark") or "",
+                          city=ndr["address"]["city"], line1=ndr["address"]["line1"],
+                          name=customer["name"].split()[0] if customer.get("name") else "")
+            language = customer.get("preferred_language")
+            language = language if language in LANGUAGES else None
+            state = agent.new_state()
+            state["awaiting"], state["booked"] = "start", shipment.get("next_attempt")
+            phone_hash = hash_phone(customer["phone"])
+
+            with self.db.session() as s:
+                opted_out = shipment.get("opted_out") or (check_phone_opt_out and s.get(OptOut, phone_hash))
+                returned = shipment["status"] == "RTO_CONFIRMED"
+                conversation = Conversation(
+                    awb=awb, tms_api_key=api_key, phone_hash=phone_hash, order=asdict(order), state=state,
+                    language=language or "en", created_at=self._now(),
+                    status=OPTED_OUT if opted_out else CLOSED if returned else WAITING)
+                s.add(conversation)
+                s.flush()
+                self._event(s, conversation, "NDR_RECEIVED", order.reason)
+                if conversation.status == WAITING:
+                    self._say(s, conversation, agent.opening(order, language, state["booked"]))
+                    self._event(s, conversation, "CUSTOMER_CONTACTED", conversation.language)
+                return conversation.id, self._agent_texts(s, conversation.id)
+
+    # -- one customer message -----------------------------------------------------
+
+    def receive(self, conversation_id: str, text: str) -> list[str]:
+        """Handle one message completely, TMS writes included, and return the replies."""
+        with self._lock(conversation_id):
+            with self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+                if c is None:
+                    raise NotFound(conversation_id)
+                s.add(Message(conversation_id=c.id, sender="customer", text=text[:MAX_MESSAGE], at=self._now()))
+                c.customer_replied_at = self._now()
+                if c.status in (OPTED_OUT, HUMAN):
+                    return []  # opted out: never again. Human: the desk is talking.
+
+            order, state, tms = Order(**c.order), dict(c.state), self.tms(c.tms_api_key)
+            step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms))
+            if step.writes:
+                step = agent.finish(order, state, language, self._write(c, step.writes))
+
+            with self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+                if step.status != c.status:
+                    self._event(s, c, f"CONVERSATION_{step.status.upper()}")
+                c.state, c.language, c.status = state, language, step.status
+                if step.status == RESOLVED and c.resolved_at is None:
+                    c.resolved_at = self._now()
+                if step.status == OPTED_OUT and s.get(OptOut, c.phone_hash) is None:
+                    s.add(OptOut(phone_hash=c.phone_hash, at=self._now()))
+                for reply in step.replies:
+                    self._say(s, c, reply)
+                return step.replies
+
+    @staticmethod
+    def _pincode_check(tms: TmsClient) -> Callable[[str], bool]:
+        def check(pincode: str) -> bool:
+            try:
+                return tms.is_serviceable(pincode)
+            except TmsUnavailable:
+                return True  # the address write checks it again
+        return check
+
+    # -- writing to the TMS ---------------------------------------------------------
+
+    def _write(self, c: Conversation, writes: list[tuple[str, dict]]) -> list[WriteResult]:
+        """
+        Save every write first, then send them in order, stopping at a failure.
+
+        Each new decision gets a new key, because the TMS answers a reused key
+        with the old result. Retries of the same decision reuse its key.
+        """
+        with self.db.session() as s:
+            # A newer decision replaces an unfinished older one, except an opt-out.
+            s.execute(update(TmsWrite).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending",
+                                             TmsWrite.action != "opt_out").values(status="replaced"))
+            rows = [TmsWrite(conversation_id=c.id, awb=c.awb, action=action, payload=payload, created_at=self._now())
+                    for action, payload in writes]
+            s.add_all(rows)
+        results = []
+        for row in rows:
+            result = self._send(c, row)
+            results.append(result)
+            if result.outcome == "rejected":
+                with self.db.session() as s:  # never book a slot for an address that was refused
+                    s.execute(update(TmsWrite).where(TmsWrite.id.in_([r.id for r in rows]),
+                                                     TmsWrite.status == "pending").values(status="replaced"))
+            if result.outcome != "ok":
+                break
+        return results
+
+    def _send(self, c: Conversation, row: TmsWrite) -> WriteResult:
+        try:
+            response = self.tms(c.tms_api_key).write(row.awb, row.action, row.payload, row.idempotency_key)
+            result = WriteResult(row.action, "ok", row.payload, response)
+        except TmsRejected as exc:
+            result = WriteResult(row.action, "rejected", row.payload, code=exc.code)
+        except TmsUnavailable as exc:
+            log.warning("TMS write %s for %s not confirmed: %s", row.action, row.awb, exc)
+            return WriteResult(row.action, "unknown", row.payload)  # stays pending
+        with self.db.session() as s:
+            s.get(TmsWrite, row.id).status = result.outcome
+            detail = {"reattempt": lambda p: f"{p['date']} {p['slot']}",
+                      "address": lambda p: f"pincode {p['pincode']}"}.get(row.action, lambda p: "")(row.payload)
+            self._event(s, c, f"TMS_{row.action.upper()}_{result.outcome.upper()}", detail or result.code)
+        return result
+
+    # -- background work ---------------------------------------------------------------
+
+    def finish_pending_writes(self) -> int:
+        """Complete writes that were left unconfirmed, with their original keys."""
+        with self.db.session() as s:
+            waiting = s.execute(select(TmsWrite.conversation_id).where(TmsWrite.status == "pending").distinct()).scalars().all()
+        completed = 0
+        for conversation_id in waiting:
+            with self._lock(conversation_id):
+                with self.db.session() as s:
+                    c = s.get(Conversation, conversation_id)
+                    rows = s.scalars(select(TmsWrite).where(TmsWrite.conversation_id == conversation_id,
+                                                            TmsWrite.status == "pending").order_by(TmsWrite.id)).all()
+                for row in rows:
+                    if self._send(c, row).outcome != "ok":
+                        break
+                    completed += 1
+                    self._remember(conversation_id, row)
+        return completed
+
+    def _remember(self, conversation_id: str, row: TmsWrite) -> None:
+        with self.db.session() as s:
+            c = s.get(Conversation, conversation_id)
+            state = dict(c.state)
+            state["done"] = sorted({*state["done"], row.action} - {"opt_out"})
+            if row.action == "reattempt":
+                state["booked"] = {"date": row.payload["date"], "slot": row.payload["slot"]}
+            c.state = state
+
+    def send_due_reminders(self) -> int:
+        """No reply: one reminder. Still no reply: the desk. Never a second reminder."""
+        cutoff, count = self._now() - self.reminder_after, 0
+        with self.db.session() as s:
+            ids = s.scalars(select(Conversation.id).where(
+                Conversation.status == WAITING, Conversation.customer_replied_at.is_(None))).all()
+        for conversation_id in ids:
+            with self._lock(conversation_id), self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+                if c.status != WAITING or c.customer_replied_at or utc(c.reminded_at or c.created_at) > cutoff:
+                    continue
+                if c.reminded_at is None:
+                    c.reminded_at = self._now()
+                    self._say(s, c, say("reminder", c.language, brand=c.order["brand"]))
+                    self._event(s, c, "REMINDER_SENT")
+                else:
+                    c.status = NEEDS_DESK
+                    self._event(s, c, "CONVERSATION_NEEDS_DESK", "no reply after one reminder")
+                count += 1
+        return count
+
+    # -- small helpers --------------------------------------------------------------------
+
+    def timeline(self, awb: str) -> list[dict]:
+        with self.db.session() as s:
+            rows = s.scalars(select(Event).where(Event.awb == awb).order_by(Event.id)).all()
+            return [{"at": utc(e.at).isoformat(), "event": e.type, "detail": e.detail} for e in rows]
+
+    @staticmethod
+    def _now() -> datetime:
+        return dates.now().astimezone(timezone.utc)
+
+    def _say(self, s, c: Conversation, text: str) -> None:
+        s.add(Message(conversation_id=c.id, sender="agent", text=text, at=self._now()))
+        s.flush()
+
+    def _event(self, s, c: Conversation, kind: str, detail: str = "") -> None:
+        s.add(Event(awb=c.awb, conversation_id=c.id, type=kind, detail=detail[:200], at=self._now()))
+
+    @staticmethod
+    def _agent_texts(s, conversation_id: str) -> list[str]:
+        return list(s.scalars(select(Message.text).where(
+            Message.conversation_id == conversation_id, Message.sender == "agent").order_by(Message.id)))
