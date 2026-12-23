@@ -31,14 +31,14 @@
 {"id": "H031", "language": "en", "kind": "unsupported", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person"], "text": "Please exchange it for a size L"}
 {"id": "H032", "language": "en", "kind": "unsupported", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person"], "text": "What's the weather in Pune today"}
 {"id": "H033", "language": "hinglish", "kind": "clear", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "kal shaam ko bhej do"}
-{"id": "H034", "language": "hinglish", "kind": "clear", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "parso subah theek rahega"}
+{"id": "H034", "language": "hinglish", "kind": "clear", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "parson subah aa jaaiye, main ghar pe hi hoon"}
 {"id": "H035", "language": "hinglish", "kind": "clear", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "mujhe nahi chahiye, wapas le jao"}
 {"id": "H036", "language": "hinglish", "kind": "clear", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "online payment karna hai mujhe"}
 {"id": "H037", "language": "hinglish", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "kl sham ko bhjdo"}
 {"id": "H038", "language": "hinglish", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 afternoon"], "text": "prso dophr me lana"}
 {"id": "H039", "language": "hinglish", "kind": "spelling", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "nai chaiye ordr, cancl krdo"}
 {"id": "H040", "language": "hinglish", "kind": "spelling", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "upi se pement kr skta hu kya"}
-{"id": "H041", "language": "hinglish", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "dekhta hu"}
+{"id": "H041", "language": "hinglish", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "soch ke batata hu thodi der me"}
 {"id": "H042", "language": "hinglish", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?", "again"], "text": "abhi pakka nahi bol sakta, ghar pe koi ho to"}
 {"id": "H043", "language": "hinglish", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "pata nahi yaar, shayad"}
 {"id": "H044", "language": "hinglish", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "+1 evening"], "text": "jaisa aapko theek lage"}
@@ -70,7 +70,7 @@
 {"id": "H070", "language": "hi", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 afternoon"], "text": "परसो दोपेहर में लाना"}
 {"id": "H071", "language": "hi", "kind": "spelling", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "नही चाहिये ओडर, केंसल करदो"}
 {"id": "H072", "language": "hi", "kind": "spelling", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "यूपीआइ से पेमेट हो जाएगा क्या"}
-{"id": "H073", "language": "hi", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "देखते हैं"}
+{"id": "H073", "language": "hi", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "सोच कर बताती हूँ थोड़ी देर में"}
 {"id": "H074", "language": "hi", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?", "again"], "text": "अभी पक्का नहीं कह सकती, घर पर कोई हुआ तो"}
 {"id": "H075", "language": "hi", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "पता नहीं, शायद"}
 {"id": "H076", "language": "hi", "kind": "ambiguous", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "+1 evening"], "text": "जैसा आपको ठीक लगे"}
@@ -110,7 +110,7 @@
 {"id": "H110", "language": "ta", "kind": "several", "reason": "COD_NOT_READY", "stage": "start", "right": ["online", "+1 morning"], "text": "GPay பண்றேன், நாளைக்கு காலையில அனுப்புங்க"}
 {"id": "H111", "language": "ta", "kind": "several", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["+1 morning"], "text": "சாயங்காலம் வேண்டாம், காலையில வாங்க, வர்றதுக்கு முன்னாடி கால் பண்ணுங்க"}
 {"id": "H112", "language": "ta", "kind": "several", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["address?"], "text": "வீடு மாறிட்டேன், புது அட்ரஸுக்கு நாளை மறுநாள் அனுப்புங்க"}
-{"id": "H113", "language": "ta", "kind": "address", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["day?"], "text": "எண் 45, 3வது தெரு, முருகன் கோவில் அருகில், 600020"}
+{"id": "H113", "language": "ta", "kind": "address", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["day?", "address?"], "text": "எண் 45, 3வது தெரு, முருகன் கோவில் அருகில், 600020"}
 {"id": "H114", "language": "ta", "kind": "address", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "அண்ணா நகர்ல இருக்கு, போஸ்ட் ஆபீஸ் எதிரில்"}
 {"id": "H115", "language": "ta", "kind": "address", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["address?"], "text": "அட்ரஸ் தப்பா இருக்கு, நான் வேற இடத்துக்கு போயிட்டேன்"}
 {"id": "H116", "language": "ta", "kind": "address", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "booked", "right": ["address?", "person"], "text": "இருங்க, ஆபீஸுக்கு அனுப்ப முடியுமா"}

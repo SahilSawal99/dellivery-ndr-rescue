@@ -639,7 +639,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
         u.day = None  # "Aaj match kaun jeeta?" names a day but not for a delivery
 
     u.keeps_order = bool(NOT_RTO.search(rest))
-    without = OTHERS_NO.sub(" ", ASKS_ABOUT_RTO.sub(" ", NOT_RTO.sub(" ", rest)))
+    without = OTHERS_NO.sub(" ", ASKS_ABOUT_RTO.sub(" ", NOT_RTO.sub(" ", STOP_PHRASE.sub(" ", rest))))  # "message mat bhejo" is not about the parcel
     u.rto = not u.stop and bool(RTO_STRONG.search(without) or (RTO_WEAK.search(without) and not (u.day or u.slot or u.address)))
     u.wants_it = bool(WANTS_IT.search(without)) and not (u.rto or u.stop)
     u.prepaid = bool(PREPAID.search(low)) and not NOT_PREPAID.search(low) and not u.already_paid

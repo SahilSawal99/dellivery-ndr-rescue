@@ -11,6 +11,12 @@ with the right answers, before any reader had seen one of them. It knew the code
 independent. Each is played through agent.handle at its stage of a chat, so what counts is what the customer
 would get, not only the label a reader chose.
 
+At first sight: the rules alone 82.8% right and 6.2% wrong actions, with our own reader 89.8% and 3.9%, no unasked
+write. Four of the misses were the scorer's: it took "please send the pincode too" for another question. One answer
+had to be added, because a pincode of Chennai for an order to Pune is rightly asked about. And one mistake was the
+app's, and is fixed: "message mat bhejo" also counted as "do not send the parcel". Three short messages turned out to
+be among the examples our own reader learned from, so others took their place (tests/test_ai_eval.py checks that now).
+
     right          the next step is one of those listed as right
     wrong action   it asked the customer to confirm, or began, something they did not ask for
     unasked write  it changed something in the TMS without their yes. This must be 0
@@ -74,7 +80,8 @@ def why_not(reader: Reader) -> str:
         reader._ask("bring it on the day after tomorrow", "Which day suits you?", unclear.agent.STANDARD, "the brand", reader._clock() + 10)
         return ""
     except NoReading as exc:
-        return {"HTTP 401": "the key is not valid (HTTP 401)", "HTTP 402": "the account has no credit (HTTP 402 Payment Required)"}.get(str(exc), str(exc))
+        known = {"HTTP 401": "the key is not valid (HTTP 401)", "HTTP 402": "the account has no credit (HTTP 402 Payment Required)"}
+        return known.get(str(exc), str(exc))
 
 
 def live(messages: list[dict]) -> tuple[list[tuple[str, str, float]], list[dict]] | str:
