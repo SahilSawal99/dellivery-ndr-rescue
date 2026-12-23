@@ -113,7 +113,9 @@ AROUND_STOP = set("""
 # "Don't message me at night" and "leave me alone" may mean less than that. They lead to "Reply STOP to stop these messages".
 SOFT_STOP = _rx(r"leave me alone|(?:do not|don'?t|stop) (?:bother|disturb|trouble)(?:ing)? me", "எனக்கு தொந்தரவு (?:செய்ய|பண்ண)|मुझे (?:परेशान|तंग) (?:मत|न) कर")
 CLAUSE = re.compile(r"[.,;:!?\n।]+|(?<![a-z])(?:and|aur|or|ya)(?![a-z])|और|மற்றும்")
-WORDS = re.compile(r"[\w\u0900-\u0D7F]+")
+INDIC = r"\u0900-\u0963\u0966-\u0D7F"  # letters and vowel signs, without the Hindi full stop (।)
+WORDS = re.compile(rf"[\w{INDIC}]+")
+NOT_WORDS = re.compile(rf"[^\w\s{INDIC}]")
 
 ABUSE = _rx(
     r"idiots?|useless|stupid|fools?|bloody|f+u+c+k\w*|f\*+\w*|shit\w*|bastards?|assholes?|bitch|morons?|go to hell|"
@@ -500,6 +502,8 @@ def fix_typos(text: str) -> str:
 
 def normalise(text: str) -> str:
     text = unicodedata.normalize("NFC", text).replace("’", "'").replace("\u200b", "").replace("\ufeff", "")
+    # Some rules look back over spaces, so a thousand of them in a row would keep the server busy for seconds.
+    text = re.sub(r"\s*\n\s*", "\n", re.sub(r"[^\S\n]+", " ", text))
     # Hindi and Tamil digits to 0-9.
     return "".join(str(unicodedata.digit(c)) if c.isdigit() and not c.isascii() and unicodedata.digit(c, -1) >= 0 else c
                    for c in text).strip()
@@ -536,7 +540,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     text = normalise(raw)
     low = fix_typos(text.lower())
     u = Understanding(language=detect_language(text))
-    bare = re.sub(r"[^\w\s\u0900-\u0D7F]", "", low).strip()
+    bare = NOT_WORDS.sub("", low).strip()
 
     u.stop, u.asks_to_stop = _stop(low)
     if STOP_ALONE.fullmatch(bare) or re.match(r"\s*STOP\s*[.!,]", text):
@@ -556,7 +560,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
         rest = fix_typos(rest.lower())
     u.new_address = bool(NEW_ADDRESS.search(low)) and not (u.address or u.address_is_right)
 
-    u.wants_change = bool(CHANGE_IT.fullmatch(re.sub(r"[^\w\s\u0900-\u0D7F]", "", NO_COMMA.sub("", low)).strip()))
+    u.wants_change = bool(CHANGE_IT.fullmatch(NOT_WORDS.sub("", NO_COMMA.sub("", low)).strip()))
     u.day, u.slot = _find_day(rest), _find_slot(rest)
     if u.day and not u.slot and (QUESTION.search(rest) or re.search(r"kaun ?sa|kitne baje", rest)) and not ABOUT_DELIVERY.search(rest):
         u.day = None  # "Aaj match kaun jeeta?" names a day but not for a delivery

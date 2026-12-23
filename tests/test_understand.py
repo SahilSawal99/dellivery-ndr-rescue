@@ -4,6 +4,7 @@ Messages written for this project, not taken from the sample pack.
 The 300 samples follow a few dozen templates. These are the harder things real
 people type. "Today" is Monday 21 December 2026, 10:00 IST.
 """
+import time
 from datetime import date
 
 import pytest
@@ -191,3 +192,16 @@ def test_off_topic_is_not_a_request(text):
 ])
 def test_language(text, language):
     assert understand(text).language == language
+
+
+@pytest.mark.parametrize("text", ["हाँ।", "जी हाँ।", "हाँ, सही है।", "ठीक है।", "हाँ ॥"])
+def test_a_yes_with_a_hindi_full_stop_is_still_a_yes(text):
+    u = understand(text)
+    assert u.yes and not u.besides_yes and not u.unknown
+
+
+@pytest.mark.parametrize("text", ["pin a" + " " * 990 + "x", "address" + "\n" * 990 + "x", "near " * 199, "x ke " * 199, "1 " * 499, "हाँ " * 249])
+def test_no_message_can_keep_the_server_busy(text):
+    started = time.perf_counter()
+    understand(text, expects_address=True)
+    assert time.perf_counter() - started < 0.5  # the first one took 2.4 seconds, and nobody else was answered meanwhile

@@ -105,12 +105,13 @@ class Service:
 
     def receive(self, conversation_id: str, text: str) -> list[str]:
         """Handle one message completely, TMS writes included, and return the replies."""
+        text = text[:MAX_MESSAGE]
         with self._lock(conversation_id):
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
                 if c is None or c.forgotten:
                     raise NotFound(conversation_id)
-                s.add(Message(conversation_id=c.id, sender="customer", text=text[:MAX_MESSAGE], at=self._now()))
+                s.add(Message(conversation_id=c.id, sender="customer", text=text, at=self._now()))
                 c.customer_replied_at = c.updated_at = self._now()
                 if c.status == OPTED_OUT or (c.status == HUMAN and not understand(text).stop):
                     return []  # opted out: never again. Human: the desk is talking, but STOP still counts.
@@ -119,7 +120,7 @@ class Service:
 
             state, tms = dict(c.state), self.tms(c.tms_api_key)
             ask_ai = partial(self.reader.read, conversation_id) if self.reader else None
-            step, language = agent.handle(order, state, text[:MAX_MESSAGE], c.language, self._pincode_check(tms), rules, ask_ai)
+            step, language = agent.handle(order, state, text, c.language, self._pincode_check(tms), rules, ask_ai)
             read_by_ai = step.read_by_ai
             if step.writes:
                 step = agent.finish(order, state, language, self._write(c, step.writes), rules)
@@ -223,6 +224,7 @@ class Service:
         with self.db.session() as s:
             c = s.get(Conversation, conversation_id)
             state = dict(c.state)
+            agent.hand_over(state, to_desk=False)
             state["done"] = sorted({*state["done"], action} - {"opt_out"})
             if action == "reattempt":
                 state["booked"] = {"date": payload["date"], "slot": payload["slot"]}
