@@ -18,6 +18,7 @@ from collections import defaultdict
 COOKIE = "ops_session"
 HOURS = 12
 MAX_TRIES, TRY_WINDOW = 10, 300.0
+MAX_TRIES_BY_ALL = 300  # in the same window, from however many addresses
 
 
 class Auth:
@@ -47,11 +48,11 @@ class Auth:
 
     def too_many_tries(self, caller: str = "") -> bool:
         """Counted for each caller, so that a stranger guessing cannot lock the desk out."""
+        now = time.time()
         with self._lock:
-            recent = [t for t in self._failures.pop(caller, []) if time.time() - t < TRY_WINDOW]
-            if recent:
-                self._failures[caller] = recent
-            return len(recent) >= MAX_TRIES
+            self._failures = defaultdict(list, {who: recent for who, tries in self._failures.items()
+                                                if (recent := [t for t in tries if now - t < TRY_WINDOW])})
+            return len(self._failures.get(caller, ())) >= MAX_TRIES or sum(map(len, self._failures.values())) >= MAX_TRIES_BY_ALL
 
     def sign_in(self, password: str, name: str = "", caller: str = "") -> str | None:
         """A cookie value, or None if the name or password is wrong."""

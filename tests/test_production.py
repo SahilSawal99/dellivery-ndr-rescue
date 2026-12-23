@@ -5,7 +5,7 @@ import threading
 from datetime import timedelta
 
 import pytest
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from fastapi.testclient import TestClient
 from sqlalchemy import inspect, select, update
 from sqlalchemy.exc import IntegrityError
@@ -15,7 +15,7 @@ from app.auth import Auth
 from app.config import Settings
 from app.db import Base, BrandSettings, Conversation, Database, Message, OptOut, TmsWrite
 from app.desk import Desk, NotAllowed
-from app.limits import Limit
+from app.limits import Limit, caller
 from app.logs import JsonFormatter
 from app.main import _every, create_app
 from app.service import NotFound
@@ -91,6 +91,60 @@ def test_one_chat_cannot_flood_the_server(chat):
     assert codes[:60] == [200] * 60 and codes[60] == 429
 
 
+def test_one_caller_cannot_flood_it_through_many_chats(chat):
+    with server(chat) as web:
+        codes = {web.post(f"/api/chat/{n:032x}/messages", json={"text": "x"}).status_code for n in range(301)}
+    assert codes == {404, 429}
+
+
+def test_unknown_chats_leave_nothing_in_memory(chat):
+    before = len(chat.service._locks)
+    with server(chat) as web:
+        assert web.post(f"/api/chat/{'a' * 16_000}/messages", json={"text": "x"}).status_code == 404
+        assert web.post(f"/api/eval/conversations/{'0' * 32}/messages", json={"text": "x"}).status_code == 404
+    assert len(chat.service._locks) == before
+
+
+def test_the_test_hooks_cannot_use_up_every_thread(chat, monkeypatch):
+    monkeypatch.setattr("app.main.HOOKS_AT_ONCE", 1)
+    inside, leave = threading.Event(), threading.Event()
+
+    def slow_start(*_, **__):
+        inside.set()
+        leave.wait(10)
+        return "id", []
+
+    monkeypatch.setattr(chat.service, "start", slow_start)
+    body = {"awb": "A1", "tms_api_key": "k"}
+    with server(chat) as web:
+        first = threading.Thread(target=web.post, args=("/api/eval/conversations",), kwargs={"json": body})
+        first.start()
+        assert inside.wait(10)
+        assert web.post("/api/eval/conversations", json=body).status_code == 429
+        assert web.get(f"/api/chat/{chat.id}").status_code == 200  # customers are still served
+        leave.set()
+        first.join()
+        assert web.post("/api/eval/conversations", json=body).status_code == 200
+
+
+@pytest.mark.parametrize("body, code", [
+    ('{"text": "tomorrow evening\\u0000"}', 200), ('{"text": "tomorrow evening \\ud83d"}', 422),  # a NUL, and half an emoji
+    ('{"text": "\\u0000 "}', 422), ('{"text": 1e999}', 422), ("{", 422)])
+def test_strange_input_is_never_a_server_error(chat, body, code):
+    with server(chat) as web:
+        answer = web.post(f"/api/chat/{chat.id}/messages", content=body, headers={"Content-Type": "application/json"})
+    assert answer.status_code == code
+
+
+@pytest.mark.parametrize("on_render, header, expected", [
+    (True, "203.0.113.9", "203.0.113.9"), (False, "203.0.113.9", "10.0.0.1"),  # elsewhere anyone can send this header
+    (True, "2001:db8:1:2:aaaa::1", "2001:db8:1:2::/64"), (True, None, "10.0.0.1")])
+def test_who_is_calling(monkeypatch, on_render, header, expected):
+    monkeypatch.setenv("RENDER", "true") if on_render else monkeypatch.delenv("RENDER", raising=False)
+    headers = [(b"cf-connecting-ip", header.encode())] if header else []
+    assert caller(Request({"type": "http", "headers": headers, "client": ("10.0.0.1", 1)})) == expected
+
+
 # -- logins --------------------------------------------------------------------------
 
 def test_each_person_has_a_login_and_their_name_is_kept(chat):
@@ -118,6 +172,13 @@ def test_guessing_locks_out_the_guesser_not_the_desk():
     for _ in range(10):
         auth.sign_in("wrong", caller="stranger")
     assert auth.too_many_tries("stranger") and not auth.too_many_tries("desk")
+
+
+def test_guessing_from_very_many_addresses_is_stopped_too():
+    auth = Auth("right", "secret")
+    for n in range(300):
+        auth.sign_in("wrong", caller=f"stranger {n}")
+    assert auth.too_many_tries("one more")
 
 
 @pytest.mark.parametrize("users", ["fatima", "fatima=short", "Fatima Khan=long-password-1", "a.b=long-password-1"])
@@ -187,7 +248,7 @@ def test_ready_reports_a_write_that_is_stuck(chat):
 # -- old personal data ----------------------------------------------------------------------------
 
 def test_old_conversations_lose_their_personal_data_but_not_their_result(tmp_path):
-    chat = Chat(tmp_path, "ADDRESS_ISSUE")
+    chat = Chat(tmp_path, "ADDRESS_ISSUE", remark="gate closed, sai krupa society")
     chat.says("flat 12 sai krupa society, near ganesh mandir, 411001", "yes", "tomorrow evening", "yes")
     desk, service = Desk(chat.service), chat.service
     before = desk.metrics()

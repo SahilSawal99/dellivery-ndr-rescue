@@ -1,4 +1,6 @@
 """Rate limits, so one caller cannot fill the database or use up the TMS allowance."""
+import ipaddress
+import os
 import threading
 import time
 from collections import defaultdict, deque
@@ -36,7 +38,13 @@ class Limit:
 
 def caller(request: Request) -> str:
     """
-    The caller's address. Render sits behind Cloudflare, which sets this header
-    itself, so unlike X-Forwarded-For a caller cannot choose what it says.
+    The caller's address. On Render, Cloudflare sets this header itself, so
+    unlike X-Forwarded-For a caller cannot choose what it says. Anywhere else
+    they could, so there it is not believed. One home has a whole IPv6 /64.
     """
-    return request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "")
+    address = os.getenv("RENDER") and request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "")
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address[:64]
+    return str(ipaddress.ip_network(f"{ip}/64", strict=False)) if ip.version == 6 and not ip.ipv4_mapped else str(ip)

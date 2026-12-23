@@ -1,19 +1,21 @@
 """The web server. Endpoints are plain functions, so FastAPI runs each in a thread."""
 import logging
+import re
 import threading
 import time
-from contextlib import asynccontextmanager, nullcontext
+from contextlib import asynccontextmanager, contextmanager, nullcontext
 from datetime import date as Date
 from datetime import timedelta
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 import anyio.to_thread
 import httpx
 from fastapi import APIRouter, Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 from sqlalchemy.exc import SQLAlchemyError
 
 from . import dates, logs, migrate
@@ -30,11 +32,13 @@ logs.set_up()
 log = logging.getLogger(__name__)
 
 STATIC = Path(__file__).parent / "static"
-WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS, TIDY_SECONDS = 30, 60, 10 * 60, 6 * 3600
+WORKER_SECONDS, POLL_SECONDS, AWAKE_SECONDS, TIDY_SECONDS = 30, 60, 10 * 60, 10 * 60
 NIGHT_ENDS = 8  # o'clock in India; it starts at midnight
 THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 ran out
+HOOKS_AT_ONCE = 100  # the test hooks take any TMS key, so they may never use up all the threads
 MAX_BODY = 64 * 1024
 DEMO_PASSWORD = "ndr-desk-demo"  # noqa: S105 (public: it is in the README)
+CHAT_ID = re.compile("[0-9a-f]{32}")
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
 
@@ -43,8 +47,16 @@ class StartRequest(BaseModel):
     tms_api_key: str = Field(min_length=1, max_length=200)
 
 
+def _storable(text: str) -> str:
+    """Without NUL, which PostgreSQL does not take."""
+    text = text.replace("\x00", "")
+    if not text.strip():
+        raise ValueError("the message is empty")
+    return text
+
+
 class MessageRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=4000)
+    text: Annotated[str, Field(min_length=1, max_length=4000), AfterValidator(_storable)]
 
 
 class DeskMessage(MessageRequest):
@@ -154,6 +166,22 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     desk, pace = Desk(service, config.prices), Pace(config.sleepy_database)
     auth = Auth(config.ops_password, config.app_secret, config.ops_users)
     per_chat, per_caller, for_everyone = Limit(60), Limit(300), Limit(10)  # a minute
+    hooks_free = threading.BoundedSemaphore(HOOKS_AT_ONCE)
+
+    def allow_message(conversation_id: str, request: Request) -> None:
+        if not CHAT_ID.fullmatch(conversation_id):
+            raise NotFound(conversation_id)
+        per_caller.check(caller(request))
+        per_chat.check(conversation_id)
+
+    @contextmanager
+    def hook():
+        if not hooks_free.acquire(blocking=False):
+            raise HTTPException(429, "Too many requests at once. Please try again.", {"Retry-After": "5"})
+        try:
+            yield
+        finally:
+            hooks_free.release()
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -230,6 +258,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def needs_confirmation(_: Request, exc: NeedsConfirmation) -> JSONResponse:
         return JSONResponse({"detail": str(exc), "confirm": True}, 409)
 
+    @app.exception_handler(RequestValidationError)
+    def not_valid(_: Request, exc: RequestValidationError) -> JSONResponse:
+        """Which field is wrong and why, without repeating what was sent."""
+        return JSONResponse({"detail": [{"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]} for e in exc.errors()]}, 422)
+
     # -- pages --------------------------------------------------------------------
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -278,9 +311,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
                 "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 
     @app.post("/api/chat/{conversation_id}/messages")
-    def chat_send(conversation_id: str, request: MessageRequest) -> dict:
-        per_chat.check(conversation_id)
-        service.receive(conversation_id, request.text)
+    def chat_send(conversation_id: str, body: MessageRequest, request: Request) -> dict:
+        allow_message(conversation_id, request)
+        service.receive(conversation_id, body.text)
         return chat_messages(conversation_id)
 
     # -- ops console ----------------------------------------------------------------------
@@ -382,16 +415,18 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         def eval_start(request: StartRequest, http: Request) -> dict:
             per_caller.check(caller(http))
             try:
-                conversation_id, texts = service.start(request.awb, request.tms_api_key, source="test", standard_rules=True)
+                with hook():
+                    conversation_id, texts = service.start(request.awb, request.tms_api_key, source="test", standard_rules=True)
             except TmsError as exc:
                 log.warning("could not read the NDR: %s", exc)
                 raise HTTPException(502, "The TMS did not return the NDR") from None
             return {"conversation_id": conversation_id, "messages": [{"text": t} for t in texts]}
 
         @app.post("/api/eval/conversations/{conversation_id}/messages")
-        def eval_message(conversation_id: str, request: MessageRequest) -> dict:
-            per_chat.check(conversation_id)
-            return {"messages": [{"text": t} for t in service.receive(conversation_id, request.text)]}
+        def eval_message(conversation_id: str, request: MessageRequest, http: Request) -> dict:
+            allow_message(conversation_id, http)
+            with hook():
+                return {"messages": [{"text": t} for t in service.receive(conversation_id, request.text)]}
 
     return app
 

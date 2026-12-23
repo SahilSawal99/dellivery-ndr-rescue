@@ -378,7 +378,7 @@ class Service:
             old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.tms_api_key != "")).all()
             for c in old:
                 c.tms_api_key = ""
-                c.order = {**c.order, "name": "", "surname": "", "line1": ""}
+                c.order = {**c.order, "name": "", "surname": "", "line1": "", "remark": ""}
                 c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
                 if c.status in (WAITING, NEEDS_DESK, HUMAN):
                     c.status = CLOSED
