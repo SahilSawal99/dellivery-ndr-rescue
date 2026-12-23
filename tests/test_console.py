@@ -263,6 +263,45 @@ def test_polling_stops_at_the_contact_limit(chat):
     assert chat.service.poll_ndrs("k", per_run=10, max_contacts=4) == 0
 
 
+def test_one_bad_record_does_not_stop_the_polling(chat):
+    for n in range(20):
+        chat.tms.add(f"P{n}")
+    del chat.tms.ndrs["P15"]["customer"]["phone"], chat.tms.shipments["P10"]
+    for _ in range(5):
+        chat.service.poll_ndrs("k")
+    assert Desk(chat.service).metrics()["contacted"] == 19  # of 21
+
+
+def test_many_new_ones_at_once_are_all_contacted(chat):
+    for n in range(199):
+        chat.tms.add(f"P{n}")
+    for _ in range(30):
+        chat.service.poll_ndrs("k", max_contacts=1000)
+    for n in range(60):
+        chat.tms.add(f"Q{n}")
+    for _ in range(12):
+        chat.service.poll_ndrs("k", max_contacts=1000)
+    assert Desk(chat.service).metrics()["contacted"] == 260
+
+
+def test_ready_says_when_customers_are_no_longer_looked_for(web, chat, monkeypatch):
+    chat.service.poll_ndrs("k")
+    assert web.get("/ready").json()["outreach"] == "on"
+    chat.service.poll_ndrs("k", max_contacts=1)
+    assert web.get("/ready").json()["outreach"] == "limit reached"
+    chat.service.poll_ndrs("k")
+    monkeypatch.setattr(dates, "now", lambda: datetime(2026, 12, 21, 11, 30, tzinfo=dates.IST))
+    assert web.get("/ready").status_code == 503
+
+
+def test_what_others_do_through_the_test_hooks_stays_out_of_the_pilot(chat, desk):
+    chat.tms.add("B2")
+    for awb in ("A1", "B2"):
+        chat.service.start(awb, "another key", source="test")
+    assert [e["event"] for e in desk.conversation(chat.id)["timeline"]] == ["NDR_RECEIVED", "CUSTOMER_CONTACTED"]
+    assert chat.service.poll_ndrs("k") == 1  # B2 is still ours to contact
+
+
 def test_a_poll_leaves_room_for_customers(chat):
     for n in range(200):
         chat.tms.add(f"N{n}")

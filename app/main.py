@@ -261,8 +261,10 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             raise HTTPException(503, "The database does not answer") from None
         if stuck:
             raise HTTPException(503, f"{stuck} TMS writes have waited over an hour")
+        if service.outreach_is_stuck():
+            raise HTTPException(503, "New failed deliveries could not be read for over an hour")
         ai = "off" if service.reader is None else "paused after errors" if service.reader.paused else "on"
-        return {"status": "ready", "database": service.db.engine.dialect.name, "ai_reader": ai}
+        return {"status": "ready", "database": service.db.engine.dialect.name, "ai_reader": ai, "outreach": service.outreach}
 
     # -- the customer's chat. The long random id in the link is the key to it. ----------
 

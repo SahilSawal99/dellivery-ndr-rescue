@@ -7,7 +7,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
 from functools import partial
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
@@ -41,6 +41,10 @@ class Service:
         self._locks: defaultdict[str, threading.Lock] = defaultdict(threading.Lock)
         self._guard = threading.Lock()
         self._backlog_page: int | None = None
+        self._last_page = 0
+        self._bad_ndrs: set[str] = set()  # could not be read, so do not try them on every run
+        self.outreach = "off"  # for /ready
+        self._polled_at = self._now()
 
     def tms(self, api_key: str) -> TmsClient:
         with self._guard:
@@ -112,6 +116,9 @@ class Service:
     def receive(self, conversation_id: str, text: str) -> list[str]:
         """Handle one message completely, TMS writes included, and return the replies."""
         text = text[:MAX_MESSAGE]
+        with self.db.session() as s:
+            if s.get(Conversation, conversation_id) is None:  # before the lock, which is kept for ever
+                raise NotFound(conversation_id)
         with self._lock(conversation_id):
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
@@ -139,15 +146,28 @@ class Service:
                 return step.replies
 
     def _save(self, s, c: Conversation, state: dict, language: str, step: agent.Step) -> None:
+        if c.status == OPTED_OUT:
+            step.replies.clear()  # they said STOP in another chat a moment ago
+            return
         if step.status != c.status:
             self._event(s, c, f"CONVERSATION_{step.status.upper()}", step.note)
         c.state, c.language, c.status = state, language, step.status
         if step.status == RESOLVED and c.resolved_at is None:
             c.resolved_at = self._now()
-        if step.status == OPTED_OUT and c.source == "pilot" and s.get(OptOut, c.phone_hash) is None:
-            s.add(OptOut(phone_hash=c.phone_hash, at=self._now()))
+        if step.status == OPTED_OUT and c.source == "pilot":
+            self._stop_other_chats(s, c)
         for reply in step.replies:
             self._say(s, c, reply)
+
+    def _stop_other_chats(self, s, c: Conversation) -> None:
+        """STOP is about the person, not the parcel: end their other chats, and tell the TMS for those parcels too."""
+        if s.get(OptOut, c.phone_hash) is None:
+            s.add(OptOut(phone_hash=c.phone_hash, at=self._now()))
+        for other in s.scalars(select(Conversation).where(Conversation.phone_hash == c.phone_hash, Conversation.source == "pilot",
+                                                          Conversation.id != c.id, Conversation.status != OPTED_OUT, Conversation.tms_api_key != "")):
+            other.status, other.updated_at = OPTED_OUT, self._now()
+            self._event(s, other, "CONVERSATION_OPTED_OUT", "STOP in another chat")
+            s.add(TmsWrite(conversation_id=other.id, awb=other.awb, action="opt_out", payload={}, created_at=self._now()))
 
     @staticmethod
     def _pincode_check(tms: TmsClient) -> Callable[[str], bool]:
@@ -273,24 +293,27 @@ class Service:
             c.state = state
 
     def send_due_reminders(self) -> int:
-        """No reply: one reminder. Still no reply: the desk. Never a second reminder."""
+        """Silence, at any point of the chat: one reminder. Still silent: the desk. Never a second reminder."""
         cutoff, count = self._now() - self.reminder_after, 0
         with self.db.session() as s:
-            ids = s.scalars(select(Conversation.id).where(
-                Conversation.status == WAITING, Conversation.customer_replied_at.is_(None))).all()
+            ids = s.scalars(select(Conversation.id).where(Conversation.status == WAITING, Conversation.updated_at <= cutoff)).all()
         for conversation_id in ids:
             with self._lock(conversation_id), self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
-                if c.status != WAITING or c.customer_replied_at or utc(c.reminded_at or c.created_at) > cutoff:
+                if c.status != WAITING or utc(c.updated_at) > cutoff:
                     continue
                 if c.reminded_at is None:
                     c.reminded_at = self._now()
-                    rules = self.rules(s, Order(**c.order))
-                    self._say(s, c, say("reminder", rules.language(c.language), rules.tone, brand=c.order["brand"]))
+                    order, rules = Order(**c.order), self.rules(s, Order(**c.order))
+                    language = rules.language(c.language)
+                    text = say("reminder", language, rules.tone, brand=order.brand)
+                    if c.customer_replied_at:
+                        text += " " + agent.open_question(order, c.state, language, rules)
+                    self._say(s, c, text)
                     self._event(s, c, "REMINDER_SENT")
                 else:
                     c.status, c.updated_at = NEEDS_DESK, self._now()
-                    self._event(s, c, "CONVERSATION_NEEDS_DESK", "no reply after one reminder")
+                    self._event(s, c, "CONVERSATION_NEEDS_DESK", "went quiet halfway" if c.customer_replied_at else "no reply after one reminder")
                 count += 1
         return count
 
@@ -299,33 +322,49 @@ class Service:
         Contact customers with a new failed delivery, newest first.
 
         Two pages a run: the last one, where new NDRs appear, and one from the
-        backlog, moving towards older ones. With `per_run` contacts this uses
-        about 13 of the 30 requests a minute, leaving the rest for customers
-        who are replying.
+        backlog, moving towards older ones and then starting again. With
+        `per_run` contacts this uses about 13 of the 30 requests a minute,
+        leaving the rest for customers who are replying.
         """
         with self.db.session() as s:
             contacted = s.scalar(select(func.count()).select_from(Conversation).where(Conversation.source == "pilot"))
         budget, started = min(per_run, max_contacts - contacted), 0
         if budget <= 0:
+            if self.outreach != "limit reached":
+                log.warning("contacted %s customers, the most allowed (MAX_AUTO_CONTACTS), so new ones are not contacted", contacted)
+            self.outreach, self._polled_at = "limit reached", self._now()
             return 0
+        self.outreach = "on"
         tms = self.tms(api_key)
         rows, last_page = tms.newest_page()
-        if self._backlog_page is None or self._backlog_page >= last_page:
-            self._backlog_page = last_page - 1
+        if self._backlog_page is None or self._backlog_page >= last_page or last_page > self._last_page:
+            self._backlog_page = last_page - 1  # many new ones at once fill more than the last page
+        self._last_page = last_page
         if self._backlog_page >= 1:
             backlog, _ = tms.newest_page(self._backlog_page)
-            if not self._unseen(backlog):
-                self._backlog_page = max(1, self._backlog_page - 1)
+            if not self._unseen(backlog, api_key):
+                self._backlog_page = self._backlog_page - 1 or None
             rows += backlog
-        for ndr in self._unseen(rows)[:budget]:
-            self.start(ndr["awb"], api_key, ndr=ndr)
-            started += 1
+        for ndr in self._unseen(rows, api_key)[:budget]:
+            try:
+                self.start(ndr["awb"], api_key, ndr=ndr)
+                started += 1
+            except (TmsRejected, KeyError, TypeError, AttributeError, IndexError) as exc:  # one bad record must not stop the others
+                log.warning("skipped NDR %s: %s", ndr["ndr_id"], type(exc).__name__)
+                self._bad_ndrs.add(ndr["ndr_id"])
+        self._polled_at = self._now()
         return started
 
-    def _unseen(self, rows: list[dict]) -> list[dict]:
+    def outreach_is_stuck(self) -> bool:
+        """New customers have not been looked for in over an hour, although they should be."""
+        return self.outreach == "on" and self._now() - self._polled_at > timedelta(hours=1, minutes=5)
+
+    def _unseen(self, rows: list[dict], api_key: str) -> list[dict]:
+        """Leaves out the test shipments we made ourselves, but not what other keys did through the test hooks."""
         with self.db.session() as s:
-            seen = set(s.scalars(select(Conversation.ndr_id).where(Conversation.ndr_id.in_([r["ndr_id"] for r in rows]))))
-        return [r for r in rows if r["ndr_id"] not in seen]
+            seen = set(s.scalars(select(Conversation.ndr_id).where(Conversation.ndr_id.in_([r["ndr_id"] for r in rows]), or_(
+                Conversation.source == "pilot", Conversation.tms_api_key == api_key))))
+        return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs]
 
     def forget_old(self, days: int) -> int:
         """
@@ -357,9 +396,10 @@ class Service:
 
     # -- small helpers --------------------------------------------------------------------
 
-    def timeline(self, awb: str) -> list[dict]:
+    def timeline(self, awb: str, source: str = "pilot") -> list[dict]:
         with self.db.session() as s:
-            rows = s.scalars(select(Event).where(Event.awb == awb).order_by(Event.id)).all()
+            rows = s.scalars(select(Event).join(Conversation, Event.conversation_id == Conversation.id).where(
+                Event.awb == awb, Conversation.source == source).order_by(Event.id)).all()
             return [{"at": utc(e.at).isoformat(), "event": e.type, "detail": e.detail} for e in rows]
 
     @staticmethod

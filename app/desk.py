@@ -62,12 +62,12 @@ class Desk:
             c = self._get(s, conversation_id)
             messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
             pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
-            order = Order(**c.order)
+            order, source = Order(**c.order), c.source
             detail = {**self._summary(c), "order": c.order,
                       "suggestions": suggestions(order, c.state, c.status, c.language, self.service.rules(s, order)), "pending_writes": list(pending),
                       "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at)} for m in messages],
                       "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
-        return {**detail, "timeline": self.service.timeline(detail["awb"])}
+        return {**detail, "timeline": self.service.timeline(detail["awb"], source)}
 
     @staticmethod
     def _summary(c: Conversation) -> dict[str, Any]:

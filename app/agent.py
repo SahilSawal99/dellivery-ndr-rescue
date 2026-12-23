@@ -175,6 +175,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         return Step([say("to_desk", lang)], status=NEEDS_DESK)
     if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
         return Step([say("to_desk", lang)], status=NEEDS_DESK)  # an "ok" does not take the case back from the desk
+    if _missed(state) and (u.unknown or u.no or u.asks_which_order) and not (u.is_request or u.abuse):
+        return Step([say("to_desk", lang)], status=NEEDS_DESK)  # "nobody came yesterday", or perhaps "it is damaged"
     if "rto" in state["done"]:
         # The TMS would accept a new booking here, but the parcel may be on its way back.
         if (u.is_request or u.keeps_order or u.wants_change) and not u.rto:
@@ -203,6 +205,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         if awaiting == "city" and u.yes:
             state["pin_ok_for_city"] = state["address"].get("pincode")
         elif awaiting == "confirm" and (u.yes or u.rto) and _clear_yes(state, u):
+            if state["day"] and (question := _time_question(state, lang)):
+                return Step([question])  # they took so long that the time we offered has passed
             return _confirmed(order, state, lang, rules)
         elif awaiting == "confirm" and (u.yes or u.rto or u.keeps_order or u.is_request):
             return Step([_question(order, state, lang, rules)])  # rather than book what they may be correcting
@@ -237,6 +241,14 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
     return step
 
 
+def _missed(state: dict) -> bool:
+    """The time we booked is over. The TMS does not tell us whether the parcel came."""
+    if not state["booked"]:
+        return False
+    day = date.fromisoformat(state["booked"]["date"])
+    return day < dates.today() or (day == dates.today() and state["booked"]["slot"] not in dates.open_slots(day))
+
+
 def _clear_yes(state: dict, u: Understanding) -> bool:
     """A yes and nothing else. "Yes, I won't be home" has a yes in it, but must not book."""
     extra = set(u.besides_yes)
@@ -269,6 +281,11 @@ def _off_topic(order: Order, state: dict, u: Understanding, lang: str, rules: Ru
     if state["booked"] and state["awaiting"] is None:
         state["awaiting"] = "change"
     return Step([f"{about} {_question(order, state, lang, rules)}"])
+
+
+def open_question(order: Order, state: dict, lang: str, rules: Rules) -> str:
+    """What the customer has not answered yet, for the reminder."""
+    return _question(order, state, lang, rules)
 
 
 def _question(order: Order, state: dict, lang: str, rules: Rules) -> str:
@@ -504,10 +521,10 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
         else:
             said.append(say(f"done_{r.action}", lang, rules.tone))
     hand_over(state, to_desk=False)
-    if "rto" not in state["done"] and not state["booked"]:
-        said.append(say("when_to_come", lang, days=_days(lang)))
-        state["awaiting"] = "day"
-    return Step([" ".join(said)], status=RESOLVED)
+    if "rto" in state["done"] or state["booked"]:
+        return Step([" ".join(said)], status=RESOLVED)
+    state["awaiting"] = "day"  # a new address or online payment alone does not bring the parcel
+    return Step([" ".join([*said, say("when_to_come", lang, days=_days(lang))])])
 
 
 def note_done(state: dict, r: WriteResult) -> None:

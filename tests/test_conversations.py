@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from app import dates
 from app.config import Settings
 from app.db import Base, Conversation, Database
-from app.desk import Desk
+from app.desk import Desk, NotAllowed
 from app.logs import JsonFormatter
 from app.main import create_app
 from app.masking import mask
@@ -254,6 +254,18 @@ def test_stop_covers_the_customers_other_parcels(chat):
     c.says("STOP")
     assert c.service.start("A2", "k")[1] == []
     assert c.service.start("A2", "k", source="test")[1] != []
+
+
+def test_stop_in_one_chat_silences_the_chats_that_are_already_open(chat, monkeypatch):
+    c = chat()
+    other, _ = c.service.start(c.tms.add("B2"), "k")
+    c.says("STOP")
+    set_time(monkeypatch, 2026, 12, 21, 12, 0)
+    assert c.service.send_due_reminders() == 0 and c.service.receive(other, "hello?") == []
+    with pytest.raises(NotAllowed):
+        Desk(c.service).take_over(other)
+    c.service.finish_pending_writes()
+    assert c.tms.shipments["B2"]["opted_out"]
 
 
 def test_an_angry_customer_with_a_real_request_is_still_helped(chat):
@@ -520,8 +532,8 @@ def test_timeline_has_every_step_and_no_personal_data(chat):
     c = chat("ADDRESS_ISSUE")
     c.says(ADDRESS, "yes", "tomorrow evening", "yes")
     events = c.service.timeline(c.awb)
-    assert [e["event"] for e in events] == ["NDR_RECEIVED", "CUSTOMER_CONTACTED", "TMS_ADDRESS_OK", "CONVERSATION_RESOLVED",
-                                            "CONVERSATION_WAITING", "TMS_REATTEMPT_OK", "CONVERSATION_RESOLVED"]
+    assert [e["event"] for e in events] == ["NDR_RECEIVED", "CUSTOMER_CONTACTED", "TMS_ADDRESS_OK",
+                                            "TMS_REATTEMPT_OK", "CONVERSATION_RESOLVED"]
     assert not re.search("Flat|SBI|98765|Test", str(events))
 
 
@@ -570,3 +582,34 @@ def test_a_complete_new_wish_after_a_hand_over_is_still_done(chat):
     c = chat()
     c.says("I want to talk to a person", "tomorrow evening", "yes")
     assert c.booked == (TUE, "evening") and c.status == "resolved"
+
+
+# -- silence, and time that passes ---------------------------------------------------
+
+@pytest.mark.parametrize("reason, before, question", [
+    ("CUSTOMER_NOT_REACHABLE", ["tomorrow evening"], "Please confirm: delivery on Tuesday 22 Dec, evening"),
+    ("ADDRESS_ISSUE", [ADDRESS, "yes"], "Which day should we come?")])
+def test_going_quiet_halfway_gets_one_reminder_and_then_a_person(chat, monkeypatch, reason, before, question):
+    c = chat(reason)
+    c.says(*before)
+    assert c.status == "waiting"
+    set_time(monkeypatch, 2026, 12, 21, 11, 30)
+    assert c.service.send_due_reminders() == 1 and question in c.agent_texts[-1]
+    assert c.service.send_due_reminders() == 0
+    set_time(monkeypatch, 2026, 12, 21, 13, 0)
+    assert c.service.send_due_reminders() == 1 and c.status == "needs_desk"
+
+
+def test_a_yes_after_the_slot_has_passed_books_nothing(chat, monkeypatch):
+    c = chat()
+    c.says("today morning")
+    set_time(monkeypatch, 2026, 12, 21, 14, 0)
+    assert "already passed" in c.says("yes") and c.booked is None
+
+
+def test_nobody_came_goes_to_a_person_but_thanks_does_not(chat, monkeypatch):
+    c = chat()
+    c.says("tomorrow morning", "yes")
+    set_time(monkeypatch, 2026, 12, 22, 15, 0)
+    assert "all set" in c.says("thank you")
+    assert "A person will look at it" in c.says("nobody came")  # the answer used to be "You're all set"
