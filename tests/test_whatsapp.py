@@ -419,3 +419,49 @@ def test_old_words_are_deleted_with_the_rest(line):
 def test_the_database_is_the_one_the_models_say(tmp_path):
     assert {"channel", "user_hash", "failed_at"} <= {c.name for c in Conversation.__table__.columns}
     Database(f"sqlite:///{tmp_path}/x.db")
+
+
+# -- the server dies halfway -----------------------------------------------------------------------
+
+def test_a_server_that_dies_after_answering_does_not_answer_again(line, monkeypatch):
+    """Its last step was saved together with the answer, so there is nothing left to repeat."""
+    chat = line.fails()
+    receive = line.service.receive
+
+    def dies_after(*args, **more):
+        receive(*args, **more)
+        raise SystemExit
+    monkeypatch.setattr(line.channel, "work_and_send", lambda: None)
+    line.post(line.phone.says("tomorrow evening"))
+    with monkeypatch.context() as broken:
+        broken.setattr(line.service, "receive", dies_after)
+        with pytest.raises(SystemExit):
+            line.channel.work()
+    before = len(line.messages())
+    assert line.channel.work() == 0 and len(line.messages()) == before and line.get(chat).state["awaiting"]
+
+
+def test_a_server_that_dies_before_answering_leaves_one_copy_and_one_booking(line, monkeypatch):
+    chat = line.fails()
+    line.says("tomorrow evening")
+    monkeypatch.setattr(line.channel, "work_and_send", lambda: None)
+    line.post(line.phone.says("yes"))
+    with monkeypatch.context() as broken:
+        broken.setattr(line.service, "_save", lambda *_: 1 / 0)  # after the TMS was told
+        line.channel.work()
+    assert line.channel.work() == 1
+    line.channel.send_waiting()
+    assert [m.text for m in line.messages() if m.sender == "customer"] == ["tomorrow evening", "yes"]
+    assert len(line.tms.events("A1", "REATTEMPT_SCHEDULED")) == 1 and line.get(chat).status == "resolved"
+    assert sum("booked for" in m["text"] for m in line.phone.sent) == 1
+
+
+def test_a_message_we_cannot_work_on_goes_to_a_person_with_its_words(line, monkeypatch):
+    chat = line.fails()
+    monkeypatch.setattr(line.service, "_save", lambda *_: 1 / 0)
+    line.says("tomorrow evening")
+    for _ in range(6):
+        line.channel.work()
+    c = line.get(chat)
+    assert (c.status, c.desk_reason, c.priority) == ("needs_desk", "unanswered", "high")
+    assert [m.text for m in line.messages() if m.sender == "customer"] == ["tomorrow evening"]

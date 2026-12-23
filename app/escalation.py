@@ -6,11 +6,14 @@ It runs day and night, because the desk's hours are not known to us.
 """
 from datetime import datetime, timedelta
 
+NORMAL, HIGH = PRIORITIES = ("normal", "high")
+URGENT = {"wants_person", "claim", "tms_refused", "tms_down", "unanswered"}  # somebody is waiting for an answer that only a person can give
+RESOLUTIONS = ("booked", "returned", "informed", "brand_takes_over", "not_reached", "duplicate", "other")  # how a person ended a case
 REASONS = {  # our words in the notes that agent.py and service.py write -> what the console counts
     "not understood": "not_understood", "asked: ": "question",
     "says it is": "claim", "asked for a person": "wants_person",
     "wants fewer": "messages", "the TMS refused": "tms_refused", "the TMS did not": "tms_down", "went quiet": "went_quiet", "no reply": "no_reply",
-    "WhatsApp: ": "undelivered", "sent ": "not_understood",
+    "WhatsApp: we could not": "unanswered", "WhatsApp: ": "undelivered", "sent ": "not_understood",
     "wrote ": "after_booking", "wants ": "after_booking",
 }
 

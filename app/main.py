@@ -11,6 +11,7 @@ from datetime import timedelta
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 
 import anyio.to_thread
 import httpx
@@ -23,9 +24,9 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from . import channel, dates, logs, migrate, webhooks, whatsapp
 from .auth import COOKIE, HOURS, Auth
-from .config import DEMO_PASSWORD, Settings, settings
+from .config import DEMO_PASSWORD, PRODUCTION, Settings, refuse_bad, settings
 from .db import AuditLog, Database
-from .desk import Desk, NeedsConfirmation, NotAllowed
+from .desk import Desk, NeedsConfirmation, NotAllowed, Taken
 from .limits import caller
 from .links import LinkEnded, NoLink
 from .monitor import Monitor, to_chat
@@ -113,6 +114,19 @@ class Assignment(BaseModel):
     to: str = Field(max_length=30)
 
 
+class CaseStep(BaseModel):
+    take_from: str = Field("", max_length=30)  # yes, from this colleague
+    resolution: Literal["", "booked", "returned", "informed", "brand_takes_over", "not_reached", "duplicate", "other"] = ""
+
+
+class CasePriority(BaseModel):
+    priority: Literal["normal", "high"]
+
+
+class NewNote(BaseModel):
+    text: Annotated[str, Field(min_length=1, max_length=1000), AfterValidator(_storable)]
+
+
 class BrandTrial(BrandChoice):
     answers: list[BusinessRule] = Field([], max_length=20)
     notes: str = Field("", max_length=1500)
@@ -180,6 +194,7 @@ def _every(seconds: int, stop: threading.Event, name: str, pace: Pace | None, db
         try:
             with db.only_one(name) if db else nullcontext(True) as ours:
                 for job in jobs if ours else ():
+                    logs.request_id.set(f"job-{logs.new_request_id()}")  # one id for each run, on each of its lines
                     _run(name, job)
         except Exception:
             log.exception("background job failed: %s", name)
@@ -213,9 +228,17 @@ def _audit(service: Service, by: str, action: str) -> None:
         service.audit(s, by if re.fullmatch(r"[a-z0-9_-]{0,30}", by) else "?", action)
 
 
+def _from_elsewhere(request: Request) -> bool:
+    """
+    Did another website make the browser send this? The cookie is SameSite=Strict, so it would
+    not come along anyway; this is the second lock. A script outside a browser sends neither header.
+    """
+    site, origin = request.headers.get("sec-fetch-site", ""), request.headers.get("origin", "")
+    return site not in ("", "same-origin", "none") or bool(origin and urlsplit(origin).netloc != request.headers.get("host", ""))
+
+
 def _own_service(config: Settings) -> Service:
-    if config.database_url.startswith("postgres") and config.app_secret in ("", "local-development", "change-me"):
-        raise RuntimeError("Set APP_SECRET to a long random string: it signs the logins and hides the phone numbers.")
+    refuse_bad(config)
     db = Database(config.database_url, create_tables=False)
     migrate.upgrade(db)
     counts, monitor, reader = Counts(db, config.app_secret), Monitor(db), None
@@ -313,7 +336,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         stop.set()
         _run("saving figures", service.monitor.save)
 
-    app = FastAPI(title="Dellivery NDR Rescue", lifespan=lifespan)
+    in_production = config.app_env == PRODUCTION
+    app = FastAPI(title="Dellivery NDR Rescue", lifespan=lifespan, openapi_url=None if in_production else "/openapi.json")  # no /docs without it
     app.state.service = service
 
     @app.middleware("http")
@@ -337,6 +361,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         if request.url.path.startswith("/api/"):
             pace.used()
         if request.method == "POST":
+            if request.url.path.startswith("/api/ops/") and _from_elsewhere(request):
+                return JSONResponse({"detail": "This must come from the console itself."}, 403)
             # Counted as it arrives, because some clients stream without a Content-Length.
             body = bytearray()
             async for chunk in request.stream():
@@ -366,6 +392,10 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def busy(_: Request, exc: Busy) -> JSONResponse:
         log.warning("%s: another server has %s", type(exc).__name__, str(exc).partition(":")[0] if ":" in str(exc) else "this conversation")
         return JSONResponse({"detail": "This conversation is busy. Please try again in a moment."}, 503, {"Retry-After": "5"})
+
+    @app.exception_handler(Taken)
+    def taken(_: Request, exc: Taken) -> JSONResponse:
+        return JSONResponse({"detail": str(exc), "owner": exc.owner}, 409)
 
     @app.exception_handler(NotAllowed)
     def not_allowed(_: Request, exc: NotAllowed) -> JSONResponse:
@@ -532,6 +562,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def me(name: str = Depends(signed_in)) -> dict:
         return {"name": name or SHARED, "role": auth.role(name), "people": people, "sla_minutes": config.desk_sla_minutes,
                 "sample": config.sample_data, "start": SAMPLE if config.sample_data else desk.best_view(),
+                "environment": config.app_env, "can_try": bool(config.tms_api_key) and not in_production,
                 "may_delete": auth.may(name, "admin") and not (is_demo and not name)}
 
     @ops.get("/system")
@@ -620,17 +651,41 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         desk.forget(conversation_id, by)
         return desk.conversation(conversation_id)
 
-    @ops.post("/conversations/{conversation_id}/{step}")
-    def change_owner(conversation_id: str, step: Literal["take-over", "hand-back", "resolve"],
-                     by: str = Depends(agent)) -> dict:
-        {"take-over": desk.take_over, "hand-back": desk.hand_back, "resolve": desk.resolve}[step](conversation_id, by)
+    @ops.post("/conversations/{conversation_id}/notes")
+    def add_note(conversation_id: str, body: NewNote, by: str = Depends(agent)) -> dict:
+        desk.add_note(conversation_id, body.text, by)
         return desk.conversation(conversation_id)
+
+    @ops.post("/conversations/{conversation_id}/priority")
+    def set_priority(conversation_id: str, body: CasePriority, by: str = Depends(agent)) -> dict:
+        desk.set_priority(conversation_id, body.priority, by)
+        return desk.conversation(conversation_id)
+
+    @ops.post("/conversations/{conversation_id}/{step}")
+    def change_owner(conversation_id: str, step: Literal["take-over", "hand-back", "resolve"], body: CaseStep | None = None,
+                     by: str = Depends(agent)) -> dict:
+        """409 with the owner's name if a colleague has it. Sent again with `take_from`, it is taken from them."""
+        body = body or CaseStep()
+        {"take-over": partial(desk.take_over, take_from=body.take_from), "hand-back": desk.hand_back,
+         "resolve": partial(desk.resolve, resolution=body.resolution)}[step](conversation_id, by)
+        return desk.conversation(conversation_id)
+
+    @ops.get("/given-up")
+    def given_up() -> dict:
+        return desk.given_up()
+
+    @ops.post("/given-up/{kind}/{item}/{step}")
+    def decide(kind: Literal["writes", "webhooks"], item: str, step: Literal["again", "set-aside"], by: str = Depends(agent)) -> dict:
+        desk.decide(kind, item, step == "again", by)
+        return desk.given_up()
 
     @ops.post("/test-shipments")
     def test_shipment(body: TestShipment, by: str = Depends(agent)) -> dict:
         """Create a fresh failed delivery in the sandbox and contact the customer at once."""
         if not config.tms_api_key:
             raise NotAllowed("Set TMS_API_KEY on the server to create test shipments.")
+        if in_production:
+            raise NotAllowed("Test deliveries cannot be made in production.")
         if body.brand and not any(b["name"] == body.brand and b["active"] for b in desk.brands()["brands"]):
             raise NotAllowed("That brand is not on the list.")
         for_everyone.check()  # they all share our 30 TMS requests a minute

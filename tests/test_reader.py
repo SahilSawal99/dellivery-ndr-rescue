@@ -479,3 +479,11 @@ def test_a_good_reader_still_adds_as_much(monkeypatch):
     results = unclear.with_claude(unclear.rows())
     assert sum(ok for ok, *_ in results) >= 101
     assert [did for ok, did, read in results if read and did.startswith("wrote")] == []  # a reading never writes
+
+
+def test_an_error_that_is_over_at_once_costs_the_customer_nothing():
+    answers = [httpx.Response(503), body(day="none", slot="none")]
+    r = reader(lambda _: answers.pop(0))
+    assert r.read("c", PUZZLE, "").intent == "deliver" and len(r.calls) == 2 and not r.paused
+    r = reader(lambda _: httpx.Response(402))  # no credit: asking again cannot help
+    assert r.read("c", PUZZLE, "") is None and len(r.calls) == 1

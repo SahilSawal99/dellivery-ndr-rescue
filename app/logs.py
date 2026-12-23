@@ -3,7 +3,8 @@ Logs: one JSON object per line, with personal data masked.
 
 Every line written while handling a request carries that request's id. The same
 id is sent back in the X-Request-ID header and in the text of a 500 error, so
-"it broke, reference 3f2a..." leads straight to the lines that explain it.
+"it broke, reference 3f2a..." leads straight to the lines that explain it. Each run
+of a background job has an id of its own, which begins with "job-".
 """
 import json
 import logging

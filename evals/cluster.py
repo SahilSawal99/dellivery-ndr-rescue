@@ -65,7 +65,7 @@ def main() -> int:
     url = os.environ["TEST_DATABASE_URL"]
     tms = Tms()
     env = {**os.environ, "DATABASE_URL": url.replace("+psycopg", ""), "TMS_BASE_URL": f"http://127.0.0.1:{TMS}", "APP_SECRET": "cluster-test-only",
-           "EVAL_HOOKS_ENABLED": "true", "OPS_PASSWORD": "", "TMS_API_KEY": "", "SLEEPY_DATABASE": "false"}
+           "EVAL_HOOKS_ENABLED": "true", "APP_ENV": "development", "OPS_PASSWORD": "", "TMS_API_KEY": "", "SLEEPY_DATABASE": "false"}
     run = lambda port: subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port), "--log-level", "error", "--no-access-log"],
         env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -66,6 +66,10 @@ class Conversation(Base):
     desk_reason: Mapped[str] = mapped_column(String(20), default="", server_default="")
     desk_since: Mapped[datetime | None]
     desk_answered_at: Mapped[datetime | None]
+    priority: Mapped[str] = mapped_column(String(10), default="normal", server_default="normal")  # or "high"
+    resolution: Mapped[str] = mapped_column(String(20), default="", server_default="")  # how a person ended it: escalation.RESOLUTIONS
+    tms_status: Mapped[str] = mapped_column(String(40), default="", server_default="")  # the TMS's own word, also one we do not know
+    ai_cost_usd: Mapped[float] = mapped_column(default=0.0, server_default="0")  # what the AI model's provider charged for this chat
     updated_at: Mapped[datetime] = mapped_column(index=True)
 
     @property
@@ -86,6 +90,16 @@ class Message(Base):
     wamid: Mapped[str | None] = mapped_column(String(200), index=True)  # WhatsApp's id for it
     template: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))  # what to send when 24 hours have passed since they wrote
     sent_at: Mapped[datetime | None]
+
+
+class Note(Base):
+    """What the desk writes for itself. Never shown to the customer or to an AI model."""
+    __tablename__ = "notes"
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id"), index=True)
+    who: Mapped[str] = mapped_column(String(30))
+    text: Mapped[str] = mapped_column(Text)
+    at: Mapped[datetime]
 
 
 class ChatLink(Base):
@@ -126,9 +140,10 @@ class TmsWrite(Base):
     action: Mapped[str] = mapped_column(String(20))
     payload: Mapped[dict]
     idempotency_key: Mapped[str] = mapped_column(String(64), unique=True, default=new_id)
-    status: Mapped[str] = mapped_column(String(12), index=True, default="pending")  # ok, rejected, replaced, expired
+    status: Mapped[str] = mapped_column(String(12), index=True, default="pending")  # ok, rejected, replaced, expired, dead (given up)
     attempts: Mapped[int] = mapped_column(default=0, server_default="0")  # pending after one or more: we do not know if the TMS did it
     problem: Mapped[str] = mapped_column(String(60), default="", server_default="")
+    tried_at: Mapped[datetime | None]
     created_at: Mapped[datetime]
 
 
@@ -146,14 +161,16 @@ class WebhookEvent(Base):
 
 
 class Event(Base):
-    """The shipment's timeline. Details never contain a name, phone or street."""
+    """The shipment's timeline. Only ever added to. Details never contain a name, phone or street."""
     __tablename__ = "events"
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     awb: Mapped[str] = mapped_column(String(64), index=True)
     conversation_id: Mapped[str | None] = mapped_column(String(32))
     type: Mapped[str] = mapped_column(String(40))
     detail: Mapped[str] = mapped_column(String(200), default="")
-    at: Mapped[datetime]
+    at: Mapped[datetime]  # when we wrote it down
+    source: Mapped[str] = mapped_column(String(10), default="", server_default="")  # who said so, for news about the parcel: service.SOURCES
+    said_at: Mapped[datetime | None]  # when it happened, as the TMS says
 
 
 class AuditLog(Base):

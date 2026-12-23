@@ -15,7 +15,7 @@ import logging
 import threading
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import Any
 
@@ -33,6 +33,7 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 SECONDS = 5  # the customer is waiting
 TIMEOUT = httpx.Timeout(4, connect=2)  # for each step of a call; SECONDS is for all of it
 MAX_ANSWER = 64 * 1024
+ENOUGH_FOR_ANOTHER = 2.0  # seconds that must be left for a second try, after an error that may be over at once
 A_DAY = 24 * 3600
 PER_CHAT = 10  # readings a day for one conversation
 AT_ONCE = 20  # so that a slow model cannot hold all the server's threads
@@ -146,6 +147,7 @@ class Reading:
     answer: Answer | None = None
     by: str = "ai"  # or "app": our own small reader, or "brand": found in its business rules
     chance: float | None = field(default=None, compare=False)  # how likely it is right, if the reader can tell
+    cost: float | None = field(default=None, compare=False)  # in US dollars, as the AI's provider told us
 
     def __str__(self) -> str:
         """For the timeline. Our own words or the brand's, never the customer's."""
@@ -157,6 +159,10 @@ class Reading:
 
 class NoReading(Exception):
     """The model gave no usable answer. The reason is safe to log: it never quotes the customer."""
+
+
+class NotNow(NoReading):
+    """An error that may be over at once: the provider was busy or the connection broke."""
 
 
 class Reader:
@@ -181,7 +187,7 @@ class Reader:
             return None
         started = self._clock()
         try:
-            reading, cost = self._ask(text, question, rules, brand)
+            reading, cost = self._ask_twice(text, question, rules, brand)
         except NoReading as exc:
             self._failed(str(exc))
             self._watch(False, 1000 * (self._clock() - started))
@@ -198,7 +204,7 @@ class Reader:
         ms = round(1000 * (self._clock() - started))
         self._watch(True, ms)
         log.info("AI reading", extra={"fields": {"ms": ms, "cost_usd": cost, "clear": reading.intent != "unclear"}})
-        return reading
+        return replace(reading, cost=float(cost)) if isinstance(cost, int | float) else reading
 
     def _failed(self, reason: str) -> None:
         with self._lock:
@@ -208,12 +214,23 @@ class Reader:
                 self._paused_until = self._clock() + PAUSE
         log.warning("AI reading failed: %s%s", reason, f". Not asking again for {PAUSE} seconds" if pause else "")
 
-    def _ask(self, text: str, question: str, rules: Rules = STANDARD, brand: str = "the brand") -> tuple[Reading, Any]:
-        deadline, received = self._clock() + SECONDS, bytearray()
+    def _ask_twice(self, text: str, question: str, rules: Rules, brand: str) -> tuple[Reading, Any]:
+        """The second try shares the time of the first, because the customer is waiting. Both count towards the pause."""
+        deadline = self._clock() + SECONDS
+        try:
+            return self._ask(text, question, rules, brand, deadline)
+        except NotNow as exc:
+            if self._clock() + ENOUGH_FOR_ANOTHER > deadline or self._failures + 1 >= FAILURES:
+                raise
+            self._failed(str(exc))
+        return self._ask(text, question, rules, brand, deadline)
+
+    def _ask(self, text: str, question: str, rules: Rules, brand: str, deadline: float) -> tuple[Reading, Any]:
+        received = bytearray()
         try:
             with self._http.stream("POST", URL, json=self._request(text, question, rules, brand)) as response:
                 if response.status_code != 200:
-                    raise NoReading(f"HTTP {response.status_code}")
+                    raise (NotNow if response.status_code in (408, 429) or response.status_code >= 500 else NoReading)(f"HTTP {response.status_code}")
                 for chunk in response.iter_bytes():  # the timeout is for each chunk, so watch the whole time too
                     received += chunk
                     if self._clock() > deadline or len(received) > MAX_ANSWER:
@@ -226,7 +243,7 @@ class Reader:
                 raise NoReading(f"it stopped: {choice['finish_reason']}")
             return self._checked(json.loads(choice["message"]["content"]), rules), (answer.get("usage") or {}).get("cost")
         except httpx.HTTPError as exc:
-            raise NoReading(type(exc).__name__) from None
+            raise NotNow(type(exc).__name__) from None
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise NoReading("unreadable answer") from None
 

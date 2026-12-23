@@ -12,23 +12,37 @@ from . import agent, dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
 from .brands import ACTIONS, STANDARD, Answer, Rules, one_line, tidy
 from .costs import Prices, cost
-from .db import AuditLog, BrandSettings, Conversation, Event, Message, TmsWrite, utc
-from .escalation import is_late
+from .db import AuditLog, BrandSettings, Conversation, Event, Incoming, Message, Note, TmsWrite, WebhookEvent, utc
+from .escalation import HIGH, NORMAL, PRIORITIES, RESOLUTIONS, is_late
 from .reader import system_prompt
 from .replies import LANGUAGES, TONES, say
 from .service import DELIVERED, OUTCOMES, SAMPLE, SHARED, NotFound, Service, Unconfirmed
 from .understand import offers_money
 
 BRAND_NAME = re.compile(r"[^\W_][\w .,&'’+!()/-]{0,59}")
-MAX_BRANDS = 200
+MAX_BRANDS, MAX_NOTES = 200, 100
+SLOW = {"webhooks": timedelta(minutes=10), "incoming": timedelta(minutes=5), "outgoing": timedelta(minutes=10)}  # when a queue is too slow
 GOAL_MINUTES = 30  # "reach every NDR customer within 30 minutes of the failed attempt": client_brief.md
 CALLED = {"tone": "tone", "languages": "languages", "actions": "what the agent may do", "answers": "business rules", "notes": "notes for the AI"}
 ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ", "APP_READ", "BRAND_ANSWERED",
            "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
 
 
+BASIS = {"rescued": "confirmed: the TMS accepted our booking. Not a delivery", "delivered": "verified: the TMS reported the delivery",
+         "returned": "confirmed: the TMS accepted the return", "cost": "estimated: our counts times the prices in the settings",
+         "ai_cost_usd": "measured: what the AI's provider charged for answered calls"}
+
+
 class NotAllowed(Exception):
     """The desk asked for something that must not happen. The text is shown to them."""
+
+
+class Taken(NotAllowed):
+    """A colleague has this case. Whoever still wants it has to name them, so that nobody takes one by accident."""
+
+    def __init__(self, owner: str) -> None:
+        super().__init__(f"{owner} has this conversation.")
+        self.owner = owner
 
 
 class NeedsConfirmation(Exception):
@@ -58,7 +72,8 @@ class Desk:
             query = query.where(Conversation.assigned_to == (by or SHARED), Conversation.status.in_((NEEDS_DESK, HUMAN)))
         if only == "late":
             query = query.where(Conversation.status == NEEDS_DESK, Conversation.desk_since < self.service._now() - timedelta(minutes=self.sla))
-        urgent = case((Conversation.status == NEEDS_DESK, 0), (Conversation.status == HUMAN, 1), else_=2)
+        waits, first = Conversation.status == NEEDS_DESK, Conversation.priority == HIGH
+        urgent = case((waits & first, 0), (waits, 1), (Conversation.status == HUMAN, 2), else_=3)
         with self.db.session() as s:
             total = s.scalar(select(func.count()).select_from(query.subquery()))
             waiting_longest = case((Conversation.status == NEEDS_DESK, func.coalesce(Conversation.desk_since, Conversation.updated_at)))
@@ -74,13 +89,15 @@ class Desk:
         with self.db.session() as s:
             c = self._get(s, conversation_id)
             messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
+            notes = s.scalars(select(Note).where(Note.conversation_id == c.id).order_by(Note.id)).all()
             pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
             order, source = Order(**c.order), c.source
             rules, new = self.service.rules(s, order), c.state.get("saved_address") or {}
             detail = {**self._summary(c), "order": c.order, "may": list(rules.actions),
                       "new_address": ", ".join(filter(None, (new.get(part) for part in ("line1", "landmark", "pincode")))),
                       "suggestions": suggestions(order, c.state, c.status, c.language, rules),
-                      "pending_writes": list(pending),
+                      "pending_writes": list(pending), "tms_status": c.tms_status,
+                      "notes": [{"id": n.id, "who": n.who, "text": n.text, "at": iso(n.at)} for n in notes],
                       "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at), "delivery": m.delivery}
                                    for m in messages],
                       "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
@@ -92,7 +109,8 @@ class Desk:
                 "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
                 "language": c.language, "status": c.status, "booked": c.state["booked"], "done": c.state["done"],
                 "outcome": c.outcome, "outcome_at": iso(c.outcome_at) if c.outcome_at else None,
-                "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "due_at": iso(due) if due and not c.desk_answered_at else None,
+                "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "priority": c.priority, "resolution": c.resolution,
+                "due_at": iso(due) if due and not c.desk_answered_at else None,
                 "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
 
     def best_view(self) -> str:
@@ -108,11 +126,15 @@ class Desk:
         returned. A booking, shown as "Booked". The name is from our first version;
         "outcomes": where those parcels are now, as the TMS last told us;
         "delivered": the TMS said so. Only this is a real rescue.
+
+        Everything is counted from what is stored, so a restart changes nothing. "basis" says
+        for the figures that could be misread whether somebody confirmed them or we estimate.
         """
         with self.db.session() as s:
             rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at, Conversation.failed_at,
                                     Conversation.customer_replied_at, Conversation.outcome, Conversation.desk_since, Conversation.desk_reason,
-                                    Conversation.desk_answered_at).where(Conversation.source == source)).all()
+                                    Conversation.desk_answered_at, Conversation.resolution, Conversation.ai_cost_usd,
+                                    ).where(Conversation.source == source)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
                 Conversation.source == source, TmsWrite.status == "ok")).all()
             contacted = set(s.scalars(select(Message.conversation_id).join(Conversation).where(
@@ -120,8 +142,13 @@ class Desk:
             sent = s.scalar(select(func.count(Message.id)).join(Conversation).where(
                 Conversation.source == source, Message.sender != "customer"))
             ours = Event.conversation_id.in_(select(Conversation.id).where(Conversation.source == source))
-            desk_cases = s.scalar(select(func.count(Event.conversation_id.distinct())).where(
-                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours))
+            with_desk = set(s.scalars(select(Event.conversation_id.distinct()).where(
+                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours)))
+            desk_cases = len(with_desk)
+            writes = dict(s.execute(select(TmsWrite.status, func.count(TmsWrite.id)).join(Conversation).where(
+                Conversation.source == source).group_by(TmsWrite.status)).all())
+            undelivered, on_whatsapp = s.execute(select(func.count(case((Message.delivery == "failed", 1))), func.count(Message.id)).join(
+                Conversation).where(Conversation.source == source, Message.delivery != "")).one()
             ai_readings = s.scalar(select(func.count(Event.id)).where(Event.type == "AI_READ", ours))
             told = case((Message.delivery == "", Message.at), (Message.delivery.in_(("sent", "delivered", "read")), Message.sent_at))
             first_told = dict(s.execute(select(Message.conversation_id, func.min(told)).join(Conversation).where(
@@ -133,16 +160,25 @@ class Desk:
         resolved = sum(r.resolved_at is not None for r in rows)
         replied = sum(r.customer_replied_at is not None for r in rows)
         outcomes = {name: sum(r.outcome == name for r in rows) for name in OUTCOMES}
+        by_agent = sum(r.resolved_at is not None and r.id not in with_desk for r in rows)
+        ai_cost = sum(r.ai_cost_usd for r in rows)
         delivered, spent = outcomes[DELIVERED], dict(messages=sent, desk_cases=desk_cases, ai_readings=ai_readings)
-        return {"contacted": len(contacted), "replied": replied, "replied_percent": share(replied),
+        return {"received": len(rows), "contacted": len(contacted), "replied": replied, "replied_percent": share(replied),
                 "resolved": resolved, "resolved_percent": share(resolved),
                 "rescued": len(rescued), "rescued_percent": share(len(rescued)), "returned": len(returned),
                 "messages_sent": sent, "handed_to_desk": desk_cases, "ai_readings": ai_readings,
+                "agent_resolved": by_agent, "agent_resolved_percent": share(by_agent), "handed_to_desk_percent": share(desk_cases),
+                "returned_percent": share(len(returned)), "reattempts_booked": len(did("reattempt")),
+                "tms_writes": {name: writes.get(name, 0) for name in ("ok", "pending", "rejected", "expired", "dead")},
+                "whatsapp": {"messages": on_whatsapp, "failed": undelivered},
+                "ai_cost_usd": {"total": round(ai_cost, 6), "per_conversation": round(ai_cost / len(contacted), 6) if contacted else None},
+                "basis": BASIS,
                 "outcomes": outcomes, "delivered": delivered, "delivered_percent": share(delivered),
                 "cost": cost(self.prices, rescued=len(rescued), **spent),
                 "cost_per_delivered": cost(self.prices, rescued=delivered, **spent)["per_rescue_with_desk"],
                 "desk": self._desk_figures([r for r in rows if r.desk_since]), "speed": self._speed(rows, first_told),
                 "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
+                "average_minutes_to_resolve": round(sum(minutes) / len(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
 
@@ -166,7 +202,9 @@ class Desk:
         return {"sla_minutes": self.sla, "cases": len(cases), "late_now": sum(r.desk_answered_at is None for r in late),
                 "on_time_percent": round(100 * (len(cases) - len(late)) / len(cases), 1) if cases else None,
                 "median_wait_minutes": round(median(waits), 1) if waits else None,
-                "reasons": dict(Counter(r.desk_reason for r in cases).most_common())}
+                "reasons": dict(Counter(r.desk_reason for r in cases).most_common()),
+                "open": sum(r.status in (NEEDS_DESK, HUMAN) for r in cases), "delivered": sum(r.outcome == DELIVERED for r in cases),
+                "resolutions": dict(Counter(r.resolution for r in cases if r.resolution).most_common())}
 
     def dashboard(self, source: str = "pilot") -> dict[str, Any]:
         """The metrics, the same results split by reason, language and brand, and what happened last."""
@@ -318,14 +356,39 @@ class Desk:
 
     # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 
-    def take_over(self, conversation_id: str, by: str = "") -> None:
-        self._set_status(conversation_id, HUMAN, "DESK_TOOK_OVER", by)
+    def take_over(self, conversation_id: str, by: str = "", take_from: str = "") -> None:
+        """Of two people at the same moment one gets it, and the other hears who has it. `take_from`: yes, from this colleague."""
+        self._set_status(conversation_id, HUMAN, "DESK_TOOK_OVER", by, take_from=take_from)
 
     def hand_back(self, conversation_id: str, by: str = "") -> None:
         self._set_status(conversation_id, WAITING, "DESK_HANDED_BACK", by, only_from=HUMAN)
 
-    def resolve(self, conversation_id: str, by: str = "") -> None:
-        self._set_status(conversation_id, RESOLVED, "DESK_RESOLVED", by, only_from=HUMAN)
+    def resolve(self, conversation_id: str, by: str = "", resolution: str = "") -> None:
+        """`resolution`: how it ended, one of RESOLUTIONS. Left out, it is what was done in the TMS."""
+        if resolution and resolution not in RESOLUTIONS:
+            raise NotAllowed("Choose how it ended.")
+        self._set_status(conversation_id, RESOLVED, "DESK_RESOLVED", by, only_from=HUMAN, resolution=resolution)
+
+    def add_note(self, conversation_id: str, text: str, by: str = "") -> None:
+        """For colleagues only. Neither the customer nor an AI ever sees it."""
+        with self.db.session() as s:
+            c = self._get_to_change(s, conversation_id)
+            if c.forgotten:
+                raise NotAllowed("This customer's details were deleted.")
+            if s.scalar(select(func.count(Note.id)).where(Note.conversation_id == c.id)) >= MAX_NOTES:
+                raise NotAllowed(f"There can be {MAX_NOTES} notes at most.")
+            s.add(Note(conversation_id=c.id, who=by or SHARED, text=text.strip()[:1000], at=self.service._now()))
+            self.service.audit(s, by, "NOTE_ADDED", c.awb)
+
+    def set_priority(self, conversation_id: str, priority: str, by: str = "") -> None:
+        if priority not in PRIORITIES:
+            raise NotAllowed("Unknown priority.")
+        with self.service._lock(conversation_id), self.db.session() as s:
+            c = self._get_to_change(s, conversation_id)
+            if c.priority != priority:
+                c.priority = priority
+                self.service._event(s, c, "PRIORITY_RAISED" if priority == HIGH else "PRIORITY_LOWERED", f"by {by}" if by else "")
+                self.service.audit(s, by, "PRIORITY_CHANGED", c.awb, priority)
 
     def send(self, conversation_id: str, text: str, sure: bool = False, by: str = "") -> None:
         text = text.strip()
@@ -335,7 +398,7 @@ class Desk:
             raise NeedsConfirmation("This mentions a discount, refund or free delivery. Nobody may promise those. Send it anyway?")
         with self.service._lock(conversation_id), self.db.session() as s:
             c = self._get_to_change(s, conversation_id)
-            self._must_be_ours(c)
+            self._must_be_ours(c, by)
             c.updated_at = self.service._now()
             self.service._say(s, c, text[:1000], sender="desk")
             if by:
@@ -362,7 +425,7 @@ class Desk:
         with self.service._lock(conversation_id):
             with self.db.session() as s:
                 c = self._get_to_change(s, conversation_id)
-                self._must_be_ours(c)
+                self._must_be_ours(c, by)
                 if "rto" in c.state["done"]:
                     raise NotAllowed("This order is already going back to the brand.")
                 if action == "reattempt" and c.state["booked"] == {"date": payload["date"], "slot": slot}:
@@ -395,7 +458,8 @@ class Desk:
             else:
                 raise NotAllowed(f"The TMS refused it ({result.code}).")
 
-    def _set_status(self, conversation_id: str, status: str, event: str, by: str = "", only_from: str | None = None) -> None:
+    def _set_status(self, conversation_id: str, status: str, event: str, by: str = "", only_from: str | None = None,
+                    take_from: str = "", resolution: str = "") -> None:
         with self.service._lock(conversation_id), self.db.session() as s:
             c = self._get_to_change(s, conversation_id)
             if c.status == OPTED_OUT:
@@ -403,8 +467,11 @@ class Desk:
             if c.forgotten:
                 raise NotAllowed("This conversation is too old. Its details were deleted.")
             if only_from:
-                self._must_be_ours(c)
-            if c.status == status:
+                self._must_be_ours(c, by)
+            before = c.assigned_to if c.status in (NEEDS_DESK, HUMAN) and c.assigned_to != (by or SHARED) else ""
+            if status == HUMAN and before and before != take_from:
+                raise Taken(before)
+            if c.status == status and not before:
                 return
             c.status, c.updated_at = status, self.service._now()
             if status == HUMAN:
@@ -412,13 +479,15 @@ class Desk:
                 if c.desk_since and c.desk_answered_at is None:
                     c.desk_answered_at = c.updated_at
             elif status == WAITING:
-                c.assigned_to = ""
+                c.assigned_to, c.priority = "", NORMAL
             c.state = {**c.state}
             hand_over(c.state, to_desk=False)
             if status == RESOLVED:
                 c.resolved_at = c.resolved_at or c.updated_at
-            self.service._event(s, c, event, f"by {by}" if by else "")
-            self.service.audit(s, by, event, c.awb)
+                c.resolution = resolution or ("returned" if "rto" in c.state["done"] else "booked" if c.state["booked"] else "other")
+            more = f"from {before}" if status == HUMAN and before else resolution
+            self.service._event(s, c, event, ", ".join(filter(None, [f"by {by}" if by else "", more.replace("_", " ")])))
+            self.service.audit(s, by, event, c.awb, more)
 
     def assign(self, conversation_id: str, to: str, people: list[str], by: str = "") -> None:
         """Say whose case it is. That alone does not stop its clock: they still have to take it."""
@@ -466,7 +535,12 @@ class Desk:
             of = lambda status: select(func.count(TmsWrite.id)).where(TmsWrite.status == status)
             pending, oldest = s.scalar(of("pending")), s.scalar(select(func.min(TmsWrite.created_at)).where(TmsWrite.status == "pending"))
             tried_again = s.scalar(of("ok").where(TmsWrite.attempts > 1))
-            refused, expired = s.scalar(of("rejected")), s.scalar(of("expired"))
+            refused, expired, dead = s.scalar(of("rejected")), s.scalar(of("expired")), s.scalar(of("dead"))
+            now, older = service._now(), lambda table, *where: s.scalar(select(func.count()).select_from(table).where(*where))
+            slow = {"webhooks have waited": older(WebhookEvent, WebhookEvent.status == "new", WebhookEvent.received_at < now - SLOW["webhooks"]),
+                    "WhatsApp messages from customers have waited":
+                        older(Incoming, Incoming.status == "new", Incoming.at < now - SLOW["incoming"]),
+                    "WhatsApp messages to customers have waited": older(Message, Message.delivery == "new", Message.at < now - SLOW["outgoing"])}
             late = s.scalar(select(func.count(Conversation.id)).where(
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
                 Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us
@@ -485,9 +559,9 @@ class Desk:
                                     "on_the_way": by_state.get("sent", 0)}
         return {**figures, "ai_model": ai, "outreach": service.outreach,
                 "writes": {"pending": pending, "oldest": iso(oldest) if oldest else None, "confirmed_later": tried_again, "refused": refused,
-                           "expired": expired},
+                           "expired": expired, "given_up": dead},
                 "alerts": service.monitor.alerts(stuck_writes=service.stuck_writes(), late_cases=late, outreach_stuck=service.outreach_is_stuck(),
-                                                 ai_paused=ai == "paused")}
+                                                 ai_paused=ai == "paused", given_up=dead, slow=slow)}
 
     def watch(self, tell: Callable[[str], None]) -> None:
         """
@@ -512,12 +586,54 @@ class Desk:
             return [{"id": a.id, "at": iso(a.at), "who": a.who, "action": a.action, "target": a.target, "detail": a.detail}
                     for a in s.scalars(query.where(AuditLog.id < before) if before else query)]
 
+    # -- what was given up ------------------------------------------------------------------
+
+    def given_up(self) -> dict[str, Any]:
+        """Work that failed too often. It waits here for a person, and nothing of it is lost."""
+        with self.db.session() as s:
+            writes = s.execute(select(TmsWrite, Conversation.order["brand"].as_string()).join(Conversation).where(
+                TmsWrite.status == "dead").order_by(TmsWrite.id.desc()).limit(50)).all()
+            webhooks = s.scalars(select(WebhookEvent).where(WebhookEvent.status == "failed").order_by(
+                WebhookEvent.received_at.desc()).limit(50)).all()
+            return {"writes": [{"id": str(w.id), "conversation_id": w.conversation_id, "awb": w.awb, "brand": brand, "what": w.action,
+                                "attempts": w.attempts, "problem": w.problem, "at": iso(w.created_at)}
+                               for w, brand in writes],
+                    "webhooks": [{"id": n.id, "awb": n.awb, "what": n.kind, "attempts": n.attempts, "problem": n.problem,
+                                  "at": iso(n.received_at)} for n in webhooks]}
+
+    def decide(self, kind: str, item: str, again: bool, by: str = "") -> None:
+        """Try it again (a write keeps its key, so it cannot happen twice), or set it aside."""
+        action = "TRIED_AGAIN" if again else "SET_ASIDE"
+        if kind == "webhooks":
+            with self.db.session() as s:
+                news = s.get(WebhookEvent, item)
+                if news is None or news.status != "failed":
+                    raise NotFound(item)
+                news.status, news.attempts, news.done_at = "new" if again else "skipped", 0, None
+                self.service.audit(s, by, action, news.awb, "a webhook")
+            return
+        with self.db.session() as s:
+            row = s.get(TmsWrite, int(item)) if item.isdecimal() and len(item) < 10 else None
+        if row is None:
+            raise NotFound(item)
+        with self.service._lock(row.conversation_id), self.db.session() as s:
+            row = s.get(TmsWrite, row.id)
+            if row.status != "dead":
+                raise NotFound(item)
+            if again:
+                self.service.revive(s, row)
+            else:
+                row.status = "replaced"
+            self.service.audit(s, by, action, row.awb, row.action)
+
     @staticmethod
-    def _must_be_ours(c: Conversation) -> None:
+    def _must_be_ours(c: Conversation, by: str) -> None:
         if c.status == OPTED_OUT:
             raise NotAllowed("This customer opted out. Nobody may message them.")
         if c.status != HUMAN:
             raise NotAllowed("Take over the conversation first.")
+        if c.assigned_to not in ("", by or SHARED):
+            raise Taken(c.assigned_to)
 
     def _get_to_change(self, s, conversation_id: str) -> Conversation:
         c = self._get(s, conversation_id)

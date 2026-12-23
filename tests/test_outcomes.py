@@ -237,3 +237,85 @@ def test_with_a_signing_secret_only_signed_webhooks_count(chat):
     assert send(webhooks.sign("shared", body, time.time() - 3600)) == 401  # an old one, recorded and sent again
     assert send(webhooks.sign("shared", body), body.replace(b"B2", b"B3")) == 401
     assert send(webhooks.sign("shared", body)) == 202
+
+
+# -- who said so, and when -----------------------------------------------------------------------
+
+def last_event(chat, kind):
+    return next(e for e in reversed(chat.service.timeline(chat.awb)) if e["event"] == kind)
+
+
+def test_each_status_has_its_source_and_the_tmss_own_time(chat, monkeypatch):
+    chat.says("tomorrow evening")
+    apply = chat.tms._apply
+
+    def with_time(shipment, action, body):
+        done = apply(shipment, action, body)
+        shipment["timeline"][-1]["at"] = "2026-12-21T04:31:00.000Z"
+        return done
+    chat.tms._apply = with_time
+    chat.says("yes")
+    booked = last_event(chat, "TMS_REATTEMPT_OK")
+    assert (booked["source"], booked["said_at"]) == ("our_write", "2026-12-21T04:31:00+00:00")
+    set_time(monkeypatch, 2026, 12, 22, 19)
+    chat.shipment["status"] = "OUT_FOR_DELIVERY"
+    chat.shipment["timeline"].append({"event": "OUT_FOR_DELIVERY", "at": "2026-12-22T10:00:00.000Z"})
+    chat.service.check_outcomes()
+    assert last_event(chat, "PARCEL_OUT_FOR_DELIVERY") | {"at": ""} == {
+        "at": "", "event": "PARCEL_OUT_FOR_DELIVERY", "detail": "", "source": "polling", "said_at": "2026-12-22T10:00:00+00:00"}
+    chat.shipment["status"] = "DELIVERED"  # without a time: then we do not make one up
+    server(chat).post(URL, json={"event": "shipment.updated", "id": "1", "awb": chat.awb})
+    work(chat)
+    delivered = last_event(chat, "PARCEL_DELIVERED")
+    assert delivered["source"] == "webhook" and "said_at" not in delivered
+
+
+def test_an_unknown_status_stays_unknown_and_is_written_down_once(chat, monkeypatch):
+    book(chat)
+    chat.shipment["status"] = "Held at <hub>"
+    for hour in (19, 20, 21):
+        set_time(monkeypatch, 2026, 12, 22, hour)
+        chat.service.check_outcomes()
+    lines = [e["detail"] for e in chat.service.timeline(chat.awb) if e["event"] == "PARCEL_STATUS_UNKNOWN"]
+    assert lines == ["HELD_AT__HUB_"] and outcome(chat) == "booked"
+
+
+def test_news_that_comes_twice_or_in_the_wrong_order_changes_nothing(chat, monkeypatch):
+    book(chat)
+    set_time(monkeypatch, 2026, 12, 22, 19)
+    chat.shipment["status"] = "DELIVERED"
+    client = server(chat)
+    for number, kind in enumerate(("shipment.delivered", "shipment.delivered", "shipment.out_for_delivery")):  # the older one last
+        client.post(URL, json={"event": kind, "id": str(number), "awb": chat.awb})
+        work(chat)
+    events = [e["event"] for e in chat.service.timeline(chat.awb)]
+    assert outcome(chat) == "delivered" and events.count("PARCEL_DELIVERED") == 1 and "PARCEL_OUT_FOR_DELIVERY" not in events
+
+
+def test_a_slow_old_answer_does_not_replace_a_newer_one(chat, monkeypatch):
+    """Two servers ask at the same moment, and the first answer arrives last."""
+    import threading
+    book(chat)
+    set_time(monkeypatch, 2026, 12, 22, 19)
+    chat.shipment["status"] = "OUT_FOR_DELIVERY"
+    asked, go_on = threading.Event(), threading.Event()
+    tms, real = chat.service.tms("k"), chat.service.tms("k").get_shipment
+
+    def slow_once(awb):
+        answer = real(awb)
+        if not asked.is_set():
+            asked.set()
+            go_on.wait(5)
+        return answer
+    monkeypatch.setattr(tms, "get_shipment", slow_once)
+    first = threading.Thread(target=chat.service._look_up_outcome, args=(chat.id, "polling"))
+    first.start()
+    asked.wait(5)
+    chat.shipment["status"] = "DELIVERED"
+    second = threading.Thread(target=chat.service._look_up_outcome, args=(chat.id, "webhook"))
+    second.start()
+    second.join(0.3)
+    go_on.set()
+    first.join(5)
+    second.join(5)
+    assert outcome(chat) == "delivered"

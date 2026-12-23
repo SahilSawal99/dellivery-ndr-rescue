@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import func, or_, select, update
 
 from . import whatsapp
-from .agent import NEEDS_DESK, OPTED_OUT, WAITING, Order, suggestions
+from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, WAITING, Order, suggestions
 from .db import Conversation, Incoming, Message, OptOut, upsert, utc
 from .masking import hash_phone, hash_user
 from .service import Service
@@ -127,11 +127,15 @@ class WhatsApp:
             if row.status != "new":
                 return False
             row.attempts += 1
-            if row.attempts > TRIES:
-                row.status, row.text = "failed", ""
-                self.service.monitor.count("whatsapp_unanswered")
-                return False
             c = self._conversation_of(s, row)
+            if row.attempts > TRIES:
+                self.service.monitor.count("whatsapp_unanswered")
+                if c and row.kind != "failed":  # they wait for an answer, so a person has to give it
+                    self.service.write_down(s, c.id, row.text, row.kind, row.id[:200])
+                    if c.status not in (HUMAN, NEEDS_DESK, OPTED_OUT):
+                        self.service.to_desk(s, c, "WhatsApp: we could not work on their message")
+                row.status, row.text = "failed", ""
+                return False
             conversation_id, kind, words = c and c.id, row.kind, row.text
             if c is None and kind == "text" and row.phone_hash and understand(words).stop and s.get(OptOut, row.phone_hash) is None:
                 s.add(OptOut(phone_hash=row.phone_hash, at=self.service._now()))  # STOP counts from anybody, at any time
@@ -140,11 +144,15 @@ class WhatsApp:
         if conversation_id and kind == "failed":
             self._undeliverable(conversation_id, self._failed(row.reply_to, int(words)))
         elif conversation_id:
-            self.service.receive(conversation_id, words, kind)
+            self.service.receive(conversation_id, words, kind, key[:200], lambda s: self._finished(s, key, "done"))
+            return True
         with self.db.session() as s:
-            row = s.get(Incoming, key)
-            row.status, row.text = "done" if conversation_id else "skipped", ""  # the conversation has it now
+            self._finished(s, key, "done" if conversation_id else "skipped")
         return True
+
+    @staticmethod
+    def _finished(s, key: str, status: str) -> None:
+        s.execute(update(Incoming).where(Incoming.id == key).values(status=status, text=""))  # the conversation has it now
 
     @staticmethod
     def _conversation_of(s, row: Incoming) -> Conversation | None:
@@ -244,10 +252,7 @@ class WhatsApp:
             c = s.get(Conversation, conversation_id)
             self.service._event(s, c, "WHATSAPP_FAILED", why)
             if c.status == WAITING:
-                note = f"WhatsApp: {why}"
-                self.service._event(s, c, "CONVERSATION_NEEDS_DESK", note)
-                self.service._escalated(c, note)
-                c.status, c.updated_at = NEEDS_DESK, self.service._now()
+                self.service.to_desk(s, c, f"WhatsApp: {why}")
 
 
 def make(service: Service, client: whatsapp.Client, phone_id: str, may_write_to: str) -> WhatsApp:

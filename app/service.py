@@ -1,5 +1,6 @@
 """Joins the agent to the database and the TMS."""
 import logging
+import re
 import threading
 from collections.abc import Callable, Sequence
 from contextlib import AbstractContextManager, ExitStack
@@ -22,6 +23,7 @@ from .db import (
     Event,
     Incoming,
     Message,
+    Note,
     OptOut,
     TmsWrite,
     WebhookEvent,
@@ -29,7 +31,7 @@ from .db import (
     upsert,
     utc,
 )
-from .escalation import reason_of
+from .escalation import HIGH, NORMAL, URGENT, reason_of
 from .guard import is_trick
 from .links import Links
 from .masking import hash_phone
@@ -65,12 +67,23 @@ TMS_STATUS = {"REATTEMPT_SCHEDULED": BOOKED, "RTO_CONFIRMED": RETURNED, "NDR": F
               "OUT_FOR_DELIVERY": ON_ITS_WAY, "DELIVERED": DELIVERED}
 OUTCOME_EVERY, OUTCOME_DAYS, OUTCOMES_A_RUN = timedelta(minutes=30), 10, 3
 NEWS_AGE, NEWS_TRIES = timedelta(seconds=10), 5
+SOURCES = BY_WRITE, BY_WEBHOOK, BY_POLLING = ("our_write", "webhook", "polling")  # how we came to ask. The answer is always the TMS's own
+SHOWN_AS = {BOOKED: ("REATTEMPT_SCHEDULED",), RETURNED: ("RTO_CONFIRMED",), FAILED_AGAIN: ("DELIVERY_FAILED",),
+            ON_ITS_WAY: ("OUT_FOR_DELIVERY",), DELIVERED: ("DELIVERED",)}  # in the TMS's timeline
+# A write that is not confirmed: tried on every run at first, then slowly, and after a day a person decides (Desk.dead_letters).
+QUICK_TRIES, SLOWLY, GIVE_UP = 10, timedelta(minutes=10), timedelta(hours=24)
 SEND_ORDER = ("opt_out", "address", "prepaid", "reattempt", "rto")  # a booking to the wrong address would only fail again
 
 
 def _decision(payload: dict) -> dict:
     """What was decided, without the remark about who decided it."""
     return {k: v for k, v in payload.items() if k not in ("note", "reason")}
+
+
+def _said_at(shipment: object, *names: str) -> datetime | None:
+    """When the TMS says that it happened: the latest line of its own timeline with one of these names."""
+    lines = shipment.get("timeline") if isinstance(shipment, dict) else None
+    return next((_moment(line.get("at")) for line in reversed(lines or []) if line.get("event") in names), None)
 
 
 class NotFound(Exception):
@@ -221,8 +234,15 @@ class Service:
 
     # -- one customer message -----------------------------------------------------
 
-    def receive(self, conversation_id: str, text: str, kind: str = "text") -> list[str]:
-        """Handle one message completely, TMS writes included, and return the replies. `kind` can be a photo, a voice message..."""
+    def receive(self, conversation_id: str, text: str, kind: str = "text", came_as: str = "",
+                finished: Callable[..., None] = lambda s: None) -> list[str]:
+        """
+        Handle one message completely, TMS writes included, and return the replies. `kind` can be a photo, a voice message...
+
+        A message from a queue has an id, `came_as`. If the server dies halfway, it comes again: it is
+        then written down once, a booking gets its old key, and `finished` is part of the
+        transaction that saves the replies, so nobody is answered twice.
+        """
         text = text[:MAX_MESSAGE]
         with self.db.session() as s:
             if s.get(Conversation, conversation_id) is None:  # before the lock, which is kept for ever
@@ -232,9 +252,10 @@ class Service:
                 c = s.get(Conversation, conversation_id)
                 if c is None or c.forgotten or c.source == SAMPLE:
                     raise NotFound(conversation_id)
-                s.add(Message(conversation_id=c.id, sender="customer", text=text if kind == "text" else f"[{kind}] {text}".strip(), at=self._now()))
+                self.write_down(s, c.id, text, kind, came_as)
                 c.customer_replied_at = c.updated_at = self._now()
                 if c.status == OPTED_OUT or (c.status == HUMAN and not (kind == "text" and understand(text).stop)):
+                    finished(s)
                     return []  # opted out: never again. Human: the desk is talking, but STOP still counts.
                 order = Order(**c.order)
                 rules = self.rules(s, order)
@@ -258,8 +279,16 @@ class Service:
                 if is_trick(text):
                     self._event(s, c, "SUSPICIOUS_MESSAGE", "it gives orders to a machine, so no AI was asked")
                     self.monitor.count("suspicious")
+                c.ai_cost_usd += (reading and reading.cost) or 0
                 self._save(s, c, state, language, step)
+                finished(s)
                 return step.replies
+
+    def write_down(self, s, conversation_id: str, text: str, kind: str = "text", came_as: str = "") -> None:
+        """What the customer said, once."""
+        if not came_as or s.scalar(select(Message.id).where(Message.wamid == came_as, Message.sender == "customer").limit(1)) is None:
+            s.add(Message(conversation_id=conversation_id, sender="customer", at=self._now(), wamid=came_as or None,
+                          text=text if kind == "text" else f"[{kind}] {text}".strip()))
 
     def _save(self, s, c: Conversation, state: dict, language: str, step: agent.Step) -> None:
         self.locks.check(c.id, s)
@@ -282,6 +311,12 @@ class Service:
 
     def _escalated(self, c: Conversation, note: str) -> None:
         c.desk_since, c.desk_answered_at, c.desk_reason = self._now(), None, reason_of(note)
+        c.priority, c.resolution = HIGH if c.desk_reason in URGENT else NORMAL, ""
+
+    def to_desk(self, s, c: Conversation, note: str) -> None:
+        c.status, c.updated_at = NEEDS_DESK, self._now()
+        self._event(s, c, "CONVERSATION_NEEDS_DESK", note)
+        self._escalated(c, note)
 
     def _stop_other_chats(self, s, c: Conversation) -> None:
         """STOP is about the person, not the parcel: end their other chats, and tell the TMS for those parcels too."""
@@ -315,8 +350,8 @@ class Service:
         That is what keeps one booking one booking.
         """
         with self.db.session() as s:
-            last = {w.action: w for w in self._writes_of(s, c.id, "pending", "ok")}
-            unfinished = {a: w for a, w in last.items() if w.status == "pending" and a != "opt_out"}
+            last = {w.action: w for w in self._writes_of(s, c.id, "pending", "ok", "dead")}  # given up is still not known to have failed
+            unfinished = {a: w for a, w in last.items() if w.status != "ok" and a != "opt_out"}
             rows = []
             for action, payload in writes:
                 old = last.get(action)
@@ -332,6 +367,9 @@ class Service:
                     rows.append(old)  # a new address that waits must still arrive before the booking
                 else:
                     old.status = "replaced"
+            for row in rows:
+                if row.status == "dead":
+                    row.status, row.created_at = "pending", self._now()
             rows.sort(key=lambda w: SEND_ORDER.index(w.action))
             s.add_all(rows)
         return self._send_all(c, rows)
@@ -369,23 +407,32 @@ class Service:
                 response = self._tms_of(c).write(row.awb, row.action, row.payload, row.idempotency_key)
                 result = WriteResult(row.action, "ok", row.payload, response)
         except TmsRejected as exc:
+            if exc.status in (401, 403):  # that is about our key, and no answer to what the customer wants
+                return self._not_confirmed(row, f"the TMS refused our key: {exc.status}")
             result = WriteResult(row.action, "rejected", row.payload, code=exc.code)
             if exc.code != "OPTED_OUT" and (shipment := self._already_done(c, row, quietly=True)):
                 result = WriteResult(row.action, "ok", row.payload, shipment)
         except TmsUnavailable as exc:
-            log.warning("TMS write %s for %s not confirmed: %s", row.action, row.awb, exc)
-            with self.db.session() as s:
-                s.execute(update(TmsWrite).where(TmsWrite.id == row.id).values(attempts=TmsWrite.attempts + 1, problem=str(exc)[:60]))
-            return WriteResult(row.action, "unknown", row.payload)  # stays pending
+            return self._not_confirmed(row, str(exc))
         with self.db.session() as s:
             stored = s.get(TmsWrite, row.id)
             stored.status, stored.attempts, stored.problem = status or result.outcome, stored.attempts + 1, result.code[:60]
+            stored.tried_at, said_at = self._now(), None
             if result.outcome == "ok" and row.action in ("reattempt", "rto"):
-                self._set_outcome(s, s.get(Conversation, c.id), BOOKED if row.action == "reattempt" else RETURNED)
+                became = BOOKED if row.action == "reattempt" else RETURNED
+                said_at = _said_at(result.response, *SHOWN_AS[became])
+                self._set_outcome(s, s.get(Conversation, c.id), became, BY_WRITE, said_at)
             detail = {"reattempt": lambda p: f"{p['date']} {p['slot']}",
                       "address": lambda p: f"pincode {p['pincode']}"}.get(row.action, lambda p: "")(row.payload)
-            self._event(s, c, f"TMS_{row.action.upper()}_{result.outcome.upper()}", detail or result.code)
+            self._event(s, c, f"TMS_{row.action.upper()}_{result.outcome.upper()}", detail or result.code, BY_WRITE, said_at)
         return result
+
+    def _not_confirmed(self, row: TmsWrite, problem: str) -> WriteResult:
+        log.warning("TMS write %s for %s not confirmed: %s", row.action, row.awb, problem)
+        with self.db.session() as s:
+            s.execute(update(TmsWrite).where(TmsWrite.id == row.id).values(
+                attempts=TmsWrite.attempts + 1, problem=problem[:60], tried_at=self._now()))
+        return WriteResult(row.action, "unknown", row.payload)  # stays pending
 
     @staticmethod
     def _too_late(row: TmsWrite) -> bool:
@@ -413,25 +460,36 @@ class Service:
 
     # -- what became of the parcel ----------------------------------------------------
 
-    def _set_outcome(self, s, c: Conversation, outcome: str) -> None:
+    def _set_outcome(self, s, c: Conversation, outcome: str, source: str = "", said_at: datetime | None = None) -> None:
         c.outcome_checked_at = self._now()
         if outcome and outcome != c.outcome:
             c.outcome, c.outcome_at = outcome, self._now()
             if outcome in (ON_ITS_WAY, DELIVERED, FAILED_AGAIN):  # the others already have a line of their own
-                self._event(s, c, f"PARCEL_{outcome.upper()}")
+                self._event(s, c, f"PARCEL_{outcome.upper()}", source=source, said_at=said_at)
 
-    def _look_up_outcome(self, conversation_id: str) -> None:
-        """Ask the TMS. Its answer is the whole truth, so it does not matter in which order news arrives."""
-        with self.db.session() as s:
-            c = s.get(Conversation, conversation_id)
-        shipment = self._tms_of(c).get_shipment(c.awb)
-        outcome = TMS_STATUS.get(shipment["status"], "")
-        if outcome == FAILED_AGAIN and not self._failed_after_booking(shipment):
-            outcome = ""  # the failure that we wrote to them about
-        if shipment["status"] not in TMS_STATUS:
-            log.warning("the TMS has a status we do not know: %s", str(shipment["status"])[:40])
-        with self.db.session() as s:
-            self._set_outcome(s, s.get(Conversation, conversation_id), outcome)
+    def _look_up_outcome(self, conversation_id: str, source: str) -> None:
+        """
+        Ask the TMS. Its answer is the whole truth, so it does not matter in which order news arrives,
+        or how often. One question at a time, so that a slow old answer cannot replace a newer one.
+        A status that we do not know changes nothing: it is written down as it is.
+        """
+        with self._lock(f"outcome:{conversation_id}"):
+            with self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+            if c.forgotten:
+                return
+            shipment = self._tms_of(c).get_shipment(c.awb)
+            told = re.sub(r"[^A-Z0-9_]", "_", str(shipment.get("status") or "NONE").upper())[:40]
+            outcome = TMS_STATUS.get(told, "")
+            if outcome == FAILED_AGAIN and not self._failed_after_booking(shipment):
+                outcome = ""  # the failure that we wrote to them about
+            with self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+                if told not in TMS_STATUS and told != c.tms_status:
+                    log.warning("the TMS has a status we do not know: %s", told)
+                    self._event(s, c, "PARCEL_STATUS_UNKNOWN", told, source, _said_at(shipment, told))
+                c.tms_status = told
+                self._set_outcome(s, c, outcome, source, _said_at(shipment, *SHOWN_AS.get(outcome, ())))
 
     @staticmethod
     def _failed_after_booking(shipment: dict) -> bool:
@@ -448,7 +506,7 @@ class Service:
                 or_(Conversation.outcome_checked_at.is_(None), Conversation.outcome_checked_at < self._now() - OUTCOME_EVERY),
             ).order_by(Conversation.outcome_checked_at).limit(OUTCOMES_A_RUN)).all()
         for conversation_id in ids:
-            self._look_up_outcome(conversation_id)
+            self._look_up_outcome(conversation_id, BY_POLLING)
         return len(ids)
 
     # -- news from the TMS (webhooks.py) -------------------------------------------------
@@ -496,7 +554,7 @@ class Service:
                 Conversation.source != SAMPLE, Conversation.awb == news.awb, Conversation.credential_id.is_not(None),
                 Conversation.outcome.in_((BOOKED, ON_ITS_WAY)))).all()
         for conversation_id in ids:
-            self._look_up_outcome(conversation_id)
+            self._look_up_outcome(conversation_id, BY_WEBHOOK)
         return "done" if ids else "skipped"
 
     def _contacts_left(self, most: int) -> int:
@@ -507,15 +565,21 @@ class Service:
 
     def finish_pending_writes(self) -> int:
         """Complete writes that were left unconfirmed, with their original keys, and tell the customer."""
+        tries, last_try = func.max(TmsWrite.attempts), func.max(TmsWrite.tried_at)
         with self.db.session() as s:
-            waiting = s.scalars(select(TmsWrite.conversation_id).where(TmsWrite.status == "pending").distinct()).all()
+            waiting = s.execute(select(TmsWrite.conversation_id, tries, last_try).where(
+                TmsWrite.status == "pending").group_by(TmsWrite.conversation_id)).all()
         completed = 0
-        for conversation_id in waiting:
+        for conversation_id, tried, at in waiting:
+            if tried >= QUICK_TRIES and at and utc(at) > self._now() - SLOWLY:
+                continue
             try:
                 with self._lock(conversation_id, patience=1):
                     completed += self._finish_writes(conversation_id)
             except Busy:
                 continue  # someone is talking to this customer; next time
+            except Exception:  # one that is broken must not stop the others
+                log.exception("an unconfirmed change could not be worked on")
         return completed
 
     def _finish_writes(self, conversation_id: str) -> int:
@@ -526,7 +590,28 @@ class Service:
             self._tell(c, results)
         else:
             self._remember(conversation_id, [r for r in results if r.outcome == "ok"])
+            self._give_up(conversation_id)
         return sum(r.outcome == "ok" for r in results)
+
+    def _give_up(self, conversation_id: str) -> None:
+        """
+        A day without an answer. Whether the TMS did it is still not known, so the write keeps its key:
+        the desk can send it again, and the same wish of the customer uses it again.
+        """
+        with self.db.session() as s:
+            rows = self._writes_of(s, conversation_id, "pending")
+            if not any(r.attempts >= QUICK_TRIES and utc(r.created_at) < self._now() - GIVE_UP for r in rows):
+                return
+            c = s.get(Conversation, conversation_id)
+            for row in rows:
+                row.status = "dead"
+                self._event(s, c, f"TMS_{row.action.upper()}_GIVEN_UP", f"after {row.attempts} tries", BY_WRITE)
+            if c.status in (WAITING, NEEDS_DESK, RESOLVED) and any(r.action != "opt_out" for r in rows):
+                self.to_desk(s, c, "the TMS did not answer for a day")
+
+    def revive(self, s, row: TmsWrite) -> None:
+        """Try a given-up write again, with its old key. It was tried before, so it is not sent for a day that is over."""
+        row.status, row.created_at, row.attempts, row.tried_at = "pending", self._now(), 1, None
 
     def _tell(self, c: Conversation, results: list[WriteResult]) -> None:
         """The customer was told "not confirmed yet", or nothing at all if we crashed. Now we know."""
@@ -563,27 +648,32 @@ class Service:
             ids = s.scalars(select(Conversation.id).where(
                 Conversation.status == WAITING, Conversation.updated_at <= cutoff, Conversation.source != SAMPLE)).all()
         for conversation_id in ids:
-            with self._lock(conversation_id), self.db.session() as s:
-                self.locks.check(conversation_id, s)
-                c = s.get(Conversation, conversation_id)
-                if c.status != WAITING or utc(c.updated_at) > cutoff:
-                    continue
-                if c.reminded_at is None:
-                    c.reminded_at = self._now()
-                    order, rules = Order(**c.order), self.rules(s, Order(**c.order))
-                    language = rules.language(c.language)
-                    text = say("reminder", language, rules.tone, brand=order.brand)
-                    if c.customer_replied_at:
-                        text += " " + agent.open_question(order, c.state, language, rules)
-                    self._say(s, c, text, whatsapp.template("reminder", language, order.brand, tone=rules.tone))
-                    self._event(s, c, "REMINDER_SENT")
-                else:
-                    c.status, c.updated_at = NEEDS_DESK, self._now()
-                    note = "went quiet halfway" if c.customer_replied_at else "no reply after one reminder"
-                    self._escalated(c, note)
-                    self._event(s, c, "CONVERSATION_NEEDS_DESK", note)
-                count += 1
+            try:
+                count += self._remind(conversation_id, cutoff)
+            except Busy:
+                continue  # they are writing at this moment
+            except Exception:
+                log.exception("a reminder could not be sent")
         return count
+
+    def _remind(self, conversation_id: str, cutoff: datetime) -> bool:
+        with self._lock(conversation_id), self.db.session() as s:
+            self.locks.check(conversation_id, s)
+            c = s.get(Conversation, conversation_id)
+            if c.status != WAITING or utc(c.updated_at) > cutoff:
+                return False
+            if c.reminded_at is None:
+                c.reminded_at = self._now()
+                order, rules = Order(**c.order), self.rules(s, Order(**c.order))
+                language = rules.language(c.language)
+                text = say("reminder", language, rules.tone, brand=order.brand)
+                if c.customer_replied_at:
+                    text += " " + agent.open_question(order, c.state, language, rules)
+                self._say(s, c, text, whatsapp.template("reminder", language, order.brand, tone=rules.tone))
+                self._event(s, c, "REMINDER_SENT")
+            else:
+                self.to_desk(s, c, "went quiet halfway" if c.customer_replied_at else "no reply after one reminder")
+            return True
 
     def poll_ndrs(self, api_key: str, *, per_run: int = 10, max_contacts: int = 100) -> int:
         """
@@ -749,7 +839,8 @@ class Service:
         s.execute(update(Event).where(Event.conversation_id.in_(ids), Event.type.like("TMS_ADDRESS%")).values(detail=""))  # it named the pincode
         self.links.forget(s, ids)
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
-        s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
+        s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status.in_(("pending", "dead"))).values(status="expired"))
+        s.execute(delete(Note).where(Note.conversation_id.in_(ids)))
         s.flush()
         s.execute(delete(Credential).where(Credential.id.not_in(
             select(Conversation.credential_id).where(Conversation.credential_id.is_not(None)))))  # keys nobody needs any more
@@ -770,7 +861,9 @@ class Service:
         with self.db.session() as s:
             rows = s.scalars(select(Event).join(Conversation, Event.conversation_id == Conversation.id).where(
                 Event.awb == awb, Conversation.source == source).order_by(Event.id)).all()
-            return [{"at": utc(e.at).isoformat(), "event": e.type, "detail": e.detail} for e in rows]
+            iso = lambda moment: utc(moment).astimezone(UTC).isoformat()  # PostgreSQL hands times back in its own zone
+            return [{"at": iso(e.at), "event": e.type, "detail": e.detail, **({"source": e.source} if e.source else {}),
+                     **({"said_at": iso(e.said_at)} if e.said_at else {})} for e in rows]
 
     @staticmethod
     def _now() -> datetime:
@@ -784,8 +877,8 @@ class Service:
         c.updated_at = self._now()
         s.flush()
 
-    def _event(self, s, c: Conversation, kind: str, detail: str = "") -> None:
-        s.add(Event(awb=c.awb, conversation_id=c.id, type=kind, detail=detail[:200], at=self._now()))
+    def _event(self, s, c: Conversation, kind: str, detail: str = "", source: str = "", said_at: datetime | None = None) -> None:
+        s.add(Event(awb=c.awb, conversation_id=c.id, type=kind, detail=detail[:200], at=self._now(), source=source, said_at=said_at))
 
     @staticmethod
     def _agent_texts(s, conversation_id: str) -> list[str]:

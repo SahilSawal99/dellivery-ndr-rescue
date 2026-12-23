@@ -97,11 +97,14 @@ class Monitor:
         return {"calls": ok + failed, "failed": failed, "failed_percent": round(100 * failed / (ok + failed), 1) if ok + failed else None,
                 "typical_ms": _within(totals, name, 0.5), "slowest_ms": _within(totals, name, 0.95)}
 
-    def alerts(self, *, stuck_writes: int, late_cases: int, outreach_stuck: bool, ai_paused: bool) -> list[str]:
+    def alerts(self, *, stuck_writes: int, late_cases: int, outreach_stuck: bool, ai_paused: bool, given_up: int = 0,
+               slow: dict[str, int] | None = None) -> list[str]:
         """What somebody should look at now, in plain words. A new one is also written to the log, for the host's alarms."""
         now = self.figures(hours=1)
         found = [text for text, wrong in {
             f"{stuck_writes} changes have waited over an hour for the TMS": stuck_writes,
+            f"{given_up} changes were given up after a day without an answer. Decide about them below": given_up,
+            **{f"{count} {what} for too long. The queue grows": count for what, count in (slow or {}).items()},
             "The TMS fails often: more than 1 in 5 calls in the last hour": _bad(now["tms"]),
             "The AI model fails often. Our own reader takes over": ai_paused or _bad(now["ai"]),
             "WhatsApp fails often. Has the token ended?": _bad(now["whatsapp"], enough=5),
