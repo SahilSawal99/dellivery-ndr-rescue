@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 
 from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine, func, select
+from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -15,14 +16,34 @@ def new_id() -> str:
     return uuid.uuid4().hex
 
 
+def now() -> datetime:
+    return datetime.now(UTC)
+
+
+def upsert(s, table):
+    """An INSERT that can say what to do when the row is already there. Both databases can, each with its own class."""
+    return (postgresql if s.get_bind().dialect.name == "postgresql" else sqlite).insert(table)
+
+
+class Credential(Base):
+    """A TMS key, encrypted (vault.py). Never logged and never returned by the API."""
+    __tablename__ = "credentials"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(64), unique=True)  # a keyed hash, to find it again
+    master: Mapped[str] = mapped_column(String(40))  # the name of the master key that locks data_key
+    data_key: Mapped[str] = mapped_column(String(200))
+    secret: Mapped[str] = mapped_column(String(500))
+    created_at: Mapped[datetime]
+
+
 class Conversation(Base):
     __tablename__ = "conversations"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
     awb: Mapped[str] = mapped_column(String(64), index=True)
     ndr_id: Mapped[str] = mapped_column(String(64), index=True)
     source: Mapped[str] = mapped_column(String(10), index=True)  # "pilot", or "test" from the test hooks
-    # Needed to finish writes later. Never logged and never returned by the API.
-    tms_api_key: Mapped[str] = mapped_column(String(200))
+    # Its TMS key, needed to finish writes later: a row in credentials. None once the personal data was deleted.
+    credential_id: Mapped[str | None] = mapped_column(ForeignKey("credentials.id"), index=True)
     phone_hash: Mapped[str] = mapped_column(String(64), index=True)
     order: Mapped[dict]
     state: Mapped[dict]
@@ -37,7 +58,7 @@ class Conversation(Base):
     @property
     def forgotten(self) -> bool:
         """Its personal data was deleted (Service.forget_old), so the chat is over."""
-        return not self.tms_api_key
+        return self.credential_id is None
 
 
 class Message(Base):
@@ -94,6 +115,35 @@ class OptOut(Base):
     __tablename__ = "opt_outs"
     phone_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     at: Mapped[datetime]
+
+
+class Claim(Base):
+    """
+    Which conversation has this? One row for each NDR, and one for each parcel that
+    was greeted and has not answered yet. The primary key is what stops two servers
+    from writing to the same customer twice.
+    """
+    __tablename__ = "claims"
+    name: Mapped[str] = mapped_column(String(220), primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(String(32))
+    at: Mapped[datetime]
+
+
+class Lease(Base):
+    """A lock that ends by itself (shared.py)."""
+    __tablename__ = "leases"
+    name: Mapped[str] = mapped_column(String(120), primary_key=True)
+    token: Mapped[str] = mapped_column(String(32))
+    until: Mapped[float]
+
+
+class RateLimit(Base):
+    """The moments of the latest calls (shared.py)."""
+    __tablename__ = "rate_limits"
+    name: Mapped[str] = mapped_column(String(64), primary_key=True)
+    calls: Mapped[list] = mapped_column(JSON)
+    paused_until: Mapped[float]
+    at: Mapped[float]
 
 
 class Database:

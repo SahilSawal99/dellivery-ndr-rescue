@@ -6,6 +6,7 @@ import time
 from contextlib import asynccontextmanager, contextmanager, nullcontext
 from datetime import date as Date
 from datetime import timedelta
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -23,10 +24,12 @@ from .auth import COOKIE, HOURS, Auth
 from .config import Settings, settings
 from .db import Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
-from .limits import Limit, caller
+from .limits import caller
 from .reader import Reader
 from .service import NotFound, Service
+from .shared import Busy, Counts, SharedLimit, SharedTmsLimiter
 from .tms import TmsClient, TmsError
+from .vault import Vault
 
 logs.set_up()
 log = logging.getLogger(__name__)
@@ -169,17 +172,21 @@ def _own_service(config: Settings) -> Service:
         raise RuntimeError("Set APP_SECRET to a long random string: it signs the logins and hides the phone numbers.")
     db = Database(config.database_url, create_tables=False)
     migrate.upgrade(db)
-    reader = None
+    counts, reader = Counts(db, config.app_secret), None
     if config.openrouter_api_key and config.ai_readings_per_day > 0:
-        reader = Reader(config.openrouter_api_key, config.ai_model, config.ai_readings_per_day)
-    return Service(db, lambda key: TmsClient(config.tms_base_url, key), timedelta(minutes=config.reminder_after_minutes), reader)
+        reader = Reader(config.openrouter_api_key, config.ai_model, config.ai_readings_per_day, make_limit=partial(SharedLimit, counts))
+    vault = Vault(db, config.credential_keys, config.app_secret)
+    if moved := vault.rotate():
+        log.info("%s TMS keys are now locked with the newest master key", moved)
+    connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key)))
+    return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts)
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
     service = service or _own_service(config)
     desk, pace = Desk(service, config.prices), Pace(config.sleepy_database)
-    auth = Auth(config.ops_password, config.app_secret, config.ops_users)
-    per_chat, per_caller, for_everyone = Limit(60), Limit(300), Limit(10)  # a minute
+    auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit)
+    per_chat, per_caller, for_everyone = service.limit("chat", 60), service.limit("caller", 300), service.limit("test shipments", 10)  # a minute
     hooks_free = threading.BoundedSemaphore(HOOKS_AT_ONCE)
 
     def allow_message(conversation_id: str, request: Request) -> None:
@@ -207,7 +214,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
         if config.worker_enabled:
             if config.retention_days:
-                background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days))
+                background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days), service.counts.forget_old)
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if config.tms_api_key:
                 background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
@@ -263,6 +270,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @app.exception_handler(NotFound)
     def not_found(_: Request, __: NotFound) -> JSONResponse:
         return JSONResponse({"detail": "Not found"}, 404)
+
+    @app.exception_handler(Busy)
+    def busy(_: Request, exc: Busy) -> JSONResponse:
+        log.warning("%s: another server has %s", type(exc).__name__, str(exc).partition(":")[0] if ":" in str(exc) else "this conversation")
+        return JSONResponse({"detail": "This conversation is busy. Please try again in a moment."}, 503, {"Retry-After": "5"})
 
     @app.exception_handler(NotAllowed)
     def not_allowed(_: Request, exc: NotAllowed) -> JSONResponse:

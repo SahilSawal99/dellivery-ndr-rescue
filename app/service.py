@@ -1,23 +1,25 @@
 """Joins the agent to the database and the TMS."""
 import logging
 import threading
-from collections import defaultdict
 from collections.abc import Callable
+from contextlib import AbstractContextManager
 from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
 from functools import partial
 
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import delete, func, select, update
 
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
 from .brands import STANDARD, Answer, Rules
-from .db import BrandSettings, Conversation, Database, Event, Message, OptOut, TmsWrite, utc
+from .db import BrandSettings, Claim, Conversation, Credential, Database, Event, Message, OptOut, TmsWrite, new_id, upsert, utc
 from .masking import hash_phone
 from .reader import Reader
 from .replies import LANGUAGES, say
+from .shared import Busy, Counts, Locks, SharedLimit
 from .tms import TmsClient, TmsRejected, TmsUnavailable
 from .understand import understand
+from .vault import Vault
 
 log = logging.getLogger(__name__)
 MAX_MESSAGE = 1000
@@ -39,11 +41,11 @@ def rules_of(row: BrandSettings) -> Rules:
 
 
 class Service:
-    def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta, reader: Reader | None = None) -> None:
+    def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta, reader: Reader | None = None,
+                 vault: Vault | None = None, counts: Counts | None = None) -> None:
         self.db, self._make_tms, self.reminder_after, self.reader = db, make_tms, reminder_after, reader
+        self.vault, self.counts, self.locks = vault or Vault(db), counts or Counts(db), Locks(db)
         self._clients: dict[str, TmsClient] = {}
-        # One message at a time per conversation: two quick replies must not both book.
-        self._locks: defaultdict[str, threading.Lock] = defaultdict(threading.Lock)
         self._guard = threading.Lock()
         self._backlog_page: int | None = None
         self._last_page = 0
@@ -59,28 +61,44 @@ class Service:
                 self._clients[api_key] = self._make_tms(api_key)
             return self._clients[api_key]
 
-    def _lock(self, name: str) -> threading.Lock:
-        with self._guard:
-            return self._locks[name]
+    def _tms_of(self, c: Conversation) -> TmsClient:
+        """The only place where a stored key is opened."""
+        return self.tms(self.vault.open(c.credential_id))
+
+    def _lock(self, name: str, **patience: float) -> AbstractContextManager[None]:
+        """One message at a time per conversation, on all servers: two quick replies must not both book."""
+        return self.locks.hold(name, **patience)
+
+    def limit(self, name: str, count: int, seconds: float = 60) -> SharedLimit:
+        return SharedLimit(self.counts, name, count, seconds)
+
+    def _claim(self, s, name: str, conversation_id: str) -> str:
+        """Who has this? `conversation_id` if nobody had. The row stays locked until the transaction ends."""
+        return s.scalar(upsert(s, Claim).values(name=name[:220], conversation_id=conversation_id, at=self._now()).on_conflict_do_update(
+            index_elements=[Claim.name], set_={"at": self._now()}).returning(Claim.conversation_id))
 
     # -- starting ---------------------------------------------------------------
 
     def start(self, awb: str, api_key: str, *, ndr: dict | None = None, source: str = "pilot",
-              standard_rules: bool = False) -> tuple[str, list[str]]:
+              standard_rules: bool = False, once: bool = False) -> tuple[str, list[str]]:
         """
         Open the conversation for a shipment's NDR and return the first message.
 
         A customer who opted out gets a conversation with no messages. The
         sandbox gives every test NDR the same phone number, so conversations
         from the test hooks (source "test") use only the shipment's own flag.
+
+        `once` is for NDRs that reach us by themselves, by polling or a webhook: each
+        opens one conversation at most, however often and wherever it arrives.
         """
+        owner = self.vault.fingerprint(api_key)
+        greeted, seen = f"greeted:{owner}:{awb}", lambda ndr: f"ndr:{'pilot' if source == 'pilot' else owner}:{ndr['ndr_id']}"
         with self._lock(f"start:{awb}"):
             with self.db.session() as s:
-                existing = s.scalars(select(Conversation).where(
-                    Conversation.awb == awb, Conversation.status == WAITING,
-                    Conversation.customer_replied_at.is_(None))).first()
-                if existing and existing.tms_api_key == api_key:
-                    return existing.id, self._agent_texts(s, existing.id)  # do not greet twice
+                claims = [greeted, seen(ndr)] if once and ndr else [greeted]
+                for claim in s.scalars(select(Claim).where(Claim.name.in_(claims))):
+                    if claim.name != greeted or self._unanswered(s, claim.conversation_id):
+                        return claim.conversation_id, self._agent_texts(s, claim.conversation_id)  # do not greet twice
 
             tms = self.tms(api_key)
             ndr = ndr or tms.get_ndr(awb)
@@ -104,8 +122,21 @@ class Service:
                 rules = self.rules(s, order)
                 opted_out = shipment.get("opted_out") or (source == "pilot" and s.get(OptOut, phone_hash))
                 returned = shipment["status"] == "RTO_CONFIRMED"
+                # Two servers can both have come this far. Only one of them gets the claims.
+                new = new_id()
+                for name in (greeted, seen(ndr)):
+                    holder = self._claim(s, name, new)
+                    if holder != new and (once if name != greeted else self._unanswered(s, holder)):
+                        s.execute(delete(Claim).where(Claim.conversation_id == new))
+                        return holder, self._agent_texts(s, holder)
+                    s.execute(update(Claim).where(Claim.name == name).values(conversation_id=new))
+                if once and (talking := self._talking(s, awb)):
+                    s.execute(update(Claim).where(Claim.conversation_id == new).values(conversation_id=talking.id))
+                    self._event(s, talking, "DELIVERY_FAILED_AGAIN", order.reason)
+                    return talking.id, []
                 conversation = Conversation(
-                    awb=awb, ndr_id=ndr["ndr_id"], source=source, tms_api_key=api_key, phone_hash=phone_hash, order=asdict(order), state=state,
+                    id=new, awb=awb, ndr_id=ndr["ndr_id"], source=source, credential_id=self.vault.store(s, api_key),
+                    phone_hash=phone_hash, order=asdict(order), state=state,
                     language=rules.language(language or "en"), created_at=self._now(), updated_at=self._now(),
                     status=OPTED_OUT if opted_out else CLOSED if returned else WAITING)
                 s.add(conversation)
@@ -115,6 +146,17 @@ class Service:
                     self._say(s, conversation, agent.opening(order, language, state["booked"], rules))
                     self._event(s, conversation, "CUSTOMER_CONTACTED", conversation.language)
                 return conversation.id, self._agent_texts(s, conversation.id)
+
+    @staticmethod
+    def _unanswered(s, conversation_id: str) -> bool:
+        c = s.get(Conversation, conversation_id)
+        return c is not None and c.status == WAITING and c.customer_replied_at is None
+
+    @staticmethod
+    def _talking(s, awb: str) -> Conversation | None:
+        """The parcel's open conversation. Another failed delivery belongs in it, not in a second chat."""
+        return s.scalars(select(Conversation).where(Conversation.awb == awb, Conversation.source == "pilot", Conversation.status.in_(
+            (WAITING, NEEDS_DESK, HUMAN))).order_by(Conversation.created_at.desc())).first()
 
     # -- one customer message -----------------------------------------------------
 
@@ -136,7 +178,7 @@ class Service:
                 order = Order(**c.order)
                 rules = self.rules(s, order)
 
-            state, tms = dict(c.state), self.tms(c.tms_api_key)
+            state, tms = dict(c.state), self._tms_of(c)
             ask_ai = partial(self.reader.read, conversation_id, rules=rules, brand=order.brand) if self.reader else None
             step, language = agent.handle(order, state, text, c.language, self._pincode_check(tms), rules, ask_ai)
             reading = step.reading
@@ -151,6 +193,7 @@ class Service:
                 return step.replies
 
     def _save(self, s, c: Conversation, state: dict, language: str, step: agent.Step) -> None:
+        self.locks.check(c.id, s)
         if c.status == OPTED_OUT:
             step.replies.clear()  # they said STOP in another chat a moment ago
             return
@@ -168,8 +211,9 @@ class Service:
         """STOP is about the person, not the parcel: end their other chats, and tell the TMS for those parcels too."""
         if s.get(OptOut, c.phone_hash) is None:
             s.add(OptOut(phone_hash=c.phone_hash, at=self._now()))
-        for other in s.scalars(select(Conversation).where(Conversation.phone_hash == c.phone_hash, Conversation.source == "pilot",
-                                                          Conversation.id != c.id, Conversation.status != OPTED_OUT, Conversation.tms_api_key != "")):
+        for other in s.scalars(select(Conversation).where(
+                Conversation.phone_hash == c.phone_hash, Conversation.source == "pilot", Conversation.id != c.id,
+                Conversation.status != OPTED_OUT, Conversation.credential_id.is_not(None))):
             other.status, other.updated_at = OPTED_OUT, self._now()
             self._event(s, other, "CONVERSATION_OPTED_OUT", "STOP in another chat")
             s.add(TmsWrite(conversation_id=other.id, awb=other.awb, action="opt_out", payload={}, created_at=self._now()))
@@ -219,6 +263,7 @@ class Service:
     def _send_all(self, c: Conversation, rows: list[TmsWrite]) -> list[WriteResult]:
         results = []
         for row in rows:
+            self.locks.check(c.id)
             result = self._send(c, row)
             results.append(result)
             if result.outcome == "rejected":
@@ -236,7 +281,7 @@ class Service:
 
     def _send(self, c: Conversation, row: TmsWrite) -> WriteResult:
         try:
-            response = self.tms(c.tms_api_key).write(row.awb, row.action, row.payload, row.idempotency_key)
+            response = self._tms_of(c).write(row.awb, row.action, row.payload, row.idempotency_key)
             result = WriteResult(row.action, "ok", row.payload, response)
         except TmsRejected as exc:
             result = WriteResult(row.action, "rejected", row.payload, code=exc.code)
@@ -258,16 +303,22 @@ class Service:
             waiting = s.scalars(select(TmsWrite.conversation_id).where(TmsWrite.status == "pending").distinct()).all()
         completed = 0
         for conversation_id in waiting:
-            with self._lock(conversation_id):
-                with self.db.session() as s:
-                    c, rows = s.get(Conversation, conversation_id), self._writes_of(s, conversation_id, "pending")
-                results = self._send_all(c, rows)
-                completed += sum(r.outcome == "ok" for r in results)
-                if results and results[-1].outcome != "unknown":
-                    self._tell(c, results)
-                else:
-                    self._remember(conversation_id, [r for r in results if r.outcome == "ok"])
+            try:
+                with self._lock(conversation_id, patience=1):
+                    completed += self._finish_writes(conversation_id)
+            except Busy:
+                continue  # someone is talking to this customer; next time
         return completed
+
+    def _finish_writes(self, conversation_id: str) -> int:
+        with self.db.session() as s:
+            c, rows = s.get(Conversation, conversation_id), self._writes_of(s, conversation_id, "pending")
+        results = self._send_all(c, rows)
+        if results and results[-1].outcome != "unknown":
+            self._tell(c, results)
+        else:
+            self._remember(conversation_id, [r for r in results if r.outcome == "ok"])
+        return sum(r.outcome == "ok" for r in results)
 
     def _tell(self, c: Conversation, results: list[WriteResult]) -> None:
         """The customer was told "not confirmed yet", or nothing at all if we crashed. Now we know."""
@@ -304,6 +355,7 @@ class Service:
             ids = s.scalars(select(Conversation.id).where(Conversation.status == WAITING, Conversation.updated_at <= cutoff)).all()
         for conversation_id in ids:
             with self._lock(conversation_id), self.db.session() as s:
+                self.locks.check(conversation_id, s)
                 c = s.get(Conversation, conversation_id)
                 if c.status != WAITING or utc(c.updated_at) > cutoff:
                     continue
@@ -352,7 +404,7 @@ class Service:
             rows += backlog
         for ndr in self._unseen(rows, api_key)[:budget]:
             try:
-                self.start(ndr["awb"], api_key, ndr=ndr)
+                self.start(ndr["awb"], api_key, ndr=ndr, once=True)
                 started += 1
             except (TmsRejected, KeyError, TypeError, AttributeError, IndexError) as exc:  # one bad record must not stop the others
                 log.warning("skipped NDR %s: %s", ndr["ndr_id"], type(exc).__name__)
@@ -367,8 +419,8 @@ class Service:
     def _unseen(self, rows: list[dict], api_key: str) -> list[dict]:
         """Leaves out the test shipments we made ourselves, but not what other keys did through the test hooks."""
         with self.db.session() as s:
-            seen = set(s.scalars(select(Conversation.ndr_id).where(Conversation.ndr_id.in_([r["ndr_id"] for r in rows]), or_(
-                Conversation.source == "pilot", Conversation.tms_api_key == api_key))))
+            names = {f"ndr:{owner}:{r['ndr_id']}": r["ndr_id"] for r in rows for owner in ("pilot", self.vault.fingerprint(api_key))}
+            seen = {names[name] for name in s.scalars(select(Claim.name).where(Claim.name.in_(names)))}
         return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs]
 
     def forget_old(self, days: int) -> int:
@@ -380,9 +432,9 @@ class Service:
         """
         cutoff = self._now() - timedelta(days=days)
         with self.db.session() as s:
-            old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.tms_api_key != "")).all()
+            old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.credential_id.is_not(None))).all()
             for c in old:
-                c.tms_api_key = ""
+                c.credential_id = None
                 c.order = {**c.order, "name": "", "surname": "", "line1": "", "remark": ""}
                 c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
                 if c.status in (WAITING, NEEDS_DESK, HUMAN):
@@ -391,6 +443,9 @@ class Service:
             s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]"))
             s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
             s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
+            s.flush()
+            s.execute(delete(Credential).where(Credential.id.not_in(
+                select(Conversation.credential_id).where(Conversation.credential_id.is_not(None)))))  # keys nobody needs any more
         return len(old)
 
     @staticmethod

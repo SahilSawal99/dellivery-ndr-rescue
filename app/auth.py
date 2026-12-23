@@ -11,9 +11,9 @@ server. Changing someone's password signs them out.
 import hashlib
 import hmac
 import re
-import threading
 import time
-from collections import defaultdict
+
+from .limits import Limit
 
 COOKIE = "ops_session"
 HOURS = 12
@@ -22,15 +22,16 @@ MAX_TRIES_BY_ALL = 300  # in the same window, from however many addresses
 
 
 class Auth:
-    def __init__(self, password: str, secret: str, users: str = "") -> None:
+    def __init__(self, password: str, secret: str, users: str = "", make_limit=lambda name, count, seconds: Limit(count, seconds)) -> None:
         """`users` looks like "fatima=password one, ritu=password two"."""
         self._passwords = dict(self._user(pair) for pair in users.split(",") if pair.strip())
         self.has_names = bool(self._passwords)
         if password:
             self._passwords[""] = password  # the shared login has no name
         self._secret = secret.encode()
-        self._failures: defaultdict[str, list[float]] = defaultdict(list)
-        self._lock = threading.Lock()
+        # Counted for each caller, so that a stranger guessing cannot lock the desk out.
+        self._wrong = make_limit("wrong password", MAX_TRIES, TRY_WINDOW)
+        self._wrong_by_all = make_limit("wrong password by anyone", MAX_TRIES_BY_ALL, TRY_WINDOW)
 
     @property
     def enabled(self) -> bool:
@@ -47,20 +48,15 @@ class Auth:
         return hmac.new(self._secret, f"{expires}.{name}.{self._passwords[name]}".encode(), hashlib.sha256).hexdigest()
 
     def too_many_tries(self, caller: str = "") -> bool:
-        """Counted for each caller, so that a stranger guessing cannot lock the desk out."""
-        now = time.time()
-        with self._lock:
-            self._failures = defaultdict(list, {who: recent for who, tries in self._failures.items()
-                                                if (recent := [t for t in tries if now - t < TRY_WINDOW])})
-            return len(self._failures.get(caller, ())) >= MAX_TRIES or sum(map(len, self._failures.values())) >= MAX_TRIES_BY_ALL
+        return self._wrong.full(caller) or self._wrong_by_all.full()
 
     def sign_in(self, password: str, name: str = "", caller: str = "") -> str | None:
         """A cookie value, or None if the name or password is wrong."""
         name = name.strip().lower()
         expected = self._passwords.get(name)
         if expected is None or not hmac.compare_digest(password.encode(), expected.encode()):
-            with self._lock:
-                self._failures[caller].append(time.time())
+            self._wrong.wait(caller)
+            self._wrong_by_all.wait()
             return None
         expires = str(int(time.time()) + HOURS * 3600)
         return f"{expires}.{self._sign(expires, name)}" + (f".{name}" if name else "")

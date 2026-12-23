@@ -10,7 +10,7 @@ from fastapi import HTTPException, Request
 
 
 class Limit:
-    """At most `count` calls in any `seconds`, for each key. Kept in memory: one process, as everywhere here."""
+    """At most `count` calls in any `seconds`, for each key. For this server alone; shared.SharedLimit is for all of them."""
 
     def __init__(self, count: int, seconds: float = 60, clock: Callable[[], float] = time.monotonic) -> None:
         self._count, self._seconds, self._clock = count, seconds, clock
@@ -34,6 +34,11 @@ class Limit:
                 return int(self._seconds - (now - calls[0])) + 1
             calls.append(now)
             return 0
+
+    def full(self, key: str = "") -> bool:
+        """Would a call be refused now? Counts nothing."""
+        with self._lock:
+            return sum(self._clock() - t < self._seconds for t in self._calls.get(key, ())) >= self._count
 
 
 def caller(request: Request) -> str:

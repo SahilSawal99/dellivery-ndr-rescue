@@ -5,15 +5,17 @@ import threading
 from datetime import timedelta
 
 import pytest
+from alembic import command
+from alembic.config import Config
 from fastapi import HTTPException, Request
 from fastapi.testclient import TestClient
-from sqlalchemy import inspect, select, update
+from sqlalchemy import inspect, select, text, update
 from sqlalchemy.exc import IntegrityError
 
 from app import migrate
 from app.auth import Auth
 from app.config import Settings
-from app.db import Base, BrandSettings, Conversation, Database, Message, OptOut, TmsWrite
+from app.db import Base, Conversation, Database, Message, OptOut, TmsWrite
 from app.desk import Desk, NotAllowed
 from app.limits import Limit, caller
 from app.logs import JsonFormatter
@@ -98,11 +100,11 @@ def test_one_caller_cannot_flood_it_through_many_chats(chat):
 
 
 def test_unknown_chats_leave_nothing_in_memory(chat):
-    before = len(chat.service._locks)
+    before = len(chat.service.locks.here)
     with server(chat) as web:
         assert web.post(f"/api/chat/{'a' * 16_000}/messages", json={"text": "x"}).status_code == 404
         assert web.post(f"/api/eval/conversations/{'0' * 32}/messages", json={"text": "x"}).status_code == 404
-    assert len(chat.service._locks) == before
+    assert len(chat.service.locks.here) == before
 
 
 def test_the_test_hooks_cannot_use_up_every_thread(chat, monkeypatch):
@@ -202,8 +204,13 @@ def test_migrations_build_the_same_tables_as_the_code(tmp_path):
 
 
 def test_a_database_from_before_migrations_keeps_its_data(tmp_path):
-    db = Database(f"sqlite:///{tmp_path}/old.db")
-    BrandSettings.__table__.drop(db.engine)  # came later, in 0002
+    db = Database(f"sqlite:///{tmp_path}/old.db", create_tables=False)
+    config = Config()
+    config.set_main_option("script_location", str(migrate.Path(migrate.__file__).parent / "migrations"))
+    with db.engine.begin() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, "0001")
+        connection.execute(text("DROP TABLE alembic_version"))
     with db.session() as s:
         s.add(OptOut(phone_hash="x", at=Chat(tmp_path).service._now()))
     migrate.upgrade(db)

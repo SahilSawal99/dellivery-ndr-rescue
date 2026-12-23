@@ -5,3 +5,4 @@ sqlalchemy>=2.0.36,<3
 psycopg[binary]>=3.2.3,<4
 tzdata
 alembic>=1.14,<2
+cryptography>=45,<52

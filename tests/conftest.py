@@ -1,6 +1,11 @@
+import os
+import tempfile
 from datetime import datetime
 
 import pytest
+
+# Importing app.main makes a server with its own database: not the one of the developer.
+os.environ["DATABASE_URL"] = f"sqlite:///{tempfile.mkdtemp()}/unused.db"
 
 from app import dates
 

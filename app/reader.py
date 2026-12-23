@@ -154,10 +154,11 @@ class NoReading(Exception):
 
 class Reader:
     def __init__(self, api_key: str, model: str, per_day: int, *, transport: httpx.BaseTransport | None = None,
-                 clock: Callable[[], float] = time.monotonic) -> None:
+                 clock: Callable[[], float] = time.monotonic, make_limit: Callable[[str, int, float], Limit] | None = None) -> None:
         self._http = httpx.Client(headers={"Authorization": f"Bearer {api_key}"}, timeout=TIMEOUT, transport=transport)
         self._model, self._clock = model, clock
-        self._per_chat, self._per_day = Limit(PER_CHAT, A_DAY, clock), Limit(per_day, A_DAY, clock)
+        make_limit = make_limit or (lambda _, count, seconds: Limit(count, seconds, clock))
+        self._per_chat, self._per_day = make_limit("readings of a chat", PER_CHAT, A_DAY), make_limit("readings", per_day, A_DAY)
         self._free = threading.BoundedSemaphore(AT_ONCE)
         self._failures, self._paused_until = 0, 0.0
         self._lock = threading.Lock()
