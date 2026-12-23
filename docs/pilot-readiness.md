@@ -49,6 +49,13 @@ One brand (remove the others on the **Brands** page), a person at the desk all d
 
 To stop at once: set `MAX_AUTO_CONTACTS=0` and restart. Nobody new is written to, and customers in a chat still get answers.
 
+## Seen on the live site, 24 December 2026
+
+The version of commit `9854255`, after all checks on GitHub had passed:
+
+- **The live check with the real sandbox: 8 of 8, three times in a row.** The run before those three stopped with one "502 Bad Gateway" from Render, seconds after the new version had gone live. We think that was the switch between versions: it did not come back, 60 of 60 health checks answered, and the server uses 119 MB of its 512. We cannot see Render's side, so this is not proven. A customer's page asks again after such an error and never claims that something was booked.
+- **In a browser:** a customer booked, changed the time, said yes, and asked for a person. The desk took the case, wrote a note, ended it with a result, and ended the link. The customer's page then said that the link had ended.
+
 ## The evidence
 
 | Claim | Where |

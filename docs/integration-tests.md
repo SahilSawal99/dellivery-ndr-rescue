@@ -15,7 +15,7 @@ A pretend service proves that our code does what we think the real one needs. It
 | Run | TMS | WhatsApp | Result, 24 Dec 2026 |
 |---|---|---|---|
 | `python -m evals.pilot --sandbox` | **Real sandbox** | Pretend | The flow in four languages, as far as the booking: 4 of 4 |
-| `python -m evals.live_check URL` | **Real sandbox** | None, web chat | 8 of 8 conversations. The date and version are in [pilot-readiness.md](pilot-readiness.md) |
+| `python -m evals.live_check URL` | **Real sandbox** | None, web chat | 8 of 8 conversations, three times. One earlier run was cut off by an error of the host: [pilot-readiness.md](pilot-readiness.md#seen-on-the-live-site-24-december-2026) |
 | `python -m evals.pilot` | Pretend | Pretend | The flow in four languages, as far as a delivery (**fixture**): 4 of 4. Things that go wrong: 11 of 11 |
 | `python -m evals.cluster` | Pretend, on PostgreSQL | None | Three servers, one killed: each parcel booked once |
 | `python -m evals.restore_drill` | Pretend, on PostgreSQL | None | Every row came back; nothing booked twice, no STOP forgotten |
