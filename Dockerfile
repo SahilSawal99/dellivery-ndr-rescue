@@ -9,5 +9,5 @@ RUN useradd --no-create-home runner
 USER runner
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD ["python", "-c", "import os, urllib.request as u; u.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\", 8000)}/health', timeout=4)"]
-# One process on purpose: the locks and the TMS rate limiter live in memory.
+# One process fits the free server's memory. More containers can run beside it: the locks and limits are in the database.
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

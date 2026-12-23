@@ -50,9 +50,9 @@ Checked on 22 and 23 December 2026. The first four can be changed in the setting
 
 ## What this does not tell you
 
-- "Rescued" means booked, because the sandbox does not report deliveries. If 70% of re-attempts succeed (the pilot's target), divide each cost by 0.7.
+- "Rescued" means booked here, because the sandbox does not report deliveries. As soon as the TMS does, the console shows the cost per **delivery**. If 70% of re-attempts succeed (the pilot's target), divide each cost by 0.7.
 - The samples stop once an address or payment is fixed, before the customer picks a day. Those are not counted as rescues, which makes the cost look higher than it should.
 - Only silent customers reach the desk in the samples. Real ones will also ask for a person, which makes it look lower.
 - We do not count rescues the desk makes by phone after a hand-over.
 
-Run it yourself: `python -m evals.cost path/to/sample_conversations.jsonl`. The console shows the same figure live as **Cost per rescue**.
+Run it yourself: `python -m evals.cost path/to/sample_conversations.jsonl`. The console shows the same figure live as **Cost per booking**.

@@ -28,7 +28,7 @@ A failed attempt goes into a spreadsheet and the desk phones the customer. They 
 | Contacted within 30 minutes | not measured | every NDR | Failed attempt to first message |
 | Cost per rescue | about Rs 144 ([estimate](cost.md)) | under Rs 10, before desk time | Messages, AI and hosting / shipments rescued |
 
-A shipment is truly **rescued** when it is delivered. The sandbox does not report that, so the console counts re-attempts booked and not returned: an upper limit, and it says so.
+A shipment is **rescued** only when it is delivered. The console shows bookings and deliveries apart. The sandbox never reports a delivery, so we guessed the TMS's words for it **(assumption)**.
 
 **Week 1 of a real rollout:** reply rate by language, wrong bookings (target zero), opt-outs, share handed to the desk, and a person reading 50 conversations a day.
 
@@ -62,5 +62,5 @@ One conversation per failed delivery, ending in a new slot, a corrected address,
 1. When do morning, afternoon and evening end? We use 12:00, 16:00 and 20:00 **(assumption)**.
 2. Should a corrected address also book a slot? We ask the customer for a day **(assumption)**.
 3. May we message at night? "Within 30 minutes" would mean that for late failures.
-4. Can the TMS report deliveries? Without that we cannot prove a rescue.
+4. Does the TMS report `OUT_FOR_DELIVERY` and `DELIVERED`, and can it sign its webhooks? Without the first we cannot prove a rescue.
 5. May unclear messages go to an outside AI provider? If not, our own weaker reader does it, and more of them go to the desk.

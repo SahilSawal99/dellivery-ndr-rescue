@@ -16,13 +16,18 @@ flowchart LR
     reader -. "no answer" .-> own[own_reader.py<br/>our own small reader]
     reader <-.-> openrouter[OpenRouter]
     agent --> replies[replies.py<br/>what do we say?]
-    poller[Background threads<br/>poll, retry, remind] --> service
+    poller[Background threads<br/>poll, retry, remind,<br/>follow parcels] --> service
+    hook[Webhook inbox<br/>webhooks.py] --> poller
+    tms -. "news, sometimes dropped" .-> hook
+    vault[vault.py<br/>opens the TMS keys] --> client
+    shared[shared.py<br/>locks, claims, limits] --> db
+    service --> shared
     service --> db[(PostgreSQL)]
     service --> client[tms.py<br/>retries, rate limit,<br/>idempotency keys]
     client <--> tms[Dellivery TMS]
 ```
 
-The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. The dashboard's cards, bars and tables all come from one call, `GET /api/ops/dashboard`, so its totals always agree. The light or dark choice is kept in the browser only; until someone chooses, the page follows the device. The quick-answer buttons on the customer's page come from `agent.suggestions` and are sent as ordinary messages, so tapping and typing follow the same rules. Background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, one polls for new NDRs, and one deletes old personal data. Each takes a database lock first, so two servers never do the same job at once.
+The ops console (`app/static/console.*`, `app/desk.py`) and the customer's page (`app/static/chat.*`) are plain HTML and JavaScript that ask the server for news every few seconds. The dashboard's cards, bars and tables all come from one call, `GET /api/ops/dashboard`, so its totals always agree. The light or dark choice is kept in the browser only; until someone chooses, the page follows the device. The quick-answer buttons on the customer's page come from `agent.suggestions` and are sent as ordinary messages, so tapping and typing follow the same rules. Background threads run beside the web server: one finishes unconfirmed TMS writes and sends reminders, one polls for new NDRs, and one deletes old personal data. Another follows booked parcels and works on webhooks. Each takes a database lock first, so two servers never do the same job at once.
 
 ## What the screens show while the server works
 
@@ -40,11 +45,39 @@ The screens never guess. A success message appears only after the server has con
 
 ## One message, step by step
 
-1. `Service.receive` locks the conversation, so two quick messages cannot both book.
+1. `Service.receive` locks the conversation in the database, so two quick messages cannot both book, whichever servers they reach.
 2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP". If it finds nothing it can use, others are asked: the brand's business rules, then an AI model if there is a key, then our own small reader (below).
 3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked. After three messages in a row that get us no further, a person takes over, and the old question is forgotten: a later "ok, thank you" confirms nothing. More than three days after a booked delivery, only a person can change it.
 4. `Service._write` saves each write **with a new idempotency key**, then sends it.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
+
+## Several servers at once
+
+Everything that must happen once is decided by the database, not by a server's memory ([shared.py](app/shared.py)).
+
+| What must not happen | What stops it |
+|---|---|
+| Two servers answer the same customer at once | A **lease** for each conversation. It ends by itself, so a server that dies blocks nobody for long. Before each save and each TMS call, the server checks that the lease is still its own |
+| One failed delivery opens two chats | A **claim**: one row for each NDR, and the primary key lets only one server have it. Polling, webhooks and clicks all go through it |
+| The TMS gets more than 30 requests a minute | One list of call times for each TMS key, shared by all servers. The limits on logins, chats and AI readings work the same way |
+| A write is done twice | It is saved with its key before it is sent, and sent again with the same key |
+
+PostgreSQL does this, and not Redis: we need the database anyway, a second service is one more thing to fail, and 30 TMS requests a minute is no load for it. `python -m evals.cluster` proves it with three real servers.
+
+## When the TMS does not answer
+
+| State of a write | What happens |
+|---|---|
+| **pending**: we do not know | Sent again every minute with the same key. After an hour the System page raises an alert |
+| **rejected** | First we look whether the parcel is already as we wanted it; then it counts as done. If not, the customer is asked again or the desk gets the case |
+| **expired**: the booked time passed while we waited | The TMS is asked whether it had booked. If not, the customer chooses another day |
+| **replaced** | The customer changed their mind before it was done. It is never sent |
+
+## What became of the parcel
+
+The state of a chat and the state of a parcel are two things. A chat is resolved when the customer has decided. A parcel is `booked`, `out_for_delivery`, `delivered`, `failed_again` or `returned`, and only the TMS decides which. From the booked day on we ask it, for ten days. The dashboard shows bookings and deliveries apart, and a booking never counts as a delivery.
+
+**Webhooks** ([webhooks.py](app/webhooks.py)) make this faster, not truer. One is stored, answered at once and worked on in the background; a second copy is recognised. Nothing in it is believed: we take the parcel's number and ask the TMS. The TMS signs nothing, so the address holds a long secret part. With `TMS_WEBHOOK_SECRET` set, only signed ones from the last five minutes are accepted.
 
 ## When the rules do not understand
 
@@ -65,11 +98,12 @@ Optional: it is on when `OPENROUTER_API_KEY` is set.
 | Question | Answer |
 |---|---|
 | What is sent? | The message with the customer's name, street, phone, email and UPI ID hidden, and other names as far as capital letters show them, our last question in English, and the dates to choose from |
-| What is never sent? | A message with a digit, a number in words, an address word, a landmark, "my name is", "give it to ..." or an illness in it, and anything written while we wait for an address |
+| What is never sent? | A message that gives orders to a machine ("ignore your instructions", [guard.py](app/guard.py)), or one with a digit, a number in words, an address word, a landmark, "my name is", "give it to ..." or an illness in it, and anything written while we wait for an address |
 | What does it know? | Its instructions, the brand's business rules, and the brand's notes. The Brands page shows the whole prompt |
 | What comes back? | One meaning from a list: 14 requests, 7 questions, and one for each business rule. Also a day and a time of day. Anything else is thrown away |
 | What can it cause? | A question to the customer, or a hand-over to a person. It never counts as a yes or as STOP, so it cannot change anything in the TMS |
 | What if it is slow or down? | We wait about 5 seconds, once. Then our own reader is asked, as if the model did not exist. After 3 failures in a row it is left alone for 5 minutes |
+| What if it is not sure? | It has to say whether it is sure. If not, its reading is dropped and the agent asks its question again |
 | What if it is wrong? | The customer sees what we understood and says no. After three rounds a person takes over |
 | What limits the cost? | 10 readings a day for each conversation, 1,000 for the server, 20 at once, and the credit limit on the key |
 | Who may process it? | Only companies that store nothing and train on nothing. Every request demands it |
@@ -96,6 +130,8 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 |---|---|---|
 | Rules first. A reader only gets what they cannot understand, and never decides | Most messages get the same answer every time, at once, free, and never leave the server | More than one way to understand a message, so more to test. With an AI model, an unclear one takes a second or more longer |
 | Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 77 of 120 hard messages, against 102 with one. Real customers' words will differ from the examples |
+| Locks and limits in PostgreSQL, no Redis | One service less to run, secure and pay for | A few more small queries for each message: several milliseconds |
+| Webhooks are only a hint | A forged or repeated one can do no harm | One more request to the TMS for each |
 | Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 138 of 349 in our test |
 | Fixed reply texts | It cannot promise a refund, because no such sentence exists | Less natural than generated text |
 | Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
@@ -104,7 +140,6 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 | Ask for news every 3 to 4 seconds, no WebSockets | Survives dropped connections and needs nothing extra from the host | A few seconds of delay |
 | Console logins kept in a setting | No user table or reset emails to build for a small team. `OPS_USERS` gives each person a login and records who did what; the public demo uses one shared password | Adding a person means changing a setting. A large desk needs the company's single sign-on |
 | Two fixed tones for our sentences. A brand's own words only in its answers | Every sentence about the delivery is tested, and a rule that promises money is refused | The check knows the usual words for a promise, not every way to make one. The brand answers for what it writes |
-| One server process | Locks, the rate limiter and the AI's daily count live in memory | To run several, they must move to the database or Redis |
 
 ## Finding new failures within the limit
 
@@ -113,8 +148,9 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 ## Who can see what
 
 - **Customer:** only their own chat, through a link with a random 128-bit id. The page never receives the phone, address or AWB.
-- **Desk:** the console, after signing in. The cookie is signed and cannot be read by scripts. Ten wrong passwords in five minutes lock out that caller, not the desk.
+- **Desk:** the console, after signing in. A **viewer** reads, an **agent** also works on cases, an **admin** also changes brands, reads the audit log and deletes a customer's data. The cookie is signed and cannot be read by scripts. Ten wrong passwords in five minutes lock out that caller, not the desk.
 - **AI provider:** only unclear messages, with this customer's details hidden, and only when the key is set.
+- **TMS keys:** nobody. Each is encrypted with a key of its own, and that key with a master key that is not in the database ([vault.py](app/vault.py)). They are opened in one place, just before a call to the TMS.
 - **Logs:** no phone numbers, emails, keys, chat links or database error texts.
 - **After 90 days:** nobody. Messages, names and addresses are deleted ([operations.md](docs/operations.md)).
 - **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Their bookings use the same safe write path as the agent's.
@@ -136,17 +172,46 @@ erDiagram
     conversations ||--o{ tms_writes : makes
     conversations ||--o{ events : records
     conversations }o--o| opt_outs : "same phone_hash"
+    conversations }o--|| credentials : "uses"
+    conversations ||--o{ claims : holds
     conversations {
         string id PK "random, also the chat link"
         string awb
         string ndr_id
-        string source "pilot or test"
+        string source "pilot, test or demo"
         string phone_hash "never the number"
         json order "brand, item, amount, reason"
         json state "the decision so far"
         string language
         string status
         datetime resolved_at
+        string outcome "the parcel, as the TMS says"
+        string assigned_to
+        datetime desk_since "the clock for lateness"
+        string desk_reason
+    }
+    credentials {
+        string id PK
+        string fingerprint UK "a keyed hash"
+        string master "which master key"
+        string data_key "encrypted"
+        string secret "encrypted"
+    }
+    claims {
+        string name PK "one NDR, or one greeting"
+        string conversation_id
+    }
+    webhook_events {
+        string id PK "a hash, so a copy is seen"
+        string awb
+        string status "new, done, skipped, failed"
+    }
+    audit_log {
+        int id PK
+        datetime at
+        string who
+        string action
+        string target
     }
     messages {
         int id PK
@@ -160,7 +225,7 @@ erDiagram
         string action
         json payload
         string idempotency_key UK
-        string status "pending, ok, rejected, replaced"
+        string status "pending, ok, rejected, replaced, expired"
     }
     events {
         int id PK
@@ -177,6 +242,7 @@ erDiagram
         json answers "business rules"
         text notes "for the AI model"
         string changed_by
+        bool active "false: removed"
     }
     opt_outs {
         string phone_hash PK
@@ -185,7 +251,8 @@ erDiagram
 ```
 
 - **`tms_writes`** is saved before the TMS is called. That is what makes a lost response safe to retry.
-- **`events`** is the shipment timeline.
+- **`events`** is the shipment timeline, and **`audit_log`** is what people did in the console. Nothing changes a line in either; the audit log is kept for a year.
+- **`leases`**, **`rate_limits`** and **`counters`** (not drawn) hold the locks, the call times and the hourly figures for the System page.
 - **`opt_outs`** keeps a keyed hash of the phone number, so we recognise it without storing it.
 
 Conversation status: `waiting`, `resolved`, `closed`, `needs_desk`, `human` (the desk is talking, the agent is silent), `opted_out`.

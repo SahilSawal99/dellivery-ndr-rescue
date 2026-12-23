@@ -605,6 +605,50 @@ class Service:
             removed = set(s.scalars(select(BrandSettings.brand).where(BrandSettings.active.is_(False))))
         return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs and r.get("brand") not in removed]
 
+    def catch_up(self, days: int = 14) -> dict[str, int]:
+        """
+        After a restore: the backup does not know what happened after it was made. A booking we have
+        forgotten would be made twice, and somebody who said STOP would hear from us again. The TMS
+        still knows both, so ask it about every conversation of the last days before the server starts.
+        """
+        with self.db.session() as s:
+            recent = s.scalars(select(Conversation.id).where(
+                Conversation.updated_at > self._now() - timedelta(days=days), Conversation.credential_id.is_not(None),
+                Conversation.source != SAMPLE, Conversation.status != OPTED_OUT).order_by(Conversation.updated_at.desc())).all()
+        found = {"asked": len(recent), "stopped": 0, "to_desk": 0, "unknown": 0}
+        for conversation_id in recent:
+            with self._lock(conversation_id):
+                with self.db.session() as s:
+                    c = s.get(Conversation, conversation_id)
+                try:
+                    shipment = self._tms_of(c).get_shipment(c.awb)
+                except (TmsRejected, TmsUnavailable):
+                    found["unknown"] += 1
+                    continue
+                with self.db.session() as s:
+                    c = s.get(Conversation, conversation_id)
+                    booked, returned = shipment.get("next_attempt"), shipment["status"] == "RTO_CONFIRMED"
+                    waiting = self._writes_of(s, c.id, "pending")  # these are finished with their old keys, as always
+                    known = [c.state["booked"], *({"date": w.payload["date"], "slot": w.payload["slot"]} for w in waiting if w.action == "reattempt")]
+                    sent_back = returned and "rto" not in c.state["done"] and all(w.action != "rto" for w in waiting)
+                    if shipment.get("opted_out"):
+                        c.status, c.updated_at, c.desk_since = OPTED_OUT, self._now(), None
+                        self._event(s, c, "CONVERSATION_OPTED_OUT", "the TMS says so")
+                        if c.source == "pilot":
+                            self._stop_other_chats(s, c)
+                        found["stopped"] += 1
+                    elif sent_back or (booked and booked not in known):
+                        # What was open in the backup is history: neither a yes nor a saved write may bring it back.
+                        c.state = {**agent.new_state(), "booked": booked, "done": ["rto"] if returned else []}
+                        for old in waiting:
+                            old.status = "replaced"
+                        c.status, c.updated_at = NEEDS_DESK, self._now()
+                        self._event(s, c, "CONVERSATION_NEEDS_DESK", note := "the TMS knows more than our backup")
+                        self._escalated(c, note)
+                        self._set_outcome(s, c, RETURNED if returned else BOOKED)
+                        found["to_desk"] += 1
+        return found
+
     def forget_old(self, days: int) -> int:
         """
         Remove personal data from conversations untouched for this many days:

@@ -1,6 +1,6 @@
 # Deployment
 
-One container and one PostgreSQL database. Run **one** instance only: the locks and the TMS rate limiter live in memory.
+One container and one PostgreSQL database. More containers can run beside it with the same settings: the locks and limits are in the database.
 
 ## Settings
 
@@ -11,6 +11,9 @@ One container and one PostgreSQL database. Run **one** instance only: the locks 
 | `APP_SECRET` | A long random string: `openssl rand -hex 32` |
 | `OPS_PASSWORD` | `ndr-desk-demo`, the public demo login in the README |
 | `OPS_USERS`, `RETENTION_DAYS` | Optional. A login for each person, and when old personal data is deleted; see [operations.md](operations.md) |
+| `CREDENTIAL_KEYS` | Optional for a demo, needed for real customers: locks the stored TMS keys. See [operations.md](operations.md#the-keys-that-lock-the-tms-keys) |
+| `TMS_WEBHOOK_SECRET` | Only when the TMS can sign its webhooks |
+| `DESK_SLA_MINUTES`, `SAMPLE_DATA` | Optional. When a waiting case is late, and the made-up customers of the demo |
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
 | `MESSAGE_PRICE_RS`, `DESK_MINUTE_RS`, `DESK_MINUTES_PER_CASE` | Optional. Prices for the "Cost per rescue" figure; see [cost.md](cost.md) |
 | `SLEEPY_DATABASE` | `true` with Neon, `false` with a database that is always on |

@@ -41,7 +41,8 @@ One thing first: **no language model runs on the live site today**, because the 
 | Layer | How |
 |---|---|
 | Off-topic messages | Answered with one sentence, then our open question again |
-| Tricks in a message ("ignore your instructions") | The model can only choose from a list, and the choice only leads to a question. A test tries every choice at every stage of a chat |
+| Tricks in a message ("ignore your instructions") | Orders to a machine are recognised in four languages and never reach the model; the timeline says "Suspicious message". It gave no false alarm on our 9,385 ordinary messages. If one gets through, the model can only choose from a list, and the choice only leads to a question. A test tries every choice at every stage of a chat |
+| A guess | Our own reader speaks only when at least 50% sure. The model has to say whether it is sure, and a "no" is dropped. Then the question is asked again. **How well the model judges itself is not measured yet:** no credit |
 | Personal data | Hidden before a message goes to the model. Messages that may hold an address or an illness are not sent |
 | Promises about money | No such sentence exists. The Brands page refuses one, and warns the desk |
 | Links and phone numbers in a brand's answer | Refused, so that customers can tell a fake message |
@@ -55,6 +56,8 @@ One thing first: **no language model runs on the live site today**, because the 
 - They write after the booked time has passed, or want the parcel after sending it back.
 - A business rule says "Then pass it to a person".
 - One reminder without an answer.
+
+Each case has a reason, an owner and a clock ([operations.md](operations.md#cases-for-a-person)).
 
 ## How a business rule is found
 

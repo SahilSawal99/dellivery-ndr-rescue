@@ -19,7 +19,9 @@ set -a; source .env; set +a
 uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000/console. **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link. Those chats are under **Tests**; the sandbox's own customers, who never reply, are under **Pilot**. While nobody there has replied, the console opens on **Tests** and says so.
+Open http://localhost:8000/console. **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link. Those chats are under **Tests**.
+
+The console has three views. **Sample** is two weeks of made-up customers, so that you see a desk at work; it is there only with the demo password. **Pilot** is the sandbox's own customers. They are not real people, so nobody there ever answers. **Tests** is what you and the automated tests do.
 
 Settings are listed in [.env.example](.env.example).
 
@@ -42,13 +44,20 @@ python -m evals.fresh                                        # 160 conversations
 python -m evals.unclear                                      # 120 unclear messages: the rules alone, with our own reader, with a Claude agent's readings, and with the AI if there is a key
 python -m evals.unseen                                       # 200 more, never seen by our own reader, and 400 questions about a brand's rules
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
+python -m evals.by_language                                  # each of the four languages by itself; fails below its floor
 python -m evals.load_test 100 3                               # 100 customers at once, the TMS taking 3 seconds
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
+
+# These two need TEST_DATABASE_URL, an empty throwaway PostgreSQL database:
+python -m evals.cluster                                      # three servers, lost answers, one server killed
+python -m evals.restore_drill                                # the database is lost and comes back from a backup
 ```
 
 | Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 1,421 passed |
+| Unit tests, on SQLite and on PostgreSQL | 1,638 passed |
+| Three servers, 24 customers, every message sent to all three at once, 8 TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
+| Database restored from a backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -64,7 +73,17 @@ python -m evals.live_check http://localhost:8000             # a running server 
 | The testers' two sets of 80 at first sight | 69 and 59; with our own reader 70 and 61; with that agent 71 and 61 |
 | The AI model the app is set to use (Claude Haiku 5.5) | **Not measured yet**: it needs an OpenRouter account with credit |
 
-Every push runs the tests on both databases, the migrations, the load test, a container start, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
+Each language by itself. The floors in CI stop a change that helps one and hurts another:
+
+| | English | Hinglish | Hindi | Tamil |
+|---|---|---|---|---|
+| The testers' 160 conversations, after the fixes | 40 of 40 | 40 of 40 | 40 of 40 | 39 of 40 |
+| 200 hard messages, meaning understood | 35 of 50 | 42 of 50 | 37 of 50 | 35 of 50 |
+| 120 unclear messages, right next step | 17 of 30 | 22 of 30 | 21 of 30 | 17 of 30 |
+| Our reader spoke, and was wrong | 1 of 30 | 2 of 42 | 3 of 37 | 1 of 30 |
+| TMS changes nobody asked for | 0 | 0 | 0 | 0 |
+
+Every push runs the tests on both databases, the languages, the migrations, the load test, three servers at once, the restore, a container start, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
 
 **About our own reader.** It learned from 7,749 made-up messages, and ran on both sets without having seen them. When it spoke, it was wrong 1 time in 77 and 5 times in 61. But Claude agents wrote the examples and Claude wrote the tests, so real customers will be harder than this. [How it works](docs/ai-agent-standards.md#our-own-small-reader).
 
@@ -84,16 +103,18 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | | Feature | Status |
 |---|---|---|
 | M1 | Discovery note | Done |
-| M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done |
+| M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done. Lost, refused and expired writes are cleared up by asking the TMS what it has |
 | M3 | Conversation agent, four languages, one reminder | Done. One reminder after an hour of silence, at any point of the chat; still silent, and the desk gets it |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
-| M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed. Dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
-| M6 | Safety: masking, no promises, STOP | Done. STOP ends every chat with that phone number. The customer's name, phone and address are hidden from the AI, and a message that may hold an address, a spoken number, someone's name or an illness is not sent to it. [What this cannot catch](ARCHITECTURE.md#the-ai-that-reads-unclear-messages) |
+| M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed, whose case it is, and how late it is. Logins can have a role, and an audit log keeps who did what. A **System** page shows the TMS, the AI, webhooks and waiting writes. Dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
+| M6 | Safety: masking, no promises, STOP | Done. STOP ends every chat with that phone number. The customer's name, phone and address are hidden from the AI, and a message that may hold an address, a spoken number, someone's name, an illness or orders to a machine is not sent to it. TMS keys are stored encrypted. [What this cannot catch](ARCHITECTURE.md#the-ai-that-reads-unclear-messages) |
 | | Our own small reader for messages the rules cannot understand | Done, and **on** on the live site. No key, no cost, and no message leaves the server |
 | | AI model for the same messages | Built, and measured with a Claude agent in place of the model. **Off on the live site** until a key with credit is set; `/ready` says which. Our own reader then steps in only when the model gives no answer |
 | | Polling the NDR feed, customer web chat | Done |
+| | Webhooks from the TMS | Done, beside the polling, because the TMS drops some. It signs nothing today, so nothing in one is believed: we ask the TMS |
+| | What became of each parcel: booked, out for delivery, delivered, failed again, sent back | Done, apart from the state of the chat. **"Out for delivery" and "delivered" are our guess of the TMS's words:** the sandbox never shows them |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
-| G2 | Settings per brand: tone, languages, what the agent may do, and the brand's own business rules | Done; the **Brands** page in the console. A rule can be tried before it is saved, and the system prompt can be read there. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
+| G2 | Settings per brand: tone, languages, what the agent may do, and the brand's own business rules | Done; the **Brands** page in the console, where brands are also added and removed. A rule can be tried before it is saved, and the system prompt can be read there. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
 | Bonus | Voice call to customers who do not reply | Not built: it needs a paid telephony account. After one unanswered reminder the desk gets the case, and can call |
 | | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md), [running it](docs/operations.md) |
@@ -102,10 +123,10 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 
 It is ready to be tried, and for a small pilot once the AI provider is agreed and fluent speakers have read the Hindi and Tamil. It is not ready for all brands:
 
-- **One server.** Locks and rate limits live in its memory. A second server could book twice.
-- **Free hosting.** No backups beyond 6 hours, and no one is called at night when it stops.
+- **Free hosting.** One small server, though more can run beside it. No backups beyond 6 hours until a nightly one is set up ([how](docs/operations.md#backups)), and no one is called at night when it stops.
 - **A web chat, not WhatsApp.** Real customers will not open a link from a stranger as readily.
-- **"Rescued" means booked.** The TMS does not say whether the parcel was delivered. Nor do we measure yet how many customers hear from us within 30 minutes.
+- **No proven delivery yet.** The console counts a delivery only when the TMS reports one, and the sandbox never does. A booking is called a booking. Nor do we measure yet how many customers hear from us within 30 minutes.
+- **Never seen from outside:** a webhook that the real TMS signed, and the AI model's own "how sure am I".
 - **The desk** cannot correct an address or switch a payment itself, and sees the first 100 cases of a list.
 
 ## Where AI is used, and where it is not
@@ -115,6 +136,7 @@ It is ready to be tried, and for a small pilot once the AI provider is agreed an
 - **Rules read every message first** (`app/understand.py`). What we need from a message is small: a day, a time, an address, a yes or a no. Rules answer at once, cost nothing, send nothing to anyone, and give the same answer every time.
 - **What the rules cannot read goes to the brand's business rules** (`app/knowledge.py`). If the customer asks something that the brand has answered on the Brands page, the agent says those words.
 - **Then to our own small reader** (`app/own_reader.py`), a small statistical model trained for this project, running inside the server. This is what the live site uses.
+- **Each reader says how sure it is.** Our own must be at least 50% sure to speak at all. If the AI model says that it is not sure, its reading is dropped and the agent asks its question again.
 - **Or to an AI model, if there is a key** (`app/reader.py`: Claude Haiku 5.5, through OpenRouter). It is asked before our own reader, because it is stronger. Either one picks a meaning from a fixed list, such as "wants it delivered". Our code then asks the customer to confirm.
 - **Why then, and not always.** Claude Code wrote 40 unclear messages to decide this. In 24 of the rules' 27 mistakes they had understood nothing at all, and they know when that happens. In the 300 samples, 481 of 499 customer messages never need a reader.
 - **Not used to write replies, to say yes, or to stop messages.** Replies are fixed sentences, so none can promise a refund. A reading never counts as a yes or as STOP, so it cannot change anything in the TMS. A test tries every answer a reader can give at every stage of a conversation.
@@ -140,3 +162,4 @@ It is ready to be tried, and for a small pilot once the AI provider is agreed an
 | 23 Dec 2026 | Claude Code (Claude Opus) | A fifth agent wrote 80 more conversations to test the fixed version: 59 right. The worst miss, "no wait, I will pay cash", still switched the order to online payment |
 | 23 Dec 2026 | Claude Code (Claude Opus) | A sixth agent stood in for the AI model: it read 126 unclear messages without seeing the answers, and its readings were scored by the app's own code |
 | 23 Dec 2026 | Claude Code (Claude Opus) | Business rules per brand, the new system prompt, and our own small reader. Eight agents wrote the 7,749 example messages; others, kept apart from them, wrote the 200 unseen messages, the 400 brand questions and the brand rules used to measure it. The first way of finding a rule, by comparing whole sentences, was right in only 2 to 10% of cases, so it was replaced |
+| 23 Dec 2026 | Claude Code (Claude Opus) | Made it safe for several servers: locks, claims and rate limits in the database, encrypted TMS keys, clearing up of lost writes, webhooks, parcel outcomes, desk owners and lateness, roles and an audit log, monitoring, and the restore drill. The made-up customers in **Sample** were written by a script ([evals/make_sample.py](evals/make_sample.py)); the agent's answers to them are its own |

@@ -7,7 +7,8 @@
 | `/health` | The server is up. Render restarts it when this fails |
 | `/ready` | The database answers and no TMS write has been stuck for over an hour. Otherwise 503, with the reason. It also says whether the AI reader is on, off or paused, and whether new failures are being contacted (`outreach`: on, off, or limit reached). 503 too when none could be read for over an hour |
 | [The uptime check](../.github/workflows/uptime.yml) | Asks the live `/ready` every 3 hours. GitHub emails the owner when it fails |
-| The console | **Needs a person** should not keep growing |
+| The console, **System** | How the TMS, the AI, webhooks and waiting writes do, and what somebody should look at now. Each new alert is also written to the log as `ALERT:`, so the host can send it on |
+| The console, **Dashboard** | **Needs a person** should not keep growing. Also how many were contacted, booked and delivered, and what each costs |
 
 ## Someone reports a problem
 
@@ -19,6 +20,8 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | `/ready` says writes are stuck | Look in the log for `TMS write ... not confirmed`. If the TMS is back and they stay, ask the TMS team about those AWBs |
 | `/ready` says the database does not answer | Check Neon's status and its monthly hours |
 | A bad version went live | Render, Events, **Rollback** to the one before. Then fix it on GitHub |
+| The System page says webhooks could not be worked on | Nothing is lost: polling finds those parcels. Search the log for `webhook` |
+| A server died while booking | Nothing to do. Its locks end by themselves, and another server, or the same one after its restart, finishes the write with the same key |
 | A password leaked | Change `OPS_PASSWORD` or `OPS_USERS` on Render. Everyone using the old one is signed out |
 | `/ready` says the AI reader is paused | Customers still get answers, from the rules and our own reader. Search the log for `AI reading failed`: 401 is a wrong key, 402 no credit, 403 the key's limit, 503 no provider that stores nothing. It tries again by itself every 5 minutes |
 | `/ready` says `limit reached` | `MAX_AUTO_CONTACTS` customers have been written to. That protects a demo; raise it for a pilot |
@@ -47,13 +50,74 @@ A test fails if the examples have changed and the reader was not trained again.
 
 ## People
 
-`OPS_USERS=fatima=a-long-password,ritu=another-long-one` gives each person a login. The timeline then shows "by fatima" beside what they did. `OPS_PASSWORD` is the shared login; with real customers, leave it empty.
+`OPS_USERS=fatima=a-long-password,asha:agent=another-long-one,ritu:viewer=a-third-long-one` gives each person a login and a role. The timeline then shows "by asha" beside what they did.
+
+| Role | May |
+|---|---|
+| `viewer` | Read everything except the audit log |
+| `agent` | Also take cases, write to customers, book, return, and give a case to somebody |
+| `admin`, or no role | Also add, change and remove brands, read the audit log, and delete a customer's data |
+
+`OPS_PASSWORD` is the shared login, with an admin's rights except deleting. With real customers, leave it empty. When somebody leaves, take them out of `OPS_USERS`: the restart signs them out. Give Render, Neon and GitHub access to two people at most, with two-step login.
+
+## Cases for a person
+
+A case comes to the desk with its reason, and should have a person within `DESK_SLA_MINUTES` (60, **our assumption**). The clock runs day and night. **Late** in the list shows the ones over it, **Mine** your own. Whoever takes over a case gets it; **Whose case** gives it to somebody else.
+
+## Adding and removing a brand
+
+**Brands**, then **Add a brand**: write the name exactly as the TMS does. **Remove** stops new contacts for that brand; open chats are finished. A brand that had customers keeps its settings and can be added back.
 
 ## Personal data
 
-After `RETENTION_DAYS` (90) without activity, a conversation's messages, name, address and TMS key are deleted. Its outcome stays, so the metrics do not change. An opted-out number is kept for ever, but only as a keyed hash. **Do not change `APP_SECRET`** once real customers have opted out: their hashes would no longer match.
+| What | Kept | Then |
+|---|---|---|
+| Messages, name, address, the TMS key of a chat | `RETENTION_DAYS` (90) after the last activity | Deleted. Reason, times and outcome stay, so the figures do not change |
+| Phone number | Never stored, only a keyed hash | |
+| STOP | For ever, as that hash | |
+| Webhooks | 90 days, only the parcel's number | Deleted |
+| Audit log | 1 year. It never holds what a customer said | Deleted |
+| Backups | 30 days (below) | Deleted |
+
+**A customer asks to be deleted:** an admin opens the conversation and chooses **Delete personal data**. It works at once and the audit log keeps that it was done. Then write the AWB in a list outside this system: a restored backup would bring the data back, and it must be deleted again. The public demo login cannot delete.
+
+**Do not change `APP_SECRET`** once real customers have opted out: their hashes would no longer match.
 
 With the AI reader on, unclear messages leave this server, with the customer's name, street, phone, email and UPI ID hidden. The providers may not store them. [What it sees, and what hiding cannot catch](../ARCHITECTURE.md#the-ai-that-reads-unclear-messages).
+
+## The keys that lock the TMS keys
+
+Set `CREDENTIAL_KEYS` before real customers: `2027=` and the output of `openssl rand -base64 32`. Without it, the master key is made from `APP_SECRET`. **Keep a copy in the company's password manager, never beside the backups.** Without it, the stored TMS keys cannot be opened by anyone.
+
+To change it, once a year or when it may have leaked:
+
+1. Put the new one in front: `CREDENTIAL_KEYS=2028=<new>,2027=<old>`. Restart. The server locks every stored key with the new one, and the audit log says how many.
+2. Take the old one out and restart.
+
+If a **TMS key** itself leaked, ask the TMS team for a new one and change `TMS_API_KEY`.
+
+## Backups
+
+Neon's free plan can go back 6 hours. That is enough for this demo, not for real customers. For those, every night from a machine that is not the server:
+
+```bash
+pg_dump --format=custom --no-owner --dbname "$DATABASE_URL" | age -r "$BACKUP_KEY" > ndr-$(date +%F).dump.age
+```
+
+Keep 30 days, encrypted ([age](https://github.com/FiloSottile/age)), in another account than the database. Not set up for the demo.
+
+### When the database is lost
+
+1. **Stop the server** (Render, **Suspend**). It must not write to anybody yet.
+2. Restore into a new, empty database: `pg_restore --no-owner --exit-on-error --dbname "$NEW_DATABASE_URL" ndr.dump`
+3. Set `DATABASE_URL` to the new one. `APP_SECRET` and `CREDENTIAL_KEYS` must be the old ones.
+4. **`python -m app.after_restore 14`**, with the server's settings. The backup does not know the last bookings and STOPs, but the TMS does. This asks it about every chat of the last 14 days. It takes about 2 seconds for each. If it says that some got no answer, run it again.
+5. Delete again whoever asked to be deleted since the backup.
+6. Start the server, and look at **Needs a person**: chats that changed after the backup are there.
+
+What is still lost: the messages since the backup, changes to brands, and part of a STOP: if that chat began after the backup, the TMS remembers it for that parcel only, not for the customer's other parcels.
+
+`python -m evals.restore_drill` does all this with a throwaway database and checks the result. It runs on every push.
 
 ## Changing the tables
 
@@ -73,6 +137,5 @@ docker run --rm -v "$PWD":/app -w /app python:3.13-slim sh -c "pip -q install -r
 
 ## Limits to know about
 
-- **One server.** The locks and rate limiters live in its memory. During a deploy two overlap for a moment; the background jobs take turns through a database lock.
-- **Backups.** Neon's free plan can go back 6 hours. Real customers need a paid plan, or a nightly `pg_dump` kept elsewhere.
+- **More servers.** Start more containers with the same settings; nothing else is needed. The free plan has one.
 - **The TMS allows 30 requests a minute.** That, not this server, limits how many customers can be handled at once.
