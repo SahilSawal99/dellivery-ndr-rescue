@@ -42,7 +42,6 @@ function show(chat) {
   if ($("answers").dataset.version !== answers) {
     $("answers").dataset.version = answers;
     $("answers").replaceChildren(...chat.suggestions.map((text) => el("button", { type: "button", text, onclick: () => send(text) })));
-    if (chat.suggestions.length) box.scrollTop = box.scrollHeight;
   }
   $("answers").hidden = !chat.suggestions.length;
   notice(chat.closed ? say("stopped")
@@ -101,6 +100,12 @@ $("composer").addEventListener("submit", (event) => {
   send(text);
 });
 sendOnEnter($("text"));
+
+// The answers, a notice or the phone's keyboard take room from the messages. Keep the newest one in sight.
+let atEnd = true;
+box.addEventListener("scroll", () => { atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80; });
+new ResizeObserver(() => { if (atEnd) box.scrollTop = box.scrollHeight; }).observe(box);
+
 box.append(typing()); // until the first answer
 refresh();
 repeat(3, refresh);
