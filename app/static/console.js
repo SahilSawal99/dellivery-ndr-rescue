@@ -70,8 +70,7 @@ function failed(error) {
 // Only a clear "not signed in" shows the sign-in page. A server that does not answer is something else.
 async function start() {
   try {
-    await api("/api/ops/metrics");
-    signedIn();
+    await signedIn(await api("/api/ops/metrics"));
   } catch (error) {
     if (error.status === 401) return signedOut();
     $("splash").textContent = `${error.offline ? "No connection." : "The server does not answer."} Trying again...`;
@@ -89,7 +88,14 @@ async function signedOut() {
   if (demo) $("hint").replaceChildren("Reviewing the project? The demo password is ", el("strong", { text: demo }), names ? " (leave the name empty)." : "");
 }
 
-function signedIn() {
+// Sandbox customers never reply, so a pilot there looks dead. Then open on the test conversations, and say so.
+// Not when a conversation is open, nor once somebody has chosen for themselves.
+async function signedIn(pilot) {
+  const place = location.hash.slice(1);
+  if (!pilot.replied && !view.chosen && (!place || place in PAGES)) {
+    const tests = await api("/api/ops/metrics?source=test").catch(() => ({}));
+    if (tests.replied) { choose("source", "test"); view.testsFirst = true; }
+  }
   $("splash").hidden = $("gate").hidden = true;
   $("console").hidden = false;
   route();
@@ -211,6 +217,7 @@ function drawDashboard({ metrics: m, groups, activity }) {
   drawWaiting(m);
   $("dashboard-about").textContent = view.source === "pilot" ? "Every customer the agent contacted after a failed delivery." : "Conversations started from “Try as a customer” and by automated tests.";
   $("quiet").hidden = !(view.source === "pilot" && m.contacted && !m.replied);
+  $("tests-first").hidden = !(view.source === "test" && view.testsFirst);
   const { per_rescue: running, per_rescue_with_desk: withDesk } = m.cost;
   const card = (name, value, note, more = {}) => el(more.onclick ? "button" : "div", { class: `card figure ${more.kind || ""}`, title: more.title, onclick: more.onclick, "data-key": more.onclick && name },
     el("span", { class: "name", text: name }), el("span", { class: "value", text: value }), el("span", { class: "soft small", text: note }));
@@ -448,7 +455,7 @@ $("sign-in").addEventListener("submit", async (event) => {
   try {
     await api("/api/ops/sign-in", { name: $("name").value, password: $("password").value });
     $("password").value = "";
-    signedIn();
+    await signedIn(await api("/api/ops/metrics"));
   } catch (error) { $("sign-in-error").textContent = error.message; $("password").select(); }
   ready();
 });
@@ -458,6 +465,7 @@ function choose(kind, value) { // the pressed button in a group
   document.querySelectorAll(`[data-${kind}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[kind] === value)));
 }
 function chooseSource(source) {
+  view.chosen = true;
   choose("source", source);
   view.status = "";
   $("console").classList.add("loading");
@@ -467,6 +475,7 @@ document.querySelectorAll("[data-source]").forEach((button) => button.addEventLi
 document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups); }));
 $("brand-cancel").addEventListener("click", () => $("brand-dialog").close());
 $("see-tests").addEventListener("click", () => chooseSource("test"));
+$("see-pilot").addEventListener("click", () => chooseSource("pilot"));
 FILTERS.forEach((f) => $(f).addEventListener("change", () => { $(f).classList.toggle("on", Boolean($(f).value)); reload(); }));
 $("search").addEventListener("input", () => { clearTimeout(refresh.typing); refresh.typing = setTimeout(reload, 250); });
 $("list").addEventListener("keydown", (event) => { // arrow keys walk the list

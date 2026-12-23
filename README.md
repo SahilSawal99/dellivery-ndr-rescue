@@ -19,7 +19,7 @@ set -a; source .env; set +a
 uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000/console. **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link.
+Open http://localhost:8000/console. **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link. Those chats are under **Tests**; the sandbox's own customers, who never reply, are under **Pilot**. While nobody there has replied, the console opens on **Tests** and says so.
 
 Settings are listed in [.env.example](.env.example).
 
