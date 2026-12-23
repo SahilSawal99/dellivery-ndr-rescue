@@ -21,6 +21,7 @@ from app.costs import Prices
 from app.desk import Desk
 from app.logs import JsonFormatter
 from app.main import _own_service, create_app
+from app.masking import is_private, mask, mask_names
 from app.reader import ANSWER, AT_ONCE, DAYS, FAILURES, INTENTS, MAX_ANSWER, PAUSE, PER_CHAT, URL, Reader, Reading
 from app.replies import BUTTON, LANGUAGES
 from app.understand import Understanding, understand
@@ -233,6 +234,30 @@ def test_it_is_never_told_who_the_customer_is(stage):
 ])
 def test_a_message_that_may_hold_a_number_or_an_address_stays_here(text):
     assert sent(*reach("start"), text) == []
+
+
+@pytest.mark.parametrize("text", [
+    "nine eight seven six five four three two one zero", "nau aath saat che paanch", "Ravi bol raha hu, batao", "मेरा नाम आशा है",
+    "give it to ramesh", "रमेश को दे दो", "suresh ke paas rakh do", "my cousin is in hospital", "अस्पताल में हूँ",
+])
+def test_a_spoken_number_a_name_or_an_illness_stays_here(text):
+    assert is_private(text) and sent(*reach("start"), text) == []
+
+
+@pytest.mark.parametrize("text, hidden", [
+    ("my cousin Sunil Kumar will be there till Friday", "my cousin [NAME] will be there till Friday"),
+    ("pay to asha@okaxis", "pay to [EMAIL]"), ("My cousin is away, Please wait", "My cousin is away, Please wait")])
+def test_other_names_and_upi_ids_are_hidden(text, hidden):
+    assert mask_names(mask(text)) == hidden
+
+
+def test_a_short_name_is_hidden_but_not_inside_other_words():
+    assert mask("Om says tomorrow", ["Om"]) == "[PERSONAL] says tomorrow"
+
+
+@pytest.mark.parametrize("text", ["leave it with my neighbour", "padosi ko de dena", "give it to me on friday", "ek do din ruk jao", "do din baad"])
+def test_a_message_without_personal_data_may_go(text):
+    assert not is_private(text)
 
 
 @pytest.mark.parametrize("texts", [(), ("flat 302, Shanti Apartments",), ("flat 302, Shanti Apartments, near SBI ATM",),

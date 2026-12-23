@@ -6,16 +6,46 @@ import re
 from collections.abc import Iterable
 
 PHONE = re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+EMAIL = re.compile(r"[\w.+-]+@[\w.-]+")  # or a UPI ID, such as asha@okaxis
 KEY = re.compile(r"(?i)bearer\s+\S+")
+
+# What no mask could hide safely, so that such a message is not sent to the AI at all.
+DIGIT = ("zero|one|two|three|four|five|six|seven|eight|nine|double|triple|shunya|ek|do|teen|cha+r|pa+nch|che+|chhe+|sa+t|a+th|nau|"
+         "शून्य|एक|दो|तीन|चार|पांच|पाँच|छह|छः|सात|आठ|नौ|பூஜ்ஜியம்|ஒன்று|இரண்டு|மூன்று|நான்கு|ஐந்து|ஆறு|ஏழு|எட்டு|ஒன்பது")
+SPOKEN_NUMBER = re.compile(rf"(?:(?<!\w)(?:{DIGIT})(?!\w)\W*){{4,}}", re.I)
+SAYS_A_NAME = re.compile(r"(?<!\w)(?:(?:my|his|her) (?:\w+ )?name|name is|na+m|speaking|bol rah\w+|peru|perar|peyar|pesur\w+)(?!\w)"
+                         r"|नाम|बोल रह|பெயர்|பேரு|பேசுற|பேசுகிற", re.I)
+# "Give it to Ramesh", but not "give it to my neighbour".
+ANYONE = (r"(?:(?:my|the|our|a|mere|meri|hamare|मेरे|मेरी|என்|எங்க) )*(?:me|us|them|him|her|someone|anyone|any|mujh\w*|hum\w*|unko|usko|kisi|"
+          r"neighbou?rs?|guards?|security|watchman|reception|office|family|wife|husband|m[ou]m|mother|dad|father|brother|sister|son|daughter|friend|roommate|"
+          r"flatmate|padosi|bhai|behen|mummy|papa|maa|ghar|office|मुझे|हमें|किसी|पड़ोसी|गार्ड|भाई|மக்கள்|பக்கத்து)(?!\w)")
+GIVE_TO = re.compile(rf"(?<!\w)(?:(?:give|hand|leave)(?: (?:it|this|that|the \w+|my \w+|parcel|order))? (?:to|with)|ask for) (?!{ANYONE})", re.I)
+TAKES_IT = re.compile(rf"(?<!\S)(?!{ANYONE})\S+ (?:ko de|ke pa+s|se le|को दे|के पास|से ले|கிட்ட|kitta)", re.I)
+HEALTH = re.compile(r"(?<!\w)(?:hospital\w*|surg\w+|operation|cancer|pregnan\w+|deliver(?:ed|ing) a baby|disease|died|death|funeral|"
+                    r"illness|a+spata+l|haspatal|bima+r\w*|b[iee]*ma+ri)(?!\w)|अस्पताल|बीमार|ऑपरेशन|देहांत|மருத்துவமனை|ஆஸ்பத்திரி|உடம்பு", re.I)
+# A capital letter inside a sentence is a name, unless it is one of these.
+CAPITAL = re.compile(r"(?<=[a-z,;] )[A-Z][a-z]+(?:[ .]+[A-Z][a-z]*)*")
+NO_NAMES = set("""Monday Tuesday Wednesday Thursday Friday Saturday Sunday Mon Tue Wed Thu Thur Thurs Fri Sat Sun December January Dec Jan
+                  Christmas New Year Diwali Pongal Holi Eid Upi Cod Otp Ok Okay Sir Madam Please Thanks Yes No""".split())
 
 
 def mask(text: str, known: Iterable[str] = ()) -> str:
     """`known` is this customer's own data (name, street), which no pattern could spot."""
     text = KEY.sub("Bearer [KEY]", EMAIL.sub("[EMAIL]", PHONE.sub("[PHONE]", text)))
-    for value in sorted((v for v in known if v and len(v) > 2), key=len, reverse=True):
-        text = re.sub(re.escape(value), "[PERSONAL]", text, flags=re.I)
+    for value in sorted(filter(None, known), key=len, reverse=True):
+        whole = r"(?!\w)" if len(value) < 3 else ""  # "Om", but not the "om" in "tomorrow"
+        text = re.sub((r"(?<!\w)" if whole else "") + re.escape(value) + whole, "[PERSONAL]", text, flags=re.I)
     return text
+
+
+def mask_names(text: str) -> str:
+    """Hide other people's names, as far as capital letters show them."""
+    return CAPITAL.sub(lambda m: m[0] if set(re.findall(r"\w+", m[0])) <= NO_NAMES else "[NAME]", text)
+
+
+def is_private(text: str) -> bool:
+    """Does it seem to hold a spoken number, a name or someone's health? True when in doubt."""
+    return any(pattern.search(text) for pattern in (SPOKEN_NUMBER, SAYS_A_NAME, GIVE_TO, TAKES_IT, HEALTH))
 
 
 def hash_phone(phone: str) -> str:

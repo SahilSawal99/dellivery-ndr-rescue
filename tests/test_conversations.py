@@ -615,6 +615,19 @@ def test_nobody_came_goes_to_a_person_but_thanks_does_not(chat, monkeypatch):
     assert "A person will look at it" in c.says("nobody came")  # the answer used to be "You're all set"
 
 
+def test_an_old_chat_link_can_no_longer_book_or_return(chat, monkeypatch):
+    c = chat()
+    c.says("tomorrow morning", "yes")
+    set_time(monkeypatch, 2026, 12, 28, 10, 0)  # six days after the booked delivery
+    booked = c.booked
+    assert "all set" in c.says("thank you")
+    for text in ("send it back", "yes", "tomorrow evening", "yes"):
+        assert "A person will look at it" in c.says(text)
+    assert c.booked == booked and c.shipment["status"] == "REATTEMPT_SCHEDULED" and c.status == "needs_desk"
+    c.says("STOP")
+    assert c.status == "opted_out"
+
+
 # -- found by an independent tester with 80 new conversations ------------------------------
 
 @pytest.mark.parametrize("slip", ["sorry 1 digit was missing, 411021", "sorry i typed 5 digits, its 411021", "ek number 0 chhut gaya, 411021",

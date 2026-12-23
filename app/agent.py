@@ -17,7 +17,7 @@ from typing import Any
 
 from . import dates
 from .brands import ACTIONS, STANDARD, Rules
-from .masking import mask
+from .masking import is_private, mask, mask_names
 from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
 from .understand import (
@@ -113,7 +113,7 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     reading = None
     if ask_ai and u.puzzling and not clear and _may_leave(order, state, text):
         hidden = (order.name, *order.surname.split(), order.line1)
-        reading = ask_ai(mask(text, hidden), _question(order, state, "en", rules))
+        reading = ask_ai(mask_names(mask(text, hidden)), _question(order, state, "en", rules))
     if reading:
         u = _from_ai(reading, u)
     no_online = u.prepaid and "prepaid" not in rules.actions
@@ -121,6 +121,9 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         u.prepaid = False
     before = deepcopy({**state, "unclear": 0})
     step = _decide(order, state, text, u, lang, is_serviceable, rules, no_online)
+    if _long_over(state) and not (step.status == OPTED_OUT or state["awaiting"] == "stop") and (
+            step.writes or {**state, "unclear": 0} != before):
+        step = _to_desk(lang, "wants a change days after the booked delivery")  # that parcel has most likely come
     if {**state, "unclear": 0} != before:
         state["unclear"] = 0
     elif (step.status == WAITING or u.puzzling) and not (step.writes or u.asks_discount or u.asks_which_order or no_online):
@@ -152,10 +155,10 @@ def hand_over(state: dict, to_desk: bool = True) -> None:
 
 
 def _may_leave(order: Order, state: dict, text: str) -> bool:
-    """May this message go to the AI? Never while we wait for an address, nor when it may hold one."""
+    """May this message go to the AI? Never while we wait for an address, nor when it may hold one, or someone's name."""
     waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "landmark", "pincode", "city", "other_address")
                            or (state["awaiting"] == "start" and order.reason == "ADDRESS_ISSUE"))
-    return not waiting_for_address and not may_hold_address(text)
+    return not (waiting_for_address or may_hold_address(text) or is_private(text))
 
 
 def _from_ai(reading: Reading, by_rules: Understanding) -> Understanding:
@@ -259,6 +262,10 @@ def _missed(state: dict) -> bool:
         return False
     day = date.fromisoformat(state["booked"]["date"])
     return day < dates.today() or (day == dates.today() and state["booked"]["slot"] not in dates.open_slots(day))
+
+
+def _long_over(state: dict) -> bool:
+    return bool(state["booked"]) and (dates.today() - date.fromisoformat(state["booked"]["date"])).days > dates.DAYS_AHEAD
 
 
 def _clear_yes(state: dict, u: Understanding) -> bool:
