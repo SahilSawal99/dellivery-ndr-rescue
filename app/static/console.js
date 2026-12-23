@@ -7,6 +7,7 @@ const EVENT = {
   TMS_REATTEMPT_OK: "Re-attempt booked", TMS_ADDRESS_OK: "Address updated", TMS_PREPAID_OK: "Switched to online payment",
   TMS_RTO_OK: "Return confirmed", TMS_OPT_OUT_OK: "Opt-out recorded in the TMS", TMS_REATTEMPT_REJECTED: "TMS refused the re-attempt",
   TMS_ADDRESS_REJECTED: "TMS refused the address", TMS_PREPAID_REJECTED: "TMS refused the payment change", TMS_RTO_REJECTED: "TMS refused the return",
+  DESK_ASKED_FOR_ADDRESS: "Desk changed the address", DESK_ASKED_FOR_ONLINE_PAYMENT: "Desk asked for online payment", WHATSAPP_FAILED: "WhatsApp message not delivered",
   DESK_WROTE: "Desk wrote to the customer", DESK_ASKED_FOR_REATTEMPT: "Desk asked for a re-attempt", DESK_ASKED_FOR_RETURN: "Desk asked for a return",
   DESK_TOOK_OVER: "Desk took over", DESK_HANDED_BACK: "Handed back to the agent", DESK_RESOLVED: "Marked resolved by the desk",
   CONVERSATION_NEEDS_DESK: "Passed to the desk", CONVERSATION_RESOLVED: "Resolved", CONVERSATION_CLOSED: "Closed politely",
@@ -18,11 +19,12 @@ const OUTCOME = { booked: "Booked", out_for_delivery: "Out for delivery", delive
 const WHY = {
   no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", not_understood: "Not understood three times", claim: "Says it is paid, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
-  tms_down: "The TMS did not answer", messages: "Wants fewer messages", other: "Another reason",
+  tms_down: "The TMS did not answer", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", other: "Another reason",
 };
 const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",
   DESK_TOOK_OVER: "Took over", DESK_HANDED_BACK: "Handed back", DESK_RESOLVED: "Marked resolved", DESK_ASSIGNED: "Gave the case", MESSAGE_SENT: "Wrote to the customer",
+  ADDRESS_ASKED: "Changed an address", ONLINE_PAYMENT_ASKED: "Asked for online payment", ALERT: "Alert sent", ALERT_OVER: "Alert over",
   REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", KEYS_ROTATED: "Locked the TMS keys anew",
 };
 const FILTERS = ["reason", "language", "brand"];
@@ -38,7 +40,9 @@ const DOES = {
   FUTURE_DELIVERY_REQUESTED: "Books the day they choose", CUSTOMER_REFUSED: "Asks if they still want it, and returns it if not",
   COD_NOT_READY: "Offers online payment, or another day",
 };
-const view = { page: "", split: "reason", source: "pilot", status: "", only: "", id: undefined, frame: "" };
+const SENT = { new: "waiting to be sent", sending: "being sent", unknown: "not sure it was sent", sent: "sent", delivered: "arrived", read: "read", failed: "not delivered" };
+const PAGE = 100;
+const view = { limit: PAGE, page: "", split: "reason", source: "pilot", status: "", only: "", id: undefined, frame: "" };
 let me = { role: "viewer", people: [], may_delete: false };
 const RANK = { viewer: 0, agent: 1, admin: 2 };
 const may = (role) => RANK[me.role] >= RANK[role];
@@ -163,7 +167,7 @@ async function load() {
     const [system, audit] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit")]);
     return () => drawSystem(system, audit);
   }
-  const query = new URLSearchParams({ source: view.source, status: view.status, search: $("search").value, only: view.only });
+  const query = new URLSearchParams({ source: view.source, status: view.status, search: $("search").value, only: view.only, limit: view.limit });
   FILTERS.forEach((f) => query.set(f, $(f).value));
   const [list, m, talk] = await Promise.all([api(`/api/ops/conversations?${query}`), metrics(),
     view.id && api(`/api/ops/conversations/${view.id}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
@@ -205,6 +209,7 @@ function showKept() {
 }
 
 function reload() { // what is on screen no longer matches the choice, so it fades until the answer is here
+  view.limit = PAGE;
   $("console").classList.add("loading");
   return refresh();
 }
@@ -294,6 +299,7 @@ function drawDashboard({ metrics: m, groups, activity }) {
     el("span", { text: name }), bar(share(count, whole)), el("b", { text: count })));
   const note = (text) => el("p", { class: "soft small", text });
   draw($("funnel"), m, () => [...steps([["Contacted", m.contacted], ["Replied", m.replied], ["Booked", m.rescued], ["Delivered", m.delivered]], m.contacted),
+    m.speed.counted && note(`${Math.round(m.speed.in_time_percent)}% heard from us within ${m.speed.within} minutes of the failed attempt, typically after ${duration(m.speed.median_minutes)}.`),
     note([`${m.resolved} of ${m.contacted} are settled.`, m.returned ? `${m.returned} sent back, as the customer asked.` : "No order was sent back.", m.median_minutes_to_resolve !== null && `Typical time from first message to outcome: ${duration(m.median_minutes_to_resolve)}.`].filter(Boolean).join(" "))]);
   const { returned: _, ...still } = m.outcomes; // it also counts the parcels that customers did not want: those were never booked again
   const bookings = m.rescued;
@@ -498,7 +504,7 @@ async function closeBrand() {
 // -- system ---------------------------------------------------------------------------------
 
 function drawSystem(system, audit) {
-  const { tms, ai, webhooks, writes, alerts } = system;
+  const { tms, ai, webhooks, writes, alerts, whatsapp } = system;
   $("alerts").textContent = alerts.length;
   $("alerts").hidden = !alerts.length;
   draw($("alert-list"), alerts, () => alerts.length ? alerts.map((text) => el("p", { class: "notice bad", text })) : [el("p", { class: "notice good", text: "Everything works, and nothing is stuck." })]);
@@ -510,7 +516,8 @@ function drawSystem(system, audit) {
     tile("TMS", percent(tms), [["Calls", tms.calls], ["Failed", tms.failed], ["Half answered", seconds(tms.typical_ms)], ["95% answered", seconds(tms.slowest_ms)]]),
     tile("Changes in the TMS", writes.pending ? `${writes.pending} waiting` : "None waiting", [["Oldest", writes.oldest ? ago(writes.oldest) : "–"], ["Confirmed on a later try", writes.confirmed_later], ["Refused", writes.refused], ["Expired", writes.expired]]),
     tile("Webhooks", webhooks.accepted ? `${webhooks.accepted} received` : "None yet", [["Last one", webhooks.newest ? ago(webhooks.newest) : "–"], ["Sent twice", webhooks.repeated], ["Refused", webhooks.refused], ["Failed", webhooks.failed]]),
-    tile("Reading unclear messages", { on: "AI model on", paused: "AI model paused", off: "Our own reader" }[system.ai_model], [["AI readings", ai.calls], ["AI failed", ai.failed], ["Read by our own", ai.own_reader], ["Suspicious messages", ai.suspicious]])]);
+    tile("Reading unclear messages", { on: "AI model on", paused: "AI model paused", off: "Our own reader" }[system.ai_model], [["AI readings", ai.calls], ["AI failed", ai.failed], ["Read by our own", ai.own_reader], ["Suspicious messages", ai.suspicious]]),
+    whatsapp && tile("WhatsApp", percent(whatsapp), [["Arrived", whatsapp.arrived], ["Sent, not arrived yet", whatsapp.on_the_way], ["Not delivered", whatsapp.undelivered], ["Waiting to be sent", whatsapp.waiting], ["No answer from Meta", whatsapp.unsure]])].filter(Boolean));
   $("audit").hidden = !audit;
   if (audit && !drawSystem.older) drawAudit(audit.entries);
 }
@@ -551,7 +558,8 @@ function drawList({ total, conversations, brands }) {
       el("span", {}, el("strong", { text: `${c.name || "Customer"}, ${c.brand}` }), el("time", { datetime: c.updated_at, text: ago(c.updated_at) })),
       el("span", { class: "last", text: c.last_message ? who[c.last_message.sender] + c.last_message.text : "No message sent" }),
       el("span", {}, el("span", { class: "small soft", text: `${label(REASON, c.reason)}, ${label(LANGUAGE, c.language)}` }), caseTag(c)))),
-    total > conversations.length && el("p", { class: "more", text: `Showing the latest ${conversations.length} of ${total}. Use search or filters to find others.` }),
+    total > conversations.length && el("div", { class: "more" }, el("span", { text: `Showing ${conversations.length} of ${total}` }),
+      conversations.length < 1000 && el("button", { "data-key": "more", text: "Show more", onclick: (event) => { view.limit = Math.min(1000, view.limit + PAGE); event.currentTarget.disabled = true; refresh(); } })),
   ] : [el("div", { class: "nothing" }, el("strong", { text: view.status === "needs_desk" ? "Nobody is waiting" : "Nothing here" }),
     el("span", { text: view.status === "needs_desk" ? "The agent is handling every conversation." : view.only ? "No open case here." : view.source === "test" ? "Use “Try as a customer” to start one." : "Try another status or clear the filters." }))]);
 }
@@ -618,16 +626,16 @@ function drawTalk(c) {
     $("talk").replaceChildren(
       el("header", {},
         el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = "conversations"; } }, icon("back")),
-        el("div", {}, el("h2", { text: c.name || "Customer" }), el("p", { class: "soft small" }, el("span", { class: `slip ${c.status}`, text: label(STATUS, c.status) }), el("span", { class: "code", text: c.awb }))),
+        el("div", {}, el("h2", { text: c.name || "Customer" }), el("p", { class: "soft small" }, el("span", { class: `slip ${c.status}`, text: label(STATUS, c.status) }), el("span", { class: "code", text: c.awb }), c.channel === "whatsapp" && el("span", { text: "on WhatsApp" }))),
         ours && doer("hand-back", "Hand back", "Handing back...", { title: "Let the agent continue", onclick: () => act("hand-back", "hand-back", {}, "The agent has the conversation again.") }),
-        !madeUp && el("a", { class: "button plain", href: `/chat/${c.id}`, target: "_blank", rel: "noopener", title: "See what the customer sees", "aria-label": "Open the customer's view" }, icon("open")),
+        !madeUp && c.channel === "web" && el("a", { class: "button plain", href: `/chat/${c.id}`, target: "_blank", rel: "noopener", title: "See what the customer sees", "aria-label": "Open the customer's view" }, icon("open")),
         el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
       el("div", { id: "messages", class: "messages", role: "log", "aria-label": "Messages", tabindex: "0" }),
       ours ? composer(c) : el("div", { class: "foot" }, el("div", { class: "owner" },
         el("span", { text: madeUp ? "A made-up customer, so nothing can be changed here. The agent's answers are real." : c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? `Needs a person${why ? `: ${why}` : ""}.` : c.status === "human" ? "A person has this conversation." : "The agent is handling this conversation." }),
         !madeUp && may("agent") && c.status !== "opted_out" && !c.forgotten && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: async () => { await act("take-over", "take-over"); $("reply")?.focus(); } }))));
   }
-  drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => ({ agent: "Agent", desk: "Desk" })[m.from]);
+  drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => [{ agent: "Agent", desk: "Desk" }[m.from], SENT[m.delivery]].filter(Boolean).join(", "));
   drawSide(c);
   showRunning();
 }
@@ -658,8 +666,9 @@ async function sendMessage(event) {
 function drawSide(c) {
   draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.language, c.outcome, c.assigned_to, c.forgotten, me.role], () => {
     const mine = may("agent") && c.source !== "demo";
+    const online = !c.done.includes("prepaid") && c.may.includes("prepaid");
     const facts = { AWB: c.awb, Reason: label(REASON, c.reason), "Courier said": c.order.remark, Brand: c.brand, Item: c.order.item, "To collect": `${rupees(c.order.amount)} in cash`,
-      City: c.order.city, Language: label(LANGUAGE, c.language), "Next attempt": c.booked ? slotText(c.booked.date, c.booked.slot) : "Not booked",
+      City: c.order.city, Language: label(LANGUAGE, c.language), Address: c.done.includes("address") && c.new_address, "Next attempt": c.booked ? slotText(c.booked.date, c.booked.slot) : "Not booked",
       Parcel: c.outcome && c.outcome !== "booked" && `${OUTCOME[c.outcome]}, ${dayLabel(c.outcome_at).toLowerCase()}` };
     if (c.done.includes("prepaid")) facts["To collect"] = `${rupees(c.order.amount)}, paying online`;
     const canAct = mine && c.status === "human" && !c.done.includes("rto");
@@ -683,7 +692,9 @@ function drawSide(c) {
         doer("book", "Book re-attempt", "Booking in the TMS...", { class: "main", "data-wait": wait }),
         doer("return", "Return order", "Returning...", { type: "button", class: "danger", "data-wait": wait, onclick: async () => {
           if (await ask("Send this order back?", "The courier will return it to the brand, and it will not be delivered.", "Return order", true)) act("return", "actions", { action: "rto" }, "Return confirmed.", SLOW.tms);
-        } }), resolved()),
+        } }), online && doer("prepaid", "Online payment", "Switching...", { type: "button", "data-wait": wait, onclick: async () => {
+          if (await ask("Switch to online payment?", "The customer gets a payment link from the TMS, and the courier collects no cash.", "Switch")) act("prepaid", "actions", { action: "prepaid" }, "Switched. The payment link goes to the customer now.", SLOW.tms);
+        } }), doer("address", "Correct address", "Changing...", { type: "button", "data-wait": wait, onclick: () => editAddress(c) }), resolved()),
       mine && c.status === "human" && !canAct && el("div", { class: "act" }, resolved()),
       el("h3", { text: "Timeline" }),
       el("ol", { class: "route" }, ...c.timeline.map((e) => el("li", { class: mood(e.event) }, document.createTextNode(label(EVENT, e.event)),
@@ -693,6 +704,21 @@ function drawSide(c) {
       } }),
     ];
   });
+}
+
+function editAddress(c) {
+  $("address-form").reset();
+  $("address-error").textContent = "";
+  $("address-dialog").showModal();
+  $("address-form").onsubmit = async (event) => {
+    event.preventDefault();
+    if (view.id !== c.id) return $("address-dialog").close();
+    const address = { line1: $("address-line1").value.trim(), landmark: $("address-landmark").value.trim(), pincode: $("address-pincode").value.trim() };
+    const ready = busy($("address-save"), "Changing...");
+    const problem = await act("address", "actions", { action: "address", address }, "Address changed in the TMS. Now book a day.", SLOW.tms);
+    ready();
+    if (problem) $("address-error").textContent = problem.message; else $("address-dialog").close();
+  };
 }
 
 // -- controls ----------------------------------------------------------------------------------
@@ -724,6 +750,7 @@ function chooseSource(source) {
   choose("source", source);
   kept.set("source", source);
   view.status = "";
+  view.limit = PAGE;
   $("console").classList.add("loading");
   if (view.id) location.hash = "conversations"; else refresh();
 }
@@ -755,6 +782,7 @@ $("new-test").addEventListener("click", async () => {
   const { brands } = await api("/api/ops/brands").catch(() => ({ brands: [] }));
   fill($("test-brand"), "Any brand", Object.fromEntries(brands.filter((b) => b.active).map((b) => [b.name, b.name])));
 });
+$("address-cancel").addEventListener("click", () => $("address-dialog").close());
 $("test-cancel").addEventListener("click", () => $("test-dialog").close());
 $("test-link").addEventListener("click", () => $("test-dialog").close());
 $("test-form").addEventListener("submit", async (event) => {

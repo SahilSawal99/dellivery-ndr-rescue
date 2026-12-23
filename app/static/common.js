@@ -89,7 +89,7 @@ function withLinks(text) {
 
 // `mine` says whose messages sit on the right. Redraws only when something is new.
 function drawMessages(box, messages, mine, note) {
-  const version = `${messages.length} ${messages.at(-1)?.id}`;
+  const version = `${messages.length} ${messages.at(-1)?.id} ${messages.map((m) => m.delivery || "").join()}`;
   if (box.dataset.version === version) return;
   const first = !box.dataset.version;
   const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80;

@@ -123,6 +123,21 @@
     </form>
   </dialog>
 
+  <dialog id="address-dialog" aria-labelledby="address-title">
+    <form id="address-form">
+      <h2 id="address-title">Correct the address</h2>
+      <p class="soft">Ask the customer first. The TMS checks whether the courier goes there, and the customer is told.</p>
+      <label for="address-line1">House, street and area</label>
+      <input id="address-line1" maxlength="200" autocomplete="off" required>
+      <label for="address-landmark">Landmark, if they gave one</label>
+      <input id="address-landmark" maxlength="100" autocomplete="off">
+      <label for="address-pincode">Pincode</label>
+      <input id="address-pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" title="6 digits" autocomplete="off" required>
+      <p id="address-error" class="error" role="alert"></p>
+      <div class="buttons"><button type="button" id="address-cancel">Cancel</button><button id="address-save" class="main">Change address</button></div>
+    </form>
+  </dialog>
+
   <dialog id="add-dialog" aria-labelledby="add-title">
     <form id="add-form">
       <h2 id="add-title">Add a brand</h2>
