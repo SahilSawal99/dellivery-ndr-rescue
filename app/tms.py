@@ -89,7 +89,9 @@ class TmsClient:
         deadline_seconds: float = 75.0,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
+        watch: Callable[[bool, float], None] = lambda ok, ms: None,
     ) -> None:
+        """`watch` is told of every single try: did the TMS answer properly, and after how many milliseconds."""
         self._http = httpx.Client(
             base_url=base_url,
             headers={"Authorization": f"Bearer {api_key}"},
@@ -99,7 +101,7 @@ class TmsClient:
         self._limiter = limiter or limiter_for(api_key)
         self._max_attempts = max_attempts
         self._deadline_seconds = deadline_seconds
-        self._sleep, self._clock = sleep, clock
+        self._sleep, self._clock, self._watch = sleep, clock, watch
 
     def close(self) -> None:
         self._http.close()
@@ -115,11 +117,14 @@ class TmsClient:
         for attempt in range(1, self._max_attempts + 1):
             while (wait := self._limiter.wait_time(self._clock())) > 0:
                 self._sleep_before(deadline, wait, problem)
+            started = self._clock()
             try:
                 response = self._http.request(method, path, params=params, json=body, headers=headers)
             except httpx.TransportError as exc:
+                self._watch(False, 1000 * (self._clock() - started))
                 problem = type(exc).__name__
             else:
+                self._watch(response.status_code < 500 and response.status_code != 429, 1000 * (self._clock() - started))
                 if response.status_code == 429:
                     problem = "rate limited"
                     self._limiter.pause(self._clock(), _retry_after(response))

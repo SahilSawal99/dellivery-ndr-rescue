@@ -26,6 +26,7 @@ from .config import Settings, settings
 from .db import AuditLog, Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
 from .limits import caller
+from .monitor import Monitor
 from .reader import Reader
 from .service import SHARED, NotFound, Service
 from .shared import Busy, Counts, SharedLimit, SharedTmsLimiter
@@ -192,16 +193,18 @@ def _own_service(config: Settings) -> Service:
         raise RuntimeError("Set APP_SECRET to a long random string: it signs the logins and hides the phone numbers.")
     db = Database(config.database_url, create_tables=False)
     migrate.upgrade(db)
-    counts, reader = Counts(db, config.app_secret), None
+    counts, monitor, reader = Counts(db, config.app_secret), Monitor(db), None
     if config.openrouter_api_key and config.ai_readings_per_day > 0:
-        reader = Reader(config.openrouter_api_key, config.ai_model, config.ai_readings_per_day, make_limit=partial(SharedLimit, counts))
+        reader = Reader(config.openrouter_api_key, config.ai_model, config.ai_readings_per_day, make_limit=partial(SharedLimit, counts),
+                        watch=partial(monitor.timed, "ai"))
     vault = Vault(db, config.credential_keys, config.app_secret)
     if moved := vault.rotate():
         log.info("%s TMS keys are now locked with the newest master key", moved)
         with db.session() as s:
             s.add(AuditLog(at=dates.now(), who="server", action="KEYS_ROTATED", target="", detail=f"{moved} TMS keys"))
-    connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key)))
-    return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts)
+    connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key)),
+                                     watch=partial(monitor.timed, "tms"))
+    return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts, monitor)
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
@@ -236,6 +239,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             threading.Thread(target=_every, args=(seconds, stop, name, pace, service.db, *jobs), daemon=True).start()
 
         if config.worker_enabled:
+            background(TIDY_SECONDS, "checking for trouble", desk.system, service.monitor.forget_old)
             if config.retention_days:
                 background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days), service.counts.forget_old)
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
@@ -249,8 +253,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         threading.Thread(target=_every, daemon=True, args=(  # without the database: asking it would keep it awake too
             AWAKE_SECONDS, stop, "stay awake", None, None,
             lambda: stay_awake(config.public_url, config.keep_awake_until, nights_until=config.keep_awake_nights_until))).start()
+        threading.Thread(target=_every, daemon=True, args=(  # every server saves its own figures, and only if there are new ones
+            WORKER_SECONDS, stop, "saving figures", None, None, service.monitor.save)).start()
         yield
         stop.set()
+        _run("saving figures", service.monitor.save)
 
     app = FastAPI(title="Dellivery NDR Rescue", lifespan=lifespan)
     app.state.service = service
@@ -377,15 +384,20 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         """Stored and answered at once. The background job then asks the TMS what happened."""
         per_caller.check(caller(request))
         if not hmac.compare_digest(part.encode(), webhook_part.encode()):
+            service.monitor.count("webhook_refused")
             raise NotFound(part)
         if config.tms_webhook_secret and not webhooks.is_signed(config.tms_webhook_secret, body, request.headers.get("x-webhook-signature", "")):
+            service.monitor.count("webhook_refused")
             raise HTTPException(401, "The signature is missing, wrong or too old.")
         try:
             news = webhooks.read(body)
         except ValueError as exc:
             log.warning("a webhook we cannot read: %s", exc)
+            service.monitor.count("webhook_refused")
             raise HTTPException(422, "This names no parcel.") from None
-        return {"new": service.take_news(news)}
+        new = service.take_news(news)
+        service.monitor.count("webhook_repeated", not new)
+        return {"new": new}
 
     # -- ops console ----------------------------------------------------------------------
 
@@ -434,6 +446,10 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def me(name: str = Depends(signed_in)) -> dict:
         return {"name": name or SHARED, "role": auth.role(name), "people": people, "sla_minutes": config.desk_sla_minutes,
                 "may_delete": auth.may(name, "admin") and not (is_demo and not name)}
+
+    @ops.get("/system")
+    def system() -> dict:
+        return desk.system()
 
     @ops.get("/audit")
     def audit_log(before: int = 0, _: str = Depends(admin)) -> dict:

@@ -182,6 +182,14 @@ class RateLimit(Base):
     at: Mapped[float]
 
 
+class Counter(Base):
+    """How often something happened in one hour (monitor.py)."""
+    __tablename__ = "counters"
+    name: Mapped[str] = mapped_column(String(40), primary_key=True)
+    hour: Mapped[datetime] = mapped_column(primary_key=True)
+    count: Mapped[int]
+
+
 class Database:
     def __init__(self, url: str, create_tables: bool = True) -> None:
         """Tests let this create the tables. The server uses migrate.py instead, which can also change them."""

@@ -64,7 +64,7 @@ def test_an_unclear_message_is_read_confirmed_and_done(chat):
     assert chat.shipment["status"] == "NDR"  # it was a guess, and only the customer can say yes
     chat.says("yes")
     assert chat.shipment["status"] == "RTO_CONFIRMED"
-    assert ("APP_READ", "does not want it") in events(chat)
+    assert ("APP_READ", "does not want it, 99% sure") in events(chat)
 
 
 def test_it_is_free_and_routine(chat):
@@ -121,7 +121,7 @@ def test_a_private_message_is_read_here_and_never_sent(chat):
     chat.service.reader = FakeReader(Reading("deliver"))
     text = "I am in hospital after an operation, nobody will be home that day"
     assert is_private(text) and "Which day" in chat.says(text)
-    assert chat.service.reader.asked == [] and ("APP_READ", "wants another time") in events(chat)
+    assert chat.service.reader.asked == [] and ("APP_READ", "wants another time, 93% sure") in events(chat)
 
 
 @pytest.mark.parametrize("text", ["pasand nahi aaya to kya fayda", "my wife bought the same thing already so no use now"])

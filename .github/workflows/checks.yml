@@ -27,6 +27,8 @@ jobs:
         run: docker run --rm -v "$PWD":/repo:ro ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --no-banner --redact
       - name: Tests on SQLite
         run: pytest -q
+      - name: Each language is at or above its floor
+        run: python -m evals.by_language
 
   postgres:
     runs-on: ubuntu-latest

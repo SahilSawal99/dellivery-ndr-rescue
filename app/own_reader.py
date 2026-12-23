@@ -50,7 +50,7 @@ class OwnReader:
         meaning, chance = max(self.chances(text).items(), key=lambda found: found[1])
         if chance < SURE or meaning in SILENT:
             return None
-        return Reading(meaning, by="app")
+        return Reading(meaning, by="app", chance=min(0.99, round(chance, 2)))
 
 
 own_reader = OwnReader()

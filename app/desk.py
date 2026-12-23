@@ -397,6 +397,27 @@ class Desk:
                 raise NotAllowed("The TMS has not confirmed the last change yet. Try again once it has.")
         self.service.forget(conversation_id, by)
 
+    def system(self) -> dict[str, Any]:
+        """For the System page: is everything we depend on well, and what waits?"""
+        service = self.service
+        with self.db.session() as s:
+            of = lambda status: select(func.count(TmsWrite.id)).where(TmsWrite.status == status)
+            pending, oldest = s.scalar(of("pending")), s.scalar(select(func.min(TmsWrite.created_at)).where(TmsWrite.status == "pending"))
+            tried_again = s.scalar(of("ok").where(TmsWrite.attempts > 1))
+            refused, expired = s.scalar(of("rejected")), s.scalar(of("expired"))
+            late = s.scalar(select(func.count(Conversation.id)).where(
+                Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
+                Conversation.desk_since < service._now() - timedelta(minutes=self.sla)))
+        figures = service.monitor.figures()
+        newest = figures["webhooks"]["newest"]
+        figures["webhooks"]["newest"] = iso(newest) if newest else None
+        ai = "off" if service.reader is None else "paused" if service.reader.paused else "on"
+        return {**figures, "ai_model": ai, "outreach": service.outreach,
+                "writes": {"pending": pending, "oldest": iso(oldest) if oldest else None, "confirmed_later": tried_again, "refused": refused,
+                           "expired": expired},
+                "alerts": service.monitor.alerts(stuck_writes=service.stuck_writes(), late_cases=late, outreach_stuck=service.outreach_is_stuck(),
+                                                 ai_paused=ai == "paused")}
+
     def audit_log(self, before: int = 0, limit: int = 50) -> list[dict[str, Any]]:
         query = select(AuditLog).order_by(AuditLog.id.desc()).limit(limit)
         with self.db.session() as s:

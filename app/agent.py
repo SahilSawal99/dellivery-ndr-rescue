@@ -17,6 +17,7 @@ from typing import Any
 
 from . import dates, knowledge, own_reader
 from .brands import ACTIONS, STANDARD, Answer, Rules
+from .guard import is_trick
 from .masking import is_private, mask, mask_names
 from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
@@ -163,6 +164,8 @@ def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
     then the AI model if there is one, and our own small reader if there is not.
     Only the AI is outside this server, so only it is kept from private messages.
     """
+    if is_trick(text):
+        return None
     for_the_desk = state.get("with_desk") or _missed(state)
     if not for_the_desk and state["awaiting"] not in ("line1", "landmark") and (answer := knowledge.find(text, rules.answers)):
         return Reading("rule", answer=answer, by="brand")

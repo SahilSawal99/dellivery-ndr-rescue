@@ -29,7 +29,9 @@ from .db import (
     utc,
 )
 from .escalation import reason_of
+from .guard import is_trick
 from .masking import hash_phone
+from .monitor import Monitor
 from .reader import Reader
 from .replies import LANGUAGES, say
 from .shared import Busy, Counts, Locks, SharedLimit
@@ -67,7 +69,7 @@ def rules_of(row: BrandSettings) -> Rules:
 
 class Service:
     def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta, reader: Reader | None = None,
-                 vault: Vault | None = None, counts: Counts | None = None) -> None:
+                 vault: Vault | None = None, counts: Counts | None = None, monitor: Monitor | None = None) -> None:
         self.db, self._make_tms, self.reminder_after, self.reader = db, make_tms, reminder_after, reader
         self.vault, self.counts, self.locks = vault or Vault(db), counts or Counts(db), Locks(db)
         self._clients: dict[str, TmsClient] = {}
@@ -76,6 +78,7 @@ class Service:
         self._last_page = 0
         self._bad_ndrs: set[str] = set()  # could not be read, so do not try them on every run
         self.outreach = "off"  # for /ready
+        self.monitor = monitor or Monitor(db)
         self._polled_at = self._now()
 
     def tms(self, api_key: str) -> TmsClient:
@@ -219,7 +222,12 @@ class Service:
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
                 if reading and (reading.by == "ai" or reading.intent != "unclear"):
-                    self._event(s, c, READ_BY[reading.by], str(reading))
+                    sure = f", {reading.chance:.0%} sure" if reading.chance else ""
+                    self._event(s, c, READ_BY[reading.by], f"{reading}{sure}")
+                    self.monitor.count("own_reader", reading.by == "app")
+                if is_trick(text):
+                    self._event(s, c, "SUSPICIOUS_MESSAGE", "it gives orders to a machine, so no AI was asked")
+                    self.monitor.count("suspicious")
                 self._save(s, c, state, language, step)
                 return step.replies
 
