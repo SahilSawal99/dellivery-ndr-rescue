@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 
 import anyio.to_thread
 import httpx
-from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -27,6 +27,7 @@ from .config import DEMO_PASSWORD, Settings, settings
 from .db import AuditLog, Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
 from .limits import caller
+from .links import LinkEnded, NoLink
 from .monitor import Monitor, to_chat
 from .reader import Reader
 from .sample import Samples
@@ -45,6 +46,7 @@ THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 
 HOOKS_AT_ONCE = 100  # the test hooks take any TMS key, so they may never use up all the threads
 MAX_BODY = 64 * 1024
 WHATSAPP_PATH, WHATSAPP_BODY, WHATSAPP_SECONDS = "/api/webhooks/whatsapp", 3 * 1024 * 1024, 3  # Meta sends up to 3 MB at once
+WRONG_LINKS = 20  # in 5 minutes, from one address
 CHAT_ID = re.compile("[0-9a-f]{32}")
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
@@ -227,7 +229,7 @@ def _own_service(config: Settings) -> Service:
             s.add(AuditLog(at=dates.now(), who="server", action="KEYS_ROTATED", target="", detail=f"{moved} TMS keys"))
     connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key)),
                                      watch=partial(monitor.timed, "tms"))
-    return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts, monitor)
+    return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts, monitor, config.chat_link_days)
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
@@ -235,6 +237,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     desk, pace = Desk(service, config.prices, config.desk_sla_minutes), Pace(config.sleepy_database)
     auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit)
     per_chat, per_caller, for_everyone = service.limit("chat", 60), service.limit("caller", 300), service.limit("test shipments", 10)  # a minute
+    wrong_links = service.limit("wrong chat link", WRONG_LINKS, 300)
     webhook_part = webhooks.secret_part(config.app_secret)
     hooks_free = threading.BoundedSemaphore(HOOKS_AT_ONCE)
     if config.whatsapp_token and service.channel is None:
@@ -242,6 +245,16 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             raise RuntimeError("WhatsApp needs WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_APP_SECRET and WHATSAPP_VERIFY_TOKEN too: docs/whatsapp.md")
         channel.make(service, whatsapp.Client(config.whatsapp_token, config.whatsapp_phone_number_id, config.whatsapp_api_version,
                                               watch=partial(service.monitor.timed, "whatsapp")), config.whatsapp_phone_number_id, config.whatsapp_to)
+
+    def opened_chat(request: Request, x_chat_key: Annotated[str, Header()] = "") -> str:
+        """The conversation behind the link's key. Only wrong keys are counted, so that nobody can lock a customer out."""
+        try:
+            return service.links.open(x_chat_key)
+        except (NoLink, LinkEnded) as exc:
+            wrong_links.check(caller(request))
+            if isinstance(exc, LinkEnded):
+                raise HTTPException(410, "This link has ended. Please ask for a new one.") from None
+            raise NotFound("chat link") from None
 
     def allow_message(conversation_id: str, request: Request) -> None:
         if not CHAT_ID.fullmatch(conversation_id):
@@ -279,7 +292,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             watch = partial(desk.watch, to_chat(config.alert_url)) if config.alert_url else desk.system
             background(TIDY_SECONDS, "checking for trouble", watch, service.monitor.forget_old)
             if config.retention_days:
-                background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days), service.counts.forget_old)
+                background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(
+                    config.retention_days, config.queue_retention_days, config.audit_retention_days), service.counts.forget_old)
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if service.channel:
                 background(WHATSAPP_SECONDS, "WhatsApp", service.channel.work, service.channel.send_waiting)
@@ -384,8 +398,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def console_page(request: Request) -> Response:
         return page("console.html", request)
 
-    @app.get("/chat/{conversation_id}", include_in_schema=False)
-    def chat_page(conversation_id: str, request: Request) -> Response:
+    @app.get("/chat", include_in_schema=False)
+    @app.get("/chat/{old}", include_in_schema=False)  # our first links looked like this; the page says that they have ended
+    def chat_page(request: Request) -> Response:
         return page("chat.html", request)
 
     @app.get("/health")
@@ -409,10 +424,10 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return {"status": "ready", "database": service.db.engine.dialect.name, "ai_reader": ai, "outreach": service.outreach,
                 "whatsapp": "on" if service.channel else "off"}
 
-    # -- the customer's chat. The long random id in the link is the key to it. ----------
+    # -- the customer's chat. The key in their link opens it, and only this one (links.py). ----------
 
-    @app.get("/api/chat/{conversation_id}")
-    def chat_messages(conversation_id: str) -> dict:
+    @app.get("/api/chat")
+    def chat_messages(conversation_id: str = Depends(opened_chat)) -> dict:
         c = desk.conversation(conversation_id)
         if c["forgotten"]:
             raise NotFound(conversation_id)
@@ -420,11 +435,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
                 "closed": c["status"] == "opted_out" or c["source"] == SAMPLE, "with_person": c["status"] == "human", "suggestions": c["suggestions"],
                 "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 
-    @app.post("/api/chat/{conversation_id}/messages")
-    def chat_send(conversation_id: str, body: MessageRequest, request: Request) -> dict:
+    @app.post("/api/chat/messages")
+    def chat_send(body: MessageRequest, request: Request, conversation_id: str = Depends(opened_chat)) -> dict:
         allow_message(conversation_id, request)
-        if desk.channel_of(conversation_id) != "web":
-            raise NotFound(conversation_id)  # they talk on WhatsApp, where we know that it is them
         service.receive(conversation_id, body.text)
         return chat_messages(conversation_id)
 
@@ -591,6 +604,15 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         desk.assign(conversation_id, body.to, people, by)
         return desk.conversation(conversation_id)
 
+    @ops.post("/conversations/{conversation_id}/chat-link")
+    def make_link(conversation_id: str, by: str = Depends(agent)) -> dict:
+        """The only answer that holds a link's key."""
+        return desk.make_link(conversation_id, by)
+
+    @ops.post("/conversations/{conversation_id}/revoke-links")
+    def revoke_links(conversation_id: str, by: str = Depends(agent)) -> dict:
+        return {"revoked": desk.revoke_links(conversation_id, by)}
+
     @ops.post("/conversations/{conversation_id}/delete-personal-data")
     def delete_personal_data(conversation_id: str, by: str = Depends(admin)) -> dict:
         if is_demo and not by:
@@ -605,7 +627,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return desk.conversation(conversation_id)
 
     @ops.post("/test-shipments")
-    def test_shipment(body: TestShipment, _: str = Depends(agent)) -> dict:
+    def test_shipment(body: TestShipment, by: str = Depends(agent)) -> dict:
         """Create a fresh failed delivery in the sandbox and contact the customer at once."""
         if not config.tms_api_key:
             raise NotAllowed("Set TMS_API_KEY on the server to create test shipments.")
@@ -620,7 +642,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         except TmsError as exc:
             log.warning("test shipment failed: %s", exc)
             raise HTTPException(502, "The TMS did not answer. Please try again.") from None
-        return {"id": conversation_id}
+        return {"id": conversation_id, **desk.make_link(conversation_id, by)}
 
     app.include_router(ops)
 

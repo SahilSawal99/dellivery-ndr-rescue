@@ -13,7 +13,7 @@ otherwise the TMS is asked for it.
 import logging
 import threading
 from collections import OrderedDict
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from sqlalchemy import func, or_, select, update
 
@@ -30,6 +30,7 @@ log = logging.getLogger(__name__)
 WHATSAPP = "whatsapp"
 WINDOW = timedelta(hours=23, minutes=50)  # Meta's is 24 hours. A little less, so that we are never just too late
 TRIES = 5
+PHONE_KEPT = timedelta(days=1)
 TOO_OLD = timedelta(hours=2)  # a message that could not be sent for this long is no answer any more
 STUCK = timedelta(minutes=5)
 ORDER = ["new", "sending", "unknown", "sent", "delivered", "read"]  # news can come in the wrong order; it only ever moves forward
@@ -41,7 +42,7 @@ class WhatsApp:
         self.service, self.db, self._client, self._phone_id = service, service.db, client, phone_id
         self._everyone = may_write_to.strip().lower() == "everyone"
         self._allowed = {whatsapp.digits(n) for n in may_write_to.split(",") if whatsapp.digits(n)} if not self._everyone else set()
-        self._phones: OrderedDict[str, str] = OrderedDict()
+        self._phones: OrderedDict[str, tuple[str, datetime]] = OrderedDict()  # in memory only, and for a day at most
         self._guard = threading.Lock()
 
     def may_write_to(self, phone: str) -> bool:
@@ -50,9 +51,22 @@ class WhatsApp:
 
     def remember(self, phone: str) -> None:
         with self._guard:
-            self._phones[hash_phone(phone)] = phone
+            self._phones[key := hash_phone(phone)] = phone, self.service._now()
+            self._phones.move_to_end(key)
             while len(self._phones) > 5000:
                 self._phones.popitem(last=False)
+
+    def forget(self, phone_hash: str) -> None:
+        with self._guard:
+            self._phones.pop(phone_hash, None)
+
+    def _phone_of(self, phone_hash: str) -> str | None:
+        with self._guard:
+            phone, since = self._phones.get(phone_hash, (None, None))
+            if phone and since < self.service._now() - PHONE_KEPT:
+                del self._phones[phone_hash]
+                return None
+            return phone
 
     def work_and_send(self) -> None:
         self.work()
@@ -182,7 +196,7 @@ class WhatsApp:
                 content = whatsapp.text(m.text, answers)
             else:
                 content = m.template or whatsapp.template("update", c.language, order.brand, m.text)
-            phone, awb, credential = self._phones.get(c.phone_hash), c.awb, c.credential_id
+            phone, awb, credential = self._phone_of(c.phone_hash), c.awb, c.credential_id
         if phone is None:
             ndr = self.service.tms(self.service.vault.open(credential)).get_ndr(awb)
             phone = ((ndr or {}).get("customer") or {}).get("phone") or ""
@@ -205,7 +219,8 @@ class WhatsApp:
                 return False
             result, code = "failed", exc.code
         with self.db.session() as s:
-            s.execute(update(Message).where(Message.id == message_id).values(delivery=result, wamid=wamid))
+            s.execute(update(Message).where(Message.id == message_id, Message.delivery == "sending").values(  # not if it was deleted meanwhile
+                delivery=result, wamid=wamid))
         if result == "failed":
             self._undeliverable(conversation_id, whatsapp.WHY.get(code, f"WhatsApp refused it ({code})"))
         return result == "sent"

@@ -16,7 +16,7 @@ from .db import AuditLog, BrandSettings, Conversation, Event, Message, TmsWrite,
 from .escalation import is_late
 from .reader import system_prompt
 from .replies import LANGUAGES, TONES, say
-from .service import DELIVERED, OUTCOMES, SAMPLE, SHARED, NotFound, Service
+from .service import DELIVERED, OUTCOMES, SAMPLE, SHARED, NotFound, Service, Unconfirmed
 from .understand import offers_money
 
 BRAND_NAME = re.compile(r"[^\W_][\w .,&'’+!()/-]{0,59}")
@@ -94,10 +94,6 @@ class Desk:
                 "outcome": c.outcome, "outcome_at": iso(c.outcome_at) if c.outcome_at else None,
                 "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "due_at": iso(due) if due and not c.desk_answered_at else None,
                 "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
-
-    def channel_of(self, conversation_id: str) -> str:
-        with self.db.session() as s:
-            return self._get(s, conversation_id).channel
 
     def best_view(self) -> str:
         """Sandbox customers never reply, so a pilot there looks dead. Then the tests say more."""
@@ -438,12 +434,30 @@ class Desk:
                 self.service.audit(s, by, "DESK_ASSIGNED", c.awb, f"to {to or 'nobody'}")
 
     def forget(self, conversation_id: str, by: str = "") -> None:
-        """Delete what we know about this customer: messages, name, address. STOP and the figures stay."""
+        """Delete what we know about this customer, in all their chats: messages, name, address, number. STOP and the figures stay."""
         with self.db.session() as s:
             self._get_to_change(s, conversation_id)
-            if s.scalar(select(func.count(TmsWrite.id)).where(TmsWrite.conversation_id == conversation_id, TmsWrite.status == "pending")):
-                raise NotAllowed("The TMS has not confirmed the last change yet. Try again once it has.")
-        self.service.forget(conversation_id, by)
+        try:
+            self.service.forget(conversation_id, by)
+        except Unconfirmed:
+            raise NotAllowed("The TMS has not confirmed the last change yet. Try again once it has.") from None
+
+    def make_link(self, conversation_id: str, by: str = "") -> dict[str, Any]:
+        """A new link to the customer's web chat. Its key is shown this once."""
+        with self.db.session() as s:
+            c = self._get_to_change(s, conversation_id)
+            if c.forgotten or c.channel != "web":
+                raise NotAllowed("This customer's details were deleted." if c.forgotten else "This customer is on WhatsApp, and needs no link.")
+            key, ends = self.service.links.make(s, c.id, by)
+            self.service.audit(s, by, "CHAT_LINK_MADE", c.awb)
+            return {"link": f"/chat#{key}", "expires_at": iso(ends), "links": self.service.links.count(s, c.id)}
+
+    def revoke_links(self, conversation_id: str, by: str = "") -> int:
+        with self.db.session() as s:
+            c = self._get_to_change(s, conversation_id)
+            if ended := self.service.links.revoke(s, c.id):
+                self.service.audit(s, by, "CHAT_LINKS_REVOKED", c.awb, str(ended))
+            return ended
 
     def system(self) -> dict[str, Any]:
         """For the System page: is everything we depend on well, and what waits?"""

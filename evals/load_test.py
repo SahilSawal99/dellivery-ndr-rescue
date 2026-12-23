@@ -45,6 +45,9 @@ def main() -> int:
     chats = [service.start(fake.add(f"L{n}"), "k")[0] for n in range(customers)]
     tms.seconds = float(sys.argv[2]) if len(sys.argv) > 2 else 3.0
 
+    with service.db.session() as s:
+        keys = {c: service.links.make(s, c)[0] for c in chats}
+
     server = uvicorn.Server(uvicorn.Config(create_app(Settings("http://tms", "", False, 60, False), service), port=PORT, log_level="error"))
     threading.Thread(target=server.run, daemon=True).start()
     while not server.started:
@@ -59,7 +62,8 @@ def main() -> int:
             return time.monotonic() - started, status
 
         def say(text: str) -> list[tuple[float, int]]:
-            return list(pool.map(lambda c: timed(lambda: browsers[c].post(f"/api/chat/{c}/messages", json={"text": text})), chats))
+            post = lambda c: browsers[c].post("/api/chat/messages", json={"text": text}, headers={"X-Chat-Key": keys[c]})
+            return list(pool.map(lambda c: timed(lambda: post(c)), chats))
 
         asked = say("tomorrow evening")  # needs no TMS
         done = threading.Event()

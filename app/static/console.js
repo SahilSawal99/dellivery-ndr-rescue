@@ -25,7 +25,7 @@ const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",
   DESK_TOOK_OVER: "Took over", DESK_HANDED_BACK: "Handed back", DESK_RESOLVED: "Marked resolved", DESK_ASSIGNED: "Gave the case", MESSAGE_SENT: "Wrote to the customer",
   ADDRESS_ASKED: "Changed an address", ONLINE_PAYMENT_ASKED: "Asked for online payment", ALERT: "Alert sent", ALERT_OVER: "Alert over",
-  REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", KEYS_ROTATED: "Locked the TMS keys anew",
+  REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", CHAT_LINK_MADE: "Made a chat link", CHAT_LINKS_REVOKED: "Ended chat links", KEYS_ROTATED: "Locked the TMS keys anew",
 };
 const FILTERS = ["reason", "language", "brand"];
 const PAGES = { dashboard: "Dashboard", conversations: "Conversations", brands: "Brands", system: "System" };
@@ -628,7 +628,7 @@ function drawTalk(c) {
         el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = "conversations"; } }, icon("back")),
         el("div", {}, el("h2", { text: c.name || "Customer" }), el("p", { class: "soft small" }, el("span", { class: `slip ${c.status}`, text: label(STATUS, c.status) }), el("span", { class: "code", text: c.awb }), c.channel === "whatsapp" && el("span", { text: "on WhatsApp" }))),
         ours && doer("hand-back", "Hand back", "Handing back...", { title: "Let the agent continue", onclick: () => act("hand-back", "hand-back", {}, "The agent has the conversation again.") }),
-        !madeUp && c.channel === "web" && el("a", { class: "button plain", href: `/chat/${c.id}`, target: "_blank", rel: "noopener", title: "See what the customer sees", "aria-label": "Open the customer's view" }, icon("open")),
+        !madeUp && c.channel === "web" && !c.forgotten && may("agent") && el("button", { class: "plain", title: "The customer's link", "aria-label": "The customer's link", onclick: () => customerLink(c.id) }, icon("open")),
         el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
       el("div", { id: "messages", class: "messages", role: "log", "aria-label": "Messages", tabindex: "0" }),
       ours ? composer(c) : el("div", { class: "foot" }, el("div", { class: "owner" },
@@ -700,10 +700,41 @@ function drawSide(c) {
       el("ol", { class: "route" }, ...c.timeline.map((e) => el("li", { class: mood(e.event) }, document.createTextNode(label(EVENT, e.event)),
         el("div", { class: "small soft", text: [`${dayLabel(e.at)} ${clock(e.at)}`, detail(e.detail)].filter(Boolean).join(", ") })))),
       me.may_delete && c.source !== "demo" && !c.forgotten && doer("delete", "Delete personal data", "Deleting...", { class: "danger", onclick: async () => {
-        if (await ask("Delete this customer's data?", "Their messages, name and address are deleted for good, and the chat ends. The figures and an opt-out stay.", "Delete", true)) act("delete", "delete-personal-data", {}, "Deleted.");
+        if (await ask("Delete this customer's data?", "Their messages, name, address and number are deleted for good, in all their chats, and their links end. The figures and an opt-out stay.", "Delete", true)) act("delete", "delete-personal-data", {}, "Deleted.");
       } }),
     ];
   });
+}
+
+// A link is shown once, when it is made: the server keeps only a hash of its key.
+async function customerLink(id) {
+  $("link-open").hidden = $("link-copy").hidden = true;
+  $("link-error").textContent = "";
+  $("link-about").textContent = "Making a link...";
+  $("link-end").onclick = async () => {
+    const ready = busy($("link-end"), "Ending...");
+    try {
+      const { revoked } = await api(`/api/ops/conversations/${id}/revoke-links`, {});
+      $("link-dialog").close();
+      toast(revoked === 1 ? "One link ended. It opens nothing any more." : `${revoked} links ended. They open nothing any more.`);
+    } catch (error) { $("link-error").textContent = error.message; }
+    ready();
+  };
+  $("link-dialog").showModal();
+  try {
+    const { link, expires_at: ends, links } = await api(`/api/ops/conversations/${id}/chat-link`, {});
+    const address = new URL(link, location.href).href;
+    $("link-open").href = address;
+    $("link-copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(address); $("link-copy").textContent = "Copied"; } catch { $("link-error").textContent = "Your browser does not allow copying. Open the chat and copy its address."; }
+    };
+    $("link-copy").textContent = "Copy link";
+    $("link-about").textContent = `Whoever has this link can read this chat and write as the customer. It ends on ${dayLabel(ends)}.${links > 1 ? ` ${links - 1} older ${links === 2 ? "link still works" : "links still work"}.` : ""}`;
+    $("link-open").hidden = $("link-copy").hidden = false;
+  } catch (error) {
+    $("link-about").textContent = "";
+    $("link-error").textContent = error.message;
+  }
 }
 
 function editAddress(c) {
@@ -783,6 +814,8 @@ $("new-test").addEventListener("click", async () => {
   fill($("test-brand"), "Any brand", Object.fromEntries(brands.filter((b) => b.active).map((b) => [b.name, b.name])));
 });
 $("address-cancel").addEventListener("click", () => $("address-dialog").close());
+$("link-close").addEventListener("click", () => $("link-dialog").close());
+$("link-open").addEventListener("click", () => $("link-dialog").close());
 $("test-cancel").addEventListener("click", () => $("test-dialog").close());
 $("test-link").addEventListener("click", () => $("test-dialog").close());
 $("test-form").addEventListener("submit", async (event) => {
@@ -792,8 +825,8 @@ $("test-form").addEventListener("submit", async (event) => {
   const slow = setTimeout(() => { $("test-slow").hidden = false; }, 4000);
   $("test-error").textContent = "";
   try {
-    const { id } = await api("/api/ops/test-shipments", { brand: $("test-brand").value, reason: $("test-reason").value, language: $("test-language").value });
-    $("test-link").href = `/chat/${id}`; // a plain link: browsers block tabs opened by script
+    const { id, link } = await api("/api/ops/test-shipments", { brand: $("test-brand").value, reason: $("test-reason").value, language: $("test-language").value });
+    $("test-link").href = link; // a plain link: browsers block tabs opened by script
     $("test-link").hidden = false;
     button.hidden = true;
     $("test-link").focus();

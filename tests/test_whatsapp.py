@@ -10,7 +10,7 @@ from sqlalchemy import select
 from app import channel, whatsapp
 from app.config import Settings
 from app.db import Conversation, Database, Incoming, Message, OptOut
-from app.desk import Desk
+from app.desk import Desk, NotAllowed
 from app.main import create_app
 from app.replies import LANGUAGES
 from app.service import Service
@@ -403,7 +403,9 @@ def test_another_server_asks_the_tms_for_the_number(line):
 
 def test_nobody_can_write_in_a_whatsapp_chat_through_the_web(line):
     chat = line.fails()
-    assert line.web.post(f"/api/chat/{chat}/messages", json={"text": "tomorrow evening"}).status_code == 404
+    assert line.web.post(f"/api/chat/{chat}/messages", json={"text": "tomorrow evening"}).status_code in (404, 405)
+    with pytest.raises(NotAllowed, match="needs no link"):
+        line.desk.make_link(chat)
 
 
 def test_old_words_are_deleted_with_the_rest(line):

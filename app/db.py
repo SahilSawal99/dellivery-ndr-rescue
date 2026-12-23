@@ -88,6 +88,17 @@ class Message(Base):
     sent_at: Mapped[datetime | None]
 
 
+class ChatLink(Base):
+    """A key to one customer's web chat (links.py). Only its hash is kept."""
+    __tablename__ = "chat_links"
+    key_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id"), index=True)
+    created_at: Mapped[datetime]
+    expires_at: Mapped[datetime]
+    revoked_at: Mapped[datetime | None]
+    created_by: Mapped[str] = mapped_column(String(30))
+
+
 class Incoming(Base):
     """A customer's message from WhatsApp, or the news that one of ours failed. Its text is emptied once it is answered."""
     __tablename__ = "incoming"

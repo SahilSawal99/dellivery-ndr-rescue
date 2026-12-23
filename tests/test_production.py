@@ -44,12 +44,14 @@ def lines(caplog):
 
 def test_the_log_never_shows_a_chat_link(chat, caplog):
     with caplog.at_level(logging.INFO), server(chat) as web:
-        web.get(f"/api/chat/{chat.id}")
+        key = chat.link
+        web.get("/api/chat", headers=key)
         web.get(f"/chat/{chat.id}")
+        web.post("/api/ops/sign-in", json={"password": "x"})
     logged = lines(caplog)
-    assert {"/api/chat/{conversation_id}", "/chat/{conversation_id}"} <= {line.get("route") for line in logged}
+    assert {"/api/chat", "/chat/{old}"} <= {line.get("route") for line in logged}
     ours = [line for line in logged if line["logger"].startswith("app")]
-    assert ours and chat.id not in json.dumps(ours)
+    assert ours and chat.id not in json.dumps(ours) and key["X-Chat-Key"] not in json.dumps(ours)
 
 
 def test_an_unexpected_error_gives_a_reference_that_is_in_the_log(chat, caplog, monkeypatch):
@@ -57,7 +59,7 @@ def test_an_unexpected_error_gives_a_reference_that_is_in_the_log(chat, caplog, 
         raise RuntimeError("no luck for 9876543210")
     monkeypatch.setattr(chat.service, "receive", broken)
     with server(chat) as web:
-        answer = web.post(f"/api/chat/{chat.id}/messages", json={"text": "hi"})
+        answer = web.post("/api/chat/messages", json={"text": "hi"}, headers=chat.link)
     reference = answer.headers["x-request-id"]
     assert answer.status_code == 500 and reference in answer.json()["detail"] and "luck" not in answer.text
     failure = next(r for r in caplog.records if r.exc_info)
@@ -89,20 +91,21 @@ def test_a_limit_lets_calls_through_again_later():
 def test_one_chat_cannot_flood_the_server(chat):
     chat.says("STOP")  # opted out: stored, but not answered, so this is quick
     with server(chat) as web:
-        codes = [web.post(f"/api/chat/{chat.id}/messages", json={"text": "x"}).status_code for _ in range(61)]
+        links = chat.link, chat.link  # a second link to the same chat gives no second allowance
+        codes = [web.post("/api/chat/messages", json={"text": "x"}, headers=links[n % 2]).status_code for n in range(61)]
     assert codes[:60] == [200] * 60 and codes[60] == 429
 
 
 def test_one_caller_cannot_flood_it_through_many_chats(chat):
     with server(chat) as web:
-        codes = {web.post(f"/api/chat/{n:032x}/messages", json={"text": "x"}).status_code for n in range(301)}
+        codes = {web.post(f"/api/eval/conversations/{n:032x}/messages", json={"text": "x"}).status_code for n in range(301)}
     assert codes == {404, 429}
 
 
 def test_unknown_chats_leave_nothing_in_memory(chat):
     before = len(chat.service.locks.here)
     with server(chat) as web:
-        assert web.post(f"/api/chat/{'a' * 16_000}/messages", json={"text": "x"}).status_code == 404
+        assert web.post("/api/chat/messages", json={"text": "x"}, headers={"X-Chat-Key": "a" * 16_000}).status_code == 404
         assert web.post(f"/api/eval/conversations/{'0' * 32}/messages", json={"text": "x"}).status_code == 404
     assert len(chat.service.locks.here) == before
 
@@ -123,7 +126,7 @@ def test_the_test_hooks_cannot_use_up_every_thread(chat, monkeypatch):
         first.start()
         assert inside.wait(10)
         assert web.post("/api/eval/conversations", json=body).status_code == 429
-        assert web.get(f"/api/chat/{chat.id}").status_code == 200  # customers are still served
+        assert web.get("/api/chat", headers=chat.link).status_code == 200  # customers are still served
         leave.set()
         first.join()
         assert web.post("/api/eval/conversations", json=body).status_code == 200
@@ -134,7 +137,7 @@ def test_the_test_hooks_cannot_use_up_every_thread(chat, monkeypatch):
     ('{"text": "\\u0000 "}', 422), ('{"text": 1e999}', 422), ("{", 422)])
 def test_strange_input_is_never_a_server_error(chat, body, code):
     with server(chat) as web:
-        answer = web.post(f"/api/chat/{chat.id}/messages", content=body, headers={"Content-Type": "application/json"})
+        answer = web.post("/api/chat/messages", content=body, headers={"Content-Type": "application/json", **chat.link})
     assert answer.status_code == code
 
 
@@ -258,7 +261,7 @@ def test_old_conversations_lose_their_personal_data_but_not_their_result(tmp_pat
     chat = Chat(tmp_path, "ADDRESS_ISSUE", remark="gate closed, sai krupa society")
     chat.says("flat 12 sai krupa society, near ganesh mandir, 411001", "yes", "tomorrow evening", "yes")
     desk, service = Desk(chat.service), chat.service
-    before = desk.metrics()
+    before, link = desk.metrics(), chat.link
     assert service.forget_old(90) == 0
     with service.db.session() as s:
         s.execute(update(Conversation).values(updated_at=service._now() - timedelta(days=91)))
@@ -275,7 +278,7 @@ def test_old_conversations_lose_their_personal_data_but_not_their_result(tmp_pat
     with pytest.raises(NotAllowed):
         desk.take_over(chat.id)
     with server(chat) as web:
-        assert web.get(f"/api/chat/{chat.id}").status_code == 404
+        assert web.get("/api/chat", headers=link).status_code == 404
 
 
 def test_stop_is_remembered_after_the_conversation_is_forgotten(chat):

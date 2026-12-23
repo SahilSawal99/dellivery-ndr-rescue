@@ -30,10 +30,10 @@ function icon(name) {
 
 // Every answer from the server comes through here. No answer at all sets `offline`:
 // then nobody knows yet whether the server did it, and the page must not guess.
-async function api(path, body) {
+async function api(path, body, headers = {}) {
   const signal = AbortSignal.timeout?.(body === undefined ? 20e3 : 120e3); // a slow TMS may take over a minute
-  const response = await fetch(path, body === undefined ? { signal } : {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+  const response = await fetch(path, body === undefined ? { signal, headers } : {
+    method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
   }).catch(() => { throw Object.assign(new Error("No connection. Please try again."), { offline: true }); });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {

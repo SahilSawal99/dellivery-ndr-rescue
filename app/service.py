@@ -2,7 +2,7 @@
 import logging
 import threading
 from collections.abc import Callable, Sequence
-from contextlib import AbstractContextManager
+from contextlib import AbstractContextManager, ExitStack
 from dataclasses import asdict, replace
 from datetime import UTC, date, datetime, timedelta
 from functools import partial
@@ -31,6 +31,7 @@ from .db import (
 )
 from .escalation import reason_of
 from .guard import is_trick
+from .links import Links
 from .masking import hash_phone
 from .monitor import Monitor
 from .reader import Reader
@@ -56,7 +57,7 @@ def _moment(told: object) -> datetime | None:
 MAX_MESSAGE = 1000
 SHARED = "shared login"
 SAMPLE = "demo"  # the source of made-up customers (sample.py): shown in the console, and left alone by everything else
-AUDIT_KEPT = timedelta(days=365)
+DELETED = "[deleted]"
 READ_BY = {"ai": "AI_READ", "app": "APP_READ", "brand": "BRAND_ANSWERED"}
 BOOKED, ON_ITS_WAY, DELIVERED, FAILED_AGAIN, RETURNED = OUTCOMES = ("booked", "out_for_delivery", "delivered", "failed_again", "returned")
 # The TMS's words for them. The sandbox only ever shows the first three; the others are our guess (docs/discovery.md).
@@ -76,13 +77,17 @@ class NotFound(Exception):
     pass
 
 
+class Unconfirmed(Exception):
+    """The TMS has not said yet what became of a change, so its conversation cannot be deleted."""
+
+
 def rules_of(row: BrandSettings) -> Rules:
     return Rules(row.tone, tuple(row.languages), tuple(row.actions), tuple(map(Answer.load, row.answers)), row.notes)
 
 
 class Service:
     def __init__(self, db: Database, make_tms: Callable[[str], TmsClient], reminder_after: timedelta, reader: Reader | None = None,
-                 vault: Vault | None = None, counts: Counts | None = None, monitor: Monitor | None = None) -> None:
+                 vault: Vault | None = None, counts: Counts | None = None, monitor: Monitor | None = None, link_days: int = 7) -> None:
         self.db, self._make_tms, self.reminder_after, self.reader = db, make_tms, reminder_after, reader
         self.vault, self.counts, self.locks = vault or Vault(db), counts or Counts(db), Locks(db)
         self._clients: dict[str, TmsClient] = {}
@@ -93,6 +98,7 @@ class Service:
         self.outreach = "off"  # for /ready
         self.channel = None  # WhatsApp, if it is set up (channel.make). Without it, and for tests, everything is the web chat
         self.monitor = monitor or Monitor(db)
+        self.links = Links(db, self._now, link_days)
         self._polled_at = self._now()
 
     def tms(self, api_key: str) -> TmsClient:
@@ -672,7 +678,7 @@ class Service:
                         found["to_desk"] += 1
         return found
 
-    def forget_old(self, days: int) -> int:
+    def forget_old(self, days: int, queue_days: int = 10, audit_days: int = 365) -> int:
         """
         Remove personal data from conversations untouched for this many days:
         what was said, names, addresses, and the TMS key. What is left (reason,
@@ -684,29 +690,64 @@ class Service:
             old = s.scalars(select(Conversation).where(
                 Conversation.updated_at < cutoff, Conversation.credential_id.is_not(None), Conversation.source != SAMPLE)).all()
             self._forget(s, old)
-            s.execute(delete(AuditLog).where(AuditLog.at < self._now() - AUDIT_KEPT))
+            s.execute(delete(AuditLog).where(AuditLog.at < self._now() - timedelta(days=audit_days)))
             s.execute(delete(WebhookEvent).where(WebhookEvent.received_at < cutoff))
-            s.execute(delete(Incoming).where(Incoming.at < cutoff))
+            s.execute(delete(Incoming).where(Incoming.at < self._now() - timedelta(days=queue_days)))
         return len(old)
 
     def forget(self, conversation_id: str, by: str = "") -> None:
-        """The same for one customer, now, because they asked for it."""
-        with self._lock(conversation_id), self.db.session() as s:
+        """
+        The same for one customer, now, because they asked for it: all their chats, and what
+        waits in the WhatsApp queues. The sandbox gives every test the same phone number, so
+        a test is deleted alone.
+
+        Their locks are held meanwhile, so nobody is answering them or booking for them.
+        Raises Unconfirmed while the TMS has not said what became of a change.
+        """
+        with self.db.session() as s:
             c = s.get(Conversation, conversation_id)
-            if c is None or c.forgotten:
-                raise NotFound(conversation_id)
-            self._forget(s, [c])
-            self.audit(s, by, "PERSONAL_DATA_DELETED", c.awb)
+        if c is None or c.forgotten:
+            raise NotFound(conversation_id)
+        people = [person for person in (c.phone_hash, c.user_hash) if person and c.source == "pilot"]
+        with ExitStack() as locks:
+            for person in people:
+                locks.enter_context(self._lock(f"whatsapp:{person}"))  # as channel.work does: first the person, then the chat
+            with self.db.session() as s:
+                same = or_(Conversation.phone_hash.in_(people), Conversation.user_hash.in_(people))
+                ids = sorted({c.id, *(s.scalars(select(Conversation.id).where(
+                    same, Conversation.source == "pilot", Conversation.credential_id.is_not(None))) if people else ())})
+            for each in ids:
+                locks.enter_context(self._lock(each))
+            with self.db.session() as s:
+                if s.scalar(select(func.count(TmsWrite.id)).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending")):
+                    raise Unconfirmed
+                theirs = [s.get(Conversation, each) for each in ids]
+                if people:
+                    sent = select(Message.wamid).where(Message.conversation_id.in_(ids), Message.wamid.is_not(None))
+                    s.execute(delete(Incoming).where(or_(
+                        Incoming.phone_hash.in_(people), Incoming.user_hash.in_(people), Incoming.reply_to.in_(sent))))
+                self._forget(s, theirs)
+                for each in theirs:
+                    self.audit(s, by, "PERSONAL_DATA_DELETED", each.awb)
+            if self.channel:
+                self.channel.forget(c.phone_hash)
 
     def _forget(self, s, old: Sequence[Conversation]) -> None:
+        """
+        What stays: the parcel's number, brand, item, amount, city, reason, times and outcome, for the
+        figures and for disputes with the courier. And the hash of a number that said STOP, in opt_outs.
+        """
         for c in old:
-            c.credential_id = None
+            c.credential_id, c.phone_hash, c.user_hash = None, "", ""
             c.order = {**c.order, "name": "", "surname": "", "line1": "", "remark": ""}
             c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
             if c.status in (WAITING, NEEDS_DESK, HUMAN):
                 c.status, c.desk_since = CLOSED, c.desk_since if c.desk_answered_at else None
         ids = [c.id for c in old]
-        s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]", template=None))
+        s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text=DELETED, template=None, wamid=None))
+        s.execute(update(Message).where(Message.conversation_id.in_(ids), Message.delivery.in_(("new", "sending"))).values(delivery="failed"))
+        s.execute(update(Event).where(Event.conversation_id.in_(ids), Event.type.like("TMS_ADDRESS%")).values(detail=""))  # it named the pincode
+        self.links.forget(s, ids)
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
         s.flush()

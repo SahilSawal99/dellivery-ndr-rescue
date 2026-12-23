@@ -57,6 +57,12 @@ class Chat:
         return " ".join(replies)
 
     @property
+    def link(self):
+        """The header of somebody who opens a new link to this chat."""
+        with self.service.db.session() as s:
+            return {"X-Chat-Key": self.service.links.make(s, self.id)[0]}
+
+    @property
     def shipment(self):
         return self.tms.shipments[self.awb]
 

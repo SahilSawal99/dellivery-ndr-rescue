@@ -228,24 +228,24 @@ def test_prices_come_from_the_settings(monkeypatch):
 # -- the customer's page ------------------------------------------------------------------------
 
 def test_the_customer_page_shows_the_chat_and_nothing_private(web, chat):
-    page = web.get(f"/api/chat/{chat.id}")
+    page = web.get("/api/chat", headers=chat.link)
     assert "Test" in page.json()["messages"][0]["text"]
     assert not any(secret in page.text for secret in ("9876543210", "Civil Lines", "tms_api_key", chat.awb))
-    sent = web.post(f"/api/chat/{chat.id}/messages", json={"text": "tomorrow evening"}).json()
+    sent = web.post("/api/chat/messages", json={"text": "tomorrow evening"}, headers=chat.link).json()
     assert sent["messages"][-2]["from"] == "customer" and "confirm" in sent["messages"][-1]["text"]
-    assert web.get("/api/chat/unknown").status_code == 404
+    assert web.get("/api/chat", headers={"X-Chat-Key": "unknown"}).status_code == 404
 
 
 def test_pages_forbid_foreign_scripts_and_huge_bodies(web, chat):
     assert "default-src 'self'" in web.get("/console").headers["content-security-policy"]
-    url = f"/api/chat/{chat.id}/messages"
+    url = "/api/chat/messages"
     assert web.post(url, content=b"x" * 70_000).status_code == 413
     assert web.post(url, content=iter([b"x" * 50_000] * 3)).status_code == 413
 
 
 def test_a_request_streamed_without_a_length_is_accepted(web, chat):
     parts = iter([b'{"text": "tomorrow', b' evening"}'])
-    sent = web.post(f"/api/chat/{chat.id}/messages", content=parts, headers={"content-type": "application/json"})
+    sent = web.post("/api/chat/messages", content=parts, headers={"content-type": "application/json", **chat.link})
     assert sent.status_code == 200 and "confirm" in sent.json()["messages"][-1]["text"]
 
 

@@ -25,6 +25,9 @@ class Settings:
     ops_users: str = ""
     sample_data: bool = False
     retention_days: int = 90
+    queue_retention_days: int = 10
+    audit_retention_days: int = 365
+    chat_link_days: int = 7
     desk_sla_minutes: int = 60
     credential_keys: str = ""
     app_secret: str = "local-development"  # noqa: S105 (main.py refuses it with a real database)
@@ -64,6 +67,9 @@ def load() -> Settings:
         ops_users=os.getenv("OPS_USERS", ""),
         sample_data=_flag("SAMPLE_DATA", str(os.getenv("OPS_PASSWORD") == DEMO_PASSWORD)),
         retention_days=int(os.getenv("RETENTION_DAYS", "90")),
+        queue_retention_days=int(os.getenv("QUEUE_RETENTION_DAYS", "10")),
+        audit_retention_days=int(os.getenv("AUDIT_RETENTION_DAYS", "365")),
+        chat_link_days=int(os.getenv("CHAT_LINK_DAYS", "7")),
         desk_sla_minutes=int(os.getenv("DESK_SLA_MINUTES", "60")),
         credential_keys=os.getenv("CREDENTIAL_KEYS", ""),
         app_secret=os.getenv("APP_SECRET", "local-development"),

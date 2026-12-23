@@ -123,6 +123,14 @@
     </form>
   </dialog>
 
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <h2 id="link-title">The customer's link</h2>
+    <p id="link-about" class="soft" role="status"></p>
+    <p id="link-error" class="error" role="alert"></p>
+    <div class="buttons"><button type="button" id="link-end" class="danger">End all links</button><button type="button" id="link-close">Close</button>
+      <button type="button" id="link-copy" hidden>Copy link</button><a id="link-open" class="button main" target="_blank" rel="noopener" hidden>Open the chat</a></div>
+  </dialog>
+
   <dialog id="address-dialog" aria-labelledby="address-title">
     <form id="address-form">
       <h2 id="address-title">Correct the address</h2>

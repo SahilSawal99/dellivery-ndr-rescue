@@ -1,4 +1,7 @@
-const url = `/api/chat/${encodeURIComponent(location.pathname.split("/").pop())}`;
+// The key stands behind the # of the link, which browsers never send. So it goes to our server in a header, and to nobody else.
+const key = { "X-Chat-Key": location.hash.slice(1).replace(/[^\w-]/g, "") };
+let ended = false; // the link opens nothing any more, so stop asking
+window.addEventListener("hashchange", () => location.reload()); // another link was opened in this tab
 const box = $("messages");
 let sending = false;
 let sent = 0; // counts messages, to drop an older answer that arrives late
@@ -49,23 +52,30 @@ function show(chat) {
 }
 
 async function refresh() {
-  if (sending || refresh.running) return;
+  if (sending || ended || refresh.running) return;
   refresh.running = true;
   const before = sent;
   try {
-    const chat = await api(url);
+    const chat = await api("/api/chat", undefined, key);
     if (before === sent) show(chat);
   } catch (error) {
-    if (error.status === 404) {
-      $("composer").hidden = true;
-      notice("This chat link is not valid. Please open the link from your message again.");
-    } else if (before === sent) notice(say("offline"));
+    if (error.status === 404 || error.status === 410 || error.status === 429) end(error.status);
+    else if (before === sent) notice(say("offline"));
   }
   refresh.running = false;
 }
 
+function end(status) {
+  ended = true;
+  $("composer").hidden = $("answers").hidden = true;
+  box.replaceChildren();
+  $("about").textContent = "Your delivery";
+  notice(status === 410 ? "This link has ended. Please ask us for a new one."
+    : status === 429 ? "Too many wrong links from here. Please try again in 5 minutes." : "This chat link is not valid. Please open the link from your message again.");
+}
+
 async function send(text) {
-  if (!text || sending) return;
+  if (!text || sending || ended) return;
   sending = true;
   sent += 1;
   unsure = null;
@@ -77,10 +87,15 @@ async function send(text) {
   box.scrollTop = box.scrollHeight;
   const slow = setTimeout(() => notice(say("slow")), 4000);
   try {
-    show(await api(`${url}/messages`, { text }));
+    show(await api("/api/chat/messages", { text }, key));
   } catch (error) {
     waiting.remove();
     box.dataset.version = "stale"; // the next refresh shows what really arrived
+    if (error.status === 404 || error.status === 410) {
+      clearTimeout(slow);
+      sending = false;
+      return end(error.status);
+    }
     if (error.status === 429) { // it was not received, so give it back
       problem = "fast";
       $("text").value = text;
