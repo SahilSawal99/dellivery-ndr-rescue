@@ -14,18 +14,25 @@ const EVENT = {
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
   PARCEL_OUT_FOR_DELIVERY: "Out for delivery", PARCEL_DELIVERED: "Delivered", PARCEL_FAILED_AGAIN: "Delivery failed again", PARCEL_RETURNED: "Went back to the brand",
   DELIVERY_FAILED_AGAIN: "Delivery failed again", DESK_ASSIGNED: "Case given", SUSPICIOUS_MESSAGE: "Suspicious message",
+  PARCEL_STATUS_UNKNOWN: "The TMS reports a status we do not know", PRIORITY_RAISED: "Marked urgent", PRIORITY_LOWERED: "No longer urgent",
+  TMS_REATTEMPT_GIVEN_UP: "Booking not confirmed, given up", TMS_ADDRESS_GIVEN_UP: "Address change not confirmed, given up", TMS_PREPAID_GIVEN_UP: "Payment change not confirmed, given up",
+  TMS_RTO_GIVEN_UP: "Return not confirmed, given up", TMS_OPT_OUT_GIVEN_UP: "Opt-out not confirmed in the TMS, given up",
 };
 const OUTCOME = { booked: "Booked", out_for_delivery: "Out for delivery", delivered: "Delivered", failed_again: "Failed again", returned: "Went back" };
+const SAID = { our_write: "confirmed by the TMS", polling: "the TMS said so when we asked", webhook: "the TMS said so after its webhook" };
+const RESOLUTION = { booked: "Booked again", returned: "Sent back", informed: "Question answered", brand_takes_over: "The brand takes over", not_reached: "Could not be reached", duplicate: "Same case twice", other: "Another way" };
+const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", prepaid: "Switch to online payment", rto: "Return the order", opt_out: "Record the opt-out" };
 const WHY = {
   no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", not_understood: "Not understood three times", claim: "Says it is paid, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
-  tms_down: "The TMS did not answer", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", other: "Another reason",
+  tms_down: "The TMS did not answer", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
 };
 const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",
   DESK_TOOK_OVER: "Took over", DESK_HANDED_BACK: "Handed back", DESK_RESOLVED: "Marked resolved", DESK_ASSIGNED: "Gave the case", MESSAGE_SENT: "Wrote to the customer",
   ADDRESS_ASKED: "Changed an address", ONLINE_PAYMENT_ASKED: "Asked for online payment", ALERT: "Alert sent", ALERT_OVER: "Alert over",
   REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", CHAT_LINK_MADE: "Made a chat link", CHAT_LINKS_REVOKED: "Ended chat links", KEYS_ROTATED: "Locked the TMS keys anew",
+  NOTE_ADDED: "Wrote a note", PRIORITY_CHANGED: "Changed the urgency", TRIED_AGAIN: "Tried again", SET_ASIDE: "Set aside",
 };
 const FILTERS = ["reason", "language", "brand"];
 const PAGES = { dashboard: "Dashboard", conversations: "Conversations", brands: "Brands", system: "System" };
@@ -57,7 +64,7 @@ const kept = {
 
 const label = (names, key) => names[key] || key;
 const slotText = (date, slot) => `${new Date(date + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}, ${slot}`;
-const mood = (event) => event.endsWith("_OK") || event.endsWith("RESOLVED") ? "good" : event.endsWith("REJECTED") || event === "CONVERSATION_NEEDS_DESK" ? "bad" : "";
+const mood = (event) => event.endsWith("_OK") || event.endsWith("RESOLVED") ? "good" : event.endsWith("REJECTED") || event.endsWith("GIVEN_UP") || event === "CONVERSATION_NEEDS_DESK" ? "bad" : "";
 const detail = (text) => /^\d{4}-\d\d-\d\d \w+$/.test(text) ? slotText(...text.split(" ")) : label({ ...REASON, ...LANGUAGE }, text);
 
 // Redraw a part of the page only when its data changed, and give the keyboard focus back.
@@ -127,7 +134,7 @@ function know(who) {
   me = who;
   kept.set("me", who);
   document.querySelector('[data-source="demo"]').hidden = !me.sample;
-  $("new-test").hidden = !may("agent");
+  $("new-test").hidden = !may("agent") || me.can_try === false;
   $("add-brand").hidden = !may("admin");
 }
 
@@ -164,8 +171,8 @@ async function load() {
     return () => { kept.set("brands", brands); drawBrands(brands); };
   }
   if (view.page === "system") {
-    const [system, audit] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit")]);
-    return () => drawSystem(system, audit);
+    const [system, audit, givenUp] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit"), api("/api/ops/given-up")]);
+    return () => { drawSystem(system, audit); drawGivenUp(givenUp); };
   }
   const query = new URLSearchParams({ source: view.source, status: view.status, search: $("search").value, only: view.only, limit: view.limit });
   FILTERS.forEach((f) => query.set(f, $(f).value));
@@ -307,14 +314,40 @@ function drawDashboard({ metrics: m, groups, activity }) {
   draw($("outcomes"), m.outcomes, () => bookings ? [...steps(booked.map(([name, count]) => [OUTCOME[name], count, `${count} of ${bookings} bookings`]), bookings),
     note("As the TMS last told us. We ask from the booked day on.")] : [el("p", { class: "soft", text: "Nothing is booked yet." })]);
   draw($("reasons"), m.desk, () => m.desk.cases ? [...steps(Object.entries(m.desk.reasons).slice(0, 5).map(([name, count]) => [label(WHY, name), count, `${count} of ${m.desk.cases} cases`]), m.desk.cases),
-    note(`${Math.round(m.desk.on_time_percent)}% reached a person within ${m.desk.sla_minutes} minutes${m.desk.median_wait_minutes === null ? "" : `, typically after ${duration(m.desk.median_wait_minutes)}`}.`)] : [el("p", { class: "soft", text: "No case has come to the desk yet." })]);
+    note(`${Math.round(m.desk.on_time_percent)}% reached a person within ${m.desk.sla_minutes} minutes${m.desk.median_wait_minutes === null ? "" : `, typically after ${duration(m.desk.median_wait_minutes)}`}.`),
+    Object.keys(m.desk.resolutions).length && note(`How people ended them: ${Object.entries(m.desk.resolutions).map(([name, count]) => `${label(RESOLUTION, name).toLowerCase()} ${count}`).join(", ")}.`)] : [el("p", { class: "soft", text: "No case has come to the desk yet." })]);
 
   draw($("activity"), [activity, Math.floor(Date.now() / 6e4)], () => activity.length ? activity.map((a) => el("button", { class: "event", "data-key": `event-${a.id}`, onclick: () => { location.hash = a.conversation_id; } },
     el("span", { class: `dot ${mood(a.event)}` }),
     el("span", {}, el("strong", { text: label(EVENT, a.event) }), el("span", { class: "soft small", text: [`${a.name || "Customer"}, ${a.brand}`, detail(a.detail)].filter(Boolean).join(", ") })),
     el("time", { class: "soft small", datetime: a.at, text: ago(a.at) }))) : [el("p", { class: "soft", text: "Nothing has happened yet." })]);
 
+  drawFigures(m);
   drawMatrix(groups);
+}
+
+// Every figure with how we know it, so that nobody takes an estimate or a booking for a delivery.
+function drawFigures(m) {
+  const of = (count, percent) => `${count} (${percent}%)`;
+  const dollars = (usd) => usd === null ? "–" : usd ? `$${usd.toPrecision(2)}` : "$0";
+  const writes = m.tms_writes;
+  draw($("figures"), m, () => [el("table", {}, el("thead", {}, el("tr", {}, ...["Figure", "Value", "How we know"].map((text, n) => el("th", { scope: "col", class: n === 1 ? "number" : "", text })))),
+    el("tbody", {}, ...[
+      ["Failed deliveries received", m.received, "Counted"],
+      ["Customers contacted", m.contacted, "Counted"],
+      ["Replied", of(m.replied, m.replied_percent), "Counted"],
+      ["Settled by the agent alone", of(m.agent_resolved, m.agent_resolved_percent), "Counted"],
+      ["Handed to a person", of(m.handed_to_desk, m.handed_to_desk_percent), "Counted"],
+      ["Re-attempts booked", of(m.rescued, m.rescued_percent), "Confirmed by the TMS. A booking is not a delivery"],
+      ["Deliveries", of(m.delivered, m.delivered_percent), "Reported by the TMS"],
+      ["Sent back", of(m.returned, m.returned_percent), "Confirmed by the TMS"],
+      ["Average time to an outcome", duration(m.average_minutes_to_resolve), "Counted"],
+      ["Changes the TMS refused, or that expired or were given up", writes.rejected + writes.expired + writes.dead, "Counted"],
+      ["WhatsApp messages not delivered", m.whatsapp.messages ? `${m.whatsapp.failed} of ${m.whatsapp.messages}` : "Not used", m.whatsapp.messages ? "Reported by WhatsApp" : ""],
+      ["AI cost per customer", dollars(m.ai_cost_usd.per_conversation), "Charged by the AI's provider, for answered calls"],
+      ["Cost per booking, with desk time", m.cost.per_rescue_with_desk === null ? "–" : money(m.cost.per_rescue_with_desk), "Estimated from the prices in the settings"],
+      ["Cost per delivery, with desk time", m.cost_per_delivered === null ? "–" : money(m.cost_per_delivered), "Estimated costs, over reported deliveries"],
+    ].map(([name, value, how]) => el("tr", {}, el("th", { scope: "row", text: name }), el("td", { class: "number", text: value }), el("td", { class: "soft", text: how })))))]);
 }
 
 function drawMatrix(groups) {
@@ -514,12 +547,34 @@ function drawSystem(system, audit) {
   const percent = (calls) => calls.calls ? `${Math.round(100 - calls.failed_percent)}% answered` : "Not used yet";
   draw($("health"), [system, Math.floor(Date.now() / 6e4)], () => [
     tile("TMS", percent(tms), [["Calls", tms.calls], ["Failed", tms.failed], ["Half answered", seconds(tms.typical_ms)], ["95% answered", seconds(tms.slowest_ms)]]),
-    tile("Changes in the TMS", writes.pending ? `${writes.pending} waiting` : "None waiting", [["Oldest", writes.oldest ? ago(writes.oldest) : "–"], ["Confirmed on a later try", writes.confirmed_later], ["Refused", writes.refused], ["Expired", writes.expired]]),
+    tile("Changes in the TMS", writes.pending ? `${writes.pending} waiting` : "None waiting", [["Oldest", writes.oldest ? ago(writes.oldest) : "–"], ["Confirmed on a later try", writes.confirmed_later], ["Refused", writes.refused], ["Expired", writes.expired], ["Given up", writes.given_up]]),
     tile("Webhooks", webhooks.accepted ? `${webhooks.accepted} received` : "None yet", [["Last one", webhooks.newest ? ago(webhooks.newest) : "–"], ["Sent twice", webhooks.repeated], ["Refused", webhooks.refused], ["Failed", webhooks.failed]]),
     tile("Reading unclear messages", { on: "AI model on", paused: "AI model paused", off: "Our own reader" }[system.ai_model], [["AI readings", ai.calls], ["AI failed", ai.failed], ["Read by our own", ai.own_reader], ["Suspicious messages", ai.suspicious]]),
     whatsapp && tile("WhatsApp", percent(whatsapp), [["Arrived", whatsapp.arrived], ["Sent, not arrived yet", whatsapp.on_the_way], ["Not delivered", whatsapp.undelivered], ["Waiting to be sent", whatsapp.waiting], ["No answer from Meta", whatsapp.unsure]])].filter(Boolean));
   $("audit").hidden = !audit;
   if (audit && !drawSystem.older) drawAudit(audit.entries);
+}
+
+// Work that failed too often. A person decides, and the change keeps its key, so it cannot happen twice.
+function drawGivenUp({ writes, webhooks }) {
+  const all = [...writes.map((w) => ({ ...w, kind: "writes", name: label(WRITE, w.what) })), ...webhooks.map((w) => ({ ...w, kind: "webhooks", name: `Webhook ${w.what}` }))];
+  $("given-up").hidden = !all.length;
+  const decide = async (item, step, button) => {
+    if (step === "set-aside" && !await ask("Set this aside?", item.kind === "writes" ? "It will not be sent again. We do not know if the TMS did it, so look there first." : "Polling still finds new failed deliveries.", "Set aside", true)) return;
+    const ready = busy(button, "Saving...");
+    try {
+      drawGivenUp(await api(`/api/ops/given-up/${item.kind}/${item.id}/${step}`, {}));
+      toast(step === "again" ? "It is tried again within a minute. Nothing is confirmed yet." : "Set aside.");
+    } catch (error) { failed(error); }
+    ready();
+  };
+  draw($("given-up-table"), [all, me.role], () => [el("table", {}, el("thead", {}, el("tr", {}, ...["What", "Parcel", "Tries", "Last problem", "Since", ""].map((text) => el("th", { scope: "col", text })))),
+    el("tbody", {}, ...all.map((item) => el("tr", {}, el("th", { scope: "row", text: item.name }),
+      el("td", {}, item.conversation_id ? el("a", { href: `#${item.conversation_id}`, class: "code", text: item.awb }) : el("span", { class: "code", text: item.awb })),
+      el("td", { text: item.attempts }), el("td", { class: "soft", text: item.problem }), el("td", { class: "soft nowrap", text: `${dayLabel(item.at)}, ${clock(item.at)}` }),
+      el("td", {}, may("agent") && el("div", { class: "row-buttons" },
+        el("button", { text: "Try again", "data-key": `again-${item.kind}-${item.id}`, onclick: (event) => decide(item, "again", event.currentTarget) }),
+        el("button", { text: "Set aside", "data-key": `aside-${item.kind}-${item.id}`, onclick: (event) => decide(item, "set-aside", event.currentTarget) })))))))]);
 }
 
 function drawAudit(entries) {
@@ -569,7 +624,8 @@ const minutesLate = (c) => c.status === "needs_desk" && c.due_at ? Math.floor((D
 function caseTag(c) {
   const late = minutesLate(c);
   const parcel = c.status === "resolved" && ["delivered", "out_for_delivery", "failed_again"].includes(c.outcome) && c.outcome;
-  return el("span", { class: `slip ${late >= 0 ? "late" : parcel || c.status}`, text: late >= 0 ? `Late by ${duration(late)}` : parcel ? OUTCOME[parcel] : label(STATUS, c.status) });
+  const urgent = c.status === "needs_desk" && c.priority === "high";
+  return el("span", { class: `slip ${late >= 0 ? "late" : parcel || c.status}`, text: urgent && late < 0 ? "Urgent" : late >= 0 ? `Late by ${duration(late)}` : parcel ? OUTCOME[parcel] : label(STATUS, c.status) });
 }
 
 // -- one conversation ----------------------------------------------------------------------
@@ -607,7 +663,7 @@ async function act(name, path, body = {}, done = "", slow = SLOW.us) {
     toast(done);
   } catch (error) {
     problem = error;
-    if (error.confirm) toast(""); else failed(error);
+    if (error.confirm || error.owner) toast(""); else failed(error);
   }
   clearTimeout(waiting);
   running.delete(id);
@@ -617,11 +673,11 @@ async function act(name, path, body = {}, done = "", slow = SLOW.us) {
 }
 
 function drawTalk(c) {
-  const frame = `${c.id} ${c.status}`; // rebuilt only when the owner changes, so typing is never interrupted
+  const frame = `${c.id} ${c.status} ${c.assigned_to}`; // rebuilt only when the owner changes, so typing is never interrupted
   if (view.frame !== frame) {
     view.frame = frame;
     const madeUp = c.source === "demo";
-    const ours = c.status === "human" && may("agent") && !madeUp;
+    const ours = isOurs(c);
     const why = c.timeline.findLast((e) => e.event === "CONVERSATION_NEEDS_DESK")?.detail;
     $("talk").replaceChildren(
       el("header", {},
@@ -632,12 +688,23 @@ function drawTalk(c) {
         el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
       el("div", { id: "messages", class: "messages", role: "log", "aria-label": "Messages", tabindex: "0" }),
       ours ? composer(c) : el("div", { class: "foot" }, el("div", { class: "owner" },
-        el("span", { text: madeUp ? "A made-up customer, so nothing can be changed here. The agent's answers are real." : c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? `Needs a person${why ? `: ${why}` : ""}.` : c.status === "human" ? "A person has this conversation." : "The agent is handling this conversation." }),
-        !madeUp && may("agent") && c.status !== "opted_out" && !c.forgotten && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: async () => { await act("take-over", "take-over"); $("reply")?.focus(); } }))));
+        el("span", { text: madeUp ? "A made-up customer, so nothing can be changed here. The agent's answers are real." : c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? `Needs a person${why ? `: ${why}` : ""}.` : c.status === "human" ? `${c.assigned_to || "A person"} has this conversation.` : "The agent is handling this conversation." }),
+        !madeUp && may("agent") && c.status !== "opted_out" && !c.forgotten && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: takeOver }))));
   }
   drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => [{ agent: "Agent", desk: "Desk" }[m.from], SENT[m.delivery]].filter(Boolean).join(", "));
   drawSide(c);
   showRunning();
+}
+
+const isOurs = (c) => c.status === "human" && c.assigned_to === me.name && may("agent") && c.source !== "demo";
+
+// If a colleague has it, the server says who, and it is only taken from them on purpose.
+async function takeOver() {
+  const problem = await act("take-over", "take-over");
+  if (problem?.owner && await ask(`Take it from ${problem.owner}?`, `${problem.owner} has this conversation. They cannot write to the customer any more once you take it.`, "Take over")) {
+    if ((await act("take-over", "take-over", { take_from: problem.owner }))?.owner) toast("Somebody else took it a moment ago.", "bad");
+  }
+  $("reply")?.focus();
 }
 
 function composer(c) {
@@ -664,21 +731,27 @@ async function sendMessage(event) {
 }
 
 function drawSide(c) {
-  draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.language, c.outcome, c.assigned_to, c.forgotten, me.role], () => {
+  draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.language, c.outcome, c.assigned_to, c.forgotten, c.priority, c.resolution, c.notes, me.role], () => {
     const mine = may("agent") && c.source !== "demo";
     const online = !c.done.includes("prepaid") && c.may.includes("prepaid");
     const facts = { AWB: c.awb, Reason: label(REASON, c.reason), "Courier said": c.order.remark, Brand: c.brand, Item: c.order.item, "To collect": `${rupees(c.order.amount)} in cash`,
       City: c.order.city, Language: label(LANGUAGE, c.language), Address: c.done.includes("address") && c.new_address, "Next attempt": c.booked ? slotText(c.booked.date, c.booked.slot) : "Not booked",
-      Parcel: c.outcome && c.outcome !== "booked" && `${OUTCOME[c.outcome]}, ${dayLabel(c.outcome_at).toLowerCase()}` };
+      Parcel: c.outcome && c.outcome !== "booked" && `${OUTCOME[c.outcome]}, ${dayLabel(c.outcome_at).toLowerCase()}`,
+      "Ended by a person": c.resolution && label(RESOLUTION, c.resolution) };
     if (c.done.includes("prepaid")) facts["To collect"] = `${rupees(c.order.amount)}, paying online`;
-    const canAct = mine && c.status === "human" && !c.done.includes("rto");
+    const canAct = isOurs(c) && !c.done.includes("rto");
     const forDesk = c.status === "needs_desk" || c.status === "human";
-    const who = [...new Set([...me.people, c.assigned_to].filter(Boolean))];
+    const who = [...new Set([...(me.workers || me.people), c.assigned_to].filter(Boolean))];
     const chosen = $("slot")?.value; // this part is redrawn when the timeline grows; the choice must survive that
     const slots = c.bookable.flatMap((d) => d.slots.map((slot) => `${d.date} ${slot}`)).map((value) =>
       el("option", { value, text: slotText(...value.split(" ")), selected: value === chosen ? "" : null }));
     const wait = c.pending_writes.length ? "" : null; // the TMS has not confirmed the last change yet
-    const resolved = () => doer("resolve", "Mark resolved", "Saving...", { type: "button", onclick: () => act("resolve", "resolve", {}, "Marked resolved.") });
+    const ended = $("resolution")?.value || (c.done.includes("rto") ? "returned" : c.booked ? "booked" : "informed");
+    const resolved = () => [el("h3", { text: "End the case" }), el("div", { class: "act ending" },
+      el("select", { id: "resolution", "data-key": "resolution", "aria-label": "How it ended" }, ...Object.entries(RESOLUTION).map(([value, text]) => el("option", { value, text, selected: value === ended ? "" : null }))),
+      doer("resolve", "Mark resolved", "Saving...", { type: "button", onclick: () => act("resolve", "resolve", { resolution: $("resolution").value }, "Marked resolved.") }))];
+    const note = $("note")?.value || "";
+    const noting = running.get(c.id) === "note" ? "" : note;
     return [
       el("h3", { text: "Shipment" }),
       el("dl", { class: "facts" }, ...Object.entries(facts).filter(([, v]) => v).flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])),
@@ -686,7 +759,8 @@ function drawSide(c) {
       forDesk && el("h3", { text: "Whose case" }),
       forDesk && el("select", { id: "assigned", "data-key": "assigned", "aria-label": "Whose case", disabled: mine ? null : "", onchange: () => act("assign", "assign", { to: $("assigned").value }, "Saved.") },
         ...["", ...who].map((name) => el("option", { value: name, text: name || "Nobody yet", selected: name === c.assigned_to ? "" : null }))),
-      mine && c.status === "human" && el("h3", { text: "Act for the customer" }),
+      forDesk && mine && el("label", { class: "check" }, el("input", { type: "checkbox", "data-key": "urgent", checked: c.priority === "high" ? "" : null, onchange: (event) => act("priority", "priority", { priority: event.currentTarget.checked ? "high" : "normal" }, "Saved.") }), "Urgent: first in the list"),
+      canAct && el("h3", { text: "Act for the customer" }),
       canAct && el("form", { class: "act", onsubmit: (event) => { event.preventDefault(); const [date, slot] = $("slot").value.split(" "); act("book", "actions", { action: "reattempt", date, slot }, `Re-attempt booked for ${slotText(date, slot)}.`, SLOW.tms); } },
         el("select", { id: "slot", "data-key": "slot", "aria-label": "Day and time" }, ...slots),
         doer("book", "Book re-attempt", "Booking in the TMS...", { class: "main", "data-wait": wait }),
@@ -694,11 +768,16 @@ function drawSide(c) {
           if (await ask("Send this order back?", "The courier will return it to the brand, and it will not be delivered.", "Return order", true)) act("return", "actions", { action: "rto" }, "Return confirmed.", SLOW.tms);
         } }), online && doer("prepaid", "Online payment", "Switching...", { type: "button", "data-wait": wait, onclick: async () => {
           if (await ask("Switch to online payment?", "The customer gets a payment link from the TMS, and the courier collects no cash.", "Switch")) act("prepaid", "actions", { action: "prepaid" }, "Switched. The payment link goes to the customer now.", SLOW.tms);
-        } }), doer("address", "Correct address", "Changing...", { type: "button", "data-wait": wait, onclick: () => editAddress(c) }), resolved()),
-      mine && c.status === "human" && !canAct && el("div", { class: "act" }, resolved()),
+        } }), doer("address", "Correct address", "Changing...", { type: "button", "data-wait": wait, onclick: () => editAddress(c) })),
+      ...(isOurs(c) ? resolved() : []),
+      (c.notes.length || (mine && !c.forgotten)) && el("h3", { text: "Notes for colleagues" }),
+      ...c.notes.map((n) => el("div", { class: "note" }, el("p", { text: n.text }), el("p", { class: "small soft", text: `${n.who}, ${dayLabel(n.at).toLowerCase()} ${clock(n.at)}` }))),
+      mine && !c.forgotten && el("form", { class: "noting", onsubmit: async (event) => { event.preventDefault(); const text = $("note").value.trim(); if (text && !await act("note", "notes", { text }, "Note saved.") && $("note")) $("note").value = ""; } },
+        el("textarea", { id: "note", "data-key": "note", rows: "2", maxlength: "1000", "aria-label": "Note for colleagues", placeholder: "The customer never sees this", text: noting }),
+        doer("note", "Add note", "Saving...", {})),
       el("h3", { text: "Timeline" }),
       el("ol", { class: "route" }, ...c.timeline.map((e) => el("li", { class: mood(e.event) }, document.createTextNode(label(EVENT, e.event)),
-        el("div", { class: "small soft", text: [`${dayLabel(e.at)} ${clock(e.at)}`, detail(e.detail)].filter(Boolean).join(", ") })))),
+        el("div", { class: "small soft", text: [`${dayLabel(e.at)} ${clock(e.at)}`, detail(e.detail), SAID[e.source], e.said_at && `it happened ${dayLabel(e.said_at).toLowerCase()} ${clock(e.said_at)}`].filter(Boolean).join(", ") })))),
       me.may_delete && c.source !== "demo" && !c.forgotten && doer("delete", "Delete personal data", "Deleting...", { class: "danger", onclick: async () => {
         if (await ask("Delete this customer's data?", "Their messages, name, address and number are deleted for good, in all their chats, and their links end. The figures and an opt-out stay.", "Delete", true)) act("delete", "delete-personal-data", {}, "Deleted.");
       } }),
@@ -729,7 +808,7 @@ async function customerLink(id) {
       try { await navigator.clipboard.writeText(address); $("link-copy").textContent = "Copied"; } catch { $("link-error").textContent = "Your browser does not allow copying. Open the chat and copy its address."; }
     };
     $("link-copy").textContent = "Copy link";
-    $("link-about").textContent = `Whoever has this link can read this chat and write as the customer. It ends on ${dayLabel(ends)}.${links > 1 ? ` ${links - 1} older ${links === 2 ? "link still works" : "links still work"}.` : ""}`;
+    $("link-about").textContent = `Whoever has this link can read this chat and write as the customer. It works until ${new Date(ends).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}.${links > 1 ? ` ${links - 1} older ${links === 2 ? "link still works" : "links still work"}.` : ""}`;
     $("link-open").hidden = $("link-copy").hidden = false;
   } catch (error) {
     $("link-about").textContent = "";

@@ -142,8 +142,8 @@ class Desk:
             sent = s.scalar(select(func.count(Message.id)).join(Conversation).where(
                 Conversation.source == source, Message.sender != "customer"))
             ours = Event.conversation_id.in_(select(Conversation.id).where(Conversation.source == source))
-            with_desk = set(s.scalars(select(Event.conversation_id.distinct()).where(
-                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours)))
+            with_desk = set(s.scalars(select(Event.conversation_id).where(
+                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours).distinct()))
             desk_cases = len(with_desk)
             writes = dict(s.execute(select(TmsWrite.status, func.count(TmsWrite.id)).join(Conversation).where(
                 Conversation.source == source).group_by(TmsWrite.status)).all())
@@ -487,7 +487,7 @@ class Desk:
                 c.resolution = resolution or ("returned" if "rto" in c.state["done"] else "booked" if c.state["booked"] else "other")
             more = f"from {before}" if status == HUMAN and before else resolution
             self.service._event(s, c, event, ", ".join(filter(None, [f"by {by}" if by else "", more.replace("_", " ")])))
-            self.service.audit(s, by, event, c.awb, more)
+            self.service.audit(s, by, event, c.awb, more.replace("_", " "))
 
     def assign(self, conversation_id: str, to: str, people: list[str], by: str = "") -> None:
         """Say whose case it is. That alone does not stop its clock: they still have to take it."""
@@ -537,10 +537,12 @@ class Desk:
             tried_again = s.scalar(of("ok").where(TmsWrite.attempts > 1))
             refused, expired, dead = s.scalar(of("rejected")), s.scalar(of("expired")), s.scalar(of("dead"))
             now, older = service._now(), lambda table, *where: s.scalar(select(func.count()).select_from(table).where(*where))
-            slow = {"webhooks have waited": older(WebhookEvent, WebhookEvent.status == "new", WebhookEvent.received_at < now - SLOW["webhooks"]),
-                    "WhatsApp messages from customers have waited":
+            slow = {"Webhooks that have waited too long":
+                        older(WebhookEvent, WebhookEvent.status == "new", WebhookEvent.received_at < now - SLOW["webhooks"]),
+                    "WhatsApp messages from customers that have waited too long":
                         older(Incoming, Incoming.status == "new", Incoming.at < now - SLOW["incoming"]),
-                    "WhatsApp messages to customers have waited": older(Message, Message.delivery == "new", Message.at < now - SLOW["outgoing"])}
+                    "WhatsApp messages to customers that have waited too long":
+                        older(Message, Message.delivery == "new", Message.at < now - SLOW["outgoing"])}
             late = s.scalar(select(func.count(Conversation.id)).where(
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
                 Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us

@@ -187,12 +187,15 @@ tbody th { font-weight: 560; white-space: nowrap; }
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px; }
 .facts dt { color: var(--soft); }
 .facts dd { overflow-wrap: anywhere; }
-.act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.act { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .act button { padding-inline: 8px; white-space: nowrap; }
-.act select, .act .main, .act button:only-of-type { grid-column: 1 / -1; }
+.act select, .act .main, .act button:only-of-type, .act button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .notice { padding: 9px 13px; border-radius: 8px; background: var(--wash); color: var(--accent-text); font-size: 15.5px; }
 .side .notice { margin-top: 12px; }
 .side > select, .side > button { width: 100%; } .side > button { margin-top: 10px; }
+.side .check { display: flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; } .check input { width: auto; margin: 0; }
+.note { padding: 9px 11px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; } .note p:first-child { white-space: pre-wrap; }
+.noting { display: grid; gap: 8px; } .noting textarea { width: 100%; resize: vertical; }
 .route { list-style: none; }
 .route li { position: relative; padding: 0 0 15px 22px; }
 .route li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 2px solid var(--soft); }
@@ -242,6 +245,7 @@ dialog h2 { font-size: 21px; font-weight: 660; line-height: 1.25; }
 dialog label { font-weight: 560; margin-bottom: -7px; }
 dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
 /* the brand editor: its settings on the left, a trial on the right */
+#link-dialog p { margin-top: 10px; } #link-dialog .buttons { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
 #brand-dialog { width: min(1060px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-height: none; padding: 0; overflow: hidden; }
 #brand-form { grid-template-rows: auto minmax(0, 1fr); gap: 0; height: 100%; }
 .editor-head { display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--line); } .editor-head h2 { white-space: nowrap; } .editor-head .error { flex: 1; font-size: 15px; line-height: 1.25; } .editor-head #brand-cancel { margin-left: auto; }

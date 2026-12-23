@@ -134,7 +134,7 @@ def test_how_a_case_ended_is_counted(chat, desk, case):
     assert anil.post(path, json={"resolution": "brand_takes_over"}).json()["resolution"] == "brand_takes_over"
     figures = desk.metrics()["desk"]
     assert (figures["resolutions"], figures["open"]) == ({"brand_takes_over": 1}, 0)
-    assert audit(desk, "DESK_RESOLVED") == [("anil", "brand_takes_over")]
+    assert audit(desk, "DESK_RESOLVED") == [("anil", "brand takes over")]
     chat.says("i want to talk to a person")
     assert desk.conversation(case)["resolution"] == "" and desk.metrics()["desk"]["open"] == 1  # it came back
 
@@ -267,7 +267,7 @@ def test_a_growing_queue_is_an_alarm(chat, desk):
                            received_at=chat.service._now() - timedelta(minutes=11), done_at=None))
         s.add(Message(conversation_id=chat.id, sender="agent", text="x", at=chat.service._now() - timedelta(minutes=11), delivery="new"))
     said = desk.system()["alerts"]
-    assert any("1 webhooks have waited" in text for text in said) and any("to customers have waited" in text for text in said)
+    assert "Webhooks that have waited too long: 1" in said and "WhatsApp messages to customers that have waited too long: 1" in said
     assert not any("from customers" in text for text in said)
 
 
@@ -291,3 +291,9 @@ def test_the_figures_are_counted_from_what_is_stored(chat, desk):
     assert m["average_minutes_to_resolve"] is not None and set(m["basis"]) == {"rescued", "delivered", "returned", "cost", "ai_cost_usd"}
     with chat.service.db.session() as s:
         assert s.scalars(select(AuditLog)).all() == [] and s.scalars(select(Event)).first()
+
+
+def test_a_case_goes_only_to_somebody_who_can_work_on_it(chat, case):
+    anil = web(chat, "anil", "long-password-1")
+    assert anil.get("/api/ops/me").json()["workers"] == ["anil", "ritu", "shared login"]
+    assert anil.post(f"/api/ops/conversations/{case}/assign", json={"to": "vera"}).status_code == 409  # she only reads

@@ -555,12 +555,13 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     agent, admin = may("agent"), may("admin")
     is_demo = config.ops_password == DEMO_PASSWORD  # everybody has this password, so it cannot delete anything
     people = [*auth.names, *([SHARED] if config.ops_password else [])]
+    workers = [name for name in people if auth.may(name, "agent")]  # who a case can be given to
 
     ops = APIRouter(prefix="/api/ops", dependencies=[Depends(signed_in)])
 
     @ops.get("/me")
     def me(name: str = Depends(signed_in)) -> dict:
-        return {"name": name or SHARED, "role": auth.role(name), "people": people, "sla_minutes": config.desk_sla_minutes,
+        return {"name": name or SHARED, "role": auth.role(name), "people": people, "workers": workers, "sla_minutes": config.desk_sla_minutes,
                 "sample": config.sample_data, "start": SAMPLE if config.sample_data else desk.best_view(),
                 "environment": config.app_env, "can_try": bool(config.tms_api_key) and not in_production,
                 "may_delete": auth.may(name, "admin") and not (is_demo and not name)}
@@ -632,7 +633,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @ops.post("/conversations/{conversation_id}/assign")
     def assign(conversation_id: str, body: Assignment, by: str = Depends(agent)) -> dict:
-        desk.assign(conversation_id, body.to, people, by)
+        desk.assign(conversation_id, body.to, workers, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/chat-link")

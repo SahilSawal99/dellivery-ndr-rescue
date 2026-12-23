@@ -40,6 +40,7 @@ async function api(path, body, headers = {}) {
     const error = new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
     error.status = response.status;
     error.confirm = data.confirm;
+    error.owner = data.owner;
     throw error;
   }
   return data;

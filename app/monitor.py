@@ -103,8 +103,8 @@ class Monitor:
         now = self.figures(hours=1)
         found = [text for text, wrong in {
             f"{stuck_writes} changes have waited over an hour for the TMS": stuck_writes,
-            f"{given_up} changes were given up after a day without an answer. Decide about them below": given_up,
-            **{f"{count} {what} for too long. The queue grows": count for what, count in (slow or {}).items()},
+            f"Changes that were given up after a day without an answer: {given_up}": given_up,
+            **{f"{what}: {count}": count for what, count in (slow or {}).items()},
             "The TMS fails often: more than 1 in 5 calls in the last hour": _bad(now["tms"]),
             "The AI model fails often. Our own reader takes over": ai_paused or _bad(now["ai"]),
             "WhatsApp fails often. Has the token ended?": _bad(now["whatsapp"], enough=5),
