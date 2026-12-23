@@ -89,6 +89,12 @@ class Desk:
                 "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "due_at": iso(due) if due and not c.desk_answered_at else None,
                 "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
 
+    def best_view(self) -> str:
+        """Sandbox customers never reply, so a pilot there looks dead. Then the tests say more."""
+        with self.db.session() as s:
+            answered = set(s.scalars(select(Conversation.source).where(Conversation.customer_replied_at.is_not(None)).distinct()))
+        return "test" if "test" in answered and "pilot" not in answered else "pilot"
+
     def metrics(self, source: str = "pilot") -> dict[str, Any]:
         """
         Three figures that must not be mixed up:
@@ -149,10 +155,11 @@ class Desk:
                                     c.customer_replied_at, c.outcome).where(c.source == source)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
                 c.source == source, TmsWrite.status == "ok")).all()
+            newest = Event.at if source == SAMPLE else Event.id  # the sample is not written in the order it happened
             # Left out: first contacts, which would push everything else off, and what a TMS line already says.
             latest = s.execute(select(Event, c.order["name"].as_string(), c.order["brand"].as_string()).join(
                 Conversation, Event.conversation_id == c.id).where(
-                c.source == source, Event.type.not_in(ROUTINE)).order_by(Event.id.desc()).limit(5)).all()
+                c.source == source, Event.type.not_in(ROUTINE)).order_by(newest.desc()).limit(5)).all()
         returned = {i for i, action in ok if action == "rto"}
         rescued = {i for i, action in ok if action == "reattempt"} - returned
 

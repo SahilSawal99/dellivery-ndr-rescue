@@ -1,4 +1,5 @@
 """The web server. Endpoints are plain functions, so FastAPI runs each in a thread."""
+import hashlib
 import hmac
 import logging
 import re
@@ -15,7 +16,7 @@ import anyio.to_thread
 import httpx
 from fastapi import APIRouter, Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import AfterValidator, BaseModel, Field
 from sqlalchemy.exc import SQLAlchemyError
@@ -183,6 +184,20 @@ def _run(name: str, job) -> None:
         log.exception("background job failed: %s", name)
 
 
+def _version() -> str:
+    """Changes when any file of the pages does."""
+    return hashlib.sha256(b"".join(f.read_bytes() for f in sorted(STATIC.glob("*.*")))).hexdigest()[:12]
+
+
+VERSION = _version()
+
+
+def _page(name: str) -> tuple[str, str]:
+    """The page, with the version in the address of each file it loads, and its ETag."""
+    html = re.sub(r'(/static/[\w-]+\.(?:js|css|svg))"', rf'\1?v={VERSION}"', (STATIC / name).read_text(encoding="utf-8"))
+    return html, f'"{hashlib.sha256(html.encode()).hexdigest()[:16]}"'
+
+
 def _audit(service: Service, by: str, action: str) -> None:
     with service.db.session() as s:
         service.audit(s, by if re.fullmatch(r"[a-z0-9_-]{0,30}", by) else "?", action)
@@ -304,9 +319,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         response.headers["Referrer-Policy"] = "no-referrer"  # chat links are private
         response.headers["Strict-Transport-Security"] = "max-age=31536000"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-        # Pages and scripts are checked for a newer version each time, so a deploy never mixes old with new.
+        # A page is checked for a newer version each time. The files it names have their version in the address (_page),
+        # so the browser keeps them, and a deploy still never mixes old with new.
+        kept = request.url.path.endswith(".woff2") or request.url.query == f"v={VERSION}"
         response.headers["Cache-Control"] = ("no-store" if request.url.path.startswith("/api/") else
-                                             "public, max-age=31536000" if request.url.path.endswith(".woff2") else "no-cache")
+                                             "public, max-age=31536000, immutable" if kept else "no-cache")
         if not request.url.path.startswith("/docs"):
             response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
         return response
@@ -336,18 +353,24 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     # -- pages --------------------------------------------------------------------
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    pages = {name: _page(name) for name in ("console.html", "chat.html")}
+
+    def page(name: str, request: Request) -> Response:
+        html, etag = pages[name]
+        same = request.headers.get("if-none-match", "").removeprefix("W/") == etag
+        return Response(status_code=304, headers={"ETag": etag}) if same else HTMLResponse(html, headers={"ETag": etag})
 
     @app.get("/", include_in_schema=False)
     def home() -> RedirectResponse:
         return RedirectResponse("/console")
 
     @app.get("/console", include_in_schema=False)
-    def console_page() -> FileResponse:
-        return FileResponse(STATIC / "console.html")
+    def console_page(request: Request) -> Response:
+        return page("console.html", request)
 
     @app.get("/chat/{conversation_id}", include_in_schema=False)
-    def chat_page(conversation_id: str) -> FileResponse:
-        return FileResponse(STATIC / "chat.html")
+    def chat_page(conversation_id: str, request: Request) -> Response:
+        return page("chat.html", request)
 
     @app.get("/health")
     async def health() -> dict:
@@ -454,7 +477,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @ops.get("/me")
     def me(name: str = Depends(signed_in)) -> dict:
         return {"name": name or SHARED, "role": auth.role(name), "people": people, "sla_minutes": config.desk_sla_minutes,
-                "sample": config.sample_data,
+                "sample": config.sample_data, "start": SAMPLE if config.sample_data else desk.best_view(),
                 "may_delete": auth.may(name, "admin") and not (is_demo and not name)}
 
     @ops.get("/system")

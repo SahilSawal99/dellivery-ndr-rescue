@@ -97,3 +97,9 @@ def test_only_the_demo_shows_them(chat):
             if client.get("/api/ops/metrics?source=demo").json()["contacted"] == 0:
                 break
         assert count(chat) == 1  # an old demo was cleaned up
+
+
+def test_the_latest_activity_is_the_latest(chat):
+    chat.samples.refresh()
+    latest = [entry["at"] for entry in chat.desk.dashboard("demo")["activity"]]
+    assert len(latest) == 5 and latest == sorted(latest, reverse=True)

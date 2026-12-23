@@ -1,4 +1,5 @@
 """The ops console: who may use it, takeover, the desk's own actions, metrics and polling."""
+import re
 import threading
 import time
 from datetime import date, datetime
@@ -392,3 +393,25 @@ def test_searching_by_awb_or_name(chat, desk):
     found = lambda text: desk.conversations(search=text)["total"]
     assert found(chat.awb.lower()) == found("TEST") == 1
     assert found("nobody") == found("%") == 0
+
+
+@pytest.mark.parametrize("address", ["/console", "/chat/" + "a" * 32])
+def test_a_reload_loads_nothing_twice(web, address):
+    page = web.get(address)
+    files = re.findall(r'(?:src|href)="(/static/[^"]+)"', page.text)
+    assert page.headers["cache-control"] == "no-cache" and len(files) >= 5
+    for file in files:  # a new version has a new address, so the browser may keep the old one for good
+        answer = web.get(file)
+        assert answer.status_code == 200 and "immutable" in answer.headers["cache-control"], file
+        assert file.endswith(".woff2") or f"?v={main.VERSION}" in file
+    again = web.get(address, headers={"If-None-Match": page.headers["etag"]})
+    assert (again.status_code, again.text) == (304, "")
+    assert "content-security-policy" in page.headers
+    assert web.get("/static/console.js?v=old").headers["cache-control"] == "no-cache"
+    assert web.get("/api/ops/me").headers["cache-control"] == "no-store"
+
+
+def test_the_page_and_its_script_name_the_same_things():
+    page, script = ((main.STATIC / name).read_text(encoding="utf-8") for name in ("console.html", "console.js"))
+    there = set(re.findall(r'\bid="([\w-]+)"', page)) | set(re.findall(r'\bid: "([\w-]+)"', script))
+    assert set(re.findall(r'\$\("([\w-]+)"\)', script)) <= there

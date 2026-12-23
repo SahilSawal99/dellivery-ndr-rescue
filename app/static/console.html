@@ -38,8 +38,10 @@
         <a id="to-dashboard" href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13.5 4H20v4.500h-6.500zM13.5 11.500H20V20h-6.500zM4 14h7v6H4z"/></svg>Dashboard</a>
         <a id="to-conversations" href="#conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.500L5 19.500V16H4z"/></svg>Conversations<b id="waiting" hidden></b></a>
         <a id="to-brands" href="#brands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>Brands</a>
+        <a id="to-system" href="#system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></svg>System<b id="alerts" hidden></b></a>
       </nav>
       <div id="sources" class="switch" role="group" aria-label="Which customers">
+        <button data-source="demo" aria-pressed="false" hidden>Sample</button>
         <button data-source="pilot" aria-pressed="true">Pilot</button>
         <button data-source="test" aria-pressed="false">Tests</button>
       </div>
@@ -51,14 +53,16 @@
       </div>
     </header>
     <main id="dashboard" class="dashboard" hidden>
-      <h1>Dashboard</h1>
+      <div class="title"><h1>Dashboard</h1><span id="made-up" class="slip" hidden>Made-up customers</span></div>
       <p id="dashboard-about" class="soft"></p>
-      <p id="quiet" class="notice" hidden>No customer here has replied. Sandbox customers never do. <button id="see-tests" class="link">See the test conversations</button></p>
-      <p id="tests-first" class="notice" hidden>These are tests, not pilot results. No pilot customer has replied yet: sandbox customers never do. <button id="see-pilot" class="link">See the pilot</button></p>
       <section id="cards" class="cards" aria-label="Main figures"><p class="wait">Loading...</p></section>
       <div class="two">
-        <section class="card"><h2>From first message to rescue</h2><div id="funnel" class="funnel"><p class="wait">Loading...</p></div></section>
+        <section class="card"><h2>From first message to delivery</h2><div id="funnel" class="funnel"><p class="wait">Loading...</p></div></section>
         <section class="card"><h2>Latest activity</h2><div id="activity"><p class="wait">Loading...</p></div></section>
+      </div>
+      <div class="two even">
+        <section class="card"><h2>Where the booked parcels are</h2><div id="outcomes" class="funnel wide"><p class="wait">Loading...</p></div></section>
+        <section class="card"><h2>Why customers needed a person</h2><div id="reasons" class="funnel wide"><p class="wait">Loading...</p></div></section>
       </div>
       <section class="card">
         <div class="card-head"><h2>Results by</h2><div id="split" class="switch" role="group" aria-label="Split the results by">
@@ -67,10 +71,18 @@
       </section>
     </main>
     <main id="brands" class="dashboard" hidden>
-      <h1>Brands</h1>
+      <div class="title"><h1>Brands</h1><button id="add-brand" class="main" hidden>Add a brand</button></div>
       <p class="soft">How the agent speaks for each brand, what it may do without a person, and what it may tell customers. A change counts from the customer's next message.</p>
       <section class="card"><div id="brand-table" class="scroll" tabindex="0" role="region" aria-label="Settings per brand"><p class="wait">Loading...</p></div></section>
+      <section id="removed" class="card" hidden><h2>Removed</h2><p class="soft small">Nobody new is contacted for these. Conversations that were open are still finished.</p><div id="removed-list" class="chips"></div></section>
       <p class="soft small below">For every brand, the agent asks for a yes before it changes anything, never promises money, and stops at STOP. The contest's automated tests always use the standard settings.</p>
+    </main>
+    <main id="system" class="dashboard" hidden>
+      <h1>System</h1>
+      <p class="soft">Is everything we depend on well, and does anything wait? The last 24 hours.</p>
+      <div id="alert-list" role="status"></div>
+      <section id="health" class="cards" aria-label="Health"><p class="wait">Loading...</p></section>
+      <section id="audit" class="card" hidden><h2>Audit log</h2><p class="soft small">Who did what. It never holds what a customer said.</p><div id="audit-table" class="scroll" tabindex="0" role="region" aria-label="Audit log"></div><button id="audit-more" hidden>Show older entries</button></section>
     </main>
     <main id="conversations" class="panes" hidden>
       <section class="queue" aria-label="Conversations">
@@ -80,6 +92,7 @@
           <select id="reason" aria-label="Reason"></select>
           <select id="language" aria-label="Language"></select>
           <select id="brand" aria-label="Brand"></select>
+          <div id="only" class="switch" role="group" aria-label="Whose cases"><button data-only="" aria-pressed="true">Everyone's</button><button data-only="mine" aria-pressed="false">Mine</button><button data-only="late" aria-pressed="false">Late</button></div>
         </div>
         <div id="list" class="list"><div class="nothing"><p class="wait">Loading...</p></div></div>
       </section>
@@ -92,6 +105,8 @@
     <form id="test-form">
       <h2 id="test-title">Try as a customer</h2>
       <p class="soft">This creates a failed delivery in the TMS sandbox. Answer it as the customer, and watch it here at the same time.</p>
+      <label for="test-brand">Brand</label>
+      <select id="test-brand"></select>
       <label for="test-reason">What went wrong</label>
       <select id="test-reason"></select>
       <label for="test-language">Customer's language</label>
@@ -108,31 +123,45 @@
     </form>
   </dialog>
 
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form id="add-form">
+      <h2 id="add-title">Add a brand</h2>
+      <p class="soft">It starts with the standard settings. The agent uses them as soon as a delivery of this brand fails.</p>
+      <label for="add-name">Name, as it is written in the TMS</label>
+      <input id="add-name" maxlength="60" autocomplete="off" required>
+      <p id="add-error" class="error" role="alert"></p>
+      <div class="buttons"><button type="button" id="add-cancel">Cancel</button><button id="add-save" class="main">Add and set up</button></div>
+    </form>
+  </dialog>
+
   <dialog id="brand-dialog" aria-labelledby="brand-title">
     <form id="brand-form">
-      <h2 id="brand-title"></h2>
-      <fieldset><legend>Tone</legend><div id="brand-tones"></div></fieldset>
-      <fieldset><legend>Answers in</legend><div id="brand-languages" class="pair"></div></fieldset>
-      <fieldset><legend>The agent may</legend><div id="brand-actions"></div></fieldset>
-      <fieldset><legend>Business rules</legend>
-        <p class="soft small">When a customer asks something else, the agent looks for your words in the message, answers exactly as you wrote it, then asks its own question again. Typing mistakes are fine. If you write several words on a line, all of them must be there.</p>
-        <div id="brand-rules" class="rules"></div>
-        <button type="button" id="brand-add">Add a rule</button>
-      </fieldset>
-      <fieldset><legend><label for="brand-notes">Notes for the AI model</label></legend>
-        <textarea id="brand-notes" rows="2" maxlength="1500" placeholder="We sell festive wear. “Set” means kurta with pyjama." aria-describedby="brand-notes-about"></textarea>
-        <p id="brand-notes-about" class="soft small"></p>
-      </fieldset>
-      <fieldset><legend><label for="brand-text">Try it before you save</label></legend>
-        <div class="try"><input id="brand-text" maxlength="300" placeholder="Write as a customer" autocomplete="off"><button type="button" id="brand-try">Try</button></div>
-        <div id="brand-said" role="status"></div>
-      </fieldset>
-      <details id="brand-prompt"><summary>System prompt for the AI model</summary><pre tabindex="0"></pre></details>
-      <p id="brand-error" class="error" role="alert"></p>
-      <div class="buttons">
-        <button type="button" id="brand-standard" class="link">Standard settings</button>
-        <button type="button" id="brand-cancel">Cancel</button>
-        <button id="brand-save" class="main">Save</button>
+      <header class="editor-head"><h2 id="brand-title"></h2><p id="brand-error" class="error" role="alert"></p>
+        <button type="button" id="brand-cancel">Close</button><button id="brand-save" class="main" title="Ctrl or Cmd + S">Save</button></header>
+      <div class="editor">
+        <div class="editor-parts">
+          <section><h3>What it knows</h3>
+            <p class="soft small">When a customer asks something else, the agent looks for your words in the message, answers exactly as you wrote it, then asks its own question again. Typing mistakes are fine. If you write several words on a line, all of them must be there.</p>
+            <div id="brand-rules" class="rules"></div>
+            <button type="button" id="brand-add">Add a rule</button>
+            <label for="brand-notes">Notes for the AI model</label>
+            <textarea id="brand-notes" rows="2" maxlength="1500" placeholder="We sell festive wear. “Set” means kurta with pyjama." aria-describedby="brand-notes-about"></textarea>
+            <p id="brand-notes-about" class="soft small"></p>
+          </section>
+          <section><h3>What it may do without a person</h3>
+            <p class="soft small">It always asks the customer for a yes first. Booking a new day is always on.</p>
+            <div id="brand-actions"></div></section>
+          <section><h3>How it speaks</h3>
+            <fieldset><legend>Tone</legend><div id="brand-tones"></div></fieldset>
+            <fieldset><legend>Answers in</legend><div id="brand-languages" class="pair"></div></fieldset></section>
+          <section class="editor-end"><button type="button" id="brand-standard" class="link">Use the standard settings</button><button type="button" id="brand-remove" class="link danger">Remove this brand</button></section>
+        </div>
+        <aside class="trial" aria-label="Try it">
+          <h3>Try it before you save</h3>
+          <div id="brand-said" class="messages" role="log" aria-label="Trial"></div>
+          <div class="try"><input id="brand-text" maxlength="300" placeholder="Write as a customer" aria-label="Write as a customer" autocomplete="off"><button type="button" id="brand-try">Try</button></div>
+          <details id="brand-prompt"><summary>System prompt for the AI model</summary><pre tabindex="0"></pre></details>
+        </aside>
       </div>
     </form>
   </dialog>
