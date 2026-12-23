@@ -17,6 +17,7 @@ class Settings:
     reminder_after_minutes: int
     worker_enabled: bool
     tms_api_key: str = ""
+    tms_webhook_secret: str = ""
     max_auto_contacts: int = 100
     ops_password: str = ""
     ops_users: str = ""
@@ -46,6 +47,7 @@ def load() -> Settings:
         reminder_after_minutes=int(os.getenv("REMINDER_AFTER_MINUTES", "60")),
         worker_enabled=_flag("WORKER_ENABLED", "true"),
         tms_api_key=os.getenv("TMS_API_KEY", ""),
+        tms_webhook_secret=os.getenv("TMS_WEBHOOK_SECRET", ""),
         max_auto_contacts=int(os.getenv("MAX_AUTO_CONTACTS", "100")),
         ops_password=os.getenv("OPS_PASSWORD", ""),
         ops_users=os.getenv("OPS_USERS", ""),

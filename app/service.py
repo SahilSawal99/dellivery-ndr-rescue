@@ -4,15 +4,15 @@ import threading
 from collections.abc import Callable
 from contextlib import AbstractContextManager
 from dataclasses import asdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from functools import partial
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, or_, select, update
 
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
 from .brands import STANDARD, Answer, Rules
-from .db import BrandSettings, Claim, Conversation, Credential, Database, Event, Message, OptOut, TmsWrite, new_id, upsert, utc
+from .db import BrandSettings, Claim, Conversation, Credential, Database, Event, Message, OptOut, TmsWrite, WebhookEvent, new_id, upsert, utc
 from .masking import hash_phone
 from .reader import Reader
 from .replies import LANGUAGES, say
@@ -20,10 +20,17 @@ from .shared import Busy, Counts, Locks, SharedLimit
 from .tms import TmsClient, TmsRejected, TmsUnavailable
 from .understand import understand
 from .vault import Vault
+from .webhooks import News
 
 log = logging.getLogger(__name__)
 MAX_MESSAGE = 1000
 READ_BY = {"ai": "AI_READ", "app": "APP_READ", "brand": "BRAND_ANSWERED"}
+BOOKED, ON_ITS_WAY, DELIVERED, FAILED_AGAIN, RETURNED = OUTCOMES = ("booked", "out_for_delivery", "delivered", "failed_again", "returned")
+# The TMS's words for them. The sandbox only ever shows the first three; the others are our guess (docs/discovery.md).
+TMS_STATUS = {"REATTEMPT_SCHEDULED": BOOKED, "RTO_CONFIRMED": RETURNED, "NDR": FAILED_AGAIN,
+              "OUT_FOR_DELIVERY": ON_ITS_WAY, "DELIVERED": DELIVERED}
+OUTCOME_EVERY, OUTCOME_DAYS, OUTCOMES_A_RUN = timedelta(minutes=30), 10, 3
+NEWS_AGE, NEWS_TRIES = timedelta(seconds=10), 5
 SEND_ORDER = ("opt_out", "address", "prepaid", "reattempt", "rto")  # a booking to the wrong address would only fail again
 
 
@@ -133,6 +140,7 @@ class Service:
                 if once and (talking := self._talking(s, awb)):
                     s.execute(update(Claim).where(Claim.conversation_id == new).values(conversation_id=talking.id))
                     self._event(s, talking, "DELIVERY_FAILED_AGAIN", order.reason)
+                    self._set_outcome(s, talking, FAILED_AGAIN if talking.outcome in (BOOKED, ON_ITS_WAY) else "")
                     return talking.id, []
                 conversation = Conversation(
                     id=new, awb=awb, ndr_id=ndr["ndr_id"], source=source, credential_id=self.vault.store(s, api_key),
@@ -145,6 +153,11 @@ class Service:
                 if conversation.status == WAITING:
                     self._say(s, conversation, agent.opening(order, language, state["booked"], rules))
                     self._event(s, conversation, "CUSTOMER_CONTACTED", conversation.language)
+                if once:
+                    for before in s.scalars(select(Conversation).where(
+                            Conversation.awb == awb, Conversation.source == "pilot", Conversation.id != new,
+                            Conversation.outcome.in_((BOOKED, ON_ITS_WAY)))):
+                        self._set_outcome(s, before, FAILED_AGAIN)  # what we booked did not work out
                 return conversation.id, self._agent_texts(s, conversation.id)
 
     @staticmethod
@@ -280,20 +293,151 @@ class Service:
             TmsWrite.conversation_id == conversation_id, TmsWrite.status.in_(status)).order_by(TmsWrite.id)))
 
     def _send(self, c: Conversation, row: TmsWrite) -> WriteResult:
+        """Send one write, or find out what became of it. Sending again is safe: the key is the same."""
+        status = ""
         try:
-            response = self._tms_of(c).write(row.awb, row.action, row.payload, row.idempotency_key)
-            result = WriteResult(row.action, "ok", row.payload, response)
+            if self._too_late(row):
+                # Sent now it would be refused. But an earlier try may have arrived, and only the answer was lost.
+                shipment = self._already_done(c, row)
+                result = WriteResult(row.action, "ok", row.payload, shipment) if shipment else WriteResult(
+                    row.action, "rejected", row.payload, code="BAD_DATE")
+                status = "" if shipment else "expired"
+            else:
+                response = self._tms_of(c).write(row.awb, row.action, row.payload, row.idempotency_key)
+                result = WriteResult(row.action, "ok", row.payload, response)
         except TmsRejected as exc:
             result = WriteResult(row.action, "rejected", row.payload, code=exc.code)
+            if exc.code != "OPTED_OUT" and (shipment := self._already_done(c, row, quietly=True)):
+                result = WriteResult(row.action, "ok", row.payload, shipment)
         except TmsUnavailable as exc:
             log.warning("TMS write %s for %s not confirmed: %s", row.action, row.awb, exc)
+            with self.db.session() as s:
+                s.execute(update(TmsWrite).where(TmsWrite.id == row.id).values(attempts=TmsWrite.attempts + 1, problem=str(exc)[:60]))
             return WriteResult(row.action, "unknown", row.payload)  # stays pending
         with self.db.session() as s:
-            s.get(TmsWrite, row.id).status = result.outcome
+            stored = s.get(TmsWrite, row.id)
+            stored.status, stored.attempts, stored.problem = status or result.outcome, stored.attempts + 1, result.code[:60]
+            if result.outcome == "ok" and row.action in ("reattempt", "rto"):
+                self._set_outcome(s, s.get(Conversation, c.id), BOOKED if row.action == "reattempt" else RETURNED)
             detail = {"reattempt": lambda p: f"{p['date']} {p['slot']}",
                       "address": lambda p: f"pincode {p['pincode']}"}.get(row.action, lambda p: "")(row.payload)
             self._event(s, c, f"TMS_{row.action.upper()}_{result.outcome.upper()}", detail or result.code)
         return result
+
+    @staticmethod
+    def _too_late(row: TmsWrite) -> bool:
+        """A booking that waited so long for the TMS that its time is over."""
+        if row.action != "reattempt" or not row.attempts:
+            return False
+        day = date.fromisoformat(row.payload["date"])
+        return day < dates.today() or row.payload["slot"] not in dates.open_slots(day)
+
+    def _already_done(self, c: Conversation, row: TmsWrite, quietly: bool = False) -> dict | None:
+        """The shipment, if it already is as this write wants it. Then the TMS did it, whatever it answered."""
+        try:
+            shipment = self._tms_of(c).get_shipment(row.awb)
+        except (TmsRejected, TmsUnavailable):
+            if quietly:
+                return None
+            raise
+        wanted = row.payload
+        done = {"reattempt": lambda: shipment.get("next_attempt") == {"date": wanted["date"], "slot": wanted["slot"]},
+                "rto": lambda: shipment.get("status") == "RTO_CONFIRMED",
+                "address": lambda: all((shipment.get("address") or {}).get(key) == wanted[key] for key in ("line1", "pincode")),
+                "prepaid": lambda: str(shipment.get("payment_mode", "")).startswith("PREPAID"),
+                "opt_out": lambda: bool(shipment.get("opted_out"))}[row.action]()
+        return shipment if done else None
+
+    # -- what became of the parcel ----------------------------------------------------
+
+    def _set_outcome(self, s, c: Conversation, outcome: str) -> None:
+        c.outcome_checked_at = self._now()
+        if outcome and outcome != c.outcome:
+            c.outcome, c.outcome_at = outcome, self._now()
+            if outcome in (ON_ITS_WAY, DELIVERED, FAILED_AGAIN):  # the others already have a line of their own
+                self._event(s, c, f"PARCEL_{outcome.upper()}")
+
+    def _look_up_outcome(self, conversation_id: str) -> None:
+        """Ask the TMS. Its answer is the whole truth, so it does not matter in which order news arrives."""
+        with self.db.session() as s:
+            c = s.get(Conversation, conversation_id)
+        shipment = self._tms_of(c).get_shipment(c.awb)
+        outcome = TMS_STATUS.get(shipment["status"], "")
+        if outcome == FAILED_AGAIN and not self._failed_after_booking(shipment):
+            outcome = ""  # the failure that we wrote to them about
+        if shipment["status"] not in TMS_STATUS:
+            log.warning("the TMS has a status we do not know: %s", str(shipment["status"])[:40])
+        with self.db.session() as s:
+            self._set_outcome(s, s.get(Conversation, conversation_id), outcome)
+
+    @staticmethod
+    def _failed_after_booking(shipment: dict) -> bool:
+        events = [e.get("event") for e in shipment.get("timeline") or []]
+        return "REATTEMPT_SCHEDULED" in events and "DELIVERY_FAILED" in events[events.index("REATTEMPT_SCHEDULED"):]
+
+    def check_outcomes(self) -> int:
+        """From the booked day on, ask what happened: a few parcels a minute, each every half hour, for ten days."""
+        booked_for = Conversation.state["booked"]["date"].as_string()
+        with self.db.session() as s:
+            ids = s.scalars(select(Conversation.id).where(
+                Conversation.source == "pilot", Conversation.outcome.in_((BOOKED, ON_ITS_WAY)), Conversation.credential_id.is_not(None),
+                booked_for <= dates.today().isoformat(), booked_for >= (dates.today() - timedelta(days=OUTCOME_DAYS)).isoformat(),
+                or_(Conversation.outcome_checked_at.is_(None), Conversation.outcome_checked_at < self._now() - OUTCOME_EVERY),
+            ).order_by(Conversation.outcome_checked_at).limit(OUTCOMES_A_RUN)).all()
+        for conversation_id in ids:
+            self._look_up_outcome(conversation_id)
+        return len(ids)
+
+    # -- news from the TMS (webhooks.py) -------------------------------------------------
+
+    def take_news(self, news: News) -> bool:
+        """Keep it for the background job. False if we had it already."""
+        with self.db.session() as s:
+            return s.scalar(upsert(s, WebhookEvent).values(
+                id=news.id, kind=news.kind, awb=news.awb, status="new", attempts=0, problem="", received_at=self._now(),
+            ).on_conflict_do_nothing().returning(WebhookEvent.id)) is not None
+
+    def work_on_news(self, api_key: str, max_contacts: int = 100) -> int:
+        """
+        A moment after it came: a delivery that somebody makes with "Try as a
+        customer" is announced too, and must become a test, not a pilot customer.
+        """
+        with self.db.session() as s:
+            waiting = s.scalars(select(WebhookEvent).where(
+                WebhookEvent.status == "new", WebhookEvent.received_at <= self._now() - NEWS_AGE).order_by(WebhookEvent.received_at).limit(10)).all()
+        for news in waiting:
+            try:
+                status, problem = self._follow_up(news, api_key, max_contacts), ""
+            except (TmsUnavailable, Busy) as exc:
+                status, problem = "new", str(exc)
+            except (TmsRejected, NotFound, KeyError, TypeError, AttributeError, IndexError) as exc:
+                status, problem = "failed", f"{type(exc).__name__}: {exc}"
+            with self.db.session() as s:
+                row = s.get(WebhookEvent, news.id)
+                row.attempts += 1
+                row.status = "failed" if status == "new" and row.attempts >= NEWS_TRIES else status
+                row.problem, row.done_at = problem[:60], None if row.status == "new" else self._now()
+        return len(waiting)
+
+    def _follow_up(self, news: WebhookEvent, api_key: str, max_contacts: int) -> str:
+        if news.kind.startswith("ndr"):
+            ndr = self.tms(api_key).get_ndr(news.awb)
+            if ndr is None:
+                raise NotFound(news.awb)
+            if not self._unseen([ndr], api_key) or self._contacts_left(max_contacts) <= 0:
+                return "skipped"  # polling was first, or MAX_AUTO_CONTACTS is reached
+            self.start(news.awb, api_key, ndr=ndr, once=True)
+            return "done"
+        with self.db.session() as s:
+            ids = s.scalars(select(Conversation.id).where(
+                Conversation.awb == news.awb, Conversation.credential_id.is_not(None), Conversation.outcome.in_((BOOKED, ON_ITS_WAY)))).all()
+        for conversation_id in ids:
+            self._look_up_outcome(conversation_id)
+        return "done" if ids else "skipped"
+
+    def _contacts_left(self, most: int) -> int:
+        with self.db.session() as s:
+            return most - s.scalar(select(func.count()).select_from(Conversation).where(Conversation.source == "pilot"))
 
     # -- background work ---------------------------------------------------------------
 
@@ -383,12 +527,11 @@ class Service:
         `per_run` contacts this uses about 13 of the 30 requests a minute,
         leaving the rest for customers who are replying.
         """
-        with self.db.session() as s:
-            contacted = s.scalar(select(func.count()).select_from(Conversation).where(Conversation.source == "pilot"))
-        budget, started = min(per_run, max_contacts - contacted), 0
+        left = self._contacts_left(max_contacts)
+        budget, started = min(per_run, left), 0
         if budget <= 0:
             if self.outreach != "limit reached":
-                log.warning("contacted %s customers, the most allowed (MAX_AUTO_CONTACTS), so new ones are not contacted", contacted)
+                log.warning("contacted %s customers, the most allowed (MAX_AUTO_CONTACTS), so new ones are not contacted", max_contacts - left)
             self.outreach, self._polled_at = "limit reached", self._now()
             return 0
         self.outreach = "on"

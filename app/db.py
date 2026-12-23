@@ -53,6 +53,10 @@ class Conversation(Base):
     customer_replied_at: Mapped[datetime | None]
     reminded_at: Mapped[datetime | None]
     resolved_at: Mapped[datetime | None]
+    # What became of the parcel, which is not the same as what became of the chat: service.OUTCOMES, or "" for nothing yet.
+    outcome: Mapped[str] = mapped_column(String(20), default="", server_default="", index=True)
+    outcome_at: Mapped[datetime | None]
+    outcome_checked_at: Mapped[datetime | None]
     updated_at: Mapped[datetime] = mapped_column(index=True)
 
     @property
@@ -84,7 +88,22 @@ class TmsWrite(Base):
     payload: Mapped[dict]
     idempotency_key: Mapped[str] = mapped_column(String(64), unique=True, default=new_id)
     status: Mapped[str] = mapped_column(String(12), index=True, default="pending")  # ok, rejected, replaced, expired
+    attempts: Mapped[int] = mapped_column(default=0, server_default="0")  # pending after one or more: we do not know if the TMS did it
+    problem: Mapped[str] = mapped_column(String(60), default="", server_default="")
     created_at: Mapped[datetime]
+
+
+class WebhookEvent(Base):
+    """What the TMS told us by itself (webhooks.py). Only the parcel's number is kept."""
+    __tablename__ = "webhook_events"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(40))
+    awb: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(12), index=True, default="new")  # done, skipped, failed
+    attempts: Mapped[int] = mapped_column(default=0)
+    problem: Mapped[str] = mapped_column(String(60), default="")
+    received_at: Mapped[datetime]
+    done_at: Mapped[datetime | None]
 
 
 class Event(Base):

@@ -67,7 +67,8 @@ def main() -> int:
     env = {**os.environ, "DATABASE_URL": url.replace("+psycopg", ""), "TMS_BASE_URL": f"http://127.0.0.1:{TMS}", "APP_SECRET": "cluster-test-only",
            "EVAL_HOOKS_ENABLED": "true", "OPS_PASSWORD": "", "TMS_API_KEY": "", "SLEEPY_DATABASE": "false"}
     run = lambda port: subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port), "--log-level", "error", "--no-access-log"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port), "--log-level", "error", "--no-access-log"],
+        env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ports = [FIRST + n for n in range(servers)]
     processes = {port: run(port) for port in ports}  # all at once: they also have to agree on who creates the tables
     try:
@@ -115,11 +116,13 @@ def check(tms: Tms, ports: list[int], processes: dict, customers: int, db: Datab
     with db.session() as s:
         twice = s.scalar(select(func.count()).select_from(select(Conversation.awb).where(Conversation.awb.in_(parcels)).group_by(
             Conversation.awb).having(func.count() > 1).subquery()))
-        greeted = s.scalars(select(func.count()).select_from(Message).where(Message.conversation_id.in_(chats), Message.text.startswith("Hi ")).group_by(
+        greeted = s.scalars(select(func.count()).select_from(Message).where(Message.conversation_id.in_(chats), Message.text.startswith("Hi "))
+                            .group_by(
             Message.conversation_id)).all()
         claims = s.scalar(select(func.count()).select_from(Claim).where(Claim.conversation_id.in_(chats)))
     ok = {"every parcel booked exactly once": bookings() == [1] * customers, "one chat for each NDR": len(chats) == customers and twice == 0,
-          "every customer greeted once": greeted == [1] * customers, "the TMS limit was kept": tms.busiest_minute() <= LIMIT, "claims": claims == 2 * customers}
+          "every customer greeted once": greeted == [1] * customers, 
+          "the TMS limit was kept": tms.busiest_minute() <= LIMIT, "claims": claims == 2 * customers}
     print(f"{len(ports)} servers, {customers} customers, each message sent to every server at once. One server killed. "
           f"{tms.lost} answers of the TMS lost.\nanswers to the yes: {dict(said)}; busiest minute at the TMS: {tms.busiest_minute()} of {LIMIT}")
     for name, passed in ok.items():

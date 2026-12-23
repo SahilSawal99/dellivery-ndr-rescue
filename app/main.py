@@ -1,4 +1,5 @@
 """The web server. Endpoints are plain functions, so FastAPI runs each in a thread."""
+import hmac
 import logging
 import re
 import threading
@@ -19,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import AfterValidator, BaseModel, Field
 from sqlalchemy.exc import SQLAlchemyError
 
-from . import dates, logs, migrate
+from . import dates, logs, migrate, webhooks
 from .auth import COOKIE, HOURS, Auth
 from .config import Settings, settings
 from .db import Database
@@ -96,6 +97,11 @@ class BrandTrial(BrandChoice):
     answers: list[BusinessRule] = Field([], max_length=20)
     notes: str = Field("", max_length=1500)
     text: str = Field("", max_length=1000)
+
+
+async def raw_body(request: Request) -> bytes:
+    """As it was sent, because a signature is about the exact bytes."""
+    return await request.body()
 
 
 class TestShipment(BaseModel):
@@ -187,6 +193,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     desk, pace = Desk(service, config.prices), Pace(config.sleepy_database)
     auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit)
     per_chat, per_caller, for_everyone = service.limit("chat", 60), service.limit("caller", 300), service.limit("test shipments", 10)  # a minute
+    webhook_part = webhooks.secret_part(config.app_secret)
     hooks_free = threading.BoundedSemaphore(HOOKS_AT_ONCE)
 
     def allow_message(conversation_id: str, request: Request) -> None:
@@ -217,7 +224,12 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
                 background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days), service.counts.forget_old)
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
             if config.tms_api_key:
-                background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts))
+                background(WORKER_SECONDS, "news from the TMS", lambda: service.work_on_news(config.tms_api_key, config.max_auto_contacts))
+                background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts),
+                           service.check_outcomes)
+                if config.public_url:
+                    threading.Thread(target=_run, daemon=True, args=("registering the webhook", lambda: service.tms(
+                        config.tms_api_key).register_webhook(f"{config.public_url}/api/webhooks/tms/{webhook_part}"))).start()
         threading.Thread(target=_every, daemon=True, args=(  # without the database: asking it would keep it awake too
             AWAKE_SECONDS, stop, "stay awake", None, None,
             lambda: stay_awake(config.public_url, config.keep_awake_until, nights_until=config.keep_awake_nights_until))).start()
@@ -341,6 +353,23 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         allow_message(conversation_id, request)
         service.receive(conversation_id, body.text)
         return chat_messages(conversation_id)
+
+    # -- news from the TMS --------------------------------------------------------------------
+
+    @app.post("/api/webhooks/tms/{part}", status_code=202)
+    def tms_webhook(part: str, body: Annotated[bytes, Depends(raw_body)], request: Request) -> dict:
+        """Stored and answered at once. The background job then asks the TMS what happened."""
+        per_caller.check(caller(request))
+        if not hmac.compare_digest(part.encode(), webhook_part.encode()):
+            raise NotFound(part)
+        if config.tms_webhook_secret and not webhooks.is_signed(config.tms_webhook_secret, body, request.headers.get("x-webhook-signature", "")):
+            raise HTTPException(401, "The signature is missing, wrong or too old.")
+        try:
+            news = webhooks.read(body)
+        except ValueError as exc:
+            log.warning("a webhook we cannot read: %s", exc)
+            raise HTTPException(422, "This names no parcel.") from None
+        return {"new": service.take_news(news)}
 
     # -- ops console ----------------------------------------------------------------------
 

@@ -177,6 +177,9 @@ class TmsClient:
         return self._request("POST", "/v1/sandbox/ndr",
                              body={"reason_code": reason, "language": language, "customer_name": name})
 
+    def register_webhook(self, url: str) -> None:
+        self._request("POST", "/v1/webhooks", body={"url": url})
+
     def get_shipment(self, awb: str) -> dict[str, Any]:
         return self._request("GET", f"/v1/shipments/{awb}")
 
