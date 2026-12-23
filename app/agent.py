@@ -74,7 +74,7 @@ class Step:
 def new_state() -> dict[str, Any]:
     return {"day": None, "slot": None, "address": {}, "prepaid": False, "rto": False,
             "awaiting": None, "asked_address": False, "address_ok": False, "pin_ok_for_city": None,
-            "unclear": 0, "done": [], "booked": None}
+            "unclear": 0, "done": [], "booked": None, "with_desk": False}
 
 
 def _ask(order: Order, lang: str, rules: Rules) -> str:
@@ -127,8 +127,21 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
             step = Step([say("to_desk", lang)], status=NEEDS_DESK)
     if no_online and step.replies and step.status in (WAITING, RESOLVED):
         step.replies.insert(0, say("no_prepaid", lang))
+    if step.status == NEEDS_DESK:
+        hand_over(state)
+    elif not step.writes:
+        state["with_desk"] = False
     step.read_by_ai = str(reading or "")
     return step, lang
+
+
+def hand_over(state: dict, to_desk: bool = True) -> None:
+    """
+    Forget what we were asking. An "ok, thank you" to the person who helped them
+    must never confirm an old question, such as "send the order back?".
+    """
+    _clear(state)
+    state["with_desk"] = to_desk
 
 
 def _may_leave(order: Order, state: dict, text: str) -> bool:
@@ -160,6 +173,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         return Step([say("opt_out_hint", lang)])
     if u.already_paid or u.wrong_number or (u.wants_human and not u.is_request):
         return Step([say("to_desk", lang)], status=NEEDS_DESK)
+    if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
+        return Step([say("to_desk", lang)], status=NEEDS_DESK)  # an "ok" does not take the case back from the desk
     if "rto" in state["done"]:
         # The TMS would accept a new booking here, but the parcel may be on its way back.
         if (u.is_request or u.keeps_order or u.wants_change) and not u.rto:
@@ -476,7 +491,7 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
             # We stop messaging whatever the TMS says; the write is retried in the background.
             return Step([say("opted_out", lang)], status=OPTED_OUT)
         if r.outcome == "unknown":
-            _clear(state)
+            hand_over(state)
             return Step([" ".join(said + [say("tms_down", lang)])], status=NEEDS_DESK)
         if r.outcome == "rejected":
             return _rejected(state, lang, r, said)
@@ -491,7 +506,7 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
             if r.action == "rto":
                 state["booked"] = None
             said.append(say(f"done_{r.action}", lang, rules.tone))
-    _clear(state)
+    hand_over(state, to_desk=False)
     if "rto" not in state["done"] and not state["booked"]:
         said.append(say("when_to_come", lang, days=_days(lang)))
         state["awaiting"] = "day"
@@ -513,5 +528,5 @@ def _rejected(state: dict, lang: str, r: WriteResult, said: list[str]) -> Step:
         state["address"].pop("pincode", None)
         state["awaiting"] = "pincode"
         return Step([" ".join(said + [say("pincode_unserviceable", lang, pincode=r.payload.get("pincode", ""))])])
-    _clear(state)
+    hand_over(state)
     return Step([" ".join(said + [say("to_desk", lang)])], status=NEEDS_DESK)

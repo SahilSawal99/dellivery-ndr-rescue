@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from app import dates
 from app.config import Settings
-from app.db import Base, Database
+from app.db import Base, Conversation, Database
 from app.logs import JsonFormatter
 from app.main import create_app
 from app.masking import mask
@@ -53,6 +53,11 @@ class Chat:
     @property
     def shipment(self):
         return self.tms.shipments[self.awb]
+
+    @property
+    def status(self):
+        with self.service.db.session() as s:
+            return s.get(Conversation, self.id).status
 
     @property
     def booked(self):
@@ -464,3 +469,20 @@ def test_masking():
     assert mask(text, known=["Kavya Sharma", "108 Civil Lines"]) == "[PERSONAL], [PERSONAL], [PHONE], [EMAIL], Bearer [KEY]"
     record = logging.LogRecord("x", logging.INFO, "", 0, "call %s", ("9876543210",), None)
     assert json.loads(JsonFormatter().format(record))["message"] == "call [PHONE]"
+
+
+# -- after a hand-over -----------------------------------------------------------
+
+@pytest.mark.parametrize("text", ["I already paid for this", "I want to talk to a person", "wrong number"])
+def test_ok_after_a_hand_over_confirms_nothing_and_stays_with_the_desk(chat, text):
+    c = chat("CUSTOMER_REFUSED")
+    assert "send the order back" in c.says("cancel it")
+    c.says(text)
+    assert "A person will look at it" in c.says("ok")  # this used to return the parcel
+    assert c.shipment["status"] == "NDR" and c.status == "needs_desk"
+
+
+def test_a_complete_new_wish_after_a_hand_over_is_still_done(chat):
+    c = chat()
+    c.says("I want to talk to a person", "tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening") and c.status == "resolved"

@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import case, func, select
 
 from . import dates
-from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, suggestions
+from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, hand_over, suggestions
 from .brands import ACTIONS, STANDARD
 from .costs import Prices, cost
 from .db import BrandSettings, Conversation, Event, Message, TmsWrite, utc
@@ -233,6 +233,8 @@ class Desk:
             if c.status == status:
                 return
             c.status, c.updated_at = status, self.service._now()
+            c.state = {**c.state}
+            hand_over(c.state, to_desk=False)
             if status == RESOLVED:
                 c.resolved_at = c.resolved_at or c.updated_at
             self.service._event(s, c, event, f"by {by}" if by else "")

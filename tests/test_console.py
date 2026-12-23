@@ -137,6 +137,18 @@ def test_the_agent_knows_what_the_desk_booked(chat, desk):
 
 # -- list and metrics --------------------------------------------------------------------
 
+def test_thanks_to_the_desk_never_confirms_what_the_agent_had_asked(tmp_path):
+    c = Chat(tmp_path, "CUSTOMER_REFUSED")
+    desk = Desk(c.service)
+    c.says("cancel it")
+    desk.take_over(c.id)
+    desk.act(c.id, "reattempt", day(TUE), "evening")
+    desk.resolve(c.id)
+    assert desk.conversation(c.id)["suggestions"] == []  # there was still a button "Yes, correct"
+    c.says("ok thank you")
+    assert c.shipment["status"] == "REATTEMPT_SCHEDULED" and c.booked == (TUE, "evening")
+
+
 def test_filters_and_people_first(chat, desk):
     chat.tms.add("B2", "ADDRESS_ISSUE", "ta", brand="Plum")
     other, _ = chat.service.start("B2", "k")
