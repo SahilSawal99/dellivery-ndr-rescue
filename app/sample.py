@@ -34,6 +34,11 @@ MOVED = re.compile(r"\{(-?\d+)(?::(\w+))?\}")
 NOT_A_KEY = "sample data, not a TMS key"
 
 
+def _until_told(n: int) -> timedelta:
+    """Invented too: we ask the TMS every minute, and now and then it is down for a while."""
+    return timedelta(seconds=40 + n * 37 % 120) if n % 19 else timedelta(minutes=34 + n % 23)
+
+
 def _name(*parts: Any) -> str:
     return hashlib.sha256(":".join(map(str, ("sample", *parts))).encode()).hexdigest()[:32]
 
@@ -106,7 +111,8 @@ class Samples:
 
         c, key = case["c"], _name(case["n"], day)
         row = {name: at(value) if name.endswith("_at") or name == "desk_since" else value for name, value in c.items()}
-        row |= {"id": key, "source": SAMPLE, "phone_hash": _name("phone"), "state": data(c["state"]), "outcome_checked_at": None}
+        row |= {"id": key, "source": SAMPLE, "phone_hash": _name("phone"), "failed_at": row["created_at"] - _until_told(case["n"]),
+                "state": data(c["state"]), "outcome_checked_at": None}
         of = {"conversation_id": key}
         events = [{**of, "awb": c["awb"], "type": kind, "at": at(when), "detail": text(detail)} for kind, when, detail in case["events"]]
         if row["outcome"] == BOOKED:

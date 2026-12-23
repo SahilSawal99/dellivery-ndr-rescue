@@ -3,13 +3,13 @@ import logging
 import threading
 from collections.abc import Callable, Sequence
 from contextlib import AbstractContextManager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, date, datetime, timedelta
 from functools import partial
 
 from sqlalchemy import delete, func, or_, select, update
 
-from . import agent, dates
+from . import agent, dates, whatsapp
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
 from .brands import STANDARD, Answer, Rules
 from .db import (
@@ -20,6 +20,7 @@ from .db import (
     Credential,
     Database,
     Event,
+    Incoming,
     Message,
     OptOut,
     TmsWrite,
@@ -41,6 +42,17 @@ from .vault import Vault
 from .webhooks import News
 
 log = logging.getLogger(__name__)
+
+
+def _moment(told: object) -> datetime | None:
+    """A time from the TMS, or nothing if it is not one."""
+    try:
+        moment = datetime.fromisoformat(str(told))
+        return moment.astimezone(UTC) if moment.tzinfo else moment.replace(tzinfo=UTC)
+    except ValueError:
+        return None
+
+
 MAX_MESSAGE = 1000
 SHARED = "shared login"
 SAMPLE = "demo"  # the source of made-up customers (sample.py): shown in the console, and left alone by everything else
@@ -79,6 +91,7 @@ class Service:
         self._last_page = 0
         self._bad_ndrs: set[str] = set()  # could not be read, so do not try them on every run
         self.outreach = "off"  # for /ready
+        self.channel = None  # WhatsApp, if it is set up (channel.make). Without it, and for tests, everything is the web chat
         self.monitor = monitor or Monitor(db)
         self._polled_at = self._now()
 
@@ -146,6 +159,9 @@ class Service:
             state["booked"] = shipment.get("next_attempt")
             state["awaiting"] = "change" if state["booked"] else "start"
             phone_hash = hash_phone(customer["phone"])
+            on_whatsapp = self.channel is not None and source == "pilot" and self.channel.may_write_to(customer["phone"])
+            if on_whatsapp:
+                self.channel.remember(customer["phone"])
 
             with self.db.session() as s:
                 rules = self.rules(s, order)
@@ -168,12 +184,16 @@ class Service:
                     id=new, awb=awb, ndr_id=ndr["ndr_id"], source=source, credential_id=self.vault.store(s, api_key),
                     phone_hash=phone_hash, order=asdict(order), state=state,
                     language=rules.language(language or "en"), created_at=self._now(), updated_at=self._now(),
+                    channel="whatsapp" if on_whatsapp else "web", failed_at=_moment(ndr.get("attempted_at")),
                     status=OPTED_OUT if opted_out else CLOSED if returned else WAITING)
                 s.add(conversation)
                 s.flush()
                 self._event(s, conversation, "NDR_RECEIVED", order.reason)
                 if conversation.status == WAITING:
-                    self._say(s, conversation, agent.opening(order, language, state["booked"], rules))
+                    order.name or not on_whatsapp or (order := replace(order, name="customer"))  # Meta refuses an empty name
+                    self._say(s, conversation, agent.opening(order, language, state["booked"], rules), whatsapp.opening(
+                        conversation.language, rules.tone, agent.first_question(order, language, state["booked"], rules),
+                        name=order.name, brand=order.brand, item=order.item, amount=order.amount))
                     self._event(s, conversation, "CUSTOMER_CONTACTED", conversation.language)
                 if once:
                     for before in s.scalars(select(Conversation).where(
@@ -195,8 +215,8 @@ class Service:
 
     # -- one customer message -----------------------------------------------------
 
-    def receive(self, conversation_id: str, text: str) -> list[str]:
-        """Handle one message completely, TMS writes included, and return the replies."""
+    def receive(self, conversation_id: str, text: str, kind: str = "text") -> list[str]:
+        """Handle one message completely, TMS writes included, and return the replies. `kind` can be a photo, a voice message..."""
         text = text[:MAX_MESSAGE]
         with self.db.session() as s:
             if s.get(Conversation, conversation_id) is None:  # before the lock, which is kept for ever
@@ -206,16 +226,19 @@ class Service:
                 c = s.get(Conversation, conversation_id)
                 if c is None or c.forgotten or c.source == SAMPLE:
                     raise NotFound(conversation_id)
-                s.add(Message(conversation_id=c.id, sender="customer", text=text, at=self._now()))
+                s.add(Message(conversation_id=c.id, sender="customer", text=text if kind == "text" else f"[{kind}] {text}".strip(), at=self._now()))
                 c.customer_replied_at = c.updated_at = self._now()
-                if c.status == OPTED_OUT or (c.status == HUMAN and not understand(text).stop):
+                if c.status == OPTED_OUT or (c.status == HUMAN and not (kind == "text" and understand(text).stop)):
                     return []  # opted out: never again. Human: the desk is talking, but STOP still counts.
                 order = Order(**c.order)
                 rules = self.rules(s, order)
 
             state, tms = dict(c.state), self._tms_of(c)
             ask_ai = partial(self.reader.read, conversation_id, rules=rules, brand=order.brand) if self.reader else None
-            step, language = agent.handle(order, state, text, c.language, self._pincode_check(tms), rules, ask_ai)
+            if kind == "text":
+                step, language = agent.handle(order, state, text, c.language, self._pincode_check(tms), rules, ask_ai)
+            else:
+                step, language = agent.unreadable(order, state, kind, c.language, rules), c.language
             reading = step.reading
             if step.writes:
                 step = agent.finish(order, state, language, self._write(c, step.writes), rules)
@@ -546,7 +569,7 @@ class Service:
                     text = say("reminder", language, rules.tone, brand=order.brand)
                     if c.customer_replied_at:
                         text += " " + agent.open_question(order, c.state, language, rules)
-                    self._say(s, c, text)
+                    self._say(s, c, text, whatsapp.template("reminder", language, order.brand, tone=rules.tone))
                     self._event(s, c, "REMINDER_SENT")
                 else:
                     c.status, c.updated_at = NEEDS_DESK, self._now()
@@ -663,6 +686,7 @@ class Service:
             self._forget(s, old)
             s.execute(delete(AuditLog).where(AuditLog.at < self._now() - AUDIT_KEPT))
             s.execute(delete(WebhookEvent).where(WebhookEvent.received_at < cutoff))
+            s.execute(delete(Incoming).where(Incoming.at < cutoff))
         return len(old)
 
     def forget(self, conversation_id: str, by: str = "") -> None:
@@ -682,7 +706,7 @@ class Service:
             if c.status in (WAITING, NEEDS_DESK, HUMAN):
                 c.status, c.desk_since = CLOSED, c.desk_since if c.desk_answered_at else None
         ids = [c.id for c in old]
-        s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]"))
+        s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]", template=None))
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
         s.flush()
@@ -711,8 +735,11 @@ class Service:
     def _now() -> datetime:
         return dates.now().astimezone(UTC)
 
-    def _say(self, s, c: Conversation, text: str) -> None:
-        s.add(Message(conversation_id=c.id, sender="agent", text=text, at=self._now()))
+    def _say(self, s, c: Conversation, text: str, template: dict | None = None, sender: str = "agent") -> None:
+        """The web chat reads it from here. For WhatsApp it waits here until channel.py has sent it."""
+        waits = c.channel == "whatsapp"
+        s.add(Message(conversation_id=c.id, sender=sender, text=text, at=self._now(), delivery="new" if waits else "",
+                      template=template if waits else None))
         c.updated_at = self._now()
         s.flush()
 

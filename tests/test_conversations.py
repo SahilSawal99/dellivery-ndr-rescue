@@ -25,12 +25,17 @@ TUE, WED, THU = "2026-12-22", "2026-12-23", "2026-12-24"
 ADDRESS = "Flat 302, Shanti Apartments, near SBI ATM, 411021"
 
 
+OPEN: list[Database] = []
+
+
 def clean_database(tmp_path) -> Database:
     """SQLite by default. TEST_DATABASE_URL runs the same tests on PostgreSQL, wiping it each time."""
     url = os.getenv("TEST_DATABASE_URL")
     if not url:
         return Database(f"sqlite:///{tmp_path}/t.db")
-    db = Database(url)
+    while OPEN:
+        OPEN.pop().engine.dispose()  # or the tests together hold more connections than PostgreSQL allows
+    OPEN.append(db := Database(url))
     with db.engine.begin() as connection:
         for table in reversed(Base.metadata.sorted_tables):
             connection.execute(table.delete())

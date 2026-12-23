@@ -48,6 +48,11 @@ def is_private(text: str) -> bool:
     return any(pattern.search(text) for pattern in (SPOKEN_NUMBER, SAYS_A_NAME, GIVE_TO, TAKES_IT, HEALTH))
 
 
+def hash_user(user: str) -> str:
+    """WhatsApp's id for a person, hidden in the same way. Empty stays empty."""
+    return user and hmac.new(os.getenv("APP_SECRET", "local-development").encode(), f"user:{user}".encode(), hashlib.sha256).hexdigest()
+
+
 def hash_phone(phone: str) -> str:
     """
     Recognise an opted-out number without storing it. Keyed, because there are

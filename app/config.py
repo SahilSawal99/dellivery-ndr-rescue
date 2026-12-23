@@ -36,6 +36,13 @@ class Settings:
     openrouter_api_key: str = ""
     ai_model: str = "anthropic/claude-haiku-5.5"
     ai_readings_per_day: int = 1000
+    whatsapp_token: str = ""
+    whatsapp_phone_number_id: str = ""
+    whatsapp_app_secret: str = ""
+    whatsapp_verify_token: str = ""
+    whatsapp_to: str = ""
+    whatsapp_api_version: str = "v27.0"
+    alert_url: str = ""
 
 
 def load() -> Settings:
@@ -71,6 +78,13 @@ def load() -> Settings:
         openrouter_api_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
         ai_model=os.getenv("AI_MODEL", "").strip() or Settings.ai_model,
         ai_readings_per_day=int(os.getenv("AI_READINGS_PER_DAY", str(Settings.ai_readings_per_day))),
+        whatsapp_token=os.getenv("WHATSAPP_TOKEN", "").strip(),
+        whatsapp_phone_number_id=os.getenv("WHATSAPP_PHONE_NUMBER_ID", "").strip(),
+        whatsapp_app_secret=os.getenv("WHATSAPP_APP_SECRET", "").strip(),
+        whatsapp_verify_token=os.getenv("WHATSAPP_VERIFY_TOKEN", "").strip(),
+        whatsapp_to=os.getenv("WHATSAPP_TO", "").strip(),
+        whatsapp_api_version=os.getenv("WHATSAPP_API_VERSION", "").strip() or Settings.whatsapp_api_version,
+        alert_url=os.getenv("ALERT_URL", "").strip(),
     )
 
 

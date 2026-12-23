@@ -49,6 +49,10 @@ class Conversation(Base):
     state: Mapped[dict]
     language: Mapped[str] = mapped_column(String(10))
     status: Mapped[str] = mapped_column(String(20), index=True)
+    channel: Mapped[str] = mapped_column(String(10), default="web", server_default="web")  # or "whatsapp" (channel.py)
+    user_hash: Mapped[str] = mapped_column(String(64), default="", server_default="", index=True)  # WhatsApp's own id for them, hashed
+    window_closed_at: Mapped[datetime | None]  # WhatsApp told us then that only templates may be sent
+    failed_at: Mapped[datetime | None]  # when the courier stood at the door, as the TMS says
     created_at: Mapped[datetime]
     customer_replied_at: Mapped[datetime | None]
     reminded_at: Mapped[datetime | None]
@@ -76,6 +80,25 @@ class Message(Base):
     conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id"), index=True)
     sender: Mapped[str] = mapped_column(String(10))  # customer, agent, desk
     text: Mapped[str] = mapped_column(Text)
+    at: Mapped[datetime]
+    # Only on WhatsApp (channel.py). Empty for the web chat, which has nothing to send.
+    delivery: Mapped[str] = mapped_column(String(10), default="", server_default="", index=True)  # channel.ORDER, or "failed"
+    wamid: Mapped[str | None] = mapped_column(String(200), index=True)  # WhatsApp's id for it
+    template: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))  # what to send when 24 hours have passed since they wrote
+    sent_at: Mapped[datetime | None]
+
+
+class Incoming(Base):
+    """A customer's message from WhatsApp, or the news that one of ours failed. Its text is emptied once it is answered."""
+    __tablename__ = "incoming"
+    id: Mapped[str] = mapped_column(String(220), primary_key=True)  # WhatsApp's id, so a copy is stored once
+    phone_hash: Mapped[str] = mapped_column(String(64), index=True)
+    user_hash: Mapped[str] = mapped_column(String(64))
+    reply_to: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(20))
+    text: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(12), index=True)  # new, done, skipped, failed
+    attempts: Mapped[int]
     at: Mapped[datetime]
 
 

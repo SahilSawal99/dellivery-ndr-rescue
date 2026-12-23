@@ -9,15 +9,30 @@ the figures of several servers add up. A crash loses half a minute of them.
 import logging
 import threading
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+import httpx
 from sqlalchemy import delete, func, select
 
 from . import dates
 from .db import Counter, Database, WebhookEvent, upsert
 
 log = logging.getLogger(__name__)
+
+
+def to_chat(url: str, transport: httpx.BaseTransport | None = None) -> Callable[[str], None]:
+    """Posts {"text": ...}, which Slack, Google Chat, Mattermost and others understand. The address is a secret, so it is never logged."""
+    def tell(text: str) -> None:
+        try:
+            with httpx.Client(timeout=10, transport=transport) as http:
+                http.post(url, json={"text": f"NDR desk: {text}"}).raise_for_status()
+        except (httpx.HTTPError, httpx.InvalidURL) as exc:
+            raise RuntimeError(f"the alert could not be sent: {type(exc).__name__}") from None
+    return tell
+
+
 STEPS = (250, 500, 1000, 2000, 5000, 10_000, 100_000)  # milliseconds: how the times are grouped
 KEPT = timedelta(days=30)
 ENOUGH, TOO_MANY = 20, 0.2  # calls in an hour before we judge, and the share of them that may fail
@@ -71,7 +86,8 @@ class Monitor:
                 WebhookEvent.received_at > since).group_by(WebhookEvent.status)).all())
             newest = s.scalar(select(func.max(WebhookEvent.received_at)))
         ai = self._calls(totals, "ai") | {"suspicious": totals["suspicious"], "own_reader": totals["own_reader"]}
-        return {"tms": self._calls(totals, "tms"), "ai": ai,
+        whatsapp = self._calls(totals, "whatsapp") | {"unanswered": totals["whatsapp_unanswered"]}
+        return {"tms": self._calls(totals, "tms"), "ai": ai, "whatsapp": whatsapp,
                 "webhooks": {"accepted": sum(inbox.values()), "refused": totals["webhook_refused"], "repeated": totals["webhook_repeated"],
                              "waiting": inbox.get("new", 0), "failed": inbox.get("failed", 0), "newest": newest}}
 
@@ -88,6 +104,8 @@ class Monitor:
             f"{stuck_writes} changes have waited over an hour for the TMS": stuck_writes,
             "The TMS fails often: more than 1 in 5 calls in the last hour": _bad(now["tms"]),
             "The AI model fails often. Our own reader takes over": ai_paused or _bad(now["ai"]),
+            "WhatsApp fails often. Has the token ended?": _bad(now["whatsapp"], enough=5),
+            f"{now['whatsapp']['unanswered']} WhatsApp messages from customers could not be answered": now["whatsapp"]["unanswered"],
             f"{now['webhooks']['failed']} webhooks could not be worked on. Polling still finds those parcels": now["webhooks"]["failed"],
             "New failed deliveries could not be read for over an hour": outreach_stuck,
             f"{late_cases} customers have waited too long for a person": late_cases,
@@ -99,8 +117,8 @@ class Monitor:
         return found
 
 
-def _bad(calls: dict[str, Any]) -> bool:
-    return calls["calls"] >= ENOUGH and calls["failed"] / calls["calls"] > TOO_MANY
+def _bad(calls: dict[str, Any], enough: int = ENOUGH) -> bool:
+    return calls["calls"] >= enough and calls["failed"] / calls["calls"] > TOO_MANY
 
 
 def _within(totals: dict[str, int], name: str, share: float) -> int | None:

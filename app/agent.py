@@ -585,8 +585,7 @@ def _writes(order: Order, state: dict) -> list[tuple[str, dict[str, Any]]]:
         return [("rto", {"reason": "Customer confirmed on chat: does not want the order"})]
     writes: list[tuple[str, dict[str, Any]]] = []
     if address := state["address"]:
-        city = next((c for c, pin in CITY_PINS.items() if address["pincode"].startswith(pin)), order.city)
-        writes.append(("address", {**address, "city": city}))
+        writes.append(("address", {**address, "city": city_of(address["pincode"], order.city)}))
     if state["prepaid"]:
         writes.append(("prepaid", {"mode": "prepaid"}))
     if state["day"]:
@@ -643,10 +642,8 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
         note_done(state, r)
         if r.action == "reattempt":
             said.append(_done_reattempt(state, lang, rules))
-        elif r.action == "prepaid":
-            said.append(say("done_prepaid", lang, link=r.response.get("payment_link") or ""))
         else:
-            said.append(say(f"done_{r.action}", lang, rules.tone))
+            said.append(done(order, r, lang, rules))
     hand_over(state, to_desk=False)
     if "rto" in state["done"] or state["booked"]:
         return Step([" ".join(said)], status=RESOLVED)
@@ -655,10 +652,16 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
 
 
 def done(order: Order, r: WriteResult, lang: str, rules: Rules) -> str:
-    """The sentence that says a booking or a return is done."""
+    """The sentence that says it is done, whoever did it."""
     if r.action == "reattempt":
         return say("done_reattempt", lang, rules.tone, when=when(date.fromisoformat(r.payload["date"]), r.payload["slot"], lang))
+    if r.action == "prepaid":
+        return say("done_prepaid", lang, link=r.response.get("payment_link") or "")
     return say(f"done_{r.action}", lang, rules.tone)
+
+
+def city_of(pincode: str, otherwise: str) -> str:
+    return next((city for city, pin in CITY_PINS.items() if pincode.startswith(pin)), otherwise)
 
 
 def note_done(state: dict, r: WriteResult) -> None:

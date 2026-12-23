@@ -21,6 +21,7 @@ from .understand import offers_money
 
 BRAND_NAME = re.compile(r"[^\W_][\w .,&'’+!()/-]{0,59}")
 MAX_BRANDS = 200
+GOAL_MINUTES = 30  # "reach every NDR customer within 30 minutes of the failed attempt": client_brief.md
 CALLED = {"tone": "tone", "languages": "languages", "actions": "what the agent may do", "answers": "business rules", "notes": "notes for the AI"}
 ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ", "APP_READ", "BRAND_ANSWERED",
            "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
@@ -75,19 +76,28 @@ class Desk:
             messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
             pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
             order, source = Order(**c.order), c.source
-            detail = {**self._summary(c), "order": c.order,
-                      "suggestions": suggestions(order, c.state, c.status, c.language, self.service.rules(s, order)), "pending_writes": list(pending),
-                      "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at)} for m in messages],
+            rules, new = self.service.rules(s, order), c.state.get("saved_address") or {}
+            detail = {**self._summary(c), "order": c.order, "may": list(rules.actions),
+                      "new_address": ", ".join(filter(None, (new.get(part) for part in ("line1", "landmark", "pincode")))),
+                      "suggestions": suggestions(order, c.state, c.status, c.language, rules),
+                      "pending_writes": list(pending),
+                      "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at), "delivery": m.delivery}
+                                   for m in messages],
                       "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
         return {**detail, "timeline": self.service.timeline(detail["awb"], source)}
 
     def _summary(self, c: Conversation) -> dict[str, Any]:
         due = c.desk_since and utc(c.desk_since) + timedelta(minutes=self.sla)
-        return {"id": c.id, "source": c.source, "awb": c.awb, "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
+        return {"id": c.id, "source": c.source, "channel": c.channel, "awb": c.awb,
+                "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
                 "language": c.language, "status": c.status, "booked": c.state["booked"], "done": c.state["done"],
                 "outcome": c.outcome, "outcome_at": iso(c.outcome_at) if c.outcome_at else None,
                 "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "due_at": iso(due) if due and not c.desk_answered_at else None,
                 "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
+
+    def channel_of(self, conversation_id: str) -> str:
+        with self.db.session() as s:
+            return self._get(s, conversation_id).channel
 
     def best_view(self) -> str:
         """Sandbox customers never reply, so a pilot there looks dead. Then the tests say more."""
@@ -104,7 +114,7 @@ class Desk:
         "delivered": the TMS said so. Only this is a real rescue.
         """
         with self.db.session() as s:
-            rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at,
+            rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at, Conversation.failed_at,
                                     Conversation.customer_replied_at, Conversation.outcome, Conversation.desk_since, Conversation.desk_reason,
                                     Conversation.desk_answered_at).where(Conversation.source == source)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
@@ -117,6 +127,9 @@ class Desk:
             desk_cases = s.scalar(select(func.count(Event.conversation_id.distinct())).where(
                 Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours))
             ai_readings = s.scalar(select(func.count(Event.id)).where(Event.type == "AI_READ", ours))
+            told = case((Message.delivery == "", Message.at), (Message.delivery.in_(("sent", "delivered", "read")), Message.sent_at))
+            first_told = dict(s.execute(select(Message.conversation_id, func.min(told)).join(Conversation).where(
+                Conversation.source == source, Message.sender == "agent").group_by(Message.conversation_id)).all())
         did = lambda action: {i for i, a in ok if a == action}
         returned, rescued = did("rto"), did("reattempt") - did("rto")
         minutes = [(utc(r.resolved_at) - utc(r.created_at)).total_seconds() / 60 for r in rows if r.resolved_at]
@@ -132,10 +145,22 @@ class Desk:
                 "outcomes": outcomes, "delivered": delivered, "delivered_percent": share(delivered),
                 "cost": cost(self.prices, rescued=len(rescued), **spent),
                 "cost_per_delivered": cost(self.prices, rescued=delivered, **spent)["per_rescue_with_desk"],
-                "desk": self._desk_figures([r for r in rows if r.desk_since]),
+                "desk": self._desk_figures([r for r in rows if r.desk_since]), "speed": self._speed(rows, first_told),
                 "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
+
+    @staticmethod
+    def _speed(rows: list, first_told: dict[str, datetime]) -> dict[str, Any]:
+        """
+        From the courier at the door to our first message. The client asked for 30 minutes.
+        Parcels that had failed before we were switched on are left out.
+        """
+        started = min((utc(r.created_at) for r in rows), default=None)
+        waits = [max(0.0, (utc(first_told[r.id]) - utc(r.failed_at)).total_seconds() / 60)
+                 for r in rows if r.failed_at and first_told.get(r.id) and utc(r.failed_at) >= started]
+        return {"counted": len(waits), "within": GOAL_MINUTES, "median_minutes": round(median(waits), 1) if waits else None,
+                "in_time_percent": round(100 * sum(w <= GOAL_MINUTES for w in waits) / len(waits), 1) if waits else None}
 
     def _desk_figures(self, cases: list) -> dict[str, Any]:
         """How fast people answered, and why the cases came. A customer's latest case counts."""
@@ -316,20 +341,26 @@ class Desk:
             c = self._get_to_change(s, conversation_id)
             self._must_be_ours(c)
             c.updated_at = self.service._now()
-            s.add(Message(conversation_id=c.id, sender="desk", text=text[:1000], at=c.updated_at))
+            self.service._say(s, c, text[:1000], sender="desk")
             if by:
                 self.service._event(s, c, "DESK_WROTE", f"by {by}")
             self.service.audit(s, by, "MESSAGE_SENT", c.awb, "it mentions money, and they confirmed it" if offers_money(text) else "")
 
     def act(self, conversation_id: str, action: str, day: date | None = None, slot: str | None = None,
-            by: str = "") -> None:
-        """Book a re-attempt or confirm a return, through the same safe write path as the agent."""
+            by: str = "", address: dict[str, str] | None = None) -> None:
+        """Change the delivery for the customer, through the same safe write path as the agent."""
         if action == "reattempt":
             if day not in dates.bookable_days() or slot not in dates.open_slots(day):
                 raise NotAllowed("That day or time cannot be booked.")
             payload = {"date": day.isoformat(), "slot": slot, "note": "Booked by the NDR desk"}
         elif action == "rto":
             payload = {"reason": "Confirmed by the NDR desk"}
+        elif action == "prepaid":
+            payload = {"mode": "prepaid"}
+        elif action == "address" and address:
+            payload = {key: one_line(address.get(key) or "") for key in ("line1", "landmark", "pincode")}
+            if not re.fullmatch(r"[1-9]\d{5}", payload["pincode"]) or not re.search(r"[^\W\d_]", payload["line1"]):
+                raise NotAllowed("Write the house and street, and a pincode of 6 digits.")
         else:
             raise NotAllowed("Unknown action.")
         with self.service._lock(conversation_id):
@@ -340,19 +371,29 @@ class Desk:
                     raise NotAllowed("This order is already going back to the brand.")
                 if action == "reattempt" and c.state["booked"] == {"date": payload["date"], "slot": slot}:
                     raise NotAllowed("That slot is already booked.")
+                rules = self.service.rules(s, Order(**c.order))
+                if action == "prepaid" and ("prepaid" in c.state["done"] or "prepaid" not in rules.actions):
+                    raise NotAllowed("They already pay online." if "prepaid" in c.state["done"] else
+                                     f"{c.order['brand']} does not offer online payment.")
+            if action == "address":
+                if not self.service._pincode_check(self.service._tms_of(c))(payload["pincode"]):
+                    raise NotAllowed(f"The courier does not deliver to {payload['pincode']}.")
+                payload["city"] = agent.city_of(payload["pincode"], c.order["city"])
+            asked = {"rto": "RETURN", "reattempt": "REATTEMPT", "address": "ADDRESS", "prepaid": "ONLINE_PAYMENT"}[action]
+            with self.db.session() as s:
                 if by:
-                    self.service._event(s, c, "DESK_ASKED_FOR_RETURN" if action == "rto" else "DESK_ASKED_FOR_REATTEMPT", f"by {by}")
-                self.service.audit(s, by, "RETURN_ASKED" if action == "rto" else "REATTEMPT_ASKED", c.awb,
-                                   f"{payload['date']} {slot}" if action == "reattempt" else "")
+                    self.service._event(s, c, f"DESK_ASKED_FOR_{asked}", f"by {by}")
+                self.service.audit(s, by, f"{asked}_ASKED", c.awb, f"{payload['date']} {slot}" if action == "reattempt" else "")
             results = self.service._write(c, [(action, payload)])  # an address that still waited may go first
             result = results[-1]
             self.service._remember(conversation_id, [r for r in results if r.outcome == "ok"])
             if result.outcome == "ok":
                 with self.db.session() as s:
                     c = self._get_to_change(s, conversation_id)
-                    c.resolved_at = c.resolved_at or self.service._now()
+                    if action in ("reattempt", "rto"):  # a new address alone does not bring the parcel
+                        c.resolved_at = c.resolved_at or self.service._now()
                     order = Order(**c.order)
-                    self.service._say(s, c, done(order, result, c.language, self.service.rules(s, order)))  # so the customer knows it too
+                    self.service._say(s, c, " ".join(done(order, r, c.language, rules) for r in results))  # so the customer knows it too
             elif result.outcome == "unknown":
                 raise NotAllowed("The TMS did not confirm it. It will be retried automatically; do not book it again.")
             else:
@@ -416,15 +457,40 @@ class Desk:
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
                 Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us
                 Conversation.desk_since < service._now() - timedelta(minutes=self.sla)))
+            by_state = dict(s.execute(select(Message.delivery, func.count()).where(
+                Message.delivery != "", Message.at > service._now() - timedelta(hours=24)).group_by(Message.delivery)).all())
         figures = service.monitor.figures()
         newest = figures["webhooks"]["newest"]
         figures["webhooks"]["newest"] = iso(newest) if newest else None
         ai = "off" if service.reader is None else "paused" if service.reader.paused else "on"
+        if service.channel is None:
+            del figures["whatsapp"]
+        else:
+            figures["whatsapp"] |= {"waiting": sum(by_state.get(k, 0) for k in ("new", "sending")), "undelivered": by_state.get("failed", 0),
+                                    "arrived": by_state.get("delivered", 0) + by_state.get("read", 0), "unsure": by_state.get("unknown", 0),
+                                    "on_the_way": by_state.get("sent", 0)}
         return {**figures, "ai_model": ai, "outreach": service.outreach,
                 "writes": {"pending": pending, "oldest": iso(oldest) if oldest else None, "confirmed_later": tried_again, "refused": refused,
                            "expired": expired},
                 "alerts": service.monitor.alerts(stuck_writes=service.stuck_writes(), late_cases=late, outreach_stuck=service.outreach_is_stuck(),
                                                  ai_paused=ai == "paused")}
+
+    def watch(self, tell: Callable[[str], None]) -> None:
+        """
+        Tell the team's chat what is wrong now, once, and once more when it is over. The
+        audit log remembers what was told, so a restart or a second server repeats nothing.
+        """
+        kind = lambda text: " ".join(word for word in text.split() if not word.isdigit())
+        now = {kind(text): text for text in self.system()["alerts"]}
+        with self.db.session() as s:
+            known = dict(s.execute(select(AuditLog.detail, AuditLog.action).where(
+                AuditLog.action.in_(("ALERT", "ALERT_OVER"))).order_by(AuditLog.id)).all())
+        news = [("ALERT", what, text) for what, text in now.items() if known.get(what) != "ALERT"]
+        news += [("ALERT_OVER", what, f"Over: {what}") for what, action in known.items() if action == "ALERT" and what not in now]
+        for action, what, text in news:
+            tell(text)
+            with self.db.session() as s:
+                self.service.audit(s, "server", action, detail=what)
 
     def audit_log(self, before: int = 0, limit: int = 50) -> list[dict[str, Any]]:
         query = select(AuditLog).order_by(AuditLog.id.desc()).limit(limit)

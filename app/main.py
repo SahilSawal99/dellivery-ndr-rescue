@@ -14,20 +14,20 @@ from typing import Annotated, Literal
 
 import anyio.to_thread
 import httpx
-from fastapi import APIRouter, Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import AfterValidator, BaseModel, Field
 from sqlalchemy.exc import SQLAlchemyError
 
-from . import dates, logs, migrate, webhooks
+from . import channel, dates, logs, migrate, webhooks, whatsapp
 from .auth import COOKIE, HOURS, Auth
 from .config import DEMO_PASSWORD, Settings, settings
 from .db import AuditLog, Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
 from .limits import caller
-from .monitor import Monitor
+from .monitor import Monitor, to_chat
 from .reader import Reader
 from .sample import Samples
 from .service import SAMPLE, SHARED, NotFound, Service
@@ -44,6 +44,7 @@ NIGHT_ENDS = 8  # o'clock in India; it starts at midnight
 THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 ran out
 HOOKS_AT_ONCE = 100  # the test hooks take any TMS key, so they may never use up all the threads
 MAX_BODY = 64 * 1024
+WHATSAPP_PATH, WHATSAPP_BODY, WHATSAPP_SECONDS = "/api/webhooks/whatsapp", 3 * 1024 * 1024, 3  # Meta sends up to 3 MB at once
 CHAT_ID = re.compile("[0-9a-f]{32}")
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
@@ -74,10 +75,17 @@ class SignIn(BaseModel):
     password: str = Field(max_length=200)
 
 
+class NewAddress(BaseModel):
+    line1: Annotated[str, Field(min_length=3, max_length=200), AfterValidator(_storable)]
+    landmark: str = Field("", max_length=100)
+    pincode: str = Field(max_length=10)
+
+
 class DeskAction(BaseModel):
-    action: Literal["reattempt", "rto"]
+    action: Literal["reattempt", "rto", "address", "prepaid"]
     date: Date | None = None
     slot: Literal["morning", "afternoon", "evening"] | None = None
+    address: NewAddress | None = None
 
 
 class BusinessRule(BaseModel):
@@ -229,6 +237,11 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     per_chat, per_caller, for_everyone = service.limit("chat", 60), service.limit("caller", 300), service.limit("test shipments", 10)  # a minute
     webhook_part = webhooks.secret_part(config.app_secret)
     hooks_free = threading.BoundedSemaphore(HOOKS_AT_ONCE)
+    if config.whatsapp_token and service.channel is None:
+        if not (config.whatsapp_phone_number_id and config.whatsapp_app_secret and config.whatsapp_verify_token):
+            raise RuntimeError("WhatsApp needs WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_APP_SECRET and WHATSAPP_VERIFY_TOKEN too: docs/whatsapp.md")
+        channel.make(service, whatsapp.Client(config.whatsapp_token, config.whatsapp_phone_number_id, config.whatsapp_api_version,
+                                              watch=partial(service.monitor.timed, "whatsapp")), config.whatsapp_phone_number_id, config.whatsapp_to)
 
     def allow_message(conversation_id: str, request: Request) -> None:
         if not CHAT_ID.fullmatch(conversation_id):
@@ -263,10 +276,13 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             threading.Thread(target=_run, daemon=True, args=("sample data", first_samples)).start()
             if config.sample_data:
                 background(TIDY_SECONDS, "sample data", samples.refresh)
-            background(TIDY_SECONDS, "checking for trouble", desk.system, service.monitor.forget_old)
+            watch = partial(desk.watch, to_chat(config.alert_url)) if config.alert_url else desk.system
+            background(TIDY_SECONDS, "checking for trouble", watch, service.monitor.forget_old)
             if config.retention_days:
                 background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days), service.counts.forget_old)
             background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
+            if service.channel:
+                background(WHATSAPP_SECONDS, "WhatsApp", service.channel.work, service.channel.send_waiting)
             if config.tms_api_key:
                 background(WORKER_SECONDS, "news from the TMS", lambda: service.work_on_news(config.tms_api_key, config.max_auto_contacts))
                 background(POLL_SECONDS, "polling", lambda: service.poll_ndrs(config.tms_api_key, max_contacts=config.max_auto_contacts),
@@ -311,7 +327,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             body = bytearray()
             async for chunk in request.stream():
                 body += chunk
-                if len(body) > MAX_BODY:
+                if len(body) > (WHATSAPP_BODY if service.channel and request.url.path == WHATSAPP_PATH else MAX_BODY):
                     return JSONResponse({"detail": "Request body too large"}, 413)
             request._body = bytes(body)  # where Starlette keeps a body that was already read
         response = await call_next(request)
@@ -390,7 +406,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         if service.outreach_is_stuck():
             raise HTTPException(503, "New failed deliveries could not be read for over an hour")
         ai = "off" if service.reader is None else "paused after errors" if service.reader.paused else "on"
-        return {"status": "ready", "database": service.db.engine.dialect.name, "ai_reader": ai, "outreach": service.outreach}
+        return {"status": "ready", "database": service.db.engine.dialect.name, "ai_reader": ai, "outreach": service.outreach,
+                "whatsapp": "on" if service.channel else "off"}
 
     # -- the customer's chat. The long random id in the link is the key to it. ----------
 
@@ -406,6 +423,8 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @app.post("/api/chat/{conversation_id}/messages")
     def chat_send(conversation_id: str, body: MessageRequest, request: Request) -> dict:
         allow_message(conversation_id, request)
+        if desk.channel_of(conversation_id) != "web":
+            raise NotFound(conversation_id)  # they talk on WhatsApp, where we know that it is them
         service.receive(conversation_id, body.text)
         return chat_messages(conversation_id)
 
@@ -430,6 +449,28 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         new = service.take_news(news)
         service.monitor.count("webhook_repeated", not new)
         return {"new": new}
+
+    # -- WhatsApp ---------------------------------------------------------------------------
+
+    if service.channel:
+        @app.get(WHATSAPP_PATH, include_in_schema=False)
+        def whatsapp_hello(request: Request) -> Response:
+            """Meta asks once, while the webhook is set up, whether this address is really ours."""
+            asked = request.query_params
+            known = hmac.compare_digest(asked.get("hub.verify_token", "").encode(), config.whatsapp_verify_token.encode())
+            if asked.get("hub.mode") != "subscribe" or not config.whatsapp_verify_token or not known:
+                raise HTTPException(403, "Wrong verify token.")
+            return PlainTextResponse(asked.get("hub.challenge", "")[:200])
+
+        @app.post(WHATSAPP_PATH)
+        def whatsapp_webhook(body: Annotated[bytes, Depends(raw_body)], request: Request, after: BackgroundTasks) -> dict:
+            """Stored and answered at once; the reply is worked out right after. All customers come through here, so no limit per caller."""
+            if not whatsapp.is_signed(config.whatsapp_app_secret, body, request.headers.get("x-hub-signature-256", "")):
+                service.monitor.count("webhook_refused")
+                raise HTTPException(401, "The signature is missing or wrong.")
+            if service.channel.take(body):
+                after.add_task(_run, "WhatsApp", service.channel.work_and_send)
+            return {"ok": True}
 
     # -- ops console ----------------------------------------------------------------------
 
@@ -496,8 +537,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @ops.get("/conversations")
     def list_conversations(status: str = "", reason: str = "", language: str = "", brand: str = "",
                            search: str = "", source: Literal["pilot", "test", "demo"] = "pilot", only: Literal["", "mine", "late"] = "",
-                           by: str = Depends(signed_in)) -> dict:
-        return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only, by=by)
+                           limit: Annotated[int, Query(ge=1, le=1000)] = 100, by: str = Depends(signed_in)) -> dict:
+        return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only, by=by,
+                                  limit=limit)
 
     @ops.get("/metrics")
     def metrics(source: Literal["pilot", "test", "demo"] = "pilot") -> dict:
@@ -541,7 +583,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @ops.post("/conversations/{conversation_id}/actions")
     def desk_action(conversation_id: str, body: DeskAction, by: str = Depends(agent)) -> dict:
-        desk.act(conversation_id, body.action, body.date, body.slot, by)
+        desk.act(conversation_id, body.action, body.date, body.slot, by, body.address and body.address.model_dump())
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/assign")
