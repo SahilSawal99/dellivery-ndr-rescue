@@ -20,10 +20,30 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | `/ready` says the database does not answer | Check Neon's status and its monthly hours |
 | A bad version went live | Render, Events, **Rollback** to the one before. Then fix it on GitHub |
 | A password leaked | Change `OPS_PASSWORD` or `OPS_USERS` on Render. Everyone using the old one is signed out |
-| `/ready` says the AI reader is paused | Customers still get answers, from the rules. Search the log for `AI reading failed`: 401 is a wrong key, 402 no credit, 403 the key's limit, 503 no provider that stores nothing. It tries again by itself every 5 minutes |
+| `/ready` says the AI reader is paused | Customers still get answers, from the rules and our own reader. Search the log for `AI reading failed`: 401 is a wrong key, 402 no credit, 403 the key's limit, 503 no provider that stores nothing. It tries again by itself every 5 minutes |
 | `/ready` says `limit reached` | `MAX_AUTO_CONTACTS` customers have been written to. That protects a demo; raise it for a pilot |
-| The AI misunderstands people | Nothing is booked without their yes, and the timeline shows what it read. Add the message to `evals/unclear.jsonl` and run `python -m evals.unclear --wrong`. `AI_READINGS_PER_DAY=0` switches it off |
+| The AI misunderstands people | Nothing is booked without their yes, and the timeline shows what it read. "Read by AI" is the AI model; `AI_READINGS_PER_DAY=0` switches it off. "Read by our own reader" is the one inside the server: [teach it](#teaching-our-own-reader) |
+| Customers keep asking something the agent cannot answer | Add a business rule on the **Brands** page (below) |
 | The agent says something wrong | Take over in the console. Add the customer's words to `tests/test_wording.py`, then fix the rule |
+
+## A brand's business rules
+
+On the **Brands** page, choose **Edit**, then **Add a rule**.
+
+1. **Words to look for:** one way of asking on each line, in each language that customers use: `size change`, `size chhota hai`, `साइज़ बदलना`. Short lines find more. Spelling mistakes are accepted.
+2. **The agent answers:** the exact words. Add Hindi and Tamil under **The answer in other languages**, or everyone gets the English.
+3. Tick **Then pass it to a person** when somebody has to do something about it.
+4. Type a customer's question under **Try it before you save**, then **Save**. It counts from the next message.
+
+The timeline says "Answered with a business rule" each time one is used.
+
+## Teaching our own reader
+
+1. Add messages to `evals/examples/<language>.txt`, one on each line: `meaning|day|slot|message`. **Never a real customer's name, number or address:** the files are public.
+2. In a separate environment: `pip install scikit-learn==1.10.0`, then `python -m evals.train_reader`.
+3. Run `python -m evals.unseen`, `python -m evals.unclear` and `pytest`. Keep the new version only if it does better. Never copy a message from those two tests into the examples: the test would then prove nothing.
+
+A test fails if the examples have changed and the reader was not trained again.
 
 ## People
 

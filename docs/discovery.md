@@ -63,4 +63,4 @@ One conversation per failed delivery, ending in a new slot, a corrected address,
 2. Should a corrected address also book a slot? We ask the customer for a day **(assumption)**.
 3. May we message at night? "Within 30 minutes" would mean that for late failures.
 4. Can the TMS report deliveries? Without that we cannot prove a rescue.
-5. May unclear messages go to an outside AI provider? If not, more of them go to the desk.
+5. May unclear messages go to an outside AI provider? If not, our own weaker reader does it, and more of them go to the desk.

@@ -7,7 +7,7 @@ An agent that chats with customers whose delivery failed, fixes the problem in E
 **Live:** https://dellivery-ndr-rescue-ilg3.onrender.com (console password: `ndr-desk-demo`)
 
 Built for India AI Open, Round 2 (Forward Deployed Engineer).
-Read [docs/discovery.md](docs/discovery.md) for the problem and [ARCHITECTURE.md](ARCHITECTURE.md) for the design.
+Read [docs/discovery.md](docs/discovery.md) for the problem, [ARCHITECTURE.md](ARCHITECTURE.md) for the design, and [docs/ai-agent-standards.md](docs/ai-agent-standards.md) for how it compares with OpenAI's guide to building agents.
 
 ## Run it
 
@@ -39,7 +39,8 @@ pytest                                                       # unit tests, no ne
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
 python -m evals.fresh                                        # 160 conversations by independent testers
-python -m evals.unclear                                      # 120 unclear messages: the rules alone, with a Claude agent's readings, and with the AI if there is a key
+python -m evals.unclear                                      # 120 unclear messages: the rules alone, with our own reader, with a Claude agent's readings, and with the AI if there is a key
+python -m evals.unseen                                       # 200 more, never seen by our own reader, and 400 questions about a brand's rules
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
 python -m evals.load_test 100 3                               # 100 customers at once, the TMS taking 3 seconds
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
@@ -47,7 +48,7 @@ python -m evals.live_check http://localhost:8000             # a running server 
 
 | Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 1,367 passed |
+| Unit tests, on SQLite and on PostgreSQL | 1,421 passed |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -55,16 +56,21 @@ python -m evals.live_check http://localhost:8000             # a running server 
 | Single messages with new wording, at first sight | 73%, 72%, then 80% right in three batches |
 | **Whole conversations by independent testers, at first sight** | **69 of 80, then 59 of 80** in a second, stricter batch |
 | The same 160 after the fixes, with and without a failing TMS | 159 correct |
-| 120 unclear messages, worded to be hard, rules alone | 26 correct: this is what the AI reader is for |
-| The same 120, read by a Claude agent in place of the AI model | **101 correct** |
-| The testers' two sets of 80 at first sight, with that agent reading | 71 and 61, up from 69 and 59 |
+| 120 unclear messages, worded to be hard, rules alone | 26 correct: this is what the readers are for |
+| The same 120 with our own small reader, **as on the live site** | **77 correct** |
+| The same 120, read by a Claude agent in place of the AI model | 102 correct |
+| 200 new unclear messages, rules alone, then with our own reader | 73, then **149 correct** |
+| 349 customer questions about ten made-up brand rules | The right rule for 201, a wrong one for 10, none for 138 |
+| The testers' two sets of 80 at first sight | 69 and 59; with our own reader 70 and 61; with that agent 71 and 61 |
 | The AI model the app is set to use (Claude Haiku 5.5) | **Not measured yet**: it needs an OpenRouter account with credit |
 
 Every push runs the tests on both databases, the migrations, the load test, a container start, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
 
-**About the Claude agent.** It got exactly what the app would send, and neither the right answers nor our code. All 84 messages it was sent led to the right next step. The 19 misses never reached it: the rules had understood part of the message, or an address word kept it here. But it is a larger model than the app's, and Claude also wrote the 120 messages and their answers, so the live site would score lower. In whole conversations a reader adds less, because most of those misses were addresses, which are never sent to it, or an unusual yes, which it may not decide.
+**About our own reader.** It learned from 7,749 made-up messages, and ran on both sets without having seen them. When it spoke, it was wrong 1 time in 77 and 5 times in 61. But Claude agents wrote the examples and Claude wrote the tests, so real customers will be harder than this. [How it works](docs/ai-agent-standards.md#our-own-small-reader).
 
-The 300 samples are **not** independent proof: they were read while writing the rules. The honest numbers are the ones "at first sight": wording the rules had never seen. **So expect something like three in four real conversations to end right without help, not all of them.** The testers were AI agents that had not seen our code ([evals/fresh.py](evals/fresh.py)). Every miss was then fixed and kept as a test; the 120 are kept unfixed, to measure the AI. A miss usually costs one more question or a hand-over, because nothing is written without a yes. But 7 of the 160 did worse: the customer said yes to a summary that was wrong, and it was saved, mostly extra words in the address.
+**About the Claude agent.** It got exactly what the app would send, and neither the right answers nor our code. All 84 messages it was sent led to the right next step. The 18 misses never reached it: the rules had understood part of the message, or an address word kept it here. But it is a larger model than the app's, and Claude also wrote the 120 messages and their answers, so the app's model would score lower. In whole conversations a reader adds less, because most of those misses were addresses, which are never sent to it, or an unusual yes, which it may not decide.
+
+The 300 samples are **not** independent proof: they were read while writing the rules. The honest numbers are the ones "at first sight": wording the rules had never seen. **So expect something like three in four real conversations to end right without help, not all of them.** The testers were AI agents that had not seen our code ([evals/fresh.py](evals/fresh.py)). Every miss was then fixed and kept as a test; the 120 and the 200 are kept unfixed, to measure the readers. A miss usually costs one more question or a hand-over, because nothing is written without a yes. But 7 of the 160 did worse: the customer said yes to a summary that was wrong, and it was saved, mostly extra words in the address.
 
 ## Test hooks
 
@@ -83,10 +89,11 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M4 | Write-back and timeline | Done; timeline shown in the console |
 | M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed. Dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
 | M6 | Safety: masking, no promises, STOP | Done. STOP ends every chat with that phone number. The customer's name, phone and address are hidden from the AI, and a message that may hold an address, a spoken number, someone's name or an illness is not sent to it. [What this cannot catch](ARCHITECTURE.md#the-ai-that-reads-unclear-messages) |
-| | AI reader for messages the rules cannot understand | Built, and measured with a Claude agent in place of the model. **Off on the live site** until a key with credit is set; `/ready` says which |
+| | Our own small reader for messages the rules cannot understand | Done, and **on** on the live site. No key, no cost, and no message leaves the server |
+| | AI model for the same messages | Built, and measured with a Claude agent in place of the model. **Off on the live site** until a key with credit is set; `/ready` says which. Our own reader then steps in only when the model gives no answer |
 | | Polling the NDR feed, customer web chat | Done |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
-| G2 | Settings per brand: tone, languages, what the agent may do | Done; the **Brands** page in the console. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
+| G2 | Settings per brand: tone, languages, what the agent may do, and the brand's own business rules | Done; the **Brands** page in the console. A rule can be tried before it is saved, and the system prompt can be read there. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
 | Bonus | Voice call to customers who do not reply | Not built: it needs a paid telephony account. After one unanswered reminder the desk gets the case, and can call |
 | | Deployment | Live on Render, with the database on Neon. [Steps](docs/deployment.md), [running it](docs/operations.md) |
@@ -106,10 +113,12 @@ It is ready to be tried, and for a small pilot once the AI provider is agreed an
 - **Used to build it.** Claude Code wrote the code, the tests and these documents. The log below says what, day by day.
 - **How that work was checked.** By running it: the tests, the 300 samples with and without failures, the real sandbox, and a browser on the live site. Then by other AI agents that had not written it: a code reviewer, a security reviewer, a judge and two testers. Each thing they reported was first reproduced, then fixed with a test. The worst: "yes, thu evening" booked the old day, a crash at the wrong moment booked twice, and "ok, thank you" to the desk confirmed an old question and returned the parcel.
 - **Rules read every message first** (`app/understand.py`). What we need from a message is small: a day, a time, an address, a yes or a no. Rules answer at once, cost nothing, send nothing to anyone, and give the same answer every time.
-- **An AI model reads only what the rules cannot** (`app/reader.py`: Claude Haiku 5.5, through OpenRouter). It picks one meaning from a fixed list, such as "wants it delivered, Tuesday, evening". Our code then asks the customer to confirm.
-- **Why then, and not always.** Claude Code wrote 40 unclear messages to decide this. In 24 of the rules' 27 mistakes they had understood nothing at all, and they know when that happens. In the 300 samples, 481 of 499 customer messages never need the AI.
-- **Not used to write replies, to say yes, or to stop messages.** Replies are fixed sentences, so none can promise a refund. A reading never counts as a yes or as STOP, so it cannot change anything in the TMS. A test tries every answer the model can give at every stage of a conversation.
-- **It may fail.** After about 5 seconds the rules carry on alone. [How it is limited, and what it sees](ARCHITECTURE.md#the-ai-that-reads-unclear-messages).
+- **What the rules cannot read goes to the brand's business rules** (`app/knowledge.py`). If the customer asks something that the brand has answered on the Brands page, the agent says those words.
+- **Then to our own small reader** (`app/own_reader.py`), a small statistical model trained for this project, running inside the server. This is what the live site uses.
+- **Or to an AI model, if there is a key** (`app/reader.py`: Claude Haiku 5.5, through OpenRouter). It is asked before our own reader, because it is stronger. Either one picks a meaning from a fixed list, such as "wants it delivered". Our code then asks the customer to confirm.
+- **Why then, and not always.** Claude Code wrote 40 unclear messages to decide this. In 24 of the rules' 27 mistakes they had understood nothing at all, and they know when that happens. In the 300 samples, 481 of 499 customer messages never need a reader.
+- **Not used to write replies, to say yes, or to stop messages.** Replies are fixed sentences, so none can promise a refund. A reading never counts as a yes or as STOP, so it cannot change anything in the TMS. A test tries every answer a reader can give at every stage of a conversation.
+- **The AI model may fail.** After about 5 seconds the app carries on without it. [How it is limited, and what it sees](ARCHITECTURE.md#the-ai-that-reads-unclear-messages).
 
 ## AI usage log
 
@@ -130,3 +139,4 @@ It is ready to be tried, and for a small pilot once the AI provider is agreed an
 | 23 Dec 2026 | Claude Code (Claude Opus) | Four separate agents reviewed the finished project: code, security, the contest's scoring, and 80 new conversations. Reproduced and fixed what they found; what is left is under [What it is not ready for](#what-it-is-not-ready-for) |
 | 23 Dec 2026 | Claude Code (Claude Opus) | A fifth agent wrote 80 more conversations to test the fixed version: 59 right. The worst miss, "no wait, I will pay cash", still switched the order to online payment |
 | 23 Dec 2026 | Claude Code (Claude Opus) | A sixth agent stood in for the AI model: it read 126 unclear messages without seeing the answers, and its readings were scored by the app's own code |
+| 23 Dec 2026 | Claude Code (Claude Opus) | Business rules per brand, the new system prompt, and our own small reader. Eight agents wrote the 7,749 example messages; others, kept apart from them, wrote the 200 unseen messages, the 400 brand questions and the brand rules used to measure it. The first way of finding a rule, by comparing whole sentences, was right in only 2 to 10% of cases, so it was replaced |
