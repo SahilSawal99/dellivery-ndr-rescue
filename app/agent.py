@@ -348,7 +348,9 @@ def _merge(state: dict, u: Understanding) -> bool:
             _earliest(state)
         if u.address:
             _add_address(state, u.address)
-        if u.prepaid and "prepaid" not in state["done"]:
+        if u.pays_cash:
+            state["prepaid"] = False  # they changed their mind before we switched it
+        elif u.prepaid and "prepaid" not in state["done"]:
             state["prepaid"] = True
         if u.address_is_right:
             state["address_ok"] = True

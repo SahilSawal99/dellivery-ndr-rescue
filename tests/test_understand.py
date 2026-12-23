@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from app.understand import understand
+from app.understand import find_address, understand
 
 MON, TUE, WED, THU = (date(2026, 12, d) for d in (21, 22, 23, 24))
 
@@ -237,3 +237,29 @@ def test_more_ways_to_say_it(field, texts):
 def test_these_do_not_mean_that(field, texts):
     for text in texts:
         assert not getattr(understand(text), field), text
+
+
+@pytest.mark.parametrize("text, line1", [
+    ("Flat 9, RS Puram, near temple, 641002", "Flat 9, RS Puram"),  # neither "at 9" nor an amount in rupees
+    ("6-3-1109 Raj Bhavan Road, Somajiguda, near the hospital, 500082. also send it on friday after 5", "6-3-1109 Raj Bhavan Road, Somajiguda"),
+    ("acha to delhi me hi bhej do. D-56 Kamla Nagar, ghanta ghar ke paas, 110007", "D-56 Kamla Nagar"),
+    ("naya ye h - 702 Orchid Towers, Kothrud, 411038", "702 Orchid Towers, Kothrud"), ("h - 702 Orchid Towers, 411038", "h - 702 Orchid Towers"),
+    ("सही पता लिखिए - मकान 62, रोड नंबर 8, 800024", "मकान 62, रोड नंबर 8"), ("H no. 5, St. Marks Road, 560001", "H no. 5, St. Marks Road")])
+def test_only_the_address_goes_into_the_address(text, line1):
+    assert find_address(text, expected=True)[0]["line1"] == line1
+
+
+def test_flat_9_is_not_nine_o_clock():
+    assert understand("flat 9").slot is None and understand("at 9").slot == "morning"
+
+
+@pytest.mark.parametrize("text, cash", [("I will pay in cash", True), ("cash dunga", True), ("online nahi karna", True), ("cash only", True),
+                                        ("I can't pay cash", False), ("cash nahi hai", False), ("don't have cash, will pay online", False)])
+def test_paying_in_cash(text, cash):
+    assert understand(text).pays_cash is cash
+
+
+@pytest.mark.parametrize("text", ["100 percent wrong", "yes fix it", "ஆமா அதே முகவரி", "yes but not this one", "everything is late"])
+def test_not_a_clear_yes(text):
+    u = understand(text)
+    assert not u.yes or u.besides_yes

@@ -701,3 +701,21 @@ def test_the_desk_sees_why_it_got_the_case(chat, text, why):
     c = chat()
     c.says(text)
     assert c.service.timeline(c.awb)[-1] == {"at": c.service.timeline(c.awb)[-1]["at"], "event": "CONVERSATION_NEEDS_DESK", "detail": why}
+
+
+@pytest.mark.parametrize("again", ["no wait, I will pay cash. send it tomorrow morning",
+                                   "nahi ruko, papa ke paas cash hai. online nahi karna, kal subah bhej do",
+                                   "नहीं, कैश दूंगा, कल सुबह भेज दो"])
+def test_cash_after_all_is_never_switched_to_online(chat, again):
+    c = chat("COD_NOT_READY")
+    assert "online" in c.says("I will pay online")
+    c.says(again, "yes")
+    assert c.shipment["payment_mode"] == "COD" and c.booked == ("2026-12-22", "morning")
+
+
+def test_cash_after_all_alone_asks_for_the_day(chat):
+    c = chat("COD_NOT_READY")
+    c.says("I will pay online")
+    assert "Which day" in c.says("no, I will pay cash")
+    c.says("yes")
+    assert c.shipment["payment_mode"] == "COD" and c.booked is None
