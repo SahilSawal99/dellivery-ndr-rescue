@@ -14,11 +14,12 @@ from base64 import b64decode
 from functools import cached_property
 from pathlib import Path
 
-from .nearby import pieces
+from .nearby import pieces, words
 from .reader import Reading
 
 FILE = Path(__file__).with_name("own_reader.json")
 SURE = 0.5
+SURER = 0.6  # to put in doubt what the rules found (agent.doubtful)
 SILENT = {"unclear", "angry"}  # closing a chat on somebody who was not angry costs too much for a guess
 
 
@@ -45,10 +46,10 @@ class OwnReader:
         powers = [math.exp(total - highest) for total in totals]
         return {meaning: power / sum(powers) for meaning, power in zip(meanings, powers, strict=True)}
 
-    def read(self, text: str) -> Reading | None:
+    def read(self, text: str, sure: float = SURE) -> Reading | None:
         """What it means, or None when we are not sure."""
         meaning, chance = max(self.chances(text).items(), key=lambda found: found[1])
-        if chance < SURE or meaning in SILENT:
+        if chance < sure or meaning in SILENT or len("".join(set(words(text)))) < 4:  # one short word tells too little
             return None
         return Reading(meaning, by="app", chance=min(0.99, round(chance, 2)))
 

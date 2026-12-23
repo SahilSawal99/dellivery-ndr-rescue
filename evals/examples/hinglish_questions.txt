@@ -235,3 +235,136 @@ why|pahuchaya kyu nhi bhaiya
 why|galti kiski thi jo parcel nhi aaya
 why|usko mera ghar nhi mila tha kya, kyu nahi aaya
 why|kya hua tha us din delivery ka
+robot|ye koi machine jawab de rahi hai kya
+robot|aap insaan ho ya robot
+robot|itni jaldi reply kaise aata hai, computer ho kya
+robot|bot hai na tu 😄
+robot|sach batao koi aadmi likh raha hai udhar se?
+robot|ye automatic msg hai ya koi baitha hai wahan
+robot|AI hai kya ye
+robot|beta aap asli me ho ya phone khud bol raha hai
+robot|kya mai kisi real person se chat kar raha hu
+robot|ladka ho ya ladki ya machine 😂
+robot|raat ke 2 baje bhi jawab? insan to nahi lagte
+robot|system generated hai kya ye sab
+robot|koi padh bhi raha hai ye ya bas auto reply
+robot|tum sach me ho na, robot to nahi
+robot|same same reply aa raha hai, bot lagte ho
+robot|aapka naam kya hai, aadmi ho na?
+robot|computer se baat ho rahi hai kya meri
+robot|bhai tu human h?
+robot|ye jo likh raha hai wo koi banda hai ya program
+genuine|kaise maan lu ki aap sach me courier wale ho
+genuine|aajkal bahut scam chal raha hai, proof do kuch
+genuine|link pe click karne se paise to nahi kat jayenge
+genuine|asli company ho ya thag
+genuine|beta mere saath pehle bhi dhokha hua hai, bharosa kaise karu
+genuine|ye number official hai kya
+genuine|otp to nahi maangoge na baad me
+genuine|fake lag raha hai mujhe ye msg
+genuine|koi id card ya website hai aapki jisse pata chale
+genuine|kal news me dekha parcel ke naam pe thagi, ye wahi to nahi
+genuine|sach me parcel hai ya bewakoof bana rahe
+genuine|scam?
+genuine|mera beta bol raha hai ye sab farzi hota hai, sahi hai kya
+genuine|kis basis pe trust karu aap pe
+genuine|qr scan karna safe hai na
+genuine|app me to aisa koi msg nahi dikha, aap genuine ho?
+genuine|whatsapp pe blue tick kyu nahi hai agar company ho to
+genuine|dabbe me patthar to nahi niklega na 😅 bharosa kaise ho
+genuine|cyber crime wale bolte hai aise msg pe jawab mat do, kaise pata chale asli ho
+sunday|itwar ko delivery hoti hai?
+sunday|chhutti wale din bhi mil sakta hai kya
+sunday|sunday ka option hai kya, baaki din office rehta hai
+sunday|diwali ke din bhi kaam chalu rehta hai aapka?
+sunday|ravivar ko bhej sakte hai kya beta
+sunday|26 jan ko band rahega ya aaoge
+sunday|sunday working h?
+sunday|holi pe delivery band to nahi hai
+sunday|hafte me sirf sunday free hota hu, us din possible hai?
+sunday|gazetted holiday pe ladke aate hai ya unki bhi chhutti
+sunday|kya itvaar ke din courier wala nikalta hai
+sunday|weekend pe chalta hai kya aap logo ka
+sunday|eid ki chhutti hai, us din delivery hogi kya
+sunday|sunday subah aa sakta hai koi?
+sunday|national holiday pe bhi dete ho kya parcel
+sunday|sande ko dete ho?
+sunday|christmas ko bhi courier milega kya
+sunday|second saturday aur sunday dono khula hai kya aapka
+sunday|rakhi wale din chhutti to nahi hoti aapki
+exact_time|exact kitne baje aayega
+exact_time|time fix batao na, pura din nahi baith sakta
+exact_time|aane se pehle phone karega na wo
+exact_time|kitna time lagega usko yahan pahunchne me
+exact_time|ek ghanta pehle call kar sakta hai kya
+exact_time|sham matlab kitne baje, 5 ya 8
+exact_time|kaunse time pe nikalta hai ladka hub se
+exact_time|10 ya 11? pakka time do
+exact_time|courier wala rukta kitni der hai gate pe
+exact_time|beta thik samay bata dete to hum taiyar rehte
+exact_time|ghante do ghante ka slot hota hai kya ya poora din
+exact_time|nikalne se pehle ek msg kar dega kya
+exact_time|subah me kab, 8 bje ya 11 bje
+exact_time|kitni der me aa jayega
+exact_time|live location milegi kya ladke ki
+exact_time|raat ko sabse late kitne baje tak aate ho
+exact_time|usko bol sakte ho 15 min pehle ring kar de?
+exact_time|sabse pehle kis time aa sakta hai subah
+exact_time|time ki guarantee hai ya aage peeche hota hai
+exact_time|kitne bje tk wait kru
+change_later|baad me din badal sakte hai kya
+change_later|agar us din na mil paya to change ho jayega?
+change_later|abhi bol du aur kal ko plan badal gaya to
+change_later|ek baar fix karne ke baad badalna allowed hai?
+change_later|date aage peeche ho sakti hai na baad me
+change_later|kitni baar badal sakte hai din
+change_later|kab tak bata sakta hu agar time change karna ho
+change_later|mera pakka nahi rehta, badalna pade to kya karu
+change_later|usi din subah bhi change kar sakte hai kya
+change_later|phir se msg karke dusra din le sakta hu?
+change_later|beta agar tabiyat kharab ho gayi to din badal doge na
+change_later|abhi haan bol diya to baad me edit hoga?
+change_later|din change karne ka charge lagta hai kya
+change_later|shift change hoti rehti hai meri, to delivery bhi badal paunga?
+change_later|confirm karne ke baad bhi time badal jata hai kya
+change_later|agar me bhool gaya to dusra mauka milega?
+change_later|reschedule ho sakta hai na zarurat pade to
+change_later|last minute pe din badla to chalega?
+change_later|yahin pe likh ke baad me badal sakte hai kya
+change_later|slot final hai ya baad me change ho sakta
+privacy|mera number kahan se mila aapko
+privacy|mera address kisi ko doge to nahi
+privacy|number becha to nahi jata na mera
+privacy|aap log data ka kya karte ho
+privacy|delivery ke baad mera number delete hoga kya
+privacy|ladke ke paas bhi mera number jayega?
+privacy|akeli rehti hu, mera pata kis kis ko dikhta hai
+privacy|meri details safe hai na
+privacy|baad me loan wale phone to nahi karenge na is number pe
+privacy|mera naam aur ghar ka pata aapke paas kaise aaya
+privacy|location share ki to kab tak dekh paoge
+privacy|dabbe pe number likha hota hai koi bhi padh lega, kuch karte ho uska?
+privacy|card ki detail save to nahi hoti kahin
+privacy|kitne din rakhte ho hamari jankari
+privacy|dusri company ko info dete ho kya
+privacy|whatsapp number to maine diya hi nahi tha, kaise mila
+privacy|beta humara phone number kahin galat jagah to nahi jayega
+privacy|privacy ka kya scene hai bhai
+why|pichli baar kyu nahi aaya
+why|me to ghar pe hi tha phir wapas kyu gaya
+why|kya dikkat aa gayi thi
+why|kis wajah se ruka hua hai mera parcel
+why|kal kya hua tha bhai, wait karta reh gaya
+why|ladka aake laut kaise gaya, reason kya likha usne
+why|koi galti hui thi kya hamari taraf se beta
+why|address to sahi tha fir kyu nahi pahuncha
+why|call to aaya hi nahi, kyu wapas gaya
+why|itni der kis baat ki ho rahi hai
+why|delivery attempt fail matlab kya hua
+why|kyu nahi mila mujhe abhi tak
+why|sabke parcel aa gaye mera kyu nahi aaya
+why|usne kya bola aapko, kyu nahi de paya
+why|barish ki wajah se nahi aaya tha kya ya kuch aur
+why|paise ready the phir bhi nahi diya, kyun
+why|wapas kyu le gaya wo batao
+why|reason batao delivery na hone ka

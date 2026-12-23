@@ -235,3 +235,136 @@ why|Did he even come? Why wasn't it delivered?
 why|He was just at the next building, why skip ours?
 why|why my parcel go back to office sir
 why|Can you tell me why nobody turned up
+robot|are you a robot
+robot|is this bot or human
+robot|am i talking to a machine?
+robot|u r real person or what
+robot|Kindly tell me, is a gentleman writing this or a computer?
+robot|bro are u AI
+robot|this is automatic message or somebody is typing
+robot|r u chatgpt lol
+robot|do you have a name or you are a computer
+robot|who is typing this, person or program
+robot|ur replies come so fast, u r not human right
+robot|are you even alive 😂
+robot|My grandson says you are a machine. Is it so?
+robot|sounds like auto reply to me, is it?
+robot|is there a human behind this number
+robot|u sleep at night or u r a bot
+robot|is it one of those computer chats
+robot|beta are you a boy or a girl or a machine
+robot|real staff or software?
+robot|hello, somebody actually reading this or no
+genuine|is this real or fraud
+genuine|how do i know u r not a scammer
+genuine|so many cheating cases are coming, why should i trust you
+genuine|is this link safe to open
+genuine|Kindly give some proof that you are from the delivery company.
+genuine|u r not going to empty my account no?
+genuine|fake msg?
+genuine|my son told not to believe such messages. is it genuine
+genuine|any id card or something u can show
+genuine|last week my neighbour lost 20000 like this, how r u different
+genuine|is this number official
+genuine|you wont ask me otp right
+genuine|how can i verify this
+genuine|looks like scam to me, is it?
+genuine|Is your company registered? We read of such cheating in the newspaper daily.
+genuine|u have website or office where i can check
+genuine|bank people told us to be careful, so are you truly from courier
+genuine|is it safe to scan ur qr
+genuine|why no company name on ur profile, seems doubtful
+genuine|sach me courier wale ho ya froud
+sunday|do u deliver on sunday
+sunday|sunday possible?
+sunday|is ur boy working on holidays
+sunday|only sunday im free, does he come that day
+sunday|26 january is holiday, will courier come?
+sunday|Are deliveries made on Sundays also, sir?
+sunday|sunday chalega?
+sunday|is service open on diwali day
+sunday|any delivery on gazetted holidays
+sunday|sundays off for u people or not
+sunday|will he come on 2nd saturday or bank holiday
+sunday|christmas day u work?
+sunday|do ur boys get sunday leave
+sunday|Our weekly off is Sunday only. Is it possible then?
+sunday|weekend delivery is there or no
+sunday|on eid will your office be closed
+sunday|can it come on a sunday, other days im on duty
+sunday|holi day delivery hoga?
+sunday|is it closed on public holidays
+sunday|sun day also u bring parcels?
+exact_time|exact time pls
+exact_time|will he call before coming
+exact_time|can you tell the hour, i cant sit whole day
+exact_time|Kindly inform the precise time so that I may be at the gate.
+exact_time|morning means 8 or 11?
+exact_time|ask him to give a ring 10 min before
+exact_time|evening is a long time, which hour
+exact_time|he will phone me first no?
+exact_time|how many minutes from ur office to my place
+exact_time|can he come at 5.15 sharp
+exact_time|do i get a call when he is near
+exact_time|can i get live location of the boy
+exact_time|At what o'clock should I expect your person?
+exact_time|tell me time slot, 1 hour gap max
+exact_time|how much time it takes once he starts
+exact_time|is it possible to fix 6 pm and not before not after
+exact_time|will i get any alert before he reaches
+change_later|if something comes up can i shift it
+change_later|what if im not free that day after all, can i tell u then
+change_later|is it fixed or can be moved
+change_later|suppose my duty changes, i can take another day?
+change_later|Will it be permitted to alter the date afterwards?
+change_later|can i msg u again to change timing
+change_later|final final or changeable?
+change_later|if my train is late can we push it to next day
+change_later|till when can i change the day
+change_later|is there any charge if i shift the day
+change_later|i say this day now but can i edit after
+change_later|if plan changes how do i inform
+change_later|how many times i can reschedule
+change_later|Should any emergency arise, may I postpone it?
+change_later|can we modify it tomorrow if needed
+change_later|once booked it is locked or what
+change_later|i am not 100% sure of that day, ok to change after?
+change_later|can my wife change it afterwards from her phone
+change_later|what if i want earlier day later on
+privacy|who gave you my no
+privacy|do u share my number with others
+privacy|what will u do with my address
+privacy|is my data safe with you
+privacy|From where have you obtained my personal details?
+privacy|do u sell numbers to loan people
+privacy|can u delete my details after delivery
+privacy|how come u know my name
+privacy|will the boy keep my number, i am a girl living alone
+privacy|who all can see this chat
+privacy|are you storing these messages
+privacy|after this i will get spam calls or not
+privacy|is my phone no printed on the box for all to see
+privacy|Please clarify how my information is being used.
+privacy|i never gave my number to any courier so how u have it
+privacy|did the shop pass my number to you
+privacy|my location is visible to u?
+privacy|does the delivery man see my full address and all
+privacy|is this chat recorded somewhere
+why|what happened to my delivery
+why|why did he not deliver
+why|i was at home then why was it not given
+why|Kindly explain the cause of non delivery.
+why|what was the problem yesterday
+why|y failed
+why|everyone was home so how come it was missed
+why|why did it go back from my street
+why|what did the courier say, why he left
+why|whose mistake was it that it didnt reach
+why|app says attempted. what attempted? why not given
+why|why so much delay for a small packet
+why|May I know for what reason the parcel was not handed over?
+why|he came till gate and went, why
+why|how is it possible that u couldnt find me
+why|was it because of rain or what
+why|why my neighbours got theirs and not me
+why|whats the reason it is still with you

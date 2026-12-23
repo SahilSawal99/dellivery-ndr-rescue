@@ -1685,3 +1685,1390 @@ unclear|none|none|hmm not sure
 unclear|none|none|but if
 unclear|none|none|is gym open today
 unclear|none|none|oops
+deliver|today|evening|kids will be back from tuition by 5, then somebody is there to open
+deliver|today|evening|power is coming back at 5 pm so lift will work, send him up after that
+deliver|today|evening|My wife returns from her sister's place around six today, she will collect.
+deliver|today|evening|aftr 4 baby wakes up then ring the bell no prob
+deliver|today|evening|im home only from 7 tonite
+deliver|today|afternoon|water tanker comes till 12, after that i am free
+deliver|today|afternoon|Cooking will finish by one, let him come after that
+deliver|none|afternoon|mummy is there till 3
+deliver|none|afternoon|lunch time i will be at gate
+deliver|today|morning|I am at home up to 11 only, after that house is locked
+deliver|today|morning|come fast before 10 i have to drop my son
+deliver|today|none|we r all at home only
+deliver|today|none|bell was not working, now we have repaired it. Send him back
+deliver|today|none|im sitting near the gate now only
+deliver|today|none|Grandson is home, he can take it
+deliver|today|none|door is open bhaiya
+deliver|today|none|Was in bathroom when he rang. I am very much here now.
+deliver|today|none|i am home whole day today cooking for guests, just ring
+deliver|tomorrow|morning|maid comes at 9 tmrw she will open the door
+deliver|tomorrow|morning|Tomorrow my mother-in-law wakes by 6, any time after that till 11 is fine for us
+deliver|tomorrow|morning|tmrw b4 school bus comes, around 8
+deliver|tomorrow|evening|Guests leaving tmrw afternoon, evening house will be calm
+deliver|tomorrow|evening|tmrw 6 to 8 there is no power cut so gate will open automatically
+deliver|tomorrow|none|today full house of relatives, tomorow okay
+deliver|tomorrow|none|my father will sit outside tomorrow and wait for your boy
+deliver|in_2_days|none|painting work going on in house, it gets over day after tomorrow then come
+deliver|in_2_days|none|day after tmrw i will be alone at home and free
+deliver|in_3_days|evening|baby naming function here, after three days in the evening somebody will be there
+deliver|later|none|Whole family is at my mother's house, we are coming home next week. Then only please.
+deliver|later|none|aftr one week only house will be open
+another_time|none|none|baby just slept pls dont ring now
+another_time|none|none|nobody to open the door at that hour
+another_time|none|none|im bathing my mother at that time daily, not possible
+another_time|none|none|we take rest after lunch so door will not be opened
+another_time|none|none|water day today cant leave the tap
+another_time|none|none|house full of guests now, some other time
+another_time|none|none|that time i am alone with two small kids and cant come down 4 floors
+another_time|none|none|Lift is not working and my knees are paining, I cannot come down now
+another_time|none|none|cooking going on, hands are full
+another_time|none|none|Sir, my husband will not be at home then and I do not open the door to strangers.
+another_time|none|none|no current, bell wont ring, gate wont open. today is waste
+another_time|none|none|everyone sleeping here at that time
+another_time|none|none|Kids have online class at that hour and dog barks like mad. Give me a different one
+another_time|none|none|only my old father at home that day he cant hear bell
+another_time|none|none|that is my pooja time
+another_time|none|none|we are cleaning the full house, everything is outside
+another_time|none|none|gas cylinder man, plumber and now you also same time?? not then
+another_time|none|none|keys are with my husband
+return|none|none|mother in law saw it and said we have three of these already
+return|none|none|My wife got very angry with me for ordering, so let it go back
+return|none|none|no place in the house for one more thing
+return|none|none|Baby has outgrown that size by now, what will I do with it
+return|none|none|my father says nothing should come from outside to this house
+return|none|none|send it back na, wife not agreeing
+return|none|none|We had asked for it for the guests, the guests have left already.
+return|none|none|found the old one behind the cupboard so leave it
+return|none|none|the mixer got repaired so this one is of no use now
+return|none|none|Children are not interested in it any more
+return|none|none|mummy says no
+return|none|none|house shifting going on we are throwing things not taking new
+return|none|none|son already threw the old one and bought from shop near home
+return|none|none|i dont want it anymore, amma is scolding
+pay_online|none|none|no cash in the house, can i gpay
+pay_online|none|none|only my mother is home and she has no money with her. I can send it from my phone?
+pay_online|none|none|kids are alone at home i dont want to leave money with them. any other way to pay
+pay_online|none|none|can i scan something and pay, purse is with my wife
+pay_online|none|none|husband has kept cash locked. phonepe ok?
+pay_online|none|none|grandfather will take parcel but i will send amount from here
+pay_online|none|none|give me link i will do it while cooking
+pay_online|today|evening|Will transfer the amount now itself, let him just hand it to my daughter at 6 today
+pay_online|tomorrow|none|I dont keep cash at home. send qr, and bring it tmrw
+pay_online|tomorrow|morning|only maid is there tomorrow morning so i will gpay before that
+new_address|none|none|we have left that house, somebody else is living there
+new_address|none|none|I am staying at my mother's place for delivery of baby, bring it there
+new_address|none|none|pls bring to my sister's house she is always home
+new_address|none|none|that is our old rented room
+new_address|none|none|send to upstairs aunty's other flat where i am now
+new_address|none|none|We shifted last month only, new house is near the lake
+new_address|none|none|water problem in our building so we are living with my brother now. can it come here
+new_address|tomorrow|none|i m at my inlaws place this week, tmrw bring it there
+new_address|tomorrow|evening|Tomorrow evening I will be at my daughter's flat, kindly bring it to that place instead
+new_address|today|none|we are at grandma's house today, can he come there
+person|none|none|give to neighbour aunty opposite door
+person|none|none|keep it in the shoe rack outside
+person|none|none|Leave with watchman, he takes for everyone
+person|none|none|hang it on the gate
+person|none|none|your boy rang the bell twenty times and shouted at my old mother
+person|none|none|box was wet and torn, my son took it without seeing
+person|none|none|put it in the milk basket and i will pull it up
+person|none|none|kindly make somebody ring me, I am an old lady and I cannot type all this
+person|none|none|downstairs shop uncle will keep it for us
+person|none|none|delivery boy told my mother he will not climb the stairs and he spoke badly
+person|none|none|Inside the box there is only newspaper. My children were waiting for the toy.
+person|none|none|app says delivered but maid says nobody came
+person|none|none|security has kept so many parcels of ours, tell him to give there
+person|none|none|i opened it and glass jar is in pieces
+person|none|none|throw it over the compound wall its ok i take responsibility
+person|none|none|can somebody from ur side talk to my father, he is not understanding
+already_paid|none|none|my wife gave him the money at the door
+already_paid|none|none|mummy already gave cash to that boy
+already_paid|none|none|i saw in my husbands phone, amount is gone from account that day only
+already_paid|none|none|My son has done the payment when he ordered, why are you asking an old man for money?
+already_paid|none|none|money was cut from my acc
+already_paid|none|none|we gave 500 and he even returned change
+already_paid|none|none|nothing is due, my daughter cleared it
+wrong_number|none|none|no one in this house has ordered, and that name is not ours
+wrong_number|none|none|there is no such lady in our house
+wrong_number|none|none|This is a house phone of senior citizens, you want somebody else
+wrong_number|none|none|i think u want my old tenant, not me
+wrong_number|none|none|that person is not in my family
+wrong_number|none|none|uncle this is a small kids phone lol who is that name
+wrong_number|none|none|We do not know anybody of this name. Kindly check once.
+which_order|none|none|which one? my kids order daily
+which_order|none|none|is it the school bag or the bottles
+which_order|none|none|How much should I keep ready with my mother?
+which_order|none|none|wats inside, big or small box? lift not working
+which_order|none|none|mummy is asking who is coming
+which_order|none|none|Who are you please? My daughter does all the ordering.
+which_order|none|none|is it the cooker we ordered for my mother in law
+which_order|none|none|What time will your man reach? I have to put rice on the stove.
+which_order|none|none|how much to give him, i will leave it with my kid
+which_order|none|none|from which shop is this, wife is asking
+which_order|none|none|heavy thing or light thing? papa has to carry it
+which_order|none|none|is this the curtain one
+discount|none|none|make it 300 na, housewife budget
+discount|none|none|my neighbour got the same thing for much less, do something
+discount|none|none|Everything in house became costly, reduce little bit
+discount|none|none|milk 60 rupees, gas 1100, and u want 899 for this? less karo
+discount|none|none|at least dont take the delivery money from us old people
+discount|none|none|give something free for the kids then
+discount|none|none|my mother in law says too much price, bring it down
+stop_messages|none|none|phone keeps going ting ting and baby gets up
+stop_messages|none|none|My mother gets frightened seeing these messages every day
+stop_messages|none|none|enough now, whole family is seeing ur msgs on my phone
+stop_messages|none|none|i am sleeping and u r buzzing buzzing
+stop_messages|none|none|how many times u will write, we are having dinner
+stop_messages|none|none|Please do not write at this hour, there are sick people at home. Do not write at all.
+stop_messages|none|none|my kid is having online class on this phone and ur msg pops again n again
+angry|none|none|ur whole company is a circus
+angry|none|none|useless fellows waking up my baby
+angry|none|none|You people have no manners at all.
+angry|none|none|even my 5 yr old works better than you
+angry|none|none|idiots, bell broke because of you
+refuses|none|none|nope not that
+refuses|none|none|no it is not okay
+refuses|none|none|nahi ji
+unclear|none|none|wait curry is burning
+unclear|none|none|let me ask my mummy
+unclear|none|none|one min someone at door
+unclear|none|none|baby is crying hold on
+unclear|none|none|who left the tap open
+unclear|none|none|did u eat
+unclear|none|none|My son will read this and tell you, I do not have my spectacles.
+unclear|none|none|rice 2 kg and one coconut
+unclear|none|none|hello beta how are you
+unclear|none|none|is there current in ur area
+unclear|none|none|im in the kitchen
+unclear|none|none|2 min
+unclear|none|none|tell papa to come home fast
+unclear|none|none|Children are playing with the phone, sorry
+unclear|none|none|mmmm bbbb nnnjk
+unclear|none|none|guests came so
+unclear|none|none|sugar is over
+unclear|none|none|aunty the milk packet did not come today
+deliver|today|evening|shift ends at 6, after that im at room
+deliver|today|evening|Meeting till 4.30, he can come once I am out
+deliver|today|evening|shop closes at 9 tonight, till 8 i am sitting here
+deliver|today|evening|hostel gate is open till 7, i come back from lab at 5
+deliver|today|evening|boss leaves by 5 then i can come down
+deliver|today|afternoon|lunch break is 1 to 2, reception pls
+deliver|today|afternoon|Paper gets over at 12:30, I will be outside college gate then
+deliver|today|afternoon|i m a driver, today i am at the stand from 2 to 3
+deliver|today|afternoon|half day today, reach home by 3
+deliver|today|morning|my shop opens at 10, come before the crowd starts
+deliver|today|morning|night duty finished, i am awake till 11 then i sleep
+deliver|today|none|wfh today so whole day available
+deliver|today|none|Got leave today, he can come
+deliver|today|none|im at the shop only, shutter half down but come inside
+deliver|today|none|boss is on leave today hehe send it
+deliver|today|none|I had kept phone in locker in the factory. Now I am out, let him come back
+deliver|today|none|yes yes in the office. ask at front desk he will send me down
+deliver|tomorrow|morning|Tomorrow first period is free, so before 10 at the school gate would suit me.
+deliver|tomorrow|morning|tmrw 2nd shift so morning im home
+deliver|tomorrow|morning|warden allows parcels only 8 to 9 am, tmrw ok
+deliver|tomorrow|afternoon|tomorrow 1 to 2 lunch time come to factory gate
+deliver|tomorrow|afternoon|last viva tmrw ends 1pm after tht free bird
+deliver|tomorrow|evening|I return from the field by sunset. Tomorrow at that time come
+deliver|tomorrow|evening|tmrw after office like 7ish
+deliver|tomorrow|none|today audit going on, tomorow i am free
+deliver|tomorrow|none|weekly off is tmrw
+deliver|in_2_days|none|two days duty in other town then i am at home
+deliver|in_2_days|morning|day aftr tmrw i have night shift so in the mrng i can take it
+deliver|in_3_days|none|project submission.. 3 days later im human again, come then
+deliver|later|none|semester exams going on, once they get over next week bring it
+deliver|later|none|Harvest is on for ten days. When that is finished I will be in the house.
+deliver|later|none|training in pune till month end, after i come back
+another_time|none|none|that time i am on the machine
+another_time|none|none|class is going on then
+another_time|none|none|im driving truck that whole day no way
+another_time|none|none|Sir phone is not allowed inside plant, he will call and I will not know
+another_time|none|none|back to back meetings then
+another_time|none|none|boss will kill me if i go down at that time
+another_time|none|none|paper is at the same time
+another_time|none|none|I am a school teacher, at that hour I am having forty children in front of me.
+another_time|none|none|field work then, 5 km from house
+another_time|none|none|double shift that day
+another_time|none|none|hostel gate closed by then
+another_time|none|none|morning is rush time in my hotel, cant even see phone
+another_time|none|none|on duty then yaar
+another_time|none|none|that is when the inspector visits us
+another_time|none|none|Library till late, wont be able to pick up. Choose something else pls
+another_time|none|none|i sleep in daytime bcoz of night duty so that slot is bad
+another_time|none|none|shop is shut that day
+another_time|none|none|lab exam then 😭
+return|none|none|office gave me a laptop bag free so no use of this now
+return|none|none|company gave shoes to everyone, i am set
+return|none|none|college is over, those books are of no use to me now
+return|none|none|Exam already finished, what will I do with that guide?
+return|none|none|quit the gym so forget it
+return|none|none|that was for the job interview, interview is over long back
+return|none|none|my shop is closing down, i cant take more stock
+return|none|none|uniform changed this year, old colour is waste
+return|none|none|send it back, hostel doesnt allow heater
+return|none|none|left the job, have to save every rupee, sorry
+return|none|none|roommate already has one we will share
+return|none|none|My manager says office will purchase from the vendor. So this is not required.
+return|none|none|tractor part i got from the town itself
+return|none|none|ordered in a boring lecture, not serious bro
+pay_online|none|none|im in office only card in my wallet
+pay_online|none|none|students dont have cash bro its 2026
+pay_online|none|none|can my boss's reception just scan a code
+pay_online|none|none|factory doesn't let us carry cash inside, other way?
+pay_online|none|none|Salary comes in bank only, can I give from the bank directly?
+pay_online|none|none|send qr bhai
+pay_online|none|none|i will send money from here and shop boy will take it
+pay_online|none|none|hostel guys only have gpay
+pay_online|none|none|I am in a meeting, share the link quietly and I will complete it
+pay_online|none|none|can he swipe card at office gate
+pay_online|tomorrow|afternoon|gonna gpay it, bring tmrw at lunch time to the gate
+pay_online|today|none|let me do it by phone pe now, then your man can give it at the front desk today
+new_address|none|none|bring it to my office instead
+new_address|none|none|i left that hostel, new pg now
+new_address|none|none|Our shop has moved to the main road, the old shop is a godown now
+new_address|none|none|got transfer, i am in a different city
+new_address|none|none|can it come to college instead of home
+new_address|none|none|i am whole day in the field, come there not to house
+new_address|none|none|send to my work place, same city only
+new_address|none|none|that branch is closed, we work from the new building
+new_address|none|none|They have posted me to another school. The quarters you have are empty.
+new_address|tomorrow|morning|tmrw im at the site from 8, can he bring it there not home
+new_address|today|afternoon|come to my shop today 2 o clock, not my house
+new_address|in_2_days|none|Joining new office day after tomorrow. Better bring it there that day.
+person|none|none|leave it at reception
+person|none|none|security cabin is fine
+person|none|none|give it to canteen anna he knows me
+person|none|none|ur guy argued with our security and called him names in front of my manager
+person|none|none|i can come to your godown after duty and take it myself
+person|none|none|where is your office i pass that way daily with my auto
+person|none|none|Hostel warden says parcel came yesterday but it is nowhere
+person|none|none|Seal was already cut when it reached the office. I have photos.
+person|none|none|tell the boy to give it to tea stall next to my shop
+person|none|none|Need to speak with someone in charge, this has gone on for a week and I lose half day pay every time
+person|none|none|my colleague will take it for me
+person|none|none|laptop stand came bent from the box
+person|none|none|Is there any officer I can talk with?
+person|none|none|drop with the peon
+person|none|none|charger inside is burnt type smell comes
+person|none|none|delivery guy shouted at me on phone when i said im in class
+already_paid|none|none|office account has cleared it long ago
+already_paid|none|none|My accounts person transferred the amount on the first day itself.
+already_paid|none|none|gave to him at the shop counter, my worker is witness
+already_paid|none|none|bro i gpayed him at hostel gate
+already_paid|none|none|have the receipt here with me
+already_paid|none|none|i have sent it when i ordered, look in ur system
+already_paid|none|none|the 750 went from my salary acc last week
+already_paid|none|none|bill is settled from our side sir
+wrong_number|none|none|this is office phone, that person left the company
+wrong_number|none|none|im just a driver, i dont know who ordered
+wrong_number|none|none|Sir this is a school number, there is no such student
+wrong_number|none|none|bhai this is a tea shop
+wrong_number|none|none|that is my colleague not me
+wrong_number|none|none|new sim, given by my company. earlier owner was somebody else
+wrong_number|none|none|dont know him, i got this number for my shop last month only
+which_order|none|none|which one, shop has 5 parcels coming
+which_order|none|none|bro im in class just tell what it is
+which_order|none|none|Is this regarding the spare parts or the uniform?
+which_order|none|none|who is this, sales?
+which_order|none|none|how much should i leave with reception
+which_order|none|none|will it come before my shift
+which_order|none|none|Kindly mention the item. In our office twelve persons order in my name.
+which_order|none|none|total kitna, i ask my supervisor for advance
+which_order|none|none|what company r u
+which_order|none|none|are you the ones with my lab coat
+which_order|none|none|approx what time, i have to ask boss for permission
+which_order|none|none|from where it is coming, i order for whole shop
+discount|none|none|student hu bro reduce na
+discount|none|none|We are small shopkeepers, give wholesale rate at least
+discount|none|none|half day salary i lost waiting for ur guy, cut that from the bill
+discount|none|none|no student offer??
+discount|none|none|if i take for whole hostel how less will u make
+discount|none|none|make it 400 final, i am an auto driver not a minister
+discount|none|none|bhai daily wage is 600 and this is 950, adjust something
+discount|none|none|exam fees also paid this month.. little less pls
+stop_messages|none|none|boss is looking at my phone each time u write
+stop_messages|none|none|im on duty, dont ping me again and again
+stop_messages|none|none|Every hour one message. I am teaching, not sitting for you.
+stop_messages|none|none|u text more than my manager
+stop_messages|none|none|i got caught in class bcoz of ur msgs enough pls
+stop_messages|none|none|bas now, let me work
+stop_messages|none|none|This is my official number, kindly take it off your list.
+stop_messages|none|none|40 msgs in my shift are u serious
+angry|none|none|my interns are better than you guys
+angry|none|none|Whole day waste because of you people. Shameless.
+angry|none|none|do u even have brain
+angry|none|none|worst service in india
+angry|none|none|who gave you people jobs
+refuses|none|none|nah bro
+refuses|none|none|not possible sir
+refuses|none|none|no i dont agree to that
+refuses|none|none|no na
+unclear|none|none|in meeting
+unclear|none|none|will call back in 10
+unclear|none|none|sir i have sent the leave letter please check
+unclear|none|none|yaar notes send karo
+unclear|none|none|boss is coming
+unclear|none|none|Kindly find attached the report for this month
+unclear|none|none|are u hiring? i need delivery job
+unclear|none|none|driving now
+unclear|none|none|pls approve
+unclear|none|none|on another call
+unclear|none|none|how much salary u get for this
+unclear|none|none|shift
+unclear|none|none|bro which chapter is coming for tomorrow
+unclear|none|none|i am in the field
+unclear|none|none|haan sir coming coming
+unclear|none|none|Good afternoon sir, I am suffering from fever
+unclear|none|none|half an hour more and then
+deliver|today|evening|train reaches at 4, i will be home by 5 today
+deliver|today|evening|Temple visit over by evening, we shall be in the house at seven.
+deliver|today|evening|voted already, going to be home from 5 pm
+deliver|today|evening|rain will slow down by evening then send him
+deliver|today|afternoon|bus is late, reaching around 2
+deliver|today|afternoon|Doctor's appointment is at 11, by one o'clock I will be back
+deliver|today|none|just got down from the train, send him now
+deliver|today|none|road is clear now the water has gone, he can come
+deliver|today|none|strike is called off, tell him to start
+deliver|today|none|Marriage is over and I am back in my own house since morning
+deliver|today|none|got discharged, i am home on bed, my wife will take it
+deliver|today|none|flight got cancelled so im home only lol
+deliver|tomorrow|morning|coming back by night bus, tomorrow early anytime before 11
+deliver|tomorrow|morning|we do pooja at 11 tmrw, before that ok
+deliver|tomorrow|afternoon|election duty gets over tonight. tmrw i sleep till 12 then he can come by 2
+deliver|tomorrow|evening|tmrw is mehndi in house so all of us are here after 5
+deliver|tomorrow|evening|Hospital discharge is tomorrow at noon so by evening five we will surely be home.
+deliver|tomorrow|none|reaching home tonite so tmrw is fine
+deliver|tomorrow|none|bandh is only today, next day roads will be normal
+deliver|tomorrow|none|house warming is tmrw everybody will be there, come and eat also 😊
+deliver|in_2_days|none|day after tomorrow we land back from goa
+deliver|in_2_days|none|the festival is for two days, after two days bring it
+deliver|in_2_days|evening|train comes day after tmrw at 4 pm, i can take it that night around 8
+deliver|in_3_days|none|13th day ceremony is after three days and all will be at home, he can come then
+deliver|in_3_days|none|be back in 3 days
+deliver|in_3_days|morning|Reaching after 3 days by early train. Morning 9 onwards okay
+deliver|later|none|i am in my native place, will come after 10 days then only
+deliver|later|none|aftr diwali pls
+deliver|later|none|We have gone on pilgrimage with the elders. On returning I will receive it, keep it safely.
+deliver|later|none|sisters wedding going on here, next week i am back
+deliver|later|none|doctor told ten days bed rest in hospital, afterwards at home
+deliver|later|none|once flood water goes down fully, maybe one week more
+another_time|none|none|in the train, no one at home
+another_time|none|none|cousins wedding that day
+another_time|none|none|Water is up to the knee on our road, your boy will get stuck
+another_time|none|none|admitted in hospital right now
+another_time|none|none|My uncle expired, we are all in the village
+another_time|none|none|curfew here nobody is allowed out
+another_time|none|none|we go to temple at that time daily
+another_time|none|none|bandh that day no vehicle will run
+another_time|none|none|heavy rain, dont send poor guy in this
+another_time|none|none|on the way to airport at that time
+another_time|none|none|it is the day of the rathyatra, whole road is packed
+another_time|none|none|i will be in the voting queue then
+another_time|none|none|we r fasting n praying that day, no visitors
+another_time|none|none|out of station
+another_time|none|none|Ganpati procession passes at that hour, no bike can enter our lane
+another_time|none|none|at my grandmothers funeral
+another_time|none|none|flight is that same time bro
+another_time|none|none|im still in mumbai dont know when i return
+return|none|none|wedding is over now what to do with that saree
+return|none|none|the trip got cancelled so we have no use for the suitcase
+return|none|none|rakhi is gone already, no meaning now
+return|none|none|It was a gift for my father. He passed away last week. Please take it back.
+return|none|none|the festival is finished, lights are of no use till next year
+return|none|none|leaving india this weekend for good so forget about it
+return|none|none|marriage broke off. nobody will wear that
+return|none|none|raincoat came when rain is finished lol no
+return|none|none|Doctor has told him not to use such things now, so we cannot keep it
+return|none|none|bday was yesterday.. too late yaar
+return|none|none|costume was for school annual day which is done
+return|none|none|Our house was flooded, we are not thinking of buying anything.
+return|none|none|got one from the fair here for 100
+return|none|none|election is over, what will i do with 200 flags
+return|none|none|dont want it now, plan changed
+pay_online|none|none|im in the train but i can transfer and neighbour can receive
+pay_online|none|none|at hospital with no cash, will gpay
+pay_online|none|none|all cash went in the wedding, do you take phonepe
+pay_online|none|none|i am away but can pay from here itself, brother is home
+pay_online|none|none|can i swipe card for this, spent everything on the trip
+pay_online|none|none|Banks are closed for festival and I have no notes with me. Is Paytm accepted?
+pay_online|none|none|send me the qr i am sitting idle at the station
+pay_online|none|none|Bhai strike so no atm open. google pay chalega?
+pay_online|tomorrow|none|let me clear it from phone, i am travelling but my family is there tomorrow
+pay_online|today|evening|sitting in hospital, will do it by gpay. my son is at home today after 5
+pay_online|later|none|I will be back after a week. No cash after such a long travel, so i will do it by card before that.
+new_address|none|none|im in my native place for 2 months can it come here
+new_address|none|none|we are staying in the hotel for the marriage, bring there
+new_address|none|none|i am at the hospital with my mother, bring to ward gate
+new_address|none|none|Our house is under water. We are in my cousin's flat, please send it to that place.
+new_address|none|none|going to be in chennai now, send there?
+new_address|none|none|flood camp school is where we are, can you come there
+new_address|none|none|bride's house is where i am, not mine
+new_address|tomorrow|none|from tmrw i am in the village, bring it there tmrw
+new_address|tomorrow|evening|tmrw evening whole family will be at the marriage hall so come to hall only
+new_address|in_2_days|none|Day after tomorrow I am reaching my son's place in Bangalore, kindly divert it there
+new_address|later|none|next week i go to my parents town, better send it there then
+person|none|none|im travelling, give it to the watchman
+person|none|none|priest at the temple next door will keep it
+person|none|none|i'll collect it myself on the way from the station, tell me where
+person|none|none|rain water went inside the box, clothes are all wet
+person|none|none|Showing delivered but we were all out of station that day. To whom did he give it?
+person|none|none|my neighbour has my keys, give her
+person|none|none|Your man demanded festival money and abused my brother when he refused.
+person|none|none|hand it to the security, im at a wedding
+person|none|none|can i pick up from ur branch, bus passes that road
+person|none|none|this is urgent for a patient, let me talk to whoever is in charge
+person|none|none|diya set came broken. all 6 pieces.
+person|none|none|the hospital reception can hold it for us
+person|none|none|sweet box opened and half is eaten i think
+person|none|none|Please have someone phone me. My husband is in ICU and I cannot keep writing.
+person|none|none|where is it kept, i will send my driver to fetch
+person|none|none|delivery boy was drunk on festival day and fell on our rangoli and shouted
+already_paid|none|none|i settled it before leaving for the trip
+already_paid|none|none|gave the money to your man on the day of the puja, my whole family saw
+already_paid|none|none|Amount was debited when I was in hospital, my nephew did it
+already_paid|none|none|bhai cash given at station itself to ur guy
+already_paid|none|none|my brother in law cleared it as wedding gift
+already_paid|none|none|bank sms is there, 1299 gone, before diwali only
+already_paid|none|none|nothing left to give, done before we travelled
+already_paid|none|none|i completed payment in the bus itself
+wrong_number|none|none|im in dubai since 5 years, didnt order anything in india
+wrong_number|none|none|You are texting a hospital reception
+wrong_number|none|none|i am a tourist with new sim, not that person
+wrong_number|none|none|the person you ask for was my late father's tenant. I am not him
+wrong_number|none|none|this is taxi stand
+wrong_number|none|none|Sorry, I think you are searching for someone else. I am only a temple priest.
+wrong_number|none|none|tht name is not me, happy diwali anyway
+which_order|none|none|is it the wedding cards
+which_order|none|none|which parcel, i ordered many for diwali
+which_order|none|none|will it reach before the marriage
+which_order|none|none|Before the function starts will your man arrive? At what time?
+which_order|none|none|is it the gift from my brother in america
+which_order|none|none|how many rupees, i will tell my cousin at home
+which_order|none|none|is this the rakhi one
+which_order|none|none|we ordered 9 things for the wedding, which is this
+which_order|none|none|who is writing? i am on roaming
+which_order|none|none|when is it coming, train is at 4
+which_order|none|none|whats in it can it get spoiled in rain
+which_order|none|none|are you from the travel agency or what
+which_order|none|none|kitna amount hai, i have to leave it with my mother before going
+discount|none|none|festival time give some offer na
+discount|none|none|rain came inside the box so give it for half
+discount|none|none|came late for the wedding so i will give only 500
+discount|none|none|Everywhere there is a Diwali sale, only you people take full rate?
+discount|none|none|wedding emptied my pocket pls make it less
+discount|none|none|i missed my bus for ur boy, minus 100 atleast
+discount|none|none|no pongal offer?
+discount|none|none|delivery charge in flood time also? remove it
+stop_messages|none|none|roaming charges are coming for each msg of yours
+stop_messages|none|none|there is a death in the house and u keep sending
+stop_messages|none|none|im in hospital let me be in peace
+stop_messages|none|none|Sir, we are in prayer. Again and again this phone is lighting up.
+stop_messages|none|none|vacation mode, dont text me
+stop_messages|none|none|even election people dont send so many
+stop_messages|none|none|every station one msg from you, enough
+stop_messages|none|none|Let us mourn in peace, do not write here.
+angry|none|none|u ruined my sisters wedding
+angry|none|none|snail post was faster in british time
+angry|none|none|spoiled my festival mood totally
+angry|none|none|You should be ashamed, troubling a family at such time
+angry|none|none|bullock cart will come before you
+refuses|none|none|no thats not good
+refuses|none|none|no way in this rain
+refuses|none|none|no thank you ji
+refuses|none|none|Not acceptable to me.
+unclear|none|none|network is bad in tunnel
+unclear|none|none|happy diwali to u and family 🪔
+unclear|none|none|which platform
+unclear|none|none|at the airport
+unclear|none|none|train is running 3 hrs late
+unclear|none|none|who won the election
+unclear|none|none|Happy new year in advance
+unclear|none|none|its raining so much here
+unclear|none|none|in the bus cant hear
+unclear|none|none|Confirm 2 tickets lower berth
+unclear|none|none|we are cutting cake
+unclear|none|none|prasad i will keep for you
+unclear|none|none|seat no 34 is mine
+unclear|none|none|mandap decoration how much
+unclear|none|none|Doctor is calling us inside, after that i write
+unclear|none|none|hello hello voice breaking
+unclear|none|none|is ur office also closed for holi
+unclear|none|none|have you reached beta
+deliver|today|evening|Husband has the cash and he is home by 7 tonight
+deliver|today|evening|i will withdraw after office, come at 6
+deliver|today|evening|milk society pays us at 5 today, after that i can give your man
+deliver|today|evening|borrowed from my friend, he gives it by evening
+deliver|today|afternoon|going to bank at 11, by 1 money will be in my hand
+deliver|today|afternoon|atm guy says it gets filled by 12, so 2 ish
+deliver|today|none|i got change, he can come
+deliver|today|none|Now I have kept exact amount in an envelope with my mother.
+deliver|today|none|money is in my hand waiting
+deliver|today|none|went to atm just now its done, send him back
+deliver|today|none|sorry that time i was short by 50. now ok
+deliver|today|none|broke my piggy bank lol i have it all in coins, come
+deliver|tomorrow|morning|tomorrow first thing papa gives me money, so before 10
+deliver|tomorrow|morning|bank opens at 10, i go first, tmrw 11 ok
+deliver|tomorrow|afternoon|Tomorrow after my pension is withdrawn, say two o'clock.
+deliver|tomorrow|evening|my chit money comes tmrw, evening he can collect
+deliver|tomorrow|evening|hubby will leave 1000 tmrw when he goes, i am home after 4
+deliver|tomorrow|none|Tonight I will arrange, tmrw he gets full amount
+deliver|tomorrow|none|salary is tomorrow 🤑
+deliver|tomorrow|none|2000 note only i have today, i break it n give tmrw
+deliver|in_2_days|none|wages come after two days then no problem
+deliver|in_2_days|none|I have asked my brother for it, he gives day after tomorrow
+deliver|in_3_days|none|in three days my rent income comes, that day is good
+deliver|in_3_days|none|3 days more, then acc will have something
+deliver|later|none|once salary is credited i will take it
+deliver|later|none|Pension has not come yet. When it comes I shall inform and receive it.
+deliver|later|none|after month end only i am rich
+deliver|later|none|broke till month end, then send
+deliver|later|none|once i sell the cotton i can give, next week or so
+deliver|later|none|hold it till my stipend comes
+another_time|none|none|purse is empty right now
+another_time|none|none|no cash at the moment, atm is dry
+another_time|none|none|My husband keeps the money and he is not here
+another_time|none|none|only 200 with me today
+another_time|none|none|not today, i gave everything for school fees
+another_time|none|none|owner hasnt paid us yet
+another_time|none|none|only 500 note and ur man has no change, waste of his trip
+another_time|none|none|bank strike so cant take out money now
+another_time|none|none|i am short of cash that day
+another_time|none|none|card is blocked since morning, give me some time
+another_time|none|none|wallet lost yesterday.. need time
+another_time|none|none|Sir I am having only half of the amount now
+another_time|none|none|son has my atm card with him
+another_time|none|none|rent day today. nothing left
+another_time|none|none|let me first arrange the amount
+another_time|none|none|that day i pay emi so not possible
+another_time|none|none|cash khatam 😅
+return|none|none|cant afford it now, sorry
+return|none|none|Had to spend it all on medicines, so please don't bring it
+return|none|none|lost my job this week. no shopping
+return|none|none|wife says money is needed for fees not for this
+return|none|none|i have no money for this and will not have
+return|none|none|i did not know it costs this much, let it go
+return|none|none|we decided to save for a fridge instead so skip this
+return|none|none|got it cheaper in the market
+return|none|none|loan got rejected so forget about the phone
+return|none|none|not worth that price, keep it
+return|none|none|Price is written higher than what I saw. I will not take it
+return|none|none|better i buy shoes for my kid with that money
+return|none|none|let it go back, money problem at home
+return|none|none|hotel bill ate my money, dont bother with the parcel
+pay_online|none|none|wallet empty but phone has money
+pay_online|none|none|no change with me, can i send exact amount thru phone
+pay_online|none|none|Bank account has the money, only my pocket does not. What can be done?
+pay_online|none|none|will he carry a card machine
+pay_online|none|none|atm is empty since 2 days. gpay?
+pay_online|none|none|do u take credit card
+pay_online|none|none|my app was not working, now it works. send me that qr again
+pay_online|none|none|cash is headache, change is headache. let me just scan
+pay_online|none|none|is there any way without notes and coins
+pay_online|none|none|have only debit card with me
+pay_online|none|none|My son abroad wants to send you the money directly. Is it possible?
+pay_online|none|none|bhim app works for u?
+pay_online|none|none|emi on card possible?
+pay_online|none|none|i can do bank transfer now itself
+pay_online|today|none|will gpay in 5 min, tell him to come today itself
+pay_online|tomorrow|none|salary will be in account tonight, i will send by phone and take the parcel tomorrow
+pay_online|later|none|card limit resets next week, i will swipe then
+new_address|none|none|cash is with my husband at his shop, bring it there
+new_address|none|none|come to the bank where i work, not home
+new_address|none|none|my father will pay but he lives in another house, take it to him
+new_address|none|none|money is with my brother so go to his place
+new_address|today|evening|im at my friends room who is lending me the money, come here around 7 today
+new_address|tomorrow|none|Tomorrow I will be in the pension office side at my niece's home, please bring it over there.
+person|none|none|he took 1000 and never gave my change back
+person|none|none|your boy asked me 100 extra for petrol
+person|none|none|gave 2000 he said will bring balance and vanished
+person|none|none|Money given to the guard, he will exchange it with your man
+person|none|none|amount cut two times and nobody is answering, i want to speak to someone
+person|none|none|neighbour will give cash and take the parcel
+person|none|none|paid full and got an empty box
+person|none|none|He refused my torn note and spoke very rudely to an old man like me.
+person|none|none|can i come and give the cash at your counter
+person|none|none|delivery person said price is 200 more than bill, who is right? someone call me
+person|none|none|got the phone but screen cracked, 12000 rupees gone
+person|none|none|supervisor number pls, this is about my money
+person|none|none|my shopkeeper friend downstairs pays and collects for me ok?
+person|none|none|he said no change and took whole 500 for a 430 parcel
+already_paid|none|none|gpay shows green tick
+already_paid|none|none|400 went from my account why again asking
+already_paid|none|none|i already did it by card at the time of order
+already_paid|none|none|gave cash to him, he counted it twice
+already_paid|none|none|I have the bank passbook entry with me. How many times shall I give?
+already_paid|none|none|its prepaid bhai
+already_paid|none|none|already done from my wallet
+already_paid|none|none|husband sent it yesterday thru phonepe, i have screenshot
+already_paid|none|none|sent u the money in morning only
+already_paid|none|none|This bill was cleared by my daughter with her credit card.
+wrong_number|none|none|i have no order and no money, must be someone else
+wrong_number|none|none|sir i am a loan agent, this is not the guy who ordered
+wrong_number|none|none|another person's bill is coming to me why
+wrong_number|none|none|u r asking money from wrong man
+wrong_number|none|none|My name is not that. I do not owe anything to anyone.
+wrong_number|none|none|i didnt give this number anywhere, its someone elses parcel
+wrong_number|none|none|the one who owes u is my ex roommate not me
+which_order|none|none|how much exactly
+which_order|none|none|total?
+which_order|none|none|499 or 599
+which_order|none|none|what am i paying for
+which_order|none|none|Kindly tell the exact amount so that I can keep change ready.
+which_order|none|none|is delivery included in that
+which_order|none|none|which thing costs 1200, i dont remember
+which_order|none|none|when he comes, i need to go to atm before that
+which_order|none|none|wat is the bill
+which_order|none|none|who is asking for money pls?
+which_order|none|none|is this the 350 one or the 800 one
+which_order|none|none|i ordered two things. amount is for both or one
+which_order|none|none|how much cash to keep
+discount|none|none|i have 450, take it and close the matter
+discount|none|none|round it to 500 na
+discount|none|none|Being a pensioner I request you to kindly consider a lower amount.
+discount|none|none|50 rs less and its done
+discount|none|none|too costly yaar
+discount|none|none|gimme my 200 back
+discount|none|none|for cash customer nothing less?
+discount|none|none|it was 699 yesterday now 899, i will give 699 only
+discount|none|none|waive the shipping
+discount|none|none|my money should come back to my account, item is bad
+discount|none|none|last price bolo
+stop_messages|none|none|stop asking me for money every hour
+stop_messages|none|none|even my bank doesnt remind me this much
+stop_messages|none|none|i know i know i have no cash, dont remind me daily
+stop_messages|none|none|You are behaving like a recovery agent. No more messages please.
+stop_messages|none|none|each msg u send i feel poorer. bas karo
+stop_messages|none|none|pls no more reminder
+stop_messages|none|none|my husband thinks i took a loan bcoz of ur texts, dont write here
+angry|none|none|looters
+angry|none|none|u people only know money money money
+angry|none|none|Cheats, all of you.
+angry|none|none|bloody fools cant even carry change
+angry|none|none|moneyminded company
+refuses|none|none|no i wont do that
+refuses|none|none|Not agreeable sir
+refuses|none|none|wont do
+refuses|none|none|nahi ji aisa nahi
+refuses|none|none|no, that doesnt work for me
+unclear|none|none|can u lend me 500 lol
+unclear|none|none|gold rate today?
+unclear|none|none|checking balance wait
+unclear|none|none|otp is not coming
+unclear|none|none|my brother has the
+unclear|none|none|I think yes but money..
+unclear|none|none|Sir my loan application status please
+unclear|none|none|atm line is long
+unclear|none|none|what is sensex doing
+unclear|none|none|where is my salary
+unclear|none|none|5000 credited to a/c xx
+unclear|none|none|who took 100 from my purse
+unclear|none|none|im counting
+unclear|none|none|bijli bill also came today
+unclear|none|none|Do you know the pension office timing
+unclear|none|none|ask my wife she is the finance minister 😂
+unclear|none|none|hmm money
+unclear|none|none|rs
+unclear|none|none|cash is king
+deliver|today|evening|oh i forgot i ordered this! im home after 6
+deliver|today|evening|its my moms bday tonight, need it by 7 pls
+deliver|today|evening|Kindly bring it by five in the evening, the gift is to be given tonight.
+deliver|today|afternoon|i need the shoes for match at 4, bring at 2
+deliver|today|morning|gift wrapping guy comes at 11, so before that pls
+deliver|today|none|omg my dress! yes yes bring
+deliver|today|none|finally!! been waiting for this
+deliver|today|none|I searched in all shops and did not get it. So please do bring it.
+deliver|today|none|my son ordered it but ok, we will take it
+deliver|today|none|i thought it got lost. im here send
+deliver|today|none|still need it yaar why would i not
+deliver|today|none|size is right i checked again so come
+deliver|today|none|gift is for today itself, dont fail me
+deliver|today|none|color doesnt matter, just bring it
+deliver|tomorrow|morning|the birthday is tomorrow, function at 12, so it must come before that
+deliver|tomorrow|morning|tmrw 9 am would be perfect for the surprise
+deliver|tomorrow|evening|kid finishes exam tmrw and this is his prize, evening 5 pls
+deliver|tomorrow|none|forgot totally sorry sorry. tmrw?
+deliver|tomorrow|none|wife changed her mind, she likes it now. tomorrow ok
+deliver|tomorrow|none|Tomorrow is all right, the medicine box is not yet empty.
+deliver|in_2_days|none|anniversary is day after tomorrow, should be in my hand that day
+deliver|in_2_days|none|no hurry, 2 days later also fine
+deliver|in_3_days|afternoon|i want to give it to him on his bday 3 days from now, around lunch
+deliver|in_3_days|none|Let it come after three days, till then the surprise will be spoiled
+deliver|later|none|its for my husbands bday next month so dont rush, end of month is good
+deliver|later|none|my son who ordered it is coming home after a week, bring it then
+another_time|none|none|he will see the gift if it comes then! not that time
+another_time|none|none|my daughter ordered it and she is not here now
+another_time|none|none|hide it one more day my wife is at home
+another_time|none|none|Surprise will be spoiled, not when she is in the house please
+another_time|none|none|the person who ordered is out
+another_time|none|none|i want to open and check it with my brother, he is not free that day
+another_time|none|none|My son has to see whether it is the right model. He is not at home at that time.
+another_time|none|none|son at tuition then, its his order
+another_time|none|none|not now, bday girl is standing next to me
+another_time|none|none|need it but not then
+another_time|none|none|I want to receive it myself, not my family, and I am not there at that hour
+return|none|none|my kid pressed the button by mistake
+return|none|none|bought same thing from local shop yesterday
+return|none|none|wrong size only, i checked. M will not fit me
+return|none|none|i never ordered such a thing
+return|none|none|It is ten days now. My need is finished.
+return|none|none|my 6 yr old ordered a drone. no drone is coming to this house
+return|none|none|reviews are so bad i got scared, dont send
+return|none|none|got it from amazon in 1 day lol
+return|none|none|friend gifted me the same
+return|none|none|Someone has ordered in my name as a prank
+return|none|none|i asked for blue not pink. leave it
+return|none|none|clicked by accident while scrolling
+return|none|none|took so long that i forgot why i wanted it
+return|none|none|quality looks third class in the video review
+return|none|none|gf left me so no gift
+return|none|none|my husband already purchased from the market
+return|none|none|i was just seeing, i didnt mean to order
+return|none|none|We have not placed any order. Kindly take this away.
+return|none|none|heard that brand is fake
+return|none|none|ordered twice by mistake, first one i got already
+return|none|none|saw it at my friends house, very cheap plastic, no thanks
+pay_online|none|none|its a gift so i dont want them to ask her for money. can i pay from here
+pay_online|none|none|my daughter ordered cod by mistake, change it to card?
+pay_online|none|none|want to surprise my dad, he shouldnt pay. send me the link
+pay_online|none|none|i pressed cod by mistake, i wanted gpay
+pay_online|none|none|Can the amount be taken from my card as the receiver is my old teacher?
+pay_online|none|none|let me pay now so its finished
+pay_online|none|none|i want to use my phonepe cashback for this
+pay_online|tomorrow|evening|gift for my friend so i gpay now, u give it to him tmrw evening
+pay_online|today|none|i will do upi in a minute, i need this dress today
+new_address|none|none|its a gift, should go to my friends place actually
+new_address|none|none|i put my old address by mistake
+new_address|none|none|My granddaughter entered her own hostel instead of my house. Please bring it here.
+new_address|none|none|app picked the wrong place, its my last pg
+new_address|none|none|it was for my sister, take it to her directly
+new_address|none|none|the order has my village one, i live in city
+new_address|none|none|kid typed the wrong building
+new_address|tomorrow|none|party is at my cousins place tmrw so bring the gift there
+new_address|tomorrow|morning|tmrw 10 am bday hall, not home. ill send u the place
+new_address|in_3_days|none|wedding gift. should reach the couple's new house after three days, not me
+new_address|later|none|Next week I shift to new flat and this lamp is for that flat, so deliver there
+person|none|none|wrong item came inside
+person|none|none|got one shoe only
+person|none|none|i got somebody else's parcel, it has a mixer in it
+person|none|none|mirror came cracked
+person|none|none|The seal is broken and the bottle is half empty.
+person|none|none|app says i got it last week. i got nothing
+person|none|none|toy is missing the remote
+person|none|none|can my friend pick it from ur store
+person|none|none|used clothes u sent me?? there is a stain on it
+person|none|none|hide it with the guard so she doesnt see
+person|none|none|i need to explain something about this order to a human
+person|none|none|Medicine strip is past expiry. This is serious, who is responsible there?
+person|none|none|keep it with the shop below, its a surprise
+person|none|none|box says 6 cups, 4 inside
+person|none|none|screen has a line on it from first day
+person|none|none|its showing received by self. who is self??
+already_paid|none|none|did this at the time of booking only
+already_paid|none|none|it was a gift, sender has paid everything
+already_paid|none|none|My son ordered from America and he has settled the bill there.
+already_paid|none|none|my order says prepaid in the app look
+already_paid|none|none|gift from my sis she cleared it
+already_paid|none|none|i used my points and card, balance zero
+already_paid|none|none|first order i gave cash, dont ask again for the same thing
+already_paid|none|none|the receipt came in mail, amount 0 due
+wrong_number|none|none|somebody typed my number in their order
+wrong_number|none|none|i dont shop on phone. it is someone else
+wrong_number|none|none|i keep getting some girls orders, im a 50 yr old man
+wrong_number|none|none|no no i am not the one who bought the saree
+wrong_number|none|none|Third time I am receiving this other lady's parcel news.
+wrong_number|none|none|u have mixed up two customers
+wrong_number|none|none|customer put one digit wrong i guess, i am not her
+which_order|none|none|what did i order
+which_order|none|none|is it the blue kurti
+which_order|none|none|i forgot, what is this
+which_order|none|none|which one, dress or charger
+which_order|none|none|is it original?
+which_order|none|none|Please describe the article. I have placed several orders.
+which_order|none|none|did my wife order something again?
+which_order|none|none|is this the gift for my mom
+which_order|none|none|how much is it with cod
+which_order|none|none|will i get it before bday
+which_order|none|none|what colour is it
+which_order|none|none|when was this ordered
+which_order|none|none|kab aayega my shoes
+which_order|none|none|bro is it the headphones
+which_order|none|none|can u send pic of the thing
+which_order|none|none|the one from instagram??
+which_order|none|none|Who is the sender kindly
+discount|none|none|its late by 2 weeks so give me something off
+discount|none|none|same thing is 200 less on other app, match it
+discount|none|none|Quality is doubtful so I can pay half only
+discount|none|none|gift wrap u didnt do so cut that money
+discount|none|none|size is small, i will manage but reduce price
+discount|none|none|first order they told 10% off
+discount|none|none|i ordered 3, one free na
+discount|none|none|price came down on website now, give me that price
+stop_messages|none|none|my wife will see ur msgs and surprise is gone, no texting
+stop_messages|none|none|one order i did and 100 messages i got
+stop_messages|none|none|Not a single message more. I have told about this order already.
+stop_messages|none|none|i bought a comb not a house. why so many texts
+stop_messages|none|none|dont send me offers and updates all day
+stop_messages|none|none|take me off this
+angry|none|none|what a joke of a shop
+angry|none|none|third class product third class people
+angry|none|none|i will never ever order from you jokers again
+angry|none|none|u r a fraud company
+angry|none|none|Such pathetic work I have never seen in sixty years
+angry|none|none|even instagram sellers are better than u
+refuses|none|none|no i didnt mean that
+refuses|none|none|no not that way
+refuses|none|none|no dont do that
+refuses|none|none|no ma
+refuses|none|none|thats not what i want
+unclear|none|none|let me ask my son
+unclear|none|none|do u sell sarees also
+unclear|none|none|i want to order one more
+unclear|none|none|maybe i ordered maybe not
+unclear|none|none|hmm let me think about it
+unclear|none|none|nice
+unclear|none|none|if its red ok if blue then no
+unclear|none|none|is this good for gifting what do u think
+unclear|none|none|Will discuss with my family and revert.
+unclear|none|none|size chart?
+unclear|none|none|cake 1 kg chocolate no egg
+unclear|none|none|lol my kid did what
+unclear|none|none|seen
+unclear|none|none|not sure yet
+unclear|none|none|my friend also has one
+unclear|none|none|half want it half dont
+unclear|none|none|which is better vivo or oppo
+unclear|none|none|yes no yes
+deliver|today|evening|i missed his call, tell him 5 pm im at gate
+deliver|today|evening|he came when i was in bath, i am free from 6
+deliver|today|evening|courier man said he comes again at 7, thats fine for me
+deliver|today|evening|I waited since morning. Evening also I will wait, let him come after four.
+deliver|none|afternoon|i told your boy on phone, 1 o clock
+deliver|today|afternoon|he can finish his other parcels and come to me around 3
+deliver|today|none|he is on the next street i can see him, tell him to turn back
+deliver|today|none|nobody came!! im still waiting here
+deliver|today|none|he didnt even call. i was home. send again
+deliver|today|none|i saw 3 missed calls just now, he can come
+deliver|today|none|bell he never rang, i was right here. come back
+deliver|today|none|tell him blue gate opposite temple, im standing outside
+deliver|today|none|My phone was on silent, extremely sorry. I am available now.
+deliver|today|none|he went to the back gate, front one is mine. send him
+deliver|today|none|if he calls i will pick up this time promise
+deliver|tomorrow|morning|tell the boy to come early tmrw before he starts other houses
+deliver|tomorrow|morning|Let him call me tomorrow at 9, I will come down to the road
+deliver|tomorrow|afternoon|courier bhaiya told tmrw 2, i said ok
+deliver|tomorrow|evening|he is tired today, let him rest. tmrw 5 is good
+deliver|tomorrow|none|Rain and all, tell him no hurry he can come tomorrow
+deliver|tomorrow|none|i missed him today my bad. tmrw i wont
+deliver|tomorrow|none|give him one more chance tmrw
+deliver|in_2_days|none|he said his bike is in repair for 2 days, after that is ok with me
+deliver|in_2_days|none|your courier told me day after tmrw. fine
+deliver|in_2_days|afternoon|day aftr tmrw 1pm tell him to ring twice
+deliver|in_3_days|none|let him collect all parcels of our lane and come after 3 days, its ok
+deliver|later|none|the boy can come next week when i am back, i told him on call
+another_time|none|none|he always comes when im out
+another_time|none|none|tell him not at that hour, gate is closed
+another_time|none|none|i cant pick calls then
+another_time|none|none|he called when i was at doctor, and that time also i will be at doctor
+another_time|none|none|Your boy is coming exactly when I go for my walk. Change it
+another_time|none|none|i will miss him again if he comes then
+another_time|none|none|that timing never works for me, last 2 times also same story
+another_time|none|none|dont make the poor guy come for nothing, i am not there then
+another_time|none|none|no no he will find lock on the door
+another_time|none|none|phone will be off that whole day so he cant reach me
+another_time|none|none|he should come some other time i told him also
+another_time|none|none|Every time he arrives at noon and at noon I am never in.
+another_time|none|none|i wont hear the call at that time
+return|none|none|3 times he didnt come. i bought it outside
+return|none|none|tell the boy he need not climb my stairs again, i have no interest
+return|none|none|i told your courier already to take it back
+return|none|none|after this behaviour i wont take anything from u
+return|none|none|Your man told me it is not original, so I will not accept.
+return|none|none|i sent him away on purpose, i dont need it
+return|none|none|he opened it in front of me, not what i saw in photo, so i gave it back
+return|none|none|waited 2 weeks for him, now keep it with you
+return|none|none|let him keep it as his gift lol im not taking
+return|none|none|i refused at the door, did he not tell u
+pay_online|none|none|he had no change. let me gpay
+pay_online|none|none|boy said he has no qr, can u send
+pay_online|none|none|can i pay him on his phone
+pay_online|none|none|Your man does not carry the machine. How else can I give it, I have only a card
+pay_online|none|none|he waited while i ran for atm. next time i want to do it by phone
+pay_online|none|none|he told me to ask u for the payment link
+pay_online|none|none|i will transfer first so he can just drop and go
+pay_online|today|none|sending by gpay now so tell him dont go far, bring it back today
+pay_online|tomorrow|morning|phonepe i will do tonight and he comes tmrw at 9
+pay_online|in_2_days|none|let me finish payment on phone, day after tomorrow he can hand it over
+new_address|none|none|he went to my old house i think
+new_address|none|none|courier is standing at the wrong building, i dont live there now
+new_address|none|none|he keeps going to my shop but im at another place these days
+new_address|none|none|tell him i am at my moms, 2 streets away
+new_address|none|none|boy called from the old colony. we left that place in summer
+new_address|none|none|The map takes him to our previous residence. We are elsewhere now.
+new_address|today|none|he can meet me at my friends place today, home is locked
+new_address|today|evening|call him to metro station side at 6 today, i cant come home
+new_address|tomorrow|none|tell the courier to come to my sisters tmrw, i m there
+person|none|none|he threw it over the gate
+person|none|none|your courier asked me 50 rs for climbing
+person|none|none|boy was very rude
+person|none|none|i will come and get it, tell me which place
+person|none|none|he left it on the road!! dog was sitting on it
+person|none|none|it says delivered but he never came here
+person|none|none|He pushed my father at the door. I want to talk to his senior.
+person|none|none|is there a pickup point
+person|none|none|he gave my parcel to some other house
+person|none|none|he is lying that i did not answer. check his call log and have someone phone me
+person|none|none|someone signed for it but not me
+person|none|none|tell him leave it by the meter box
+person|none|none|i am near your hub can i come in
+person|none|none|boy opened the packet and was checking inside, i saw it
+person|none|none|hand over to my driver, he is downstairs
+person|none|none|courier wants tip otherwise he wont come up. what is this
+person|none|none|The parcel fell from his bike in front of my eyes. Something is rattling inside.
+person|none|none|he cut the call when i asked where he is, and then he cursed me
+person|none|none|where he kept it?? not with guard not with neighbour
+already_paid|none|none|gave it to your boy in his hand
+already_paid|none|none|i scanned the code on his phone, he saw it
+already_paid|none|none|your courier has my 600 since yesterday
+already_paid|none|none|Ask your man, he put the notes in his shirt pocket before my eyes.
+already_paid|none|none|he took money and said parcel comes later
+already_paid|none|none|handed him cash at the bus stop
+already_paid|none|none|your boy only did it on my phone for me, upi
+already_paid|none|none|he collected the amount last time itself
+wrong_number|none|none|your courier is calling me since morning, im not that lady
+wrong_number|none|none|he rang me and asked for some other name, im not him
+wrong_number|none|none|Your boy also called. I told him also, it is not me.
+wrong_number|none|none|delivery guy came to know its not my parcel, now u also know
+wrong_number|none|none|they keep calling me for someone elses box
+wrong_number|none|none|tell ur boy to delete my no, it isnt his customer's
+which_order|none|none|which courier? 4 came today
+which_order|none|none|where has he reached
+which_order|none|none|is he coming or not
+which_order|none|none|what was that he was carrying? small packet?
+which_order|none|none|is he from amazon or whom
+which_order|none|none|how much will he ask
+which_order|none|none|is it the guy in red tshirt
+which_order|none|none|he didnt tell what it is. what is it
+which_order|none|none|From where is this man coming and at what time?
+which_order|none|none|he said 850 on phone, correct?
+which_order|none|none|did he start
+which_order|none|none|some boy called from unknown no, was it u
+which_order|none|none|whose parcel he had, mine or my brothers
+discount|none|none|i had to walk 2 km to him so no delivery charge
+discount|none|none|he came 5 days late, make it cheaper
+discount|none|none|your boy promised me 50 off
+discount|none|none|for no show 3 times i should get something back
+discount|none|none|he dropped it once. small dent. so give for less
+discount|none|none|He made an old man wait four hours, at least forgo the delivery fee.
+discount|none|none|tell ur boy to take 700 and give it
+stop_messages|none|none|he calls, you text, he calls, you text. leave me alone
+stop_messages|none|none|i spoke with the boy already so why still texting
+stop_messages|none|none|Neither calls nor messages from tomorrow please.
+stop_messages|none|none|9 missed calls 6 msgs. im blocking u
+stop_messages|none|none|got the message the first time yaar enough
+stop_messages|none|none|u and ur courier both, pls give peace
+stop_messages|none|none|one more ping and i report this number
+stop_messages|none|none|i have talked to him on phone, no need to write also
+angry|none|none|ur courier is blind i think
+angry|none|none|lazy bums
+angry|none|none|That boy is useless and so are you.
+angry|none|none|liar company, liar boys
+angry|none|none|he couldnt find his own nose
+angry|none|none|donkeys on bikes
+refuses|none|none|no he shouldnt
+refuses|none|none|no i am telling you no
+refuses|none|none|no, i told him the same
+refuses|none|none|nope tell him no
+refuses|none|none|nai nai
+unclear|none|none|he said something but i didnt understand
+unclear|none|none|who called me now
+unclear|none|none|call u later
+unclear|none|none|he is a nice boy
+unclear|none|none|hello bhaiya
+unclear|none|none|im on the phone with him
+unclear|none|none|was that u or him
+unclear|none|none|The boy said ok and I said ok so ok
+unclear|none|none|is he married 😂
+unclear|none|none|tell him hi
+unclear|none|none|ringing ringing
+unclear|none|none|which boy
+unclear|none|none|i missed
+unclear|none|none|hes here and
+unclear|none|none|i thought he was from gas agency
+unclear|none|none|where
+unclear|none|none|Someone was at the gate, I do not know who
+unclear|none|none|come to the left then right then left
+unclear|none|none|achha he told that
+deliver|none|none|ok ok
+deliver|none|none|seri
+deliver|none|none|haan theek hai
+deliver|none|none|yup do it
+deliver|none|none|achha fine
+deliver|none|none|done deal
+deliver|none|none|yes pls
+deliver|none|none|sure sure
+deliver|none|none|as you say
+deliver|none|none|Whatever you have written is correct.
+deliver|none|none|yes that is my house only
+deliver|none|none|fine by me
+deliver|none|none|hmm ok
+deliver|none|none|haan haan
+deliver|none|none|right right
+deliver|none|none|ok sir thank u
+deliver|none|none|Yes. I confirm the same.
+deliver|none|none|alrite
+deliver|today|none|yes yes come now come now
+deliver|today|none|just send him na why asking so much
+deliver|today|none|ha today is ok
+deliver|tomorrow|none|tomorow okay okay
+deliver|tomorrow|none|tmrw.
+deliver|tomorrow|none|2moro
+deliver|tomorrow|none|voice typing sorry. tomorrow yes tomorrow I mean
+deliver|today|evening|eve 5 today k
+deliver|today|evening|2nite 8
+deliver|tomorrow|evening|tmrw evng ok fine
+deliver|tomorrow|morning|morning tomorrow only, i am typing slow sorry
+another_time|none|none|hmm not then
+another_time|none|none|that one no, give other option
+another_time|none|none|timing not good for me
+another_time|none|none|not now not now
+another_time|none|none|Other than that time, please.
+another_time|none|none|aiyo that time no
+another_time|none|none|cant that day yaar
+another_time|none|none|any other slot?
+another_time|none|none|hmm difficult that day
+another_time|none|none|inconvenient
+another_time|none|none|u choose something else pls
+another_time|none|none|not at that hour beta
+another_time|none|none|Regret, I am not available then.
+another_time|none|none|wont be there then
+another_time|none|none|ayyo no one there then
+another_time|none|none|that day tough
+return|none|none|i am not taking it
+return|none|none|leave it yaar
+return|none|none|dont bring
+return|none|none|dont send anybody
+return|none|none|let it be, i dont feel like it now
+return|none|none|no more interest
+return|none|none|Kindly take it back, I have no use of it.
+return|none|none|drop the whole thing bro
+return|none|none|not buying it
+return|none|none|u can keep it
+pay_online|none|none|card ok?
+pay_online|none|none|qr bhejo
+pay_online|none|none|phonepe no?
+pay_online|none|none|can do from fone
+pay_online|none|none|is there link
+pay_online|none|none|Paytm accepted sir?
+pay_online|none|none|want to scan n pay
+pay_online|none|none|i dont do cash
+pay_online|none|none|i would prefer transfer
+pay_online|none|none|is netbanking there
+new_address|none|none|not there, other house
+new_address|none|none|place is changed
+new_address|none|none|i dont stay there now
+new_address|none|none|wrong house u wrote, that was old one
+new_address|none|none|different place pls
+new_address|none|none|no no we moved
+new_address|none|none|Location is not correct any more, I am living elsewhere.
+new_address|none|none|can u bring it somewhere else
+new_address|none|none|thats where i lived before
+new_address|none|none|different city now
+new_address|none|none|the house u have there is sold
+new_address|tomorrow|none|tmrw yes but other place not that one
+person|none|none|give me human
+person|none|none|is there a number i can ring
+person|none|none|Talking is easier for me than typing. Can your staff phone?
+person|none|none|it came broken
+person|none|none|i will come take
+person|none|none|near guard
+person|none|none|customer care pls
+person|none|none|someone who knows malayalam can call me?
+person|none|none|i have a complaint about ur boy
+person|none|none|Pls connect me with manager
+person|none|none|parcel reached but it is torn
+person|none|none|u r not understanding, put someone real
+person|none|none|where is ur shop i will come
+already_paid|none|none|done already na
+already_paid|none|none|money i gave
+already_paid|none|none|u got the money
+already_paid|none|none|its cleared
+already_paid|none|none|Payment is over from my end.
+already_paid|none|none|did it yesterday
+already_paid|none|none|check ur acc its there
+already_paid|none|none|i gave gave gave
+wrong_number|none|none|who? not me
+wrong_number|none|none|thats not my name
+wrong_number|none|none|im not that guy
+wrong_number|none|none|who is she
+wrong_number|none|none|u got wrong person bro
+wrong_number|none|none|Not me. Please verify.
+wrong_number|none|none|i am someone else
+wrong_number|none|none|lol i am not him
+wrong_number|none|none|no such person
+wrong_number|none|none|hello this is not her phone
+wrong_number|none|none|You are mistaken. I am a retired bank officer and I have not dealt with you.
+wrong_number|none|none|dont know this name
+which_order|none|none|who r u
+which_order|none|none|whats this about
+which_order|none|none|where from
+which_order|none|none|kaun
+which_order|none|none|which thing
+which_order|none|none|Whom am I speaking with?
+which_order|none|none|new number, who dis
+which_order|none|none|what is it for
+which_order|none|none|when
+which_order|none|none|is this swiggy
+which_order|none|none|ur name?
+which_order|none|none|i didnt get, what item
+which_order|none|none|what r u sending me
+which_order|none|none|which company sir
+discount|none|none|less?
+discount|none|none|little less na
+discount|none|none|free delivery no?
+discount|none|none|kuch kam karo
+discount|none|none|too much
+discount|none|none|make it cheap then ok
+stop_messages|none|none|bas
+stop_messages|none|none|enough
+stop_messages|none|none|ayyo again u
+stop_messages|none|none|dont msg
+stop_messages|none|none|leave me yaar
+stop_messages|none|none|no more pls
+stop_messages|none|none|u again?? how many times
+stop_messages|none|none|stop it now
+stop_messages|none|none|Kindly refrain from writing to me henceforth.
+stop_messages|none|none|i will block u
+stop_messages|none|none|why u keep texting
+stop_messages|none|none|spam spam spam
+angry|none|none|stupid
+angry|none|none|idiot robot
+angry|none|none|useless
+angry|none|none|what nonsense people
+angry|none|none|shame on u
+angry|none|none|get lost
+angry|none|none|mad people
+refuses|none|none|nope nope
+refuses|none|none|no pa
+refuses|none|none|nahi
+refuses|none|none|naa
+refuses|none|none|illa
+refuses|none|none|no leave that
+refuses|none|none|no need of that
+refuses|none|none|mm no
+unclear|none|none|haha
+unclear|none|none|ok so
+unclear|none|none|one sec
+unclear|none|none|k k wait
+unclear|none|none|i was thinking that
+unclear|none|none|are u there
+unclear|none|none|Sorry this was for my brother
+unclear|none|none|mom i reached
+unclear|none|none|typing mistake
+unclear|none|none|the parcel of the parcel is parsley
+unclear|none|none|asdfgh
+unclear|none|none|comma full stop send send
+unclear|none|none|acha
+unclear|none|none|u single?
+unclear|none|none|Happy birthday dear many many returns
+unclear|none|none|i will tell
+unclear|none|none|no yes wait
+unclear|none|none|sent by mistake ignore
+unclear|none|none|Ok Google set alarm for six
+unclear|none|none|hw r u
+unclear|none|none|so what
+deliver|today|evening|Respected sir, I shall be at my residence after five this evening. Kindly instruct your man accordingly.
+deliver|today|evening|u wasted my whole day but ok i need it, be here at 6
+deliver|today|evening|im so angry but the kid is crying for the toy, come by 5
+deliver|none|afternoon|dont play with me, 1 pm sharp im outside
+deliver|today|morning|hurry up its 9 now, i leave at 11
+deliver|today|none|u guys r hopeless.. anyway where is he, im waiting, bring it
+deliver|today|none|Son, I am seventy four years old and I sit at home the whole day. Whenever he comes I am here.
+deliver|today|none|worst service but i still need the charger so send him
+deliver|today|none|come soooon i cant wait anymore
+deliver|today|none|First I thought to leave it, but no, my wife likes it very much. Let him come.
+deliver|today|none|i shouted yesterday sorry. pls bring it na
+deliver|today|none|last chance for u people. im home
+deliver|tomorrow|morning|God bless you beta. Tomorrow after my morning prayers, ten o'clock, will be convenient.
+deliver|tomorrow|morning|fed up but fine, tmrw 9 am and not one minute late
+deliver|tomorrow|evening|We lost our grandmother so today is not right. Tomorrow evening somebody will be at the gate to take it
+deliver|tomorrow|evening|sad day today, my dog died. tmrw after 5 ok
+deliver|tomorrow|none|i thought of saying no but my son is begging. okay tmrw
+deliver|tomorrow|none|mood off today pls tomorrow
+deliver|tomorrow|none|if he fails tmrw also i will write bad review. but come
+deliver|in_2_days|none|last rites are tomorrow, the day after he may come
+deliver|in_2_days|morning|chill bro. day after tmrw 10 am and we r good
+deliver|in_3_days|none|Kindly allow us three days, there is mourning in the house. After that you are welcome.
+deliver|later|none|breakup week lol gimme one week then bring it
+deliver|later|none|Sir, I am presently under treatment. After I return from hospital I will gladly receive it.
+deliver|later|none|im out for the month but dont u dare send it back, i want it when i come home
+another_time|none|none|I am extremely sorry to trouble you, but at that hour I take my insulin and rest.
+another_time|none|none|bro no im literally asleep then
+another_time|none|none|i want it badly but that time im stuck
+another_time|none|none|My wife is very ill these days, we will not be able to attend the door then.
+another_time|none|none|ugh why always the worst time. pick something else
+another_time|none|none|we r mourning, not that day please
+another_time|none|none|please dont be angry with me, i cannot be there
+another_time|none|none|ur timing sucks as usual, im never home then
+another_time|none|none|I do want it, only not on that day, my son is getting engaged
+another_time|none|none|fine i want it but u people choose the one hour im out
+another_time|none|none|Physiotherapist comes to me at that time. Forgive me.
+return|none|none|I thank you for your efforts, however my husband is no more and the item was for him.
+return|none|none|im done with this drama, keep ur parcel
+return|none|none|too much tension for one t shirt, not taking it
+return|none|none|you are good people but we have decided not to have it. Sorry for the trouble.
+return|none|none|i was excited first, now zero excitement. take it away
+return|none|none|sorry anna, no hard feelings, i have changed my plan
+return|none|none|At my age I do not require such things. My grandson ordered in enthusiasm.
+return|none|none|im so bored of waiting that i dont even want it
+return|none|none|my baby did not survive. please do not bring the cradle
+return|none|none|nice try but i wont open the door for this junk
+return|none|none|Please excuse an old man, I pressed something and it got ordered.
+return|none|none|forget itttt i got better one
+pay_online|none|none|im too lazy to go atm, any app way
+pay_online|none|none|I am not much used to these phones, but my grandson can send the money by his. Will you accept?
+pay_online|none|none|stop asking cash!! just give me a qr and finish this
+pay_online|none|none|Is it permissible to remit the amount through my bank?
+pay_online|none|none|so many times cash cash cash. im a gpay person dude
+pay_online|none|none|sorry for the trouble that day, may i settle by card
+pay_online|none|none|with my father in icu i cant run to atm. some phone payment there?
+pay_online|today|evening|angry i am but ok, gpay now and he comes at 6 today, final
+pay_online|tomorrow|none|Beta, my daughter shall do the transfer tonight. You may send your man tomorrow.
+pay_online|later|none|i will card it when im back next week, no cash games again
+new_address|none|none|After my wife's passing I live with my son. Kindly send it to his house.
+new_address|none|none|bro i told u 3 times i moved
+new_address|none|none|divorce stuff, im not in that house anymore. can it come to my new one
+new_address|none|none|my old age home is where i stay now, not that house
+new_address|none|none|i want it but u guys keep going to the wrong home, i left it in march
+new_address|none|none|We have been blessed with a new house. Please bring it there, you can also see it.
+new_address|tomorrow|afternoon|fine fine tmrw 2pm but to my gym not home
+new_address|today|none|im at my bffs crying, just bring it here today
+new_address|in_2_days|none|two days from now i shift to daughters home for good, bring it to that house then
+person|none|none|I would be grateful if some gentleman from your office could speak with me.
+person|none|none|he made my mother cry at the door. who will answer for this
+person|none|none|im not mad im just disappointed, cup is broken
+person|none|none|my hands shake so i cannot write. please telephone me
+person|none|none|let me talk to an actual adult there
+person|none|none|i loved the lamp but it came in two pieces
+person|none|none|dont send him up, papa is unwell, leave it with the lady downstairs
+person|none|none|Your young man was very insolent to me. In my days we respected elders.
+person|none|none|mark delivered and vanish, wow. where is my stuff
+person|none|none|bro i ll just come grab it from u, faster
+person|none|none|i beg u let me speak with somebody, no one is understanding my problem
+person|none|none|smells bad and its open from one side, i feel disgusted
+person|none|none|its fine leave it by the door i trust my neighbours
+person|none|none|i have bad leg but i have a son with a bike, may he fetch it from your office
+already_paid|none|none|Dear sir, the said amount was handed over in full. Please correct your register.
+already_paid|none|none|are u kidding i gave the money 2 days back
+already_paid|none|none|how many times will u take from a poor man, it is given
+already_paid|none|none|my late husband had settled this bill himself
+already_paid|none|none|chill i did it on phonepe already
+already_paid|none|none|I am an honest person, I have given it to him and I have his word.
+already_paid|none|none|bro its done done done. check
+already_paid|none|none|paid. happy now?
+wrong_number|none|none|I am sorry, the gentleman you seek is not known to me.
+wrong_number|none|none|she died last year. this is her sister, she cannot have ordered
+wrong_number|none|none|bro for the 5th time i am not whoever u want
+wrong_number|none|none|lol im 14 this isnt my parcel
+wrong_number|none|none|you seem polite but i have no connection to this
+wrong_number|none|none|With due respect, you have reached a stranger.
+wrong_number|none|none|haha i wish it was mine but no, wrong guy
+which_order|none|none|Pardon me, I am old and forget. What was it that I ordered?
+which_order|none|none|ok but whaaat is it im so curious
+which_order|none|none|im scared who is this
+which_order|none|none|Kindly introduce yourself first.
+which_order|none|none|if its the medicine then tell me fast when it comes
+which_order|none|none|dont be mysterious, whats the amount
+which_order|none|none|am sorry i was crying, didnt follow. which parcel
+which_order|none|none|what is taking so long, when will i see it
+which_order|none|none|sir may i know what sum is payable
+which_order|none|none|who sent me something?? nobody sends me things 🥺
+discount|none|none|I am living on a small pension, could you show some kindness in the price?
+discount|none|none|u made me suffer so u should pay ME back
+discount|none|none|be a sweetheart and drop the price
+discount|none|none|i am angry so give me 100 off then im happy
+discount|none|none|Sir a widow is asking you, take a little less.
+discount|none|none|its ok to be late but then charge less no?
+discount|none|none|my dad is in hospital and money is tight, can u cut something
+stop_messages|none|none|Please understand, we are grieving. No further messages.
+stop_messages|none|none|i hav anxiety n ur msgs make it worse
+stop_messages|none|none|beta I have read it once, that is sufficient, do not repeat daily
+stop_messages|none|none|chill with the texts omg
+stop_messages|none|none|u r worse than my ex, texting nonstop
+stop_messages|none|none|I pray to you with folded hands, leave this old man in peace.
+stop_messages|none|none|let my phone breathe
+angry|none|none|I had respect for your company. Not anymore.
+angry|none|none|hopeless hopeless hopeless
+angry|none|none|God is watching what you people do.
+angry|none|none|wah what service, slow claps 👏
+angry|none|none|wat a bunch of losers
+angry|none|none|u should be in a zoo
+refuses|none|none|I must respectfully decline that.
+refuses|none|none|ew no
+refuses|none|none|no and thats final
+refuses|none|none|sorry but no
+refuses|none|none|no no beta not that
+refuses|none|none|with regret, no
+unclear|none|none|im sad today
+unclear|none|none|Life is like that only, what to do.
+unclear|none|none|i love u guys and hate u guys
+unclear|none|none|God bless you all
+unclear|none|none|idk man
+unclear|none|none|i want it and i dont want it
+unclear|none|none|sorry i was angry at someone else
+unclear|none|none|do you believe in god
+unclear|none|none|my knees pain a lot in this cold
+unclear|none|none|maybe tmrw maybe never who knows
+unclear|none|none|yes but no but ok wait
+unclear|none|none|lol this chat is fun
+unclear|none|none|My grandson is in class 5, very bright boy
+unclear|none|none|feeling lonely
+unclear|none|none|let me calm down first
+unclear|none|none|first tell me why my life is like this
+unclear|none|none|whatever
+unclear|none|none|its all fate
+another_time|none|none|wont work for me
+another_time|none|none|clashing with my class
+another_time|none|none|mother has checkup then
+another_time|none|none|all of us are out that time
+another_time|none|none|not free yaar
+another_time|none|none|bad timing sir
+another_time|none|none|i have yoga then
+another_time|none|none|he will have to climb for nothing, i am at the parlour then
+another_time|none|none|Kindly give me some other option, that hour does not suit an early sleeper like me
+another_time|none|none|that evening my in laws are coming no no
+another_time|none|none|exam hall no phone
+another_time|none|none|i cook for 30 people at that hour in the mess
+another_time|none|none|gate key is with my brother and he is gone
+another_time|none|none|too late in night for us
+another_time|none|none|we are stepping out just now
+another_time|none|none|shop stock checking then so i cant move
+return|none|none|no use of it now
+return|none|none|not my taste
+return|none|none|give it to somebody else
+return|none|none|my doctor changed the tablets so this one is waste
+return|none|none|parents are against it
+return|none|none|bike is sold, so what will i do with bike cover
+return|none|none|lost interest long back
+new_address|none|none|that is my ex husbands house not mine
+new_address|none|none|house got sold
+new_address|none|none|bring to my daughters place
+new_address|none|none|come to the clinic, i sit there now
+new_address|none|none|other side of town now
+new_address|none|none|my parents place is better
+new_address|none|none|i vacated that flat
+new_address|none|none|at my aunts since last week, can it come there
+new_address|none|none|Building is being demolished, we are all put in another colony.
+new_address|none|none|to my office gate pls not house
+deliver|none|evening|after 5 only
+deliver|none|evening|any day but after sunset, i am farmer
+deliver|none|evening|evening suits me
+deliver|none|evening|7pm onwards im always home
+deliver|none|afternoon|lunch time better
+deliver|none|afternoon|between 1 and 3 pls
+deliver|none|morning|before 11 is good for me
+deliver|none|morning|early hours pls, i open shop at 10
+deliver|none|morning|i leave house by 9 so prior to that
+pay_online|none|evening|let me gpay and he drops it after 6
+new_address|none|evening|in the evenings im at my moms, bring it there

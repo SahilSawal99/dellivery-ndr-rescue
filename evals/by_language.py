@@ -10,7 +10,7 @@ English and hurts Tamil is stopped. Free, no key, about 15 seconds.
     wrong guesses   how often our own reader said something and was wrong, in both of those files
     unasked writes  a second booking in a chat, or a TMS change after one unclear message. Never one, in any language
 
-The floors are what we measured on 23 December 2026, less one. They keep things from getting worse. They say
+The floors are what we measured on 24 December 2026, less one. They keep things from getting worse. They say
 nothing about how good is good enough: these messages are harder than usual and were written by AI agents.
 """
 import sys
@@ -21,7 +21,7 @@ from app.replies import LANGUAGES
 from app.understand import understand
 from evals import fresh, unclear, unseen
 
-FLOORS = {"conversations": {"en": 39, "hinglish": 39, "hi": 39, "ta": 38}, "hard messages": {"en": 34, "hinglish": 41, "hi": 36, "ta": 34},
+FLOORS = {"conversations": {"en": 59, "hinglish": 59, "hi": 59, "ta": 58}, "hard messages": {"en": 82, "hinglish": 90, "hi": 85, "ta": 87},
           "next step": {"en": 16, "hinglish": 21, "hi": 20, "ta": 16}}
 MOST_WRONG_GUESSES = 0.12  # of the times it spoke
 

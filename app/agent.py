@@ -9,6 +9,7 @@ Nothing is written until the customer has confirmed it, and nothing is called
 done until the TMS has said so. `state` is a small dict stored with the
 conversation: the decision being built up, and what is already done.
 """
+import re
 from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass, field
@@ -95,14 +96,17 @@ def _ask(order: Order, lang: str, rules: Rules) -> str:
 
 def opening(order: Order, language: str | None, booked: dict | None, rules: Rules = STANDARD) -> str:
     lang = rules.language(language or "en")
-    parts = [say("hello", lang, rules.tone, name=order.name, brand=order.brand, item=order.item, amount=order.amount)]
+    hello = say("hello", lang, rules.tone, name=order.name, brand=order.brand, item=order.item, amount=order.amount)
+    return " ".join([hello, first_question(order, language, booked, rules), say("opt_out_hint", lang)])
+
+
+def first_question(order: Order, language: str | None, booked: dict | None, rules: Rules = STANDARD) -> str:
+    lang = rules.language(language or "en")
     if booked:
-        parts.append(say("already_booked", lang, when=when(date.fromisoformat(booked["date"]), booked["slot"], lang)))
+        question = say("already_booked", lang, when=when(date.fromisoformat(booked["date"]), booked["slot"], lang))
     else:
-        parts.append(_ask(order, lang, rules))
-    if language is None and rules.languages == STANDARD.languages:
-        parts.append(say("any_language", "en"))
-    return " ".join(parts + [say("opt_out_hint", lang)])
+        question = _ask(order, lang, rules)
+    return f"{question} {say('any_language', 'en')}" if language is None and rules.languages == STANDARD.languages else question
 
 
 # -- one customer message -------------------------------------------------------
@@ -115,7 +119,7 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     if state["awaiting"] == "stop" and u.besides_yes & SAYS_STOP and u.besides_yes <= PLAIN_STOP:
         u.stop = True  # "band karo", in answer to "Reply STOP to stop these messages"
     clear = state["awaiting"] == "confirm" and u.yes and _clear_yes(state, u)
-    reading = _read(order, state, text, u, rules, ask_ai) if u.puzzling and not clear else None
+    reading = _read(order, state, text, u, rules, ask_ai) if not clear and (u.puzzling or doubtful(text, u)) else None
     if reading:
         u = _from_reading(reading, u)
     no_online = u.prepaid and "prepaid" not in rules.actions
@@ -143,6 +147,16 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     return step, lang
 
 
+def unreadable(order: Order, state: dict, kind: str, lang: str, rules: Rules = STANDARD) -> Step:
+    """A voice message, a photo or a place on the map. A person can use those, we cannot."""
+    state["unclear"] += 1
+    if kind == "location" or state.get("with_desk") or state["unclear"] >= MAX_UNCLEAR:
+        step = _to_desk(lang, "sent a place on the map" if kind == "location" else "sent pictures or voice messages")
+        hand_over(state)
+        return step
+    return _tell(order, state, say("only_text", lang), lang, rules)
+
+
 def _to_desk(lang: str, why: str) -> Step:
     """`why` is for the desk. Our own words only: the timeline holds no personal data."""
     return Step([say("to_desk", lang)], status=NEEDS_DESK, note=why)
@@ -155,6 +169,38 @@ def hand_over(state: dict, to_desk: bool = True) -> None:
     """
     _clear(state)
     state["with_desk"] = to_desk
+
+
+def _agrees(u: Understanding, meaning: str) -> bool:
+    """Is this among the things that the rules found in the message?"""
+    if meaning == "deliver":
+        return (u.is_request or u.keeps_order or u.yes) and not u.rto
+    return meaning in FROM_AI and bool(getattr(u, FROM_AI[meaning]))
+
+
+def doubtful(text: str, u: Understanding) -> bool:
+    """
+    The rules found words they know, but "tomorrow is my cousin's wedding" is no
+    wish for tomorrow. So if there are other words too, and our own reader is quite
+    sure of something else, the message counts as one the rules do not understand.
+    What a person has to look at, STOP, and an address are never put in doubt.
+    """
+    if not u.unknown or u.stop or u.address or u.pays_cash or u.already_paid or u.wrong_number:
+        return False
+    if u.keeps_order or u.wants_it or u.wants_change or u.no_other_address or (u.rto and u.yes):
+        return False  # "don't cancel", "change it", "yes, send it back": no reader knows better than the plain words
+    if u.rto and any(part.rto and part.unknown <= PLAIN_RETURN for part in map(understand, re.split(r"[.!?।\n]+", text))):
+        return False  # one of their sentences is just "send it back"
+    other = own_reader.read(text, own_reader.SURER)
+    if other is None or _agrees(u, other.intent):
+        return False
+    if u.wants_human:
+        return other.intent == "robot" and other.chance > 0.8  # "is there a human?" is not "give me a human"
+    if other.intent in knowledge.ABOUT:
+        return not (u.day or u.slot or (u.new_time and len(text.split()) < 5))  # "can he come at 5?" has an answer to our question in it
+    if other.intent == "another_time" and ((u.day and u.slot) or u.several_times):
+        return False  # "not that day, I have an exam. Thursday afternoon"
+    return other.intent != "refuses" and not (u.asks_discount and other.intent == "deliver")
 
 
 def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
@@ -171,9 +217,9 @@ def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
         return Reading("rule", answer=answer, by="brand")
     waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "landmark", "pincode", "city", "other_address")
                            or (state["awaiting"] == "start" and order.reason == "ADDRESS_ISSUE"))
-    if waiting_for_address or may_hold_address(text):
+    if waiting_for_address or u.address:
         return None
-    if ask_ai and not is_private(text):
+    if ask_ai and not (is_private(text) or may_hold_address(text)):
         hidden = (order.name, *order.surname.split(), order.line1)
         if reading := ask_ai(mask_names(mask(text, hidden)), _question(order, state, "en", rules)):
             return reading
@@ -199,7 +245,7 @@ def _from_reading(reading: Reading, by_rules: Understanding) -> Understanding:
         return u
     setattr(u, FROM_AI[reading.intent], True)
     if reading.intent in ("deliver", "pay_online", "new_address"):
-        u.day, u.slot = reading.day, reading.slot
+        u.day, u.slot = (by_rules.day, by_rules.slot) if reading.by == "app" else (reading.day, reading.slot)  # ours does not read times
     u.yes = by_rules.yes and reading.intent == "deliver"  # the customer's own yes, when the AI read the same
     return u
 

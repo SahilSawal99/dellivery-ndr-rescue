@@ -3,13 +3,16 @@ What the app understands without any AI model, on messages it has never seen. Fr
 
     python -m evals.unseen           # add --wrong to list the mistakes
 
-1. evals/unseen.jsonl: 200 messages worded to be hard. How many do the rules get right alone, and how many
-   with our own small reader (app/own_reader.py)?
+1. evals/unseen.jsonl: 400 messages worded to be hard. How many do the rules get right alone, and how many
+   with our own small reader (app/own_reader.py)? The second 200 (M001...) were new on 24 December. At first sight
+   the version of the day before got 151 of them right, and the reader with 5,943 more examples 158. Their mistakes
+   showed that rules are too sure of themselves. A sure reader may now question them (agent.doubtful), which brought
+   both halves to 174. So neither half is blind any more, and for a new score new messages are needed.
 2. evals/brand_questions.txt: 400 questions about ten typical shop rules, such as size exchange or a bill.
    evals/brand_rules.json is what somebody else wrote as "words to look for". How often is the right rule found?
 
-Claude agents wrote all of it on 23 December 2026. None saw the code, the examples the reader learned from, or
-each other's work, and nothing was tuned to it afterwards. But one kind of model wrote the examples and the
+Claude agents wrote all of it on 23 and 24 December 2026. None saw the code, the examples the reader learned from, or
+each other's work, and none of it was copied into the examples. But one kind of model wrote the examples and the
 test, so real customers will be harder than this.
 """
 import json
@@ -18,7 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 from app import knowledge, own_reader
-from app.agent import FROM_AI
+from app.agent import FROM_AI, doubtful
 from app.brands import Answer
 from app.replies import LANGUAGES
 from app.understand import understand
@@ -43,7 +46,8 @@ def messages() -> list[dict]:
     """Each message with its right meaning, what the rules make of it, and what our reader adds."""
     rows = [json.loads(line) for line in (HERE / "unseen.jsonl").read_text(encoding="utf-8").splitlines()]
     for row in rows:
-        reading = own_reader.read(row["text"]) if understand(row["text"]).puzzling else None
+        u = understand(row["text"])
+        reading = own_reader.read(row["text"]) if u.puzzling or doubtful(row["text"], u) else None
         row.update(rules=by_rules(row["text"]), read=reading.intent if reading else None)
         row["both"] = row["read"] or row["rules"]
     return rows

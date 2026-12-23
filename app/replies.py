@@ -210,6 +210,9 @@ TEXT = {
     "not_understood": {
         "en": "Sorry, I did not understand that.", "hinglish": "Maaf kijiye, main samajh nahi paya.",
         "hi": "माफ़ कीजिए, मैं समझ नहीं पाया।", "ta": "மன்னிக்கவும், எனக்குப் புரியவில்லை."},
+    "only_text": {
+        "en": "Sorry, I can only read text messages here.", "hinglish": "Maaf kijiye, main yahan sirf likhe hue messages padh sakta hoon.",
+        "hi": "माफ़ कीजिए, मैं यहाँ सिर्फ़ लिखे हुए मैसेज पढ़ सकता हूँ।", "ta": "மன்னிக்கவும், இங்கே எழுதப்பட்ட செய்திகளை மட்டுமே என்னால் படிக்க முடியும்."},
     "order_info": {
         "en": "This is about your {brand} order: {item}, Rs {amount} cash on delivery.", "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount} cash on delivery.",
         "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount} कैश ऑन डिलीवरी।", "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount} பணம் கொடுத்து பெறுதல்."},

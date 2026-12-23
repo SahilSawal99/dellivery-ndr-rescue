@@ -234,3 +234,136 @@ why|problem enga, en side ah illa courier side ah
 why|வாசல் வரைக்கும் வந்துட்டு ஏன் குடுக்காம போனாங்க
 why|mathavangaluku vandhuruchu, enaku yen innum kudukala
 why|எதுக்காக ஒவ்வொரு தடவையும் fail ஆகுது
+robot|நீங்க மனுஷங்களா இல்ல மெஷினா
+robot|bot ah neenga
+robot|இது ரோபோவா பேசுது
+robot|real person ah illa computer ah, sollunga
+robot|எல்லாத்துக்கும் ஒரே நொடில பதில் வருதே, நீங்க நிஜமாவே ஆளா
+robot|ai ah idhu? chatgpt maari
+robot|தம்பி நீ ஆளு தானே, இல்ல கம்ப்யூட்டரா
+robot|unga peru enna, manushan dhana neenga
+robot|தானா வர்ற மெசேஜா இது இல்ல யாராச்சும் டைப் பண்றீங்களா
+robot|auto reply ah bro idhu
+robot|அந்த பக்கம் நிஜ ஆள் இருக்கீங்களா
+robot|naan yaar kooda pesitu iruken, machine kooda va
+robot|சும்மா ஒரு டவுட்டு, நீங்க ரோபோட்டா 😄
+robot|typing pannradhu aala illa software ah
+robot|பொம்பளையா ஆம்பளையா இல்ல மெஷினா நீங்க
+robot|unmaiya sollunga neenga bot dhane
+robot|மனுஷன் மாதிரியே பேசுறீங்க, ஆனா மெஷின் தானே
+robot|idhu computer anupura msg ah
+robot|இத எழுதுறது யாரு, ஆளா இல்ல ஏஐயா
+robot|enaku reply panradhu oru aal dhana, doubt ah iruku
+genuine|இப்படி தான் ஏமாத்துறாங்கன்னு நியூஸ்ல பாத்தேன், எப்படி நம்புறது
+genuine|scam ah bro
+genuine|நீங்க அந்த கம்பெனி ஆளு தான்னு என்ன ஆதாரம்
+genuine|link click panna account la kaasu poiduma
+genuine|போன வாரம் பக்கத்து வீட்டுக்காரர் இப்படி ஏமாந்துட்டாரு, இது நம்பலாமா
+genuine|genuine ah nu epdi therinjikradhu
+genuine|டூப்ளிகேட் மெசேஜ் மாதிரி இருக்கே
+genuine|ungala nambalama
+genuine|ஓடிபி கேப்பீங்களா, அப்ப இது திருட்டு வேலை தானே
+genuine|official number ah idhu, blue tick kaanom
+genuine|சைபர் க்ரைம்னு பயமா இருக்கு, நிஜமான கொரியரா நீங்க
+genuine|fake company ya irukumo nu doubt, proof iruka
+genuine|என் பையன் எந்த மெசேஜையும் நம்பாதன்னு சொல்லிருக்கான், இது சரியான ஆளுங்க தானா
+genuine|idhu nejama illa yemathu velaiya
+genuine|பணம் கட்டினா பொருள் வரும்னு என்ன உத்தரவாதம்
+genuine|unga company registered ah, website iruka check panna
+genuine|நம்பி காசு குடுக்கலாமா உங்ககிட்ட
+genuine|yaaravadhu en kaasa thiruda paakreengala, bayama iruku
+sunday|sunday varuvangala
+sunday|sunday mattum dhan veetla irupen, annaiku delivery iruka
+sunday|பொங்கல் அன்னைக்கு கொரியர் ஓடுமா
+sunday|govt holiday la work pannuveengala
+sunday|ஞாயிறு வந்து குடுக்க முடியுமா
+sunday|nyayithukizhamai unga aalunga velai seivangala
+sunday|தீபாவளி லீவுல டெலிவரி இருக்குமா இல்லையா
+sunday|sundays open ah
+sunday|வார கடைசில வருவாங்களா, ஞாயிறு சேத்து
+sunday|sunday kuda parcel tharuvingala bro
+sunday|ஆயுத பூஜை அன்னைக்கு வண்டி வருமா
+sunday|holiday na delivery kidayadha
+sunday|ஞாயித்துக்கிழம எங்க ஏரியாவுக்கு ஆள் வருவாரா
+sunday|christmas leave ah ungaluku, illa varuvingala
+sunday|மத்த நாள் எல்லாம் வேலை, சண்டே டெலிவரி பண்றது உண்டா
+sunday|new year annaiku courier varuma
+sunday|பண்டிகை நாள்ல கூட வேலை செய்வாங்களா உங்க பசங்க
+sunday|sunday slot iruka nga
+exact_time|கரெக்டா எத்தன மணிக்கு வருவாரு
+exact_time|exact time solla mudiyuma
+exact_time|வர்றதுக்கு முன்னாடி ஒரு போன் பண்ணுவாரா
+exact_time|varadhuku 10 min munnadi call panna mudiyuma
+exact_time|எவ்ளோ நேரம் ஆகும் வந்து சேர
+exact_time|morning na ethana mani, 8 ah 11 ah
+exact_time|சாயங்காலம்னா அஞ்சா ஏழா, சரியா சொல்லுங்க
+exact_time|delivery boy varapo phone pannuvara
+exact_time|குத்துமதிப்பா இல்லாம கரெக்ட் டைம் சொல்லுங்களேன்
+exact_time|hub la irundhu enga veetuku evlo neram aagum
+exact_time|நாள் முழுக்க காத்திருக்க முடியாது, எந்த மணிக்குன்னு சொல்ல முடியுமா
+exact_time|evlo mani neram wait pannanum
+exact_time|கிளம்பும்போது ஒரு மிஸ்டு கால் குடுப்பாங்களா
+exact_time|sharp 6 ku varuvangala illa munna pinna aaguma
+exact_time|அவரு வந்தா எத்தன நிமிஷம் நிப்பாரு
+exact_time|2 to 4 na 2 ka 4 ka
+exact_time|முன்கூட்டியே கூப்பிட்டு சொல்லிட்டு வருவாங்களா
+exact_time|time konjam correct ah therinja nalla irukum, ethana maniku
+exact_time|மதியம்னா சாப்பாட்டுக்கு முன்னாடியா பின்னாடியா
+exact_time|call pannitu dhane varuvaru, bell work aagadhu
+change_later|later date change panna mudiyuma
+change_later|இப்ப சொல்லிட்டு பிறகு வேற நாள் கேட்டா மாத்துவீங்களா
+change_later|apram plan maarina enna panradhu, day maathalama
+change_later|திடீர்னு வேலை வந்துட்டா தேதி மாத்த முடியுமா
+change_later|ippo ok solren, aana venumna maathikalam la
+change_later|ஒரு வாட்டி புக் பண்ணிட்டா மாத்த முடியாதா
+change_later|naal ah maathanum na epdi solradhu ungaluku
+change_later|அன்னைக்கு ஊருக்கு போக வேண்டி வந்தா வேற நாளுக்கு தள்ளலாமா
+change_later|reschedule panna option iruka pinnadi
+change_later|எத்தன தடவ வேணா நாள் மாத்தலாமா
+change_later|last minute la date change panna othukuveengala
+change_later|நாளைக்கு மனசு மாறினா நேரத்த மாத்திக்க முடியுமா
+change_later|fix pannitu apuram maathina charge aaguma
+change_later|முடிவு பண்ணின பிறகு டைம் மாத்துறதுக்கு வழி இருக்கா
+change_later|munnadi naal sonna podhuma maathuradhuku
+change_later|இதுவே ஃபைனலா, இல்ல அப்புறம் மாத்தலாமா
+change_later|slot apram edit panna mudiyuma bro
+change_later|எதுக்கும் கேட்டு வெக்கிறேன், பின்னாடி வேற நாள் வெச்சுக்க முடியும்ல
+change_later|veetla ketutu maathanum na maathalam la
+privacy|number yaar kuduthanga
+privacy|என் அட்ரஸ வேற யாருக்காச்சும் குடுப்பீங்களா
+privacy|en details ellam safe ah irukuma
+privacy|டெலிவரி ஆனதும் என் நம்பர அழிச்சிடுவீங்களா
+privacy|data vikkuradhu illaye neenga
+privacy|கொரியர்காரர் என் போன் நம்பர பாப்பாரா
+privacy|en number ah delivery boy save panni vechipara, konjam bayam
+privacy|எங்க வீட்டு விவரம் எல்லாம் யார் யாரு பாக்க முடியும்
+privacy|enga irundhu eduthinga en contact
+privacy|நான் குடுக்கவே இல்லையே, என் நம்பர் உங்ககிட்ட எப்படி
+privacy|indha chat ellam yaaru padipanga
+privacy|பொண்ணு தனியா இருக்கேன், என் அட்ரஸ் வெளிய போகாதுல்ல
+privacy|address ah enna pannuveenga apram
+privacy|என் தகவல் எல்லாம் எத்தன நாள் வெச்சிருப்பீங்க
+privacy|marketing call varuma ini, number share pannuveengala
+privacy|லோன் கம்பெனிக்கு எல்லாம் நம்பர் குடுத்துட மாட்டீங்களே
+privacy|personal details leak aagadhu la
+privacy|என் பேரு வீடு எல்லாம் தெரிஞ்சு வெச்சிருக்கீங்க, எங்க இருந்து எடுத்தீங்க
+privacy|whatsapp number epdi therinjuchu ungaluku
+why|yen delivery aagala
+why|நான் வீட்ல தானே இருந்தேன், அப்புறம் ஏன் வரல
+why|enna problem, en parcel yaen varala
+why|என்ன காரணத்துக்கு திரும்ப எடுத்துட்டு போனாரு
+why|veetla aal irundhom, epdi failed nu varudhu
+why|எதனால டெலிவரி நின்னு போச்சு
+why|reason sollunga yen kondu varala nu
+why|கால் பண்ணாமலே ஏன் திரும்பி போயிட்டாரு
+why|door lock nu potrukeenga, yaar sonna? yen apdi
+why|ரெண்டு நாளா ஏன் இழுத்தடிக்குது, என்ன ஆச்சு
+why|enga theru vara vandhutu yen kudukama poitanga
+why|பார்சல் ஏன் கைக்கு வந்து சேரல, யார் தப்பு
+why|undelivered nu msg, edhanala
+why|பக்கத்து வீட்டுக்கு வந்தவரு எங்க வீட்டுக்கு ஏன் வரல
+why|enna aachu nethu, courier ku vandi problem ah
+why|முடியலன்னு சொல்றீங்களே, ஏன் முடியல
+why|attempt failed na enna artham, yen fail aachu
+why|காசு ரெடியா தானே வெச்சிருந்தேன், ஏன் தரல
+why|yaen late, yen innum tharala nu theriyanum

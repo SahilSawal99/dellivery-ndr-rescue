@@ -1698,3 +1698,1352 @@ unclear|none|none|thoda ruk
 unclear|none|none|sab moh maya h
 unclear|none|none|usne kaha tha ki agar
 unclear|none|none|mausam mast h chai peene chale
+deliver|today|none|abhi sab ghar pe hi hai
+deliver|none|afternoon|bacche 1 baje school se aa jate h uske baad koi bhi gate khol dega
+deliver|tomorrow|morning|kl subha mummy ghar pe rahengi unko de dena
+deliver|none|evening|light 5 baje aati hai tab bell bajegi, usi time aana
+deliver|today|evening|sham ko chai ke time aa jao bhaiya
+deliver|none|none|gate khula rehta h seedha andar aa jana
+deliver|none|none|bell kharab hai, darwaza zor se khatkhatana
+deliver|tomorrow|none|aaj to paani wala din hai kapde dhone me lagi hu, kal pakka khol dungi darwaza
+deliver|none|afternoon|dopahar me saas ji jagi rehti hain wo le lengi
+deliver|in_2_days|none|parso tak mehman chale jayenge tab araam se le lungi
+deliver|none|morning|10 bje tak nashta nipat jata hai uske baad kabhi bhi 12 se pehle
+deliver|today|none|haan haan bhej do me ghar pr hi baithi hu
+deliver|none|none|papa ghar pe hote hain hamesha, unhe pakda dena
+deliver|none|evening|baby 4 baje so ke uthta hai uske baad aana plz ghanti se jag jata hai
+deliver|tomorrow|evening|kal shaam bhai aa jayega coaching se wo neeche utar ke le lega
+deliver|none|none|koi na koi to ghar me rehta hi hai
+deliver|today|afternoon|khana bana ke 1 baje free ho jaungi aaj, aa jao
+deliver|none|none|kutta bandh diya hai ab daro mat aa jao
+deliver|in_3_days|none|3 din baad ghar ka paint khatam ho jayega tab bhejna
+deliver|later|none|agle hafte maid wapas aa jayegi tab ghar pe koi hoga
+deliver|none|none|ji aap bhej dijiye, bahu ghar par hi rehti hai
+deliver|none|none|thik h main cash nikal ke fridge ke upar rakh deti hu
+deliver|none|morning|subah subah aa jaao 8 bje, baad me to ghr pe tala lag jata h
+deliver|tomorrow|afternoon|kal lunch ke baad dadi akeli hongi par wo le sakti hain
+deliver|none|none|haa chalega
+deliver|today|evening|lift thik ho jayegi 6 baje tak aaj, uske baad upar aa jana
+deliver|none|none|mummy ka intezaar ka saman hai wo roz puchti hain kab aayega
+another_time|none|none|ghar pe tala hai abhi
+another_time|none|none|bacha so raha hai abhi mat aana
+another_time|none|none|aaj ghar me puja hai bahut bheed hai, kisi ko fursat nahi
+another_time|none|none|abhi nahane gya hu yaar
+another_time|none|none|mehmaan aaye hue hain aaj to bilkul nahi ho payega
+another_time|none|none|ghar pe sirf chote bacche hai abhi, wo darwaza nahi kholte
+another_time|none|none|us time to me kitchen me hoti hu, bell sunai nahi deti
+another_time|none|none|kal ghar pe koi nhi hoga
+another_time|none|none|light nahi hai lift band hai papa 7 floor nahi utar sakte abhi
+another_time|none|none|dopahar me sab sote hai hamare yaha
+another_time|none|none|aaj paani aata hai 2 ghante, uske chakkar me kuch aur nahi ho pata, aaj rehne do
+another_time|none|none|sham ko to tuition padhati hu 15 bacche hote hai ghar me, us waqt mat bhejna
+another_time|none|none|maa ki tabiyat thik nhi h aaj, wo uth nahi payengi gate tak
+another_time|none|none|kal me nahi hu ghar pe, kisi aur time dekh lo
+another_time|none|none|itni subah kaun uthta hai bhai
+another_time|none|none|hum log to bahar nikal gaye ghar se
+another_time|none|none|kaamwali chhutti pe h or me akeli 2 bacho ke sath, aaj possible nai
+another_time|none|none|gate ki chabi pati le gaye galti se, me andar band hu aaj
+return|none|none|mummy ne daant diya, bol rahi hai ye sab nahi chahiye ghar me
+return|none|none|ghar me already do do pade hai, teesre ka kya karungi
+return|none|none|pati ne mana kar diya, rakhna nahi hai
+return|none|none|jis fridge ke liye cover mangaya tha wo fridge hi bech diya
+return|none|none|baby ab bada ho gaya, wo kapde kis kaam ke
+return|none|none|sasu maa pehle hi le aayi bazaar se
+return|none|none|nahi rakhna ab
+return|none|none|jagah hi nahi bachi ghar me iske liye, apne paas rakho
+return|none|none|humne to kuch mangaya hi nahi, ghar me sabse pooch liya
+return|none|none|cooker thik ho gaya purana wala, naya rehne do
+return|none|none|dadi ke liye tha, ab wo use nahi karengi, le jao wapas
+return|none|none|man badal gaya
+return|none|none|ab mood nahi hai lene ka
+return|none|none|pados wali ne same cheez manga ke dikhayi, dekh ke dil hi utar gaya. nahi leni
+pay_online|none|none|ghar pe mummy hoti hain unke paas paise nahi rehte, me phone se bhej du kya
+pay_online|none|none|QR bhej do ghar me cash nahi hai
+pay_online|tomorrow|none|kal papa akele honge, me abhi hi yahin se pay kr deta hu fir wo bas le lenge
+pay_online|none|none|bacche ke haath me itne paise nahi de sakti, pehle hi mobile se kar dungi
+pay_online|none|none|google pay chalega?
+pay_online|none|none|gullak todne se accha hai phonepe kar du
+pay_online|none|none|link bhejo na payment ka
+pay_online|none|evening|sham ko beti ghar pe hogi uske paas cash nahi, wo scan kar degi
+pay_online|none|none|ghar me ek rupya cash nahi rakhte hum log chori ke baad se, koi aur tarika hai dene ka?
+pay_online|none|none|bijli ka bill bhi phone se bharti hu, ye bhi ho jayega na waise
+pay_online|today|none|abhi scan karke de du to aaj hi mil jayega na
+new_address|none|none|hum to ab us ghar me rehte hi nahi
+new_address|none|none|sasural aa gayi hu, wahan bhijwa sakte ho?
+new_address|none|none|makaan khali kar diya pichle mahine
+new_address|none|none|maine naya flat le liya hai, purane pe mat jaana
+new_address|none|none|mummy ke yaha bhej do, me delivery tak wahi hu
+new_address|tomorrow|none|kal se dusre ghar shift ho rahe hai, wahi mangwana hai
+new_address|none|none|ghar me renovation chal rha h hum log chacha ke yahan ruke h, udhar aa sakta hai kya
+new_address|none|evening|didi ke ghar pe de do sham ko, me to nikal jaungi
+new_address|none|none|makan malik se jhagda ho gaya chhod diya wo kamra
+new_address|none|none|gali galat likh di thi maine, wo mera ghar nahi hai
+new_address|none|none|ye to mayke ka pata dal gaya, me yahan nahi hu
+person|none|none|padosan ko de do na, wo rakh legi
+person|none|none|guard bhaiya ke paas chhod do
+person|none|none|dabba khula hua mila hai aur andar se ek cheez gayab hai
+person|none|none|bhagona pichka hua nikla, ab kya karu
+person|none|none|mere bete ne liya tha packet, andar glass toota pada tha
+person|none|none|darwaze pe rakh ke chala gaya tha, ab wahan kuch nahi hai
+person|none|none|ladka gate pe aake chilla raha tha meri maa pe
+person|none|none|kisi se baat karwa do please, mujhe typing nahi aati achhe se
+person|none|none|neeche wali aunty ko dila do, unse baat ho gayi hai meri
+person|none|none|app me delivered dikha raha hai, ghar me sab se puch liya kisi ne nahi liya
+person|none|none|balcony se dekha to usne dabba phenk ke diya, itna zor se
+person|none|none|tokri latka dungi balcony se usme rakh dena aur koi na mile to samne kirane wale ko
+person|none|none|seal tuti hui thi jab saas ji ne liya
+person|none|none|me khud le aaungi, kahan se milega
+person|none|none|society wale andar nahi aane dete, gate wale cabin me rakhwa do
+person|none|none|tel ki bottle leak ho gayi pura box chipchipa hai
+already_paid|none|none|papa ne de diye the usko darwaze pe
+already_paid|none|none|paise to usi din kaat gaye the jab order kiya
+already_paid|none|none|mere husband ne pehle hi kar diya h payment
+already_paid|none|none|ek baar de chuki hu, dobara kyu mang rahe ho
+already_paid|none|none|bete ne phone se kar diya tha, screenshot bhi hai
+already_paid|none|none|hisaab to ho chuka hai bhaiya
+already_paid|none|none|order krte time hi card se kat gya tha
+already_paid|none|none|mummy ne 500 ka note diya tha na kal wale ladke ko
+wrong_number|none|none|is ghar me is naam ka koi nahi rehta
+wrong_number|none|none|beta aapne galat jagah message kar diya, me to retired teacher hu
+wrong_number|none|none|ye kisi aur ka phone hai
+wrong_number|none|none|ye number mujhe abhi mila hai naya, pehle kisi aur ka tha
+wrong_number|none|none|roz isi aurat ka naam leke message aata hai, me koi aur hu
+wrong_number|none|none|aap jinhe dhundh rahe ho wo me nahi
+wrong_number|none|none|sim to mera hai par saman kisi aur ka lagta hai
+which_order|none|none|kaunsa saman hai? maine 3-4 cheeze mangayi hai
+which_order|none|none|kitne paise nikal ke rakhu
+which_order|none|none|andar kya hai isme? bacchon ne kuch mangaya kya
+which_order|none|none|kab tak aa jayega ghar
+which_order|none|none|wo mixer hai kya ya bedsheet wala
+which_order|none|none|mummy pooch rahi hain kis cheez ka dabba hai
+which_order|none|none|total kitna dena hai batao to dhund ke rakhu ghar me
+which_order|none|none|konsi company se
+which_order|none|none|kiske naam se hai? ghar me 6 log hain sab mangate rehte
+which_order|none|none|kitna bada dabba hai, kya hai usme
+which_order|none|none|ye wahi parde wala hai na?
+discount|none|none|sabzi wala bhi 10 rupay chhod deta hai aap bhi kuch karo
+discount|none|none|thoda kam karo na bhaiya
+discount|none|none|itna mehnga? padosan ko to 200 me mila
+discount|none|none|delivery ka alag se kyu lete ho wo hata do
+discount|none|none|350 dungi final
+discount|none|none|purane grahak hai hum, kuch to rate kam lagao
+discount|none|none|toota hua aaya tha pichli baar, uske paise wapas karo mere
+discount|none|none|ghar ka kharcha waise hi zyada hai, kuch kam me de do to bhala ho
+stop_messages|none|none|bacha uth jata hai har baar phone bajne se, ye bhejna chhodo
+stop_messages|none|none|subah se 5 baar phone baj chuka aap logo ka
+stop_messages|none|none|raat ko 11 baje kaun message karta hai yaar bas karo ab
+stop_messages|none|none|bas karo bhai
+stop_messages|none|none|khana bhi nahi khane dete, har do minute me tung tung
+stop_messages|none|none|mujhe list se hata do apni
+stop_messages|none|none|meri maa ke phone pe ye sab mat bheja karo wo ghabra jati hain
+stop_messages|none|none|phir se aa gaya msg.. kitni baar
+angry|none|none|nikamme ho tum sab
+angry|none|none|dimaag kharab kar rakha hai
+angry|none|none|bewakoof log
+angry|none|none|ghar baithe baithe BP badha diya mera
+angry|none|none|bekar service, ghatiya log
+refuses|none|none|nahi ji
+refuses|none|none|na na aise nahi
+refuses|none|none|nhi rehne do ye wala
+refuses|none|none|mummy bol rahi hai nahi
+unclear|none|none|ruko gas band karke aati hu
+unclear|none|none|ek min bell baj rahi hai
+unclear|none|none|beta khana kha liya?
+unclear|none|none|dudh wala aaya tha kya
+unclear|none|none|aaj paneer bana lo
+unclear|none|none|haan mummy bas aa raha hu
+unclear|none|none|light chali gayi yaar
+unclear|none|none|gate
+unclear|none|none|ye bacche ne type kar diya sorry
+unclear|none|none|asdfgh jkkkk
+unclear|none|none|do kilo aata aur dhaniya le aana
+unclear|none|none|papa se puch ke batati hu
+unclear|none|none|cylinder kab aayega gas agency wale ho na
+unclear|none|none|me soch rahi thi ki agar wo
+unclear|none|none|bacha ro raha hai baad me padhti hu
+unclear|none|none|humare yaha billi ne 4 bacche diye hai 😍
+unclear|none|none|ac ki service bhi karte ho kya
+unclear|none|none|pehle ghar me sabse baat kar lu fir dekhte hai lena hai ya nahi
+unclear|none|none|haan matlab nahi matlab dekho
+deliver|none|evening|duty 6 bje khatam hoti h uske baad hi milunga
+deliver|none|afternoon|lunch break 1 se 2 hota hai, us time gate pe aa jaunga
+deliver|today|evening|aaj half day hai 4 baje ke baad ghar pe milunga
+deliver|tomorrow|none|kal weekly off hai mera
+deliver|tomorrow|morning|kl night shift se subah 7 bje lautunga, tab le lunga sone se pehle
+deliver|none|none|dukan pe hi baitha rehta hu din bhar jab marzi aao
+deliver|none|morning|dukaan 11 baje kholta hu, usse pehle ghar pe
+deliver|in_2_days|none|do din ki training hai, uske baad free
+deliver|later|none|exam khatam hone do 10 din me, fir bhejna
+deliver|none|none|warden se permission le li hai, bhej do
+deliver|today|none|wfh hu aaj, pura din available
+deliver|none|afternoon|school ki chhutti 2 baje, dhai tak ghar pahunch jati hu
+deliver|in_3_days|none|3 din ka tour hai office ka, laut ke le lunga
+deliver|none|none|call nahi utha sakta duty pe, msg kar dena me bahar aa jaunga
+deliver|none|evening|khet se suraj dhalne ke baad hi lautte hai tabhi aana beta
+deliver|tomorrow|evening|kal last lecture 4 baje tak h, 5 bje hostel gate pe mil lo
+deliver|none|none|haan bhai le aao, peon ko bol dunga cash ready rakhega
+deliver|today|afternoon|meeting 12 bje khatam, 1 baje aa sakte ho aaj?
+deliver|none|none|boss ko bol diya hai 5 min ke liye nikal jaunga jab aaoge
+deliver|tomorrow|afternoon|kal 2 se 4 clinic band rehta hai, tab aao aaram se
+deliver|later|none|truck leke gaya hu, hafte bhar me lautunga tab pakka le lunga
+deliver|none|evening|ofc se nikalte nikalte 7 baj jate hai, 8 bje best rahega
+deliver|none|none|jo time aapne bola wo mere shift se match karta hai
+deliver|none|none|haan us din off hai mera
+deliver|in_2_days|evening|parso evening me practical ke baad free hu
+deliver|none|morning|canteen subah 9 baje khulti hai wahi pe rahunga main, us waqt
+another_time|none|none|meeting me hu abhi
+another_time|none|none|gaadi chala raha hu
+another_time|none|none|us time class hoti hai
+another_time|none|none|overtime lag gaya aaj, ghar nahi pahunch paunga
+another_time|none|none|boss samne baitha hai yaar, aaj nikal nahi paunga
+another_time|none|none|kl double shift hai, impossible
+another_time|none|none|exam chal rahe hai subah to hall me rehta hu, wo time nahi chalega
+another_time|none|none|dukan akela sambhalta hu, chhod ke ghar nahi ja sakta us waqt
+another_time|none|none|khet me hu 3 kilometer door
+another_time|none|none|audit chal raha hai office me, is time to saans lene ki fursat nahi
+another_time|none|none|hostel me us time entry band ho jati hai
+another_time|none|none|kal invigilation duty lagi hai meri, koi aur din batao
+another_time|none|none|din me sota hu night duty wala banda hu, dopahar me mat bhejo
+another_time|none|none|site pe hu helmet pehne khada hu aaj nahi ho payega
+another_time|none|none|yaar shift change ho gyi achanak, jo time bola tha wo nahi jamega
+another_time|none|none|operation theatre me duty hai mobile bahar rakhna padta hai, itne baje nahi mil paunga
+another_time|none|none|viva h kal 😭 kal to bilkul nhi
+return|none|none|office se free wala mil gaya, ab is bag ka kya karunga
+return|none|none|job chhoot gayi hai bhai, ab ye sab nahi le sakta
+return|none|none|uniform thi, school hi badal gaya bacche ka
+return|none|none|exam ho gaya ab book ka kya fayda
+return|none|none|company ne laptop stand de diya, apna wala bhej do wapas
+return|none|none|hostel me ye allowed hi nahi hai, pakda gaya to fine lagega, nahi lena
+return|none|none|dost ne second hand de di same kitab
+return|none|none|wo naukri hi nahi rahi jiske liye joote mangaye the
+return|none|none|order cancel kr do sir kaam ka nahi hai
+return|none|none|sath wale ne liya tha, 2 din me kharab ho gaya. mujhe nahi lena ab
+return|none|none|staff me se kisi ne order nahi kiya, sab se pooch liya
+return|none|none|dukaan band kar di maine, stock ka kya karunga
+return|none|none|semester khatam, ghar ja raha hu, drafter ki zaroorat gayi
+return|none|none|rehne do bhai ab, project submit ho gaya
+pay_online|none|none|duty pe cash rakhna mana hai hamare yaha, phone se kar du?
+pay_online|none|none|office me hu wallet locker me hai, paytm number do
+pay_online|none|none|company card se ho jayega kya
+pay_online|none|none|receptionist le legi, paise me abhi yahin se transfer kr deta hu
+pay_online|none|evening|7 baje ghar pahunchunga, scanner le aana sath me
+pay_online|none|none|dukan me to sab scan karke hi dete hai, aapke paas nahi hai kya qr
+pay_online|today|none|abhi upi kar deta hu, aaj hi reception pe drop kara do
+pay_online|none|none|student hu bhai cash kahan se aayega, papa phone pe bhejte h wahi se dunga
+pay_online|none|none|mai bus chalata hu, note khulle me hi chale jate, account se le lo
+pay_online|none|none|bill chahiye office ke liye isliye net banking se dena hai
+pay_online|tomorrow|none|kal guard duty pe rahunga jeb khali, ab hi mobile se nipta leta hu
+new_address|none|none|office me mangwa lu kya
+new_address|none|none|ghar pe koi nahi hota, dukan pe bhej do
+new_address|none|none|transfer ho gaya hai mera dusre sheher
+new_address|none|none|hostel chhod diya, ab pg me rehta hu
+new_address|none|none|college band ho gaya ghar aa gaya hu, yahan aa sakta hai?
+new_address|today|none|aaj factory me hi double duty hai, wahin bhijwa do na
+new_address|none|none|company ne guest house de diya hai, purana kamra khali hai ab
+new_address|none|none|posting dusri jagah ho gayi fauji aadmi hu, udhar mangwana padega
+new_address|none|none|purani branch ka pata hai wo, hum nayi building me shift ho chuke
+new_address|tomorrow|afternoon|kal lunch me school pe hi de dena, ghar tak mat jana
+new_address|none|none|clinic pe bhej do ghar mat jao
+new_address|none|none|room change ho gaya hostel me, block bhi alag hai ab
+person|none|none|security desk pe jama kara do me shift ke baad utha lunga
+person|none|none|sath wali dukaan pe rakhwa do
+person|none|none|delivery boy ne mere staff se badtameezi ki
+person|none|none|mai apne godown se uthwa lunga batao kahan pada hai
+person|none|none|kisi senior se baat karao
+person|none|none|wo reception pe bola le liya sign kisi ne kar diya, mujhe nahi mila aaj tak
+person|none|none|colleague ko de do wo mere desk pe rakh dega
+person|none|none|laptop ka charger mangaya tha dabba khola to patthar nikla
+person|none|none|roommate ko pakda do, room pe hi hai wo
+person|none|none|call karo mujhe koi, likh ke samjha nahi paunga
+person|none|none|office ke chaprasi ne liya to cartoon ek side se fata tha aur tape alag lagi thi
+person|none|none|courier wale ne gaali di mujhe phone pe jab maine bola class me hu
+person|none|none|manager ka number do apne
+person|none|none|kitab geeli aayi hai, panne chipke hue
+person|none|none|hub mere office ke paas hi hai shayad, khud collect kar lu?
+already_paid|none|none|accounts wale ne us din clear kar diya tha
+already_paid|none|none|mere account se kat chuke hai sir, sms bhi aaya
+already_paid|none|none|reception wali ne de diye the paise mere behalf pe
+already_paid|none|none|salary se pehle hi emi me kat gaya wo to
+already_paid|none|none|peon ke haath bhijwaye the paise, usne de bhi diye
+already_paid|none|none|bhai transaction successful dikha raha h, ab kaunsa cash
+already_paid|none|none|prepaid tha ye order
+already_paid|none|none|roommate ne us din de diye the 640 rupay
+wrong_number|none|none|ye ek school ka number hai
+wrong_number|none|none|me plumber hu bhai, kisi parcel ka nahi pata
+wrong_number|none|none|ye company ka phone hai jo pehle rakhta tha wo naukri chhod gaya
+wrong_number|none|none|aap clinic pe message kar rahe hai, yahan aisa koi patient nahi
+wrong_number|none|none|sir mera naam wo nahi jo aapne likha
+wrong_number|none|none|police chowki ka number hai ye 😄 kisko dhundh rahe ho
+wrong_number|none|none|hum to dhaba chalate hai kisi aur ko bhejna tha aapko
+which_order|none|none|office wala order hai ya ghar wala
+which_order|none|none|bhai duty pe hu, jaldi bata kya cheez h aur kitne ki h
+which_order|none|none|book hai ya joote?
+which_order|none|none|exact amount batao change duty se leke aana padega
+which_order|none|none|kab tak pahunchega, exam se pehle chahiye tha
+which_order|none|none|tum log kis app ke ho
+which_order|none|none|kis cheez ki delivery h, store ka maal to kal aa gaya
+which_order|none|none|kitna bhugtan karna hai
+which_order|none|none|bhejne wale ka naam kya likha hai dabbe pe
+which_order|none|none|mera calculator hai kya?
+which_order|none|none|pahle ye batao bol kaun raha hai
+which_order|none|none|hostel me 4 parcel atke hai mere, ye unme se konsa
+discount|none|none|student hu yaar thoda adjust karo
+discount|none|none|majdoor aadmi hu, 50 rupay kam kar do sahab
+discount|none|none|staff rate nahi milta kya
+discount|none|none|delivery free honi chahiye itne late ke baad
+discount|none|none|10 piece liye the dukaan ke liye, thok ka bhav lagao
+discount|none|none|coupon tha mere paas lagana bhool gaya, abhi laga do
+discount|none|none|college gate pe yahi 150 ka mil raha, usi me do to baat bane
+discount|none|none|ek din ki dihadi 500 hai aur saman 900 ka, kuch raahat do
+stop_messages|none|none|duty pe phone vibrate karta hai toh daant padti hai, ab mat bhejna
+stop_messages|none|none|boss dekh raha hai yaar, ye msg wala natak khatam karo
+stop_messages|none|none|class me phone baja, sir ne jabt kar liya. dobara na aaye koi msg
+stop_messages|none|none|gaadi chalate time baar baar mat bajao
+stop_messages|none|none|kaam karne doge ya nahi
+stop_messages|none|none|ye business number hai, yahan promotions aur alerts nahi chahiye
+stop_messages|none|none|block karna padega kya
+stop_messages|none|none|ek hi baat 8 baar likh chuke ho, samajh gaya bhai bas
+angry|none|none|kaam dhanda nahi hai kya tumhare paas
+angry|none|none|naukri se nikalo in gadho ko
+angry|none|none|itna lapetu kaam maine kahin nahi dekha
+angry|none|none|anpadh bhare pade hai tumhare yahan
+angry|none|none|10 saal se dukan chala raha hu itne nalayak log nahi dekhe
+refuses|none|none|nhi bhai
+refuses|none|none|no sir
+refuses|none|none|nai yaar ye nahi
+refuses|none|none|boss ne mana kiya, so no
+refuses|none|none|manzoor nahi
+refuses|none|none|nahin sir ye theek nahi rahega
+unclear|none|none|sir leave approve kar dijiye please
+unclear|none|none|good morning sir report bhej di hai
+unclear|none|none|1 min boss aa gaya
+unclear|none|none|notes bhej de bhai unit 3 ke
+unclear|none|none|cv bheju kya, vacancy hai delivery boy ki?
+unclear|none|none|haan sir present
+unclear|none|none|aaj ka attendance laga dena mera
+unclear|none|none|meeting ke baad dekhta hu ye kya hai
+unclear|none|none|tractor ka tyre puncture ho gaya
+unclear|none|none|kitna milta hai aap logo ko mahine ka
+unclear|none|none|jab wo aayega tab
+unclear|none|none|sir kal ka homework kya tha
+unclear|none|none|hum bhi courier ka kaam karte hai, tie up karoge?
+unclear|none|none|bhai 2 sec ruk customer hai
+unclear|none|none|aaj ya kal ya chhodo me sochta hu
+unclear|none|none|office pahunch gaye?
+unclear|none|none|lagta to hai par pakka nahi bol sakta kuch bhi
+unclear|none|none|urea ki bori kitne ki hai
+deliver|later|none|abhi gaon me hu, diwali ke baad lautunga tab bhej dena
+deliver|tomorrow|evening|kal 5 baje ki train se utrunga, ghar 6 tak, uske baad de dena
+deliver|in_2_days|none|parso wapsi hai hamari
+deliver|later|none|shaadi nipat jaye ghar ki, phir le lenge pakka
+deliver|today|none|flight cancel ho gayi to aaj ghar pe hi hu, bhej do
+deliver|tomorrow|none|aaj barish me kahan aaoge, kal rasta khul jayega tab le aana
+deliver|in_3_days|morning|teen din baad subah ki gaadi se pahuch rahe hain, 10 baje tak ghar
+deliver|none|none|barsaati pehen ke aa jao bhai me wait kar raha 😄
+deliver|later|none|chhath ke baad aaunga sheher tab lunga
+deliver|tomorrow|afternoon|vote dal ke 12 baje free ho jaunga kal, uske baad 3 bje tak
+deliver|none|none|bhai ki shaadi me pehenna hai isko, jaldi pahuncha do
+deliver|in_2_days|morning|parso hospital se chhutti mil jayegi subah, 11 tak ghar pe honge
+deliver|later|none|15 din ka tirth hai, wapas aake hi le paunga, rakh lena sambhal ke
+deliver|none|evening|mandir se aarti ke baad 7:30 bje lautte hain roz
+deliver|tomorrow|none|hartal aaj hi hai na, kal chalega
+deliver|today|evening|bus 3 baje pahunchegi, 5 tak ghar, aaj hi le aana
+deliver|none|none|mai to bahar hu par bhabhi hai ghar me, unko de do cash unke paas hai
+deliver|in_3_days|none|terahvi me 3 din bache hai, uske baad koi lene wala hoga
+deliver|later|none|agle mahine training se lautunga tabhi milega koi ghar pe
+deliver|none|none|sadak ka pani utar gaya hai ab gaadi aa sakti hai
+deliver|tomorrow|morning|kal 11 baje nikalna hai station ke liye, usse pehle dilwa do
+deliver|none|none|haan ji holi ho gayi ab ghar pe hi hain
+deliver|today|afternoon|baraat sham ko niklegi, abhi 2 baje tak de jao
+deliver|in_2_days|evening|mela parso khatam, sham ko 6 baje ke baad ghar me koi milega
+deliver|none|none|safar se aa gaye hum log
+deliver|later|none|navratri khatam hone do uske agle din wagera bhej dena, abhi 8 din baki
+another_time|none|none|train me hu network nahi aa raha
+another_time|none|none|gaon aaya hua hu
+another_time|none|none|shaadi me aaye hue hai sab
+another_time|none|none|hospital me hu papa admit hain
+another_time|none|none|ghutno tak pani bhara hai gali me, koi kaise aayega aaj
+another_time|none|none|kal to hartaal hai, sab band
+another_time|none|none|kal mera bhai ka tilak hai ghar me saans lene ki jagah nahi hogi
+another_time|none|none|ghar me maut ho gayi hai, abhi ye sab nahi dekh sakte
+another_time|none|none|election duty lag gayi, booth pe rahunga us din
+another_time|none|none|abhi vrat hai pandit ji baithe hai is waqt nahi
+another_time|none|none|airport pe hu security line me
+another_time|none|none|curfew laga hai idhar, police nikalne nahi de rahi
+another_time|none|none|kal subah ki gaadi hai meri, to kal nahi milunga
+another_time|none|none|dialysis hota hai us din mummy ka, pura din wahi nikal jata
+another_time|none|none|train 6 ghante late hai, aaj to raat ho jayegi pahuchte
+another_time|none|none|hum log vaishno devi me hai abhi
+another_time|none|none|kawad yatra ki wajah se rasta jam h is hafte ye din rehne do
+another_time|none|none|tufaan ka alert hai kal, mat bhejna kisi ko
+return|none|none|shaadi ho bhi gayi, ab lehenga ka kya karu
+return|none|none|trip hi cancel ho gayi, suitcase ka kya kaam
+return|none|none|rakhi nikal gayi bhaiya, ab kiske haath pe bandhungi
+return|none|none|jinke liye mangaya tha wo ab nahi rahe
+return|none|none|hum log hamesha ke liye videsh ja rahe hain, ye nahi le payenge
+return|none|none|barsaat khatam ab raincoat rakh ke kya karenge
+return|none|none|rishta toot gaya, le jao ye sab
+return|none|none|doctor ne wo dawai band kar di, ab mat bhejo wo
+return|none|none|diwali ki light thi, diwali gayi. ab nahi lunga
+return|none|none|mela wahi se le liya sasta, aap apna rakho
+return|none|none|birthday kal tha uska. too late yaar
+return|none|none|pitaji ab chal nahi sakte, unke joote wapas le jaiye
+return|none|none|gaon me hi mil gaya, wapas bhej dena usko
+return|none|none|ganpati visarjan bhi ho gya, decoration ab kya karna
+return|none|none|baadh me ghar ka sab chala gaya, abhi ye lene ki halat nahi hai bhai
+pay_online|none|none|safar me hu, ghar pe bacche hai, me yahin se bhej du paisa?
+pay_online|none|none|hospital me sab cash lag gaya, phone wala balance hai wo le lo
+pay_online|none|none|shaadi me saara cash lifafe me gaya 😅 scan karwa lo
+pay_online|in_2_days|none|parso ghar aaunga par paisa abhi phone se bhej dunga
+pay_online|none|none|mai dubai me hu, ghar walo ke liye mangaya hai, yahan se card se kar sakta hu?
+pay_online|none|none|train me baithe baithe hi gpay kar du
+pay_online|none|none|baadh ki wajah se bank band hai, note nahi milenge, mobile se dila deta hu
+pay_online|tomorrow|morning|kal 9 baje pahuchunga station se seedha, jeb me note nahi honge to bhim se dunga
+pay_online|none|none|aap log foreign card lete ho kya
+pay_online|none|none|chunav me cash leke chalna khatra hai, checking ho rahi hai. account me daal du?
+pay_online|later|none|gaon se aake lunga 10 din baad, par paise abhi kar deta hu link do
+new_address|none|none|me to ab gaon me hu, yahan aa sakta hai?
+new_address|none|none|nani ke ghar hai hum log chhuttiyo me, udhar bhej do na
+new_address|none|none|hospital me bhej sakte ho kya, papa ke paas ruka hu
+new_address|none|none|shaadi wale ghar pe hi mangwa lo, sab wahi hai
+new_address|none|none|delivery ke liye maayke aa gayi hu, ab 3 mahine yahi
+new_address|tomorrow|none|kal se hotel me rahunga, wahan de sakte ho?
+new_address|none|none|baadh aane ke baad se hum behan ke yahan reh rahe, us ghar me koi nahi
+new_address|none|none|dharamshala me ruke hai hum, yahin mil jaye to accha
+new_address|none|none|shaadi ho gayi meri 🙈 ab pati ke ghar bhejo
+new_address|in_3_days|none|3 din baad gaon pahuch jaunga to wahan mangwana hai
+new_address|none|none|didi ke sasural bhejna tha ye to, tyohar ka saman hai unka
+person|none|none|hum bahar hai chowkidar ko de dena
+person|none|none|samne wale ghar me chhod do, shaadi se aake le lenge
+person|none|none|barish me bahar chhod gaya, pura dabba gal gaya
+person|none|none|station ke paas hi office hai to me khud utha leta hu raste me
+person|none|none|sherwani mangayi thi uspe daag laga hai, kal function hai kya karu
+person|none|none|mai gaon me tha us din aur aap keh rahe ho mujhe mil gaya. kisko mila?
+person|none|none|mata ji akeli thi, unse ladke ne ucha bola, unka bp badh gaya
+person|none|none|murti ka haath toota hai, puja kaise hogi
+person|none|none|koi insaan hai kya jisse phone pe baat ho sake, maamla thoda uljha hai
+person|none|none|kirana wale ko de do bhai, me train pakad raha hu
+person|none|none|mithai ka dabba khula pada tha, chinti lagi hui
+person|none|none|depot kidhar hai aapka me bike se aa jata hu lene, idhar to pani bhara
+person|none|none|pandit ji mandir me rehte hai unko thama dena wo de denge mujhe
+person|none|none|suitcase ka pahiya tuta hua h aur kal flight hai meri
+person|none|none|bhai urgent hai shaadi ka saman h, kisi zimmedar aadmi se connect karo
+person|none|none|gift pack khol ke dobara chipkaya hai kisi ne, andar ghadi nahi hai
+already_paid|none|none|jaane se pehle hi de gaya tha me usko
+already_paid|none|none|mere mama ne shaadi wale din de diye the, aapke ladke ne gin ke liye
+already_paid|none|none|usi waqt kat gaye the jab ticket ke sath order kiya tha
+already_paid|none|none|bhai ne dubai se kar diya tha payment pehle hi
+already_paid|none|none|hospital me the tab hi maine transfer kar diya tha, check karo
+already_paid|none|none|paise de ke hi gaon aaya hu
+already_paid|none|none|raseed hai mere paas poore paise ki
+already_paid|none|none|chacha ne cash thama diya tha usko baarish wale din
+wrong_number|none|none|mai to kabhi us sheher gaya hi nahi, aap kise dhundh rahe
+wrong_number|none|none|ye tent house ka number hai ji
+wrong_number|none|none|ye to mandir trust ka phone hai
+wrong_number|none|none|bhai ye ambulance ka no. hai, emergency ke liye. dusre ko karo
+wrong_number|none|none|hum nepal se hai, humne kuch nahi mangaya aur ye naam bhi hamara nahi
+wrong_number|none|none|ye jinka phone tha wo guzar gaye, unka number ab mere paas hai aur saman mera nahi
+wrong_number|none|none|kis baraat wale ko dhundh rahe ho? yahan wo koi nahi
+which_order|none|none|shaadi wala saman hai ya kuch aur
+which_order|none|none|rakhi se pehle pahunch jayega na?
+which_order|none|none|safar me hu, ye bata do kitne ka h taki ghar pe bol du
+which_order|none|none|kab aa raha hai, hume nikalna hai gaon
+which_order|none|none|ye didi ne bheja hai kya tyohar pe
+which_order|none|none|barish me phasa hai kya mera parcel, kahan tak pahuncha
+which_order|none|none|kaun sa courier hai ye
+which_order|none|none|suitcase hai to rukta hu, kuch aur hai to bolo
+which_order|none|none|isme pooja ka saman hai kya
+which_order|none|none|kitne din aur lagenge
+which_order|none|none|mujhe yaad nahi aa raha, mahina bhar hospital me tha. kya mangaya tha maine
+which_order|none|none|aap kahan se bol rahe hai ji
+discount|none|none|tyohar pe to sab chhoot dete hai aap kitna doge
+discount|none|none|shaadi ke baad haath tang hai, 200 kam kar do
+discount|none|none|mele me aadhe daam pe mil raha tha same
+discount|none|none|function nikal gaya late ki wajah se, uska harjana do kuch
+discount|none|none|hospital ka kharcha chal raha hai, thoda raham karo rate me
+discount|none|none|diwali offer lagega kya isme
+discount|none|none|gaon tak ka alag charge mat jodo bhaiya
+discount|none|none|dono bhaiyo ke liye liya hai, 2 pe kuch to chhodo
+stop_messages|none|none|ghar me gami hai, abhi hume pareshan mat kijiye message karke
+stop_messages|none|none|mandir me baithe the phone baj gaya, ab ye bhejna band rakho
+stop_messages|none|none|ICU ke bahar hu, baar baar phone bajta hai aapka. rehem karo
+stop_messages|none|none|chunav wale bhi itne message nahi karte jitne tum
+stop_messages|none|none|roaming me hu paise kat te hai har message pe, na bheje
+stop_messages|none|none|shaadi ke ghar me phone utha utha ke thak gaya, chain lene do
+stop_messages|none|none|pichhe hi pad gaye ho tum to
+stop_messages|none|none|ab aur ek bhi msg aaya to shikayat kar dunga
+angry|none|none|sharam karo tyohar pe bhi yahi haal
+angry|none|none|tumse accha to gaon ka dakiya hai
+angry|none|none|satyanash ho tumhari company ka
+angry|none|none|pura function kharab kar diya kamchoro
+angry|none|none|jhoothe number ek ke
+refuses|none|none|na bhai na
+refuses|none|none|hamare yahan ye nahi chalega
+refuses|none|none|maaf kijiye, nahi
+refuses|none|none|nhii 🙏
+refuses|none|none|iske liye to hum haan nahi bolenge
+unclear|none|none|happy diwali 🪔
+unclear|none|none|platform no 4 pe aa ja
+unclear|none|none|jai mata di
+unclear|none|none|gaadi chhoot gayi yaar
+unclear|none|none|aapko bhi eid mubarak bhai
+unclear|none|none|card mil gaya shaadi ka? aana zaroor
+unclear|none|none|taxi wale bhaiya kahan pahunche
+unclear|none|none|baarish kitni ho rahi hai na aaj
+unclear|none|none|pnr check karna zara
+unclear|none|none|hello hello awaz aa rahi hai
+unclear|none|none|kaun jeetega is baar chunav aapke hisab se
+unclear|none|none|tunnel aa gaya abhi
+unclear|none|none|room kitne ka hai ek raat ka
+unclear|none|none|doctor sahab kab baithte hai
+unclear|none|none|pahunch ke batata hu ghar pe sab
+unclear|none|none|dj wale ko bol dena 8 baje
+unclear|none|none|ja bhi sakta hu nahi bhi, ticket pe hai sab
+unclear|none|none|abhi pandal me shor bahut hai kuch samajh nahi aaya
+unclear|none|none|prasad le lena
+deliver|later|none|salary aane do pehli ko, fir pakka le lunga
+deliver|today|evening|atm se nikal ke laya hu, sham tak aa jao
+deliver|none|none|paise gin ke lifafe me rakh diye hai
+deliver|tomorrow|none|aaj jeb khali hai kal mil jayenge paise, tab aana
+deliver|later|none|agli tankhwa pe le lunga bhai, das din aur
+deliver|none|evening|pati ke paas hai paise, wo 8 baje aate hai tab le lenge
+deliver|in_2_days|none|do din me udhaar wapas mil raha hai, us din bhej dena
+deliver|none|none|ab khulla hai mere paas, pichli baar 2000 ka note tha
+deliver|tomorrow|morning|kal bank khulte hi 10 baje nikaal lunga, 11 baje aa jana
+deliver|none|none|poore paise ready hai is baar sorry us din ke liye
+deliver|in_3_days|none|teen din me pension aa jayegi beta tab lana
+deliver|none|afternoon|bank ka kaam 1 baje nipta ke aata hu, uske baad cash milega
+deliver|today|none|dost se le liye udhaar, aaj hi bhej do warna kharch ho jayenge 😂
+deliver|none|none|chhutta le aana 500 ka, baki sab set hai
+deliver|none|none|haan cash pe hi rakho, de dunga
+deliver|today|evening|dukan ka galla sham ko band karke paise milenge, 7 bje aaj
+deliver|later|none|fasal bik jaye to paise aayenge, agle hafte tak ruk jao phir le lenge
+deliver|none|none|mummy ne de diye paise 😁 aa jao
+deliver|in_2_days|afternoon|parso kiraya milega mujhe, dopahar 1 baje tak aana
+deliver|tomorrow|evening|kal shaam tak beta paise bhej dega, 6 baje me khud le lungi
+deliver|none|none|us din note fata tha isliye wapas gaya, ab naye note hai
+deliver|none|none|haa 1249 rakhe hai table pe
+deliver|later|none|kameti khulegi 20 din baad tab mangwa lungi
+deliver|today|none|abhi paise aa gaye account me nikal bhi liye, bhejo
+deliver|none|none|ab ki baar paiso ki dikkat nahi hogi
+deliver|none|morning|pati office jane se pehle cash de sakte hai, 9 baje se pehle
+another_time|none|none|abhi haath me ek paisa nahi hai
+another_time|none|none|atm khali pada hai 3 din se
+another_time|none|none|husband paise leke chale gaye, aaj nahi de paungi
+another_time|none|none|mahine ka end hai bhai samjha karo, abhi nahi
+another_time|none|none|kal tak paise ka intezaam nahi hoga
+another_time|none|none|jiske paas paise hai wo bahar hai
+another_time|none|none|aaj bank band tha
+another_time|none|none|batua ghum gaya mera subah, aaj to mat hi aao
+another_time|none|none|jab paise honge bata dunga, abhi ruk jao
+another_time|none|none|itne paise ek sath aaj nahi hai
+another_time|none|none|udhaar wala paisa aane wala tha aaj, aaya nahi. thoda aage badha do
+another_time|none|none|2000 ka note pada hai koi todta nahi, aaj ka rehne do
+another_time|none|none|abhi abhi fees bhari hai bacche ki to is waqt mushkil hai lena to hai
+another_time|none|none|salary nahi aayi abhi tak pata nahi kab dega seth
+another_time|none|none|wallet ghar pe reh gaya aur me bahar
+another_time|none|none|us din emi kat ti hai meri, wo din chhod ke
+another_time|none|none|tijori ki chabi sasur ji ke paas h wo ghar pe hai nahi
+return|none|none|itne paise is cheez pe nahi lagane mujhe
+return|none|none|soch ke dekha to fizool kharchi hai, jaane do
+return|none|none|budget bigad gaya, ab nahi le paunga
+return|none|none|pati bole itne me to gas cylinder aa jata, wapas kar do
+return|none|none|sasta mil gaya bazaar me le bhi liya
+return|none|none|kharcha control karna hai, isko lautado
+return|none|none|loan reject ho gaya bhai ab kuch nahi lunga
+return|none|none|1800 ka ek tshirt? paagal thodi hu, rakho apne paas
+return|none|none|paise dawai me lag gaye, ab lene ka irada nahi
+return|none|none|jua me haar gaya sab 😂 le jao wapas
+return|none|none|itni mehngi thi pata nahi tha, galti se zero kam dikha. nahi rakh sakti
+return|none|none|biwi ne statement dekh li, saaf mana kar diya. wapas le lo
+return|none|none|return krdo
+return|none|none|in paiso me bacche ke joote aa jayenge, wo zyada zaruri. isko jane do wapas
+return|none|none|maine 799 wala mangaya hi nahi kabhi
+pay_online|none|none|chhutta nahi hai to phone se bhej du
+pay_online|none|none|atm me paise nahi, account me hai
+pay_online|none|none|scanner hota hai courier wale ke paas?
+pay_online|none|none|card swipe machine le aana
+pay_online|none|none|cash ka jhanjhat hi khatam karo, number do jispe bheju
+pay_online|today|evening|aaj sham 5 baje aao lekin note nahi, gpay se dunga
+pay_online|none|none|amazon pay ka balance pada hai use ho sakta hai?
+pay_online|none|none|husband office se hi transfer kar denge, details bhejo
+pay_online|none|none|credit card ka point use karna hai, us se le lo na
+pay_online|none|none|emi pe ho jayega? card hai mere paas
+pay_online|none|none|link khul nahi raha payment wala, dobara bhejo
+pay_online|none|none|abhi 0 cash. qr?
+pay_online|none|none|jeb me 200 hai aur phone me 5000, samajh jao 😅
+new_address|none|none|paise mere bhai ke paas hai, uski dukan pe le jao saman
+new_address|none|none|kiraya badh gaya tha to kamra badal liya maine
+new_address|none|none|cash husband ke office me hai to wahin de do
+new_address|later|none|pehli tarikh ko nayi jagah shift honge salary ke baad, udhar hi bhejna
+new_address|none|none|sasta kamra le liya hai door, wahan aana padega
+new_address|none|none|papa ke clinic pe le aao wahi paise denge
+new_address|none|afternoon|dopahar 2 baje bank me milunga, wahan de sakte ho kya
+new_address|none|none|mama ke ghar pe cash hai, wahan deliver karwa do
+new_address|none|none|wo makaan bik gaya bhaisahab
+new_address|none|none|jahan me paying guest thi wahan se nikal gayi hu
+new_address|tomorrow|evening|kal shaam 6 baje mere gym pe aa sakte ho, ghar nahi
+person|none|none|courier wale ne 50 rupay extra maange
+person|none|none|usne chhutta wapas nahi kiya, 200 rakh liye mere
+person|none|none|paise le gaya saman diya nahi
+person|none|none|mere account se do baar kat gaya, kisi se baat karwao
+person|none|none|kirane wale bhaiya paise de denge aur rakh bhi lenge, unko de do
+person|none|none|guard ke paas paise chhod diye hai usi ko saman de dena
+person|none|none|me office aake cash dunga aur saman le jaunga, address batao apna
+person|none|none|box me 2 ki jagah 1 hi tha aur paise poore liye
+person|none|none|helpline number do jaldi
+person|none|none|usne bola tip do tabhi dunga, ye kya tarika hai
+person|none|none|saman nakli lag raha, dabba bhi pehle se khula tha
+person|none|none|paisa atak gaya beech me, na idhar na udhar. kisi ko bolo dekhe
+person|none|none|padosi ne paise bhar diye par usko dabba khali mila
+person|none|none|phone karke samjhao mujhe ye hisaab, message me samajh nahi aata
+person|none|none|usne note nakli bata ke mere muh pe phenka
+person|none|none|mobile ki jagah sabun nikla hai bhai, 12000 ka tha
+already_paid|none|none|gpay se jaa chuka hai kab ka
+already_paid|none|none|paytm history me dikh raha hai success
+already_paid|none|none|maine cash nahi, us din scan karke de diya tha
+already_paid|none|none|ab kis baat ke paise, poora hisab clear hai
+already_paid|none|none|bank se msg aaya tha 899 debited
+already_paid|none|none|advance me hi le liye the aap logo ne
+already_paid|none|none|hogaya tha payment, utr number du?
+already_paid|none|none|1300 kate the maine khud dekha, ab phir se cod kaise
+wrong_number|none|none|na maine order kiya na mera naam ye hai, paise kis baat ke
+wrong_number|none|none|ye bank ka recovery number nahi hai, aap galat lagaye
+wrong_number|none|none|paise kisi aur se maango, me wo banda nahi hu
+wrong_number|none|none|aap kisi aur ke chakkar me mujhe likh rahe hain
+wrong_number|none|none|ye atm guard ka number hai sir, parcel wale koi aur honge
+wrong_number|none|none|jo naam aap le rahe hai wo mera hai hi nahi, na koi parcel hai
+wrong_number|none|none|aapke record me number galat chadh gaya hai mera
+wrong_number|none|none|ye mere bete ka school number hai kisi customer ka nahi
+which_order|none|none|kitna cash rakhna hai
+which_order|none|none|kitne ka hai ye
+which_order|none|none|delivery charge jod ke kitna hua total
+which_order|none|none|paise kis cheez ke de rahe hai hum
+which_order|none|none|899 wala ya 1299 wala
+which_order|none|none|kisne mangaya or kitne ka
+which_order|none|none|ye bill kis cheez ka hai bhaiya
+which_order|none|none|amount bhul gaya bta do
+which_order|none|none|kab layenge, paise pade pade kharch ho jayenge
+which_order|none|none|kis dukaan se aaya hai ye maal
+which_order|none|none|aapki company ka naam kya hai pehle batao, fir paise ki baat
+which_order|none|none|hazaar rupay ka maine kya le liya? yaad nahi
+which_order|none|none|cod kitna h exact
+discount|none|none|last kitna loge
+discount|none|none|700 me done karo
+discount|none|none|round figure kar do na 1000
+discount|none|none|cashback milega kya
+discount|none|none|yahi cheez dusri app pe 300 sasti hai
+discount|none|none|aadhe abhi le lo aadhe maaf kar do 😜
+discount|none|none|mere paise wapas kab aayenge
+discount|none|none|phone se pay karu to kuch kam hoga?
+discount|none|none|shipping ke 80 kis baat ke, wo nahi dunga
+stop_messages|none|none|paise ke liye itna tang to sahukar bhi nahi karta
+stop_messages|none|none|har ghante paise paise paise, bas bhi karo
+stop_messages|none|none|bhikhari samjha hai kya, baar baar yaad mat dilao
+stop_messages|none|none|recovery agent jaise peeche mat pado
+stop_messages|none|none|msg pe msg msg pe msg 😤
+stop_messages|none|none|sunn liya ek baar. aur nahi chahiye reminder
+stop_messages|none|none|phone ki battery kha gaye tum log messages se
+angry|none|none|lootere ho sab
+angry|none|none|chor company
+angry|none|none|paise ke bhukhe log
+angry|none|none|dhandha bana rakha hai logo ko bewakoof banane ka
+angry|none|none|ganwar kahin ke
+angry|none|none|tumhari company doob jaye
+refuses|none|none|nahi ye mujhe jamta nahi
+refuses|none|none|nahi, phone se nahi
+refuses|none|none|nahiiii
+refuses|none|none|nhi krna mujhe aisa
+refuses|none|none|hum ye app wap nahi karte beta
+refuses|none|none|bhai isme meri haan nahi hai
+unclear|none|none|500 udhaar de de bhai pehli ko lauta dunga
+unclear|none|none|loan milega kya aapke yahan
+unclear|none|none|sona aaj kitne ka chal raha
+unclear|none|none|otp aaya kya
+unclear|none|none|ruk ja paise gin raha hu
+unclear|none|none|kiraya bhej diya hai uncle
+unclear|none|none|recharge kar do 239 wala
+unclear|none|none|paise ped pe nahi lagte beta 😂
+unclear|none|none|wo to dekhna padega paise ka
+unclear|none|none|agar paise aa gaye to
+unclear|none|none|ye app khulta hi nahi mera
+unclear|none|none|pin bhool gaya hu bank ka
+unclear|none|none|ghar pe pooch ke batayenge paise ka mamla hai
+unclear|none|none|ek second line me laga hu atm ki
+unclear|none|none|sip kaise shuru karte hai
+unclear|none|none|haan ya na kya bolu samajh nahi aa raha 🤔
+unclear|none|none|petrol phir badh gaya
+unclear|none|none|chacha ji namaste paise mil gaye kya
+unclear|none|none|lottery lagi hai kya meri haha
+deliver|none|none|bete ne mangaya hai par chalo le lete hai, bhej do
+deliver|today|none|gift hai biwi ka, aaj hi chahiye bhai anniversary hai
+deliver|none|none|der hui par koi baat nahi, le lunga
+deliver|none|none|size chhota hua to baad me dekhenge, abhi to laao
+deliver|tomorrow|none|kal birthday hai beti ka, kal tak pahuch jaye bas
+deliver|none|none|arre haan main to bhool hi gaya tha isko, le aao
+deliver|none|none|bahut din se wait kar rahi hu iska 😍
+deliver|none|none|agar original hai to bilkul lunga
+deliver|none|evening|gift chupana hai unse, wo 5 baje gym jate hai tab aana
+deliver|none|none|mera hi order hai ji
+deliver|in_2_days|none|parso uska birthday h, usi din dena surprise rahega
+deliver|none|morning|surprise hai isliye bacche school me ho tab, 9 se 12
+deliver|none|none|dukaan pe same mila tha par nahi liya, aapka hi lunga
+deliver|none|none|galti se do order ho gaye the par dono rakh lungi
+deliver|today|afternoon|cake 4 baje katega usse pehle gift pahucha do aaj
+deliver|none|none|kho gaya samajh ke baitha tha, mil gaya to le aao bhai
+deliver|none|none|rang koi bhi ho chalega
+deliver|later|none|size to baad me, abhi me out of station, 12 din baad aake try karungi, tab bhejna
+deliver|none|none|haan wahi blue wala, uska hi intezar hai
+deliver|none|none|chahiye to hai, courier hi nahi aaya
+deliver|tomorrow|evening|ghadi hai na? kal shaam 6 ke baad mai khud lunga
+deliver|none|none|dawai hai wo, bina uske kaam nahi chalega
+deliver|in_3_days|evening|3 din baad farewell hai uska, shaam ko 5 baje tak de do to pack kar lu
+deliver|none|none|meri pasand ka hai bhai mana kyu karunga
+deliver|none|none|le lunga tension mat lo
+deliver|today|none|aaj ke liye hi mangaya tha party hai
+another_time|none|none|jisne mangaya hai wo ghar pe nahi hai abhi
+another_time|none|none|bete ka hai aur wo camp gaya hua hai
+another_time|none|none|gift hai jiske liye wo saamne baitha hai, abhi mat lana 🤫
+another_time|none|none|chahiye to hai par aaj nahi
+another_time|none|none|try karke lena hai aur aaj time nahi mere paas
+another_time|none|none|abhi biwi ghar pe hai, surprise kharab ho jayega. koi aur waqt
+another_time|none|none|beti ka order hai wo hostel se kab aayegi pata nahi, uske aane pe
+another_time|none|none|kal mat lana kal wo ghar pe hogi, pakdi jaungi
+another_time|none|none|sofa hai na, usko utaarne wala koi nahi hai aaj
+another_time|none|none|thoda ruk ke bhejna, din baad me batati hu
+another_time|none|none|cycle fit karne wala mistri kal nahi aayega to kal lana bekar
+another_time|none|none|washing machine rakhne ko jagah khali nahi hui abhi, kuch time do
+another_time|none|none|ye wala time nahi jamega, order chahiye mujhe
+another_time|none|none|dekh ke lena padega, aur chashma toota pada hai aaj 😅
+another_time|none|none|jiska hai wo so rahi hai utha nahi sakta
+another_time|none|none|itni jaldi nahi, kuch din baad
+another_time|none|none|plumber ke bina tap kis kaam ka, wo aa jaye tab bulaunga
+return|none|none|bete ne game khelte khelte daba diya
+return|none|none|3 saal ki beti ne phone se mangwa liya 🤦
+return|none|none|dusri jagah se le liya
+return|none|none|size L daal diya maine, mujhe XXL aata hai. ye to kisi kaam ka nahi
+return|none|none|itne din baad? ab to kaam nikal gaya
+return|none|none|review padhe, sab bol rahe hai do din me tut jata hai. nahi leni
+return|none|none|galti se order laga tha
+return|none|none|do baar order ho gaya, ek to mil gaya. ye wala faltu hai
+return|none|none|jisko gift dena tha usse baat hi band hai ab
+return|none|none|colour pasand nahi aaya baad me dekha to
+return|none|none|maine bas dekhne ke liye click kiya tha order kaise ho gaya
+return|none|none|abhi tak kaun rukta, local market se utha laya
+return|none|none|phone hi badal liya to cover kis kaam ka
+return|none|none|nakli maal bhejte ho suna hai, mujhe nahi rakhna
+return|none|none|usne khud khareed liya jiske liye mangaya tha
+return|none|none|maine cancel kiya tha usi din, phir bhi bhej diya
+return|none|none|nasha tha yaar raat ko 😂 kya kya order kar diya, wapas le jao
+return|none|none|description me cotton likha tha dost ko polyester mila, mai nahi lunga
+pay_online|none|none|gift hai isliye saamne wale se cash mat lena, me yahin se de dungi
+pay_online|none|none|bete ke liye hai wo hostel me h, payment me karunga phone se
+pay_online|none|none|cod galti se select hua, mujhe to card se dena tha
+pay_online|none|none|cash on delivery hata ke prepaid ho sakta hai?
+pay_online|tomorrow|none|birthday gift hai kal pahunch jaye, paise abhi upi se le lo taaki usse na maange
+pay_online|none|none|order asli hai na? hai to abhi scan kar deta hu
+pay_online|none|none|paise abhi bhej du to pakka aayega?
+pay_online|none|none|mai order karte waqt hi card dalna chahta tha app ne liya nahi, ab ho sakta h?
+pay_online|none|none|behen ka parcel hai, me pay karunga idhar se kaise karu
+pay_online|in_2_days|none|parso surprise dena h usko, usse pehle phonepe se nipta du kya
+pay_online|none|none|dekh ke scan karunga theek hai?
+new_address|none|none|ye gift hai, seedha usi ke ghar bhejna tha
+new_address|none|none|app me purana ghar save tha usi pe chala gaya
+new_address|none|none|beti ke hostel jana chahiye tha ye
+new_address|none|none|bhai ke liye mangaya tha uske ghar bhej do mere nahi
+new_address|none|none|order karte time location apne aap office wali aa gayi, ghar pe chahiye
+new_address|none|none|jisko dena hai wo dusre mohalle me hai udhar le jao
+new_address|tomorrow|evening|party kal shaam 7 baje hall me hai gift wahin pahucha do
+new_address|none|none|galat jagah daal di order me, badal do
+new_address|none|none|uska pata badal gaya h jiske liye gift tha
+new_address|none|none|maa ke liye dawai hai, wo gaon me hai, wahi bhijwa do
+new_address|none|none|ghar pe lana hi mat surprise h, dost ke yahan le jao
+person|none|none|galat rang bhej diya hai
+person|none|none|dress fati hui nikli silai ke paas se
+person|none|none|mangaya kuch aaya kuch
+person|none|none|gift ka box pichak gaya ab dene layak nahi raha
+person|none|none|ghadi band hai, chalti hi nahi
+person|none|none|dabba khol ke dekhna hai lene se pehle, wo ladka mana kar raha tha
+person|none|none|chhota size aaya hai badalna hai
+person|none|none|delivered likha hai lekin maine to haath bhi nahi lagaya
+person|none|none|kisi ne istemal kiya hua lagta hai, kapdo pe daag hai
+person|none|none|dost ke haath bhej do wo aapke office aa jayega
+person|none|none|jo aaya wo kisi aur ka order hai, naam bhi alag likha hai upar
+person|none|none|complaint kahan karni hai
+person|none|none|expiry date nikal chuki hai is cream ki
+person|none|none|samne wali medical dukan pe rakhwa do gift, ghar pe mat laana
+person|none|none|khilone ke 4 part kam hai, baccha rone lag gaya
+person|none|none|ek pair ka joota aaya hai sirf 😐
+person|none|none|status 6 din se delivered hai, mere haath me kuch nahi aaya
+already_paid|none|none|gift bhejne wale ne paise bhar diye the
+already_paid|none|none|jab order lagaya tha tabhi kat gaye the
+already_paid|none|none|bete ne mere card se kaat diye the order karte hi
+already_paid|none|none|beti ke papa ne poora bhugtan kar rakha hai iska
+already_paid|none|none|app me to PAID likha hai
+already_paid|none|none|cod to tha hi nahi ye
+already_paid|none|none|do din pehle hi maine cash diya tha, dabba bhi liya nahi tha
+already_paid|none|none|pehle hi kar diya tha bhai, invoice me dekho 0 due
+wrong_number|none|none|hamare ghar me to koi online mangata hi nahi, ye naam bhi nahi jante
+wrong_number|none|none|order kisi aur ka hai number mera kyu daala hai
+wrong_number|none|none|kisi ne mera number apne order me likh diya lagta hai
+wrong_number|none|none|ye ladies suit mera nahi ho sakta 😂 akela ladka rehta hu, naam bhi kisi ladki ka hai
+wrong_number|none|none|mai us aadmi ko janta bhi nahi jiska order hai
+wrong_number|none|none|nahi nahi, ye mai nahi hu
+wrong_number|none|none|arey sahab koi aur hoga, hamara to is naam se lena dena nahi
+which_order|none|none|maine kab mangaya? kya hai ye
+which_order|none|none|kya tha isme yaad dilao
+which_order|none|none|red wala hai ya black
+which_order|none|none|beti ne kuch mangaya hoga, kya hai?
+which_order|none|none|ye wahi hai jo 2 hafte pehle kiya tha?
+which_order|none|none|photo bhejo saman ki
+which_order|none|none|size kya likha hai uspe
+which_order|none|none|kisne bheja hai gift
+which_order|none|none|birthday tak aa jayega kya
+which_order|none|none|kitne item hai packet me
+which_order|none|none|order id do
+which_order|none|none|abhi parcel hai kaha pe
+which_order|none|none|mere 2 order the, dono aa rahe hai ya ek hi
+discount|none|none|itni der ki hai to kuch kam to banta hai
+discount|none|none|thoda daag chalega agar 300 kam karo
+discount|none|none|ab to sale me aur sasta dikha raha, wahi rate lagao
+discount|none|none|order kiya to 499 tha ab 599 kyu, purana rate do
+discount|none|none|pehla order hai mera, first order wali chhoot kahan gayi
+discount|none|none|gift wrapping ka paisa kaat do
+discount|none|none|ek ke sath ek free wala nahi hai kya
+discount|none|none|wapas kiya tha 10 din pehle, paisa abhi tak nahi lautaya
+stop_messages|none|none|bacche ki galti thi bol diya na, ab kitni baar puchhoge
+stop_messages|none|none|surprise kharab ho raha hai tumhare messages se, chup raho
+stop_messages|none|none|ek tshirt ke liye 10 message 🙄
+stop_messages|none|none|jab maine jawab de diya to phir kyu bhej rahe ho same cheez
+stop_messages|none|none|order ek kiya tha, msg sau aa gaye
+stop_messages|none|none|mera number hatao apne system se
+stop_messages|none|none|notification dekh dekh ke pak gaya hu
+stop_messages|none|none|kripya mujhe aur sandesh na bhejein
+angry|none|none|kachra bechte ho tum log
+angry|none|none|faltu company faltu log
+angry|none|none|aisi ghatiya service zindagi me nahi dekhi
+angry|none|none|zero star bhi zyada hai tumhare liye
+angry|none|none|kabaadi se bhi gaye guzre ho
+refuses|none|none|na, pasand nahi aayi ye baat
+refuses|none|none|nahi matlab nahi
+refuses|none|none|not ok
+refuses|none|none|nako.. nahi
+refuses|none|none|nahi bhai, theek nahi lag raha mujhe
+refuses|none|none|uske liye to na hi samjho
+unclear|none|none|saree ka blouse sil gaya kya didi
+unclear|none|none|size chart bhejna bhai apni dukaan ka
+unclear|none|none|le bhi lu to, pata nahi yaar
+unclear|none|none|mujhe bhi aisa ek chahiye, aap bechte ho?
+unclear|none|none|happy birthday behna 🎂
+unclear|none|none|acha matlab wo wala
+unclear|none|none|quality kaisi hai waise
+unclear|none|none|aur kya kya milta hai aapke paas
+unclear|none|none|gift me kya du usko samajh nahi aata
+unclear|none|none|lena bhi hai aur nahi bhi
+unclear|none|none|biwi se puchna padega
+unclear|none|none|bete se puchta hu usne kya kiya hai
+unclear|none|none|seller banna hai mujhe kaise bane
+unclear|none|none|ruko beti ko phone deti hu
+unclear|none|none|maine jo
+unclear|none|none|dukaan kab khulti hai aapki
+unclear|none|none|haha order kiya tha dimag nahi 😂
+unclear|none|none|warranty card sambhal ke rakhna papa
+unclear|none|none|shayad mera hai shayad nahi
+deliver|none|none|me to wait karta raha koi aaya hi nahi, bhejo dobara
+deliver|today|none|pura din baitha hu aaj, ladke ko bolo aa jaye
+deliver|none|none|phone silent pe tha sorry, ab utha lunga
+deliver|none|none|missed call dekhi, network nahi tha. ek aur chakkar laga lo
+deliver|tomorrow|none|usko bolo kal gali ke mod pe aake phone kare me aa jaunga
+deliver|none|none|koi nahi aaya tha jhooth bolta hai wo, mujhe mera saman chahiye
+deliver|none|none|unknown number nahi uthata me, ab save kar liya hai aane do
+deliver|today|evening|wo ladka bola tha 5 baje aayega aaj, me taiyar hu
+deliver|none|none|dusra ladka bhej do is baar bas
+deliver|tomorrow|morning|kal usko bolna 10 baje se pehle phone maar de, neeche mil lunga
+deliver|none|none|haan phir se try karwao
+deliver|none|none|aa jaye to accha hai, me gate pe hi khada hu
+deliver|today|afternoon|bhaiya abhi 2 gali door hai bola, 3 baje tak aa jaye to le lu
+deliver|none|none|courier bhai rasta bhool gaya tha, ab location bhej di hai usko
+deliver|none|evening|dopahar ko phone charge pe hota hai uthta nahi, shaam ko aaye to milunga
+deliver|in_2_days|none|usne bola parso route hai idhar ka, chalo thik hai parso
+deliver|none|none|ab ki baar pakka phone uthaunga promise
+deliver|none|none|jab bhi aaye bas ek ring maar de
+deliver|none|none|ek hi baar to aaya tha wo, thoda aur koshish karo na
+deliver|tomorrow|afternoon|kal wahi bhaiya aaye to 1 bje ke aaspaas, me unko jaanta hu
+deliver|in_3_days|none|3 din baad chhutti pe aa raha hu, delivery wale ko bol do tab aaye
+deliver|none|none|ghanti bajaye bina chala gaya tha, me andar hi tha. wapas bulao usko
+deliver|none|none|theek hai aane do usko
+deliver|later|none|jab me wapas aa jau tab bhejna usko, abhi 2 hafte bahar hu
+deliver|none|morning|subah wala ladka accha hai, usi ke hath 9-10 baje bhejwa do
+deliver|today|none|kidhar reh gaya wo? aaj aana hi chahiye mujhe zarurat hai
+another_time|none|none|abhi phone aaya tha uska par me bahar nikal chuka hu
+another_time|none|none|jis time wo aata hai us time me kabhi nahi milta
+another_time|none|none|usko bolo abhi mat aaye
+another_time|none|none|bhaiya galat waqt pe aa jate hai hamesha, thoda time badlo
+another_time|none|none|wo gate pe hai par me 20 km door, laut jaye aaj
+another_time|none|none|kal phone band rahega mera, usko mat bhejna kal
+another_time|none|none|courier wale ko maine hi bola tha aaj nahi, phir kabhi
+another_time|none|none|itni raat ko aaya tha wo, ye koi time hai. thik time pe bhejo
+another_time|none|none|abhi to nikla hu ghar se aur ab wo pahunch raha hai 🤦
+another_time|none|none|agle chakkar me le lunga abhi nahi ho payega
+another_time|none|none|phone kho gaya hai call nahi le sakta, abhi mat bhejo ladke ko
+another_time|none|none|ladka bol raha 10 min me, me to 2 ghante me bhi nahi pahunchunga
+another_time|none|none|kal wo aayega to tala milega usko
+another_time|none|none|usko bol diya hai maine ki aaj nahi milunga
+another_time|none|none|is hafte ghar ka kuch thikana nahi, courier ko mat dauda
+another_time|none|none|jab free rahunga bata dunga usko abhi nahi
+another_time|none|none|uska time aur mera time match nahi karta, badlo kuch
+return|none|none|3 baar chakkar lagwaya usne, ab mujhe nahi chahiye
+return|none|none|us ladke ko bol diya tha maine wapas le jaye
+return|none|none|maine lene se saaf mana kiya tha, phir kyu aa raha hai
+return|none|none|itna intezar kara ke ab laoge? rakh lo apne paas
+return|none|none|courier wale ko wapas kar diya tha maine jaan bujh ke
+return|none|none|dabba dekh ke hi samajh gaya tha kaam ka nahi, isliye liya nahi
+return|none|none|usko bola tha entry kar do nahi lena, kari nahi kya
+return|none|none|jab chahiye tha tab aaya nahi wo, ab uska kya karu
+return|none|none|mat bhejo usko bekar petrol jalega, me lunga nahi
+return|none|none|bhai jaan dabba leke mat aana, humne liya hi nahi hai kuch online
+return|none|none|maine us se bola tha order hataa do
+return|none|none|courier wale bhaiya se maafi maang lena, mujhe ab nahi rakhna
+return|none|none|dobara mat bhejna koi yahan, saman bhejne wale ko lauta do
+return|none|none|tang aa gaya, wapas bhejo seller ko
+pay_online|none|none|ladke ke paas chhutta nahi hota kabhi, scan karwa lena
+pay_online|none|none|uske phone me qr nahi khul raha tha, mujhe yahan bhej do
+pay_online|none|none|wo bola machine nahi hai card ki. le aayega is baar?
+pay_online|none|none|courier wale ko phone se paise de sakte hai?
+pay_online|tomorrow|none|kal wo aaye to hath me kuch na dena pade, abhi hi payment le lo
+pay_online|none|none|us bhaiya ka personal number pe bheju ya company ke pe
+pay_online|none|none|gpay karne laga tha tab tak wo chala gaya, ab kar du?
+pay_online|none|none|usne bola sirf cash, me to rakhta hi nahi
+pay_online|none|evening|sham wale ladke ke paas scanner hai, 6 baje usi ko scan karke dunga
+pay_online|none|none|delivery wale se jhik jhik nahi karni paiso ki, app se hi de du
+pay_online|none|none|bhai cash dekar pichli baar 60 rupay wapas nahi mile, is baar digital hi
+new_address|none|none|wo purane ghar ke chakkar laga raha hai bechara, me wahan rehta nahi
+new_address|none|none|courier wala galat gali me ja raha roz, jagah badalni padegi
+new_address|none|none|ladke ko bolo meri dukan pe aaye ghar pe nahi
+new_address|none|none|usko map pe galat jagah dikha raha hai, me dusri colony me hu
+new_address|today|evening|aaj sham 5 bje metro station pe de sakta hai kya wo
+new_address|none|none|wo jaha phone kar raha hai waha se 200 km door aa chuka hu me
+new_address|none|none|gate no 2 wali building hai meri, wo to purani society me chala jata hai
+new_address|none|none|call aaya tha uska, maine bola ab wahan nahi rehti
+new_address|none|none|bhaiya ko bolo bhabhi ke yahan de de, wo ghar pe hi hai apne ghar
+new_address|none|none|kahin aur mangwana ho to kaise badle
+new_address|tomorrow|morning|kal subah 9 bje park ke gate pe morning walk pe mil jaunga, ghar mat bhejna
+person|none|none|aapke ladke ne 100 rupay alag se maange
+person|none|none|seedhi ke neeche chhod gaya, kutte ne faad diya
+person|none|none|bola delivered, diya kisi ko nahi
+person|none|none|phone pe tu tadaak kar raha tha
+person|none|none|mai hi aa jata hu lene office
+person|none|none|kahan hai godown, bike hai mere paas
+person|none|none|usne jhooth likha ki customer ne mana kiya. manager se baat karni hai
+person|none|none|gate ke andar phenk ke bhaag gaya aur screen tut gayi
+person|none|none|sign mera nahi hai jo dikha rahe ho
+person|none|none|photo me jo darwaza hai wo mera nahi hai, kiske ghar de aaye
+person|none|none|kya me khud pick kar sakti hu, roz wait karna mushkil hai
+person|none|none|daaru pi ke aaya tha wo ladka, ghar me ladies hai
+person|none|none|mera parcel usne bagal wali society ke guard ko thama diya, ab guard mukar raha
+person|none|none|boss kaun hai is ladke ka
+person|none|none|ghar pe lagi camera me dikh raha hai koi aaya nahi aur status me attempt likha. isko dekho koi
+person|none|none|kal se 4 baar phone kiya usko uthata nahi, koi aur contact do
+person|none|none|meter box ke andar rakh dene bolo, me bahar hu
+person|none|none|otp maanga le liya aur saman diya hi nahi
+already_paid|none|none|us ladke ko de diye the poore, usne jeb me rakh liye
+already_paid|none|none|uske hi phone pe scan kiya tha maine
+already_paid|none|none|pichli baar jab aaya tab cash le gaya tha
+already_paid|none|none|courier wale bhaiya se poocho, 750 gin ke liye usne
+already_paid|none|none|main de chuka
+already_paid|none|none|usko diye the bhai 2 note 500 ke, wo bola kal saman launga
+already_paid|none|none|uske saamne transaction kiya, tick bhi dikhaya
+already_paid|none|none|dobara paise maangne aaya tha, maine bola ho gaya hai pehle hi
+wrong_number|none|none|tumhara ladka mujhe phone karke kisi aur ka naam leta hai
+wrong_number|none|none|courier wala bhi roz mujhe lagata hai, bhai me wo customer nahi
+wrong_number|none|none|maine usko bhi bola tha ye uska number nahi jisko tum dhundh rahe
+wrong_number|none|none|jis society ka naam le raha hai wahan me rehti hi nahi, mera koi parcel bhi nahi, koi aur hai wo
+wrong_number|none|none|ek digit ka farak hoga, check karo kisko lagana tha
+wrong_number|none|none|mujhe kyu puch rahe, wo koi dusra aadmi hai
+wrong_number|none|none|rong nmbr
+wrong_number|none|none|kaun madam? yahan to me hu aur me aadmi hu
+which_order|none|none|kahan tak pahuncha wo
+which_order|none|none|aaj aa raha hai kya
+which_order|none|none|usne bola bada dabba hai, par kiska
+which_order|none|none|kis courier se hai, 3 log aate hai yahan
+which_order|none|none|ladka kitna maangega batao abhi
+which_order|none|none|wo phone pe kuch bola samajh nahi aaya, kya laya tha
+which_order|none|none|tracking me kuch nahi dikhta kab aayega
+which_order|none|none|kab nikla hai hub se
+which_order|none|none|usne 1150 bola, sahi hai kya
+which_order|none|none|kya laya tha wo kal
+which_order|none|none|aap courier wale ho ya dukan wale
+which_order|none|none|koi parcel tha kya mera? missed call dekha bas
+which_order|none|none|wo jo aaj ghoom raha h uske pas mera kya hai
+discount|none|none|4 din dauda diya, delivery charge to maaf karo
+discount|none|none|courier ne 100 zyada liya wo lautao
+discount|none|none|do baar nahi aaya wo, uska hisaab me kuch kam karo
+discount|none|none|usko bolna 900 me de de, me le lunga
+discount|none|none|itna late kiya hai free me dena chahiye
+discount|none|none|dabba thoda daba hua tha, uske 100 kato
+discount|none|none|courier bhai bola tha rate kam ho sakta hai, kitna hoga
+discount|none|none|petrol bacha tumhara to mera bhi thoda bachao 😄 50 kam
+stop_messages|none|none|ek taraf ladka phone kare ek taraf tum likho, pagal kar doge
+stop_messages|none|none|subah se 9 missed call 4 msg, chhodo mera peecha
+stop_messages|none|none|usne phone kar liya hai ab tum likhna chhodo
+stop_messages|none|none|aap log aate to ho nahi bas msg bhejte ho, ye bhejna bhi band kr do
+stop_messages|none|none|mat bhejo yaar msg
+stop_messages|none|none|raat 10 ke baad call aur sms dono, had hai. aage se nahi aana chahiye
+stop_messages|none|none|itne reminder to school wale bhi nahi bhejte
+stop_messages|none|none|do not disturb laga hai mera phir bhi aa rahe tumhare sms
+angry|none|none|jhoothe ho tum aur tumhara ladka bhi
+angry|none|none|aalsi log
+angry|none|none|ullu bana rahe ho roz
+angry|none|none|wah kya service hai, taali bajao inke liye 👏
+angry|none|none|gadha hai wo courier wala
+angry|none|none|nautanki company
+refuses|none|none|nahi usko nahi
+refuses|none|none|na bhaiya, ye nahi hoga
+refuses|none|none|nahin nahin
+refuses|none|none|ladka bola tha haan karne ko, par nahi
+refuses|none|none|mai isse sehmat nahi hu
+refuses|none|none|nahi ji galat baat
+unclear|none|none|bhaiya mera swiggy wala khana kahan hai
+unclear|none|none|ola wale ho kya
+unclear|none|none|wo jo courier wala tha na
+unclear|none|none|aapka ladka bilkul mere bhanje jaisa dikhta hai
+unclear|none|none|neeche koi khada hai kya dekho zara
+unclear|none|none|ek parcel bhejna hai mujhe, kitna lagega 5 kilo ka
+unclear|none|none|ruko phone aa raha hai kisi ka
+unclear|none|none|awaz kat rahi hai aapki
+unclear|none|none|haan bhaiya left lo phir seedha
+unclear|none|none|kitni salary dete ho ladko ko
+unclear|none|none|usko paani pila dena garmi bahut hai
+unclear|none|none|wo aaya aur wo gaya aur phir
+unclear|none|none|pizza 30 min me nahi aaya to free hai na
+unclear|none|none|blinkit wale 10 minute me aate hai waise
+unclear|none|none|usse baat karke dekhta hu pehle
+unclear|none|none|ek sec gate pe dekh ke aata hu
+unclear|none|none|gas wala aaya tha aaj?
+unclear|none|none|me aa jau ya wo aa jaye ya chhodo
+deliver|none|none|hmm thik
+deliver|none|none|ji
+deliver|none|none|haan haan wahi karo
+deliver|none|none|okk done
+deliver|none|none|haa bhai jaisa tumne likha waisa hi
+deliver|none|none|bilkul ji
+deliver|none|none|kr do
+deliver|today|none|aaj hi aaj hi 🙏
+deliver|tomorrow|none|kl
+deliver|none|none|hnji sahi hai
+deliver|in_2_days|none|parso pakka parso
+deliver|none|none|accha theek hai aa jao phir
+deliver|none|evening|7 ke baad kabhi bhi
+deliver|none|morning|savere savere best h
+deliver|none|none|dan karo... done* 😅
+deliver|today|evening|aaj raat 8 tk chlega
+deliver|tomorrow|afternoon|kal do pahar ko voice typing se likh raha hu samajh lena
+deliver|none|none|haan to maine kab mana kiya lana hai to lao
+deliver|none|none|yes bro
+deliver|none|none|hao le aao
+deliver|none|none|aapki baat manzoor hai
+deliver|in_3_days|none|teen din bad ajao
+deliver|none|none|pehle wale msg ka jawab haan hai
+another_time|none|none|abhi nahi yaar
+another_time|none|none|aaj nhi
+another_time|none|none|kal nahi ho payega mujhse
+another_time|none|none|fir kabhi
+another_time|none|none|us din nahi bhai, baki dekh lo
+another_time|none|none|ye wala time chhod ke koi bhi
+another_time|none|none|thoda baad ka rakho
+another_time|none|none|time galat hai ye, badal do
+another_time|none|none|sorry us waqt busy hu
+another_time|none|none|mai us time a bhi lable nahi hu voice wala galat likh raha
+another_time|none|none|baad me bata dunga kab aana hai
+another_time|none|none|not today bro
+another_time|none|none|itna jaldi mushkil h
+another_time|none|none|jo din aapne likha usi din me nahi hu
+another_time|none|none|aage khiska do thoda
+another_time|none|none|is baar skip agli baar pakka
+another_time|none|none|aj ni ho skta
+return|none|none|mujhe nahi chahiye bol diya na
+return|none|none|le jao yaar
+return|none|none|chhodo ab isko
+return|none|none|nhi chaiye bhaiya
+return|none|none|order hi mita do mera
+return|none|none|khatam karo ye order, nahi lena
+return|none|none|cancle
+return|none|none|mera interest khatam ho gaya isme
+return|none|none|maine order hi nahi diya kuch bhi
+return|none|none|vapas vapas vapas
+return|none|none|not intrested ab
+return|none|none|aap log apna saman apne paas hi rakhe, dhanyawad
+return|none|none|ab iska koi matlab nahi raha bhai
+return|none|none|rehn do nai lena
+pay_online|none|none|qr dalo yaha
+pay_online|none|none|haan phone se paise dunga cash nahi
+pay_online|none|none|on line kar deta hu bhai cash ka lafda nahi
+pay_online|none|none|yahin chat me pay ho jata hai kya
+pay_online|none|none|card chalega ya nahi
+pay_online|none|none|bhej link kar deta hu abhi
+pay_online|tomorrow|morning|digital payment karunga aur kal subah 10 bje chahiye
+pay_online|none|none|p tm kar du? matlab paytm
+pay_online|none|none|cash nai, dusre tarike se
+pay_online|none|none|haan link wala option thik hai
+new_address|none|none|jagah badlo
+new_address|none|none|waha nahi yaha bhejo
+new_address|none|none|location change karni h
+new_address|none|none|nahi nahi address purana hai wo
+new_address|none|none|mai to kab ka shift ho chuka
+new_address|none|none|dusri jagah bhej sakte ho?
+new_address|none|none|jo likha hai usme makan number galat hai
+new_address|none|none|pin code hi galat hai usme bhai
+new_address|none|none|nahi ye pata sahi nahi hai
+new_address|none|none|naya ghar hai ab, kaise bataye aapko
+new_address|tomorrow|none|kal ke liye thik hai par jagah dusri hogi
+person|none|none|kisi aadmi se baat karni hai
+person|none|none|call me
+person|none|none|agent ko bulao
+person|none|none|tumse nahi hoga, senior ko do
+person|none|none|phone karo type nahi hota mujhse
+person|none|none|samajh nahi rahe ho tum, koi samajhdar banda hai wahan?
+person|none|none|toota hua hai bola na
+person|none|none|khud le lunga
+person|none|none|guard
+person|none|none|padosi ko
+person|none|none|mila hi nahi mujhe aur msg aaya mil gaya
+person|none|none|ye option me meri problem hai hi nahi, koi suno meri baat
+person|none|none|customer care ka number bhejo
+person|none|none|baat karao kisi se, 3 baar bola
+person|none|none|dabba khula tha 😡 photo bheju?
+person|none|none|mera sawal alag hai isme aadmi chahiye machine nahi
+already_paid|none|none|de diye na bhai
+already_paid|none|none|ho gaya payment
+already_paid|none|none|paise ho gaye the ji
+already_paid|none|none|kab ka de chuke
+already_paid|none|none|arey paid hai paid
+already_paid|none|none|mene kr dia h pese ka
+already_paid|none|none|screenshot bheju kya payment ka? ho chuka hai
+already_paid|none|none|already diya, dekho apna system
+already_paid|none|none|ek baar me kitni baar loge, diye the na
+wrong_number|none|none|galat number
+wrong_number|none|none|kaun? me nahi hu wo
+wrong_number|none|none|bhai kisi aur ko bhej raha tu
+wrong_number|none|none|ye mai nahi, koi aur hoga
+wrong_number|none|none|aap jisse baat karna chahte wo is phone pe nahi hai
+wrong_number|none|none|naam galat hai number bhi
+wrong_number|none|none|mera koi order hi nahi hai, na mera naam wo hai
+wrong_number|none|none|glt no pe msg kr rhe ho
+wrong_number|none|none|hame kahe bhej rahe ho bhaiya, hum wo nahi hai
+which_order|none|none|kaun?
+which_order|none|none|kya hai ye
+which_order|none|none|kaunsa parcel yaar
+which_order|none|none|kitna
+which_order|none|none|kab tak
+which_order|none|none|konsa order bhai samjha nahi
+which_order|none|none|who r u
+which_order|none|none|kis baare me hai ye msg
+which_order|none|none|details bhejo order ki
+which_order|none|none|kya chiz hai btao phle
+which_order|none|none|kitne rs?
+which_order|none|none|par sal kiska hai... parcel* kiska hai
+discount|none|none|kam karo
+discount|none|none|best price?
+discount|none|none|kuch chhoot?
+discount|none|none|free delivery kr do na plss
+discount|none|none|50 kam kar de bhai deal pakki
+discount|none|none|refund kab aayega mera
+discount|none|none|code hai kya koi off wala
+discount|none|none|bhaiya thoda dekh lo na rate 🥺
+stop_messages|none|none|bas
+stop_messages|none|none|enough yaar
+stop_messages|none|none|spam hai ye
+stop_messages|none|none|block kar raha hu bye
+stop_messages|none|none|aur kitna likhoge
+stop_messages|none|none|chup ho ja bhai
+stop_messages|none|none|phir wahi msg.. bore nahi hote kya
+stop_messages|none|none|mujhe akela chhod do
+angry|none|none|chal be
+angry|none|none|dimag se paidal
+angry|none|none|bakwas
+angry|none|none|nalayak
+angry|none|none|joker log
+refuses|none|none|nhi nhi
+refuses|none|none|nai bola na
+unclear|none|none|achha
+unclear|none|none|hain?
+unclear|none|none|kya
+unclear|none|none|ohh
+unclear|none|none|arre yaar
+unclear|none|none|ruko
+unclear|none|none|bhai kaisa hai tu
+unclear|none|none|gn
+unclear|none|none|galti se chala gaya ye msg
+unclear|none|none|tu aa raha hai na cricket khelne
+unclear|none|none|chutkula sunau ek?
+unclear|none|none|meri gadi ki sarwis wala bola ki tel
+unclear|none|none|haan nahi haan
+unclear|none|none|samjha nahi
+deliver|none|none|namaskar beta, aapki badi kripa hogi agar saman pahuncha dein
+deliver|today|none|gussa to bahut hu par saman chahiye, aaj ke aaj bhejo
+deliver|none|none|jaldi karo yaar kitna time lagta hai ek dabba lane me
+deliver|tomorrow|none|akela rehta hu beta, ghutne me dard hai, kal bahu aayegi to darwaza wo khol degi
+deliver|none|none|do hafte se pagal bana rahe ho, chup chap mera saman pahucha do
+deliver|later|none|pita ji ka dehant hua hai, 13 din baad bhej dijiyega tab le lenge
+deliver|none|none|pehle socha tha nahi lunga, phir laga le hi leta hu. bhej do
+deliver|today|evening|bhai plz plz aaj sham 6 tak la do game khelna hai weekend pe
+deliver|none|afternoon|beta hum budhe log hai subah der lagti hai uthne me, 12 baje ke baad aana
+deliver|none|none|ye aakhri mauka de raha hu, is baar mil jana chahiye
+deliver|in_2_days|none|kal to nahi par uske agle din mai 100% hu
+deliver|none|none|aapka bahut dhanyawad itna poochne ke liye, haan bhijwa dijiye
+deliver|tomorrow|evening|aaj to dimaag kharab hai mera, kal 5 baje ke baad thande dimaag se milunga 😅 le aana
+deliver|none|none|kitna natak hai bhai, seedha seedha le aao na
+deliver|today|none|abey kidhar hai mera parcel, abhi laa
+deliver|later|none|operation hua hai mera, das din bistar pe hu, chalne lagu tab le lungi
+deliver|none|none|jugadu log ho par chalo ek chance aur, aa jao
+deliver|in_3_days|none|beta teen din baad pota aa raha hai, wahi sab samajhta hai, tab bhejna
+deliver|none|none|koi baat nahi beta galti sabse hoti hai, phir se bhej do
+deliver|tomorrow|morning|neend nahi aati budhape me, kal 6 baje bhi aa jaoge to jaga milunga
+deliver|none|none|return karne wala tha gusse me, biwi ne roka. le aao
+deliver|none|none|thodi narazgi hai par cheez zaruri hai mere liye
+deliver|today|afternoon|bhook lagi hai aur wait bhi kar raha, 3 baje tak aa ja bhai aaj
+deliver|none|evening|dil toota hua hai par parcel to lena hi hai, sham 6 ke baad kabhi bhi
+deliver|none|none|haan bhai haan bhai haan, kitni baar bolu haan
+deliver|none|none|maa ke liye hai, unki aankhe darwaze pe hi lagi rehti hai, zarur bhijwana
+another_time|none|none|beta aaj tabiyat theek nahi, uth nahi pa raha hu
+another_time|none|none|maaf karna aaj ka din hi kharab hai, rehne do aaj
+another_time|none|none|yaar abhi breakup hua hai, aaj kisi se milne ka mann nahi
+another_time|none|none|chahiye to 100% par is waqt mat puchho kab
+another_time|none|none|aapko takleef hogi par kal hum nahi honge, kshama kare
+another_time|none|none|biwi maike gayi hai gusse me, ghar bikhra pada hai aaj mat aao 😅
+another_time|none|none|abhi abhi khabar mili hai mausi nahi rahi, nikal rahe hai hum
+another_time|none|none|bukhar 102 hai yar aaj, darwaze tak bhi nahi jaya jayega
+another_time|none|none|bhai match chal raha hai india ka, us time bell bajai to me nahi uthunga
+another_time|none|none|gussa mat hona par ye din bhi mere liye nahi jamta
+another_time|none|none|lena hai lekin aapka diya hua samay hamare pooja path ka hai
+another_time|none|none|sir ji thodi mohlat dijiye, abhi pareshani me hu
+another_time|none|none|haan lunga par jo waqt bola usme main physiotherapy pe jata hu
+another_time|none|none|bete ka accident ho gaya, abhi hospital bhag raha hu. baad me
+another_time|none|none|aaj ka din mere liye ashubh hai pandit ne bola kuch naya mat lena aaj 😄
+another_time|none|none|kal aankh ka operation hai mera to kal nahi ho sakta beta
+another_time|none|none|abhi mood off hai, kisi aur din ka dekho bhai
+another_time|none|none|sahi bolu to kal bhi pakka nahi hai aur aaj to hu hi nahi
+return|none|none|kshama kijiye beta, ab iski avashyakta nahi rahi
+return|none|none|jiske liye liya tha wo chhod ke chali gayi 💔 kya karunga rakh ke
+return|none|none|thanks bhai par ab rehne do, kisi aur ko de dena
+return|none|none|bahut ho gaya, ab free me bhi doge to nahi lunga
+return|none|none|dadi ji ka swargwas ho gaya, unki kursi thi wo. wapas bhej dijiye
+return|none|none|socha tha le lunga phir socha kya hi karunga. nahi lena final
+return|none|none|haan pehle bola tha bhejo, ab mana kar raha hu. nahi chahiye
+return|none|none|aap log ache ho par saman ki ab koi zarurat nahi
+return|none|none|ab lunga hi nahi, jo ukhadna hai ukhad lo
+return|none|none|dost se shart lagi thi isliye mangaya tha, haar gaya 😂 wapas karo
+return|none|none|bhaisahab hum budhe log ye sab chalana nahi jante, bacchon ne zabardasti order kiya, le jaiye
+return|none|none|mujhe bharosa hi nahi raha tum logo pe, apna dabba apne paas rakho
+return|none|none|mannat thi puri nahi hui, ab ye chadhawa nahi chahiye
+return|none|none|dil se bura lag raha par mai ye nahi le paungi, wapas mangwa lijiye
+return|none|none|yr sorry na, bekar me order kiya tha bore hoke
+pay_online|none|none|beta mujhe phone se dena sikhaya hai pote ne, usse de sakta hu?
+pay_online|none|none|cash cash kya laga rakha hai, 2026 hai bhai scan karwao
+pay_online|none|none|kshama kare nakad nahi hai, koi doosra madhyam hai bhugtan ka?
+pay_online|none|none|gusse me hu par chalo paise mobile se bhej deta hu, kahan bheju
+pay_online|none|none|chhutte ke chakkar me ladai nahi karni, seedha account me le lo
+pay_online|tomorrow|none|sorry bhai cash ke chakkar me atka diya, abhi phonepe karta hu kal dila dena
+pay_online|none|none|jaldi number bhej jispe gpay karu, time nahi hai
+pay_online|none|none|haath kaanpte hai note ginne me beta, mobile se ho jaye to accha
+pay_online|none|none|mai widow hu akeli rehti hu, ghar me cash rakhne se dar lagta hai. phone se le loge?
+pay_online|today|evening|ek kaam kar, abhi upi le aur aaj sham 7 tak parcel de
+pay_online|none|none|nakad khatam, dimaag khatam, bas phonepe bacha hai 😂
+new_address|none|none|beta ab hum bete ke paas rehne aa gaye hai, wahan bhejna
+new_address|none|none|talak ke baad wo ghar chhod diya maine, kahin aur mangwana hai
+new_address|none|none|arre bhai kitni baar bolu wahan nahi rehta ab
+new_address|none|none|pita ji ke jaane ke baad ghar band hai, hum sheher aa gaye. yahan bhijwa denge?
+new_address|none|none|sorry sorry meri hi galti, purani jagah reh gayi order me
+new_address|none|none|aapko kasht hoga par saman mere bhai ke yahan bhej dijiye
+new_address|none|none|budhape me beti ke ghar rehte hai ab, purana makaan bandh pada hai
+new_address|none|none|abe wahan tala dekh ke bhi samajh nahi aaya, makaan badal liya hai
+new_address|tomorrow|none|plz kal tak dost ke room pe de do, apne wale se nikal diya gaya hu 😭
+new_address|later|none|agle mahine naye ghar ka grih pravesh hai, uske baad wahin bhejna
+new_address|none|none|khushkhabri hai nayi naukri nayi jagah 🎉 parcel bhi wahi chahiye
+person|none|none|beta mai bahut pareshan hu, kisi se phone pe baat kara do
+person|none|none|75 saal ka hu, aapke ladke ne mujhse tu karke baat ki
+person|none|none|haath jodta hu koi to suno, dabba khali nikla hai
+person|none|none|mai khud aake lunga aur wahin sabko dekhunga
+person|none|none|rona aa raha hai, maa ki tasveer wala frame chakna chur aaya
+person|none|none|bohot sharam ki baat hai, dawai thi wo aur kisi aur ko de aaye
+person|none|none|thank you for asking par issue bada hai, koi call kar lega?
+person|none|none|mai consumer court jaunga, apne upar wale se baat karao
+person|none|none|neeche chai wala apna hi aadmi hai, usko de dena beta
+person|none|none|mujhe akeli dekh ke ladka andar ghusne laga tha, dar gayi thi me
+person|none|none|sach batau to app bol raha mil gaya aur me yahan khali haath baitha hu
+person|none|none|tumhare robot se dimag kharab ho gaya, insaan do
+person|none|none|sunai kam deta hai mujhe, ghanti nahi sunungi. bagal wali bahu ko de dena
+person|none|none|please help karo, kaanch bhara tha parcel me aur baccha khol raha tha
+person|none|none|hansi bhi aa rahi hai rona bhi, phone ke dabbe me aalu nikle
+person|none|none|chalo me hi aata hu, tumse na ho payega. konsa office hai
+already_paid|none|none|beta hum to bhugtan kar chuke hai, bujurg se dobara mat lo
+already_paid|none|none|kitni baar du? ek baar de to diya
+already_paid|none|none|mai jhooth kyu bolungi, paise de diye the maine bhagwan kasam
+already_paid|none|none|swargiya pati ne order ke samay hi paise bhar diye the
+already_paid|none|none|abe ho gaya payment kab ka, aankhe khol ke dekho
+already_paid|none|none|maaf kijiyega par rashi hum pehle de chuke hain
+already_paid|none|none|thanks par payment ka tension nahi, wo to nipta diya tha
+already_paid|none|none|mere paise le ke bhi maang rahe ho, sharam hai ki nahi
+wrong_number|none|none|beta aap kisi aur ko samajh ke mujhe likh rahe ho
+wrong_number|none|none|kshama karein, is naam ke vyakti ko hum nahi jaante
+wrong_number|none|none|abe me wo nahi hu kitni baar batau
+wrong_number|none|none|jinka naam likha hai wo mere kuch nahi lagte bhai
+wrong_number|none|none|kaash mera parcel hota 😂 par me wo banda nahi hu
+wrong_number|none|none|dukh hai par aap galat insaan ko message kar rahe hai
+wrong_number|none|none|ye phone pehle mere kirayedar ka tha, wo chala gaya, mujhse kya lena dena
+which_order|none|none|beta yaad nahi rehta ab, kya mangaya tha humne
+which_order|none|none|maaf kijiye aapka parichay?
+which_order|none|none|yaar seedha bolo na kya cheez hai aur kitne ki
+which_order|none|none|kab doge? jawab do pehle
+which_order|none|none|dar lag raha hai kisne bheja hoga mujhe, kya hai isme
+which_order|none|none|excited hu 😍 kab tak aayega
+which_order|none|none|bahu ne mangaya hoga, kitne taiyar rakhu beta
+which_order|none|none|roz bolte ho aayega aayega, aakhir kis din aayega
+which_order|none|none|bhulakkad hu thoda, naam batao item ka
+which_order|none|none|aap sarkari dak wale hai kya
+which_order|none|none|mere pati ke jaane ke baad ye kaunsa saman aa gaya, unhone mangaya tha kya kuch
+which_order|none|none|time waste mat kar bhai, bata kitne dene hai
+discount|none|none|beta pension pe jeete hai, thoda kam kar doge to dua denge
+discount|none|none|itna rulaya hai tum logo ne, kuch to muawza do
+discount|none|none|dukaandar bhai ho kuch meetha rate lagao
+discount|none|none|naraz hu, manana hai to 20 percent kam karo 😏
+discount|none|none|vidhwa aurat hu, delivery ke paise maaf ho sakte hai?
+discount|none|none|bhai gareeb ki sun le, 100 chhod de
+discount|none|none|mere paise lauta do, bas bahut hua
+discount|none|none|birthday hai aaj mera, kuch kam karoge bhaiya?
+stop_messages|none|none|beta hume ye sandesh na bheja karein, aankhon se dikhta nahi
+stop_messages|none|none|matam hai ghar me aur tum log ho ki ruk hi nahi rahe
+stop_messages|none|none|haath jod ke vinti hai, phone pe ye sab bhejna rok dijiye
+stop_messages|none|none|yaar ex se zyada msg to tum karte ho 😂 chhodo ab
+stop_messages|none|none|sone do bhai 🙏 har ghante mat likho
+stop_messages|none|none|ab likha to police me jaunga
+stop_messages|none|none|bimar hu, phone ki awaz se sar phatta hai, na bheje kuch
+stop_messages|none|none|shanti chahiye mujhe bas, tumhare msg nahi
+angry|none|none|bhagwan dekh raha hai tumhe
+angry|none|none|chullu bhar pani me doob maro
+angry|none|none|budhe aadmi ko sata ke kya milta hai tumhe, besharam
+angry|none|none|tum logo ne to naak me dum kar diya, nikamme kahin ke
+angry|none|none|tumse na ho payega beta, jao so jao
+angry|none|none|haddh hai ghatiyapan ki
+refuses|none|none|nahi beta, kshama karna
+refuses|none|none|bhai seedha sa jawab hai, nahi
+refuses|none|none|dil to nahi maanta, na hi samjhiye
+refuses|none|none|sorry yaar but no
+refuses|none|none|ji nahi, dhanyawad
+unclear|none|none|zindagi bahut kathin hai bhai
+unclear|none|none|mai gussa bhi hu aur nahi bhi
+unclear|none|none|beta tumhari shaadi hui ki nahi
+unclear|none|none|rakh bhi lu aur wapas bhi kar du, aap batao
+unclear|none|none|aaj man bahut udaas hai
+unclear|none|none|om shanti 🙏
+unclear|none|none|thoda time do sochne ka, le bhi sakta hu
+unclear|none|none|kya zamana aa gaya hai
+unclear|none|none|chai piyoge?
+unclear|none|none|single ho kya 😜
+unclear|none|none|beta ye phone me hindi kaise likhte hai mujhe aata nahi
+unclear|none|none|ek baat bolu bura mat manna
+unclear|none|none|haan par nahi par dekho kuch bhi
+unclear|none|none|bhaiya aap bhi thak jaate honge na
+unclear|none|none|wo to theek hai lekin
+unclear|none|none|allah sabko salamat rakhe
+unclear|none|none|sar dard ki goli batao koi acchi

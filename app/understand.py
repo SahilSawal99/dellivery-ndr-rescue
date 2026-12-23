@@ -42,6 +42,7 @@ class Understanding:
     wants_it: bool = False               # "I still want the parcel"
     day: date | None = None
     slot: str | None = None
+    several_times: bool = False          # "not today, tomorrow": two days or times, and we took the one that fits
     any_time: bool = False               # "any time", "as soon as possible"
     address: dict[str, str] = field(default_factory=dict)  # line1, landmark, pincode
     unknown: set[str] = field(default_factory=set)         # words that mean nothing to these rules
@@ -124,7 +125,7 @@ STOP_PHRASE = _rx(
 AROUND_STOP = set("""
     me us my number this that these those any more again anymore ever now on from off here list whatsapp chat message messages msg msgs text texts sending
     just so but you your i said told already asked want not interested no stop at
-    mujhe mujhko hame humko aur ab abhi aage se dobara phir fir kabhi koi bhi ye yeh sab aap log kripya na plz bhejna karna
+    mujhe mujhko mere mera pe par se hame humko aur ab abhi aage se dobara phir fir kabhi koi bhi ye yeh sab aap log kripya na plz bhejna karna
     मुझे हमें अब आगे से दोबारा फिर कभी और कोई भी ये सब आप लोग मैसेज भेजना करना எனக்கு இனி இனிமே இனிமேல் இனிமேலும் இந்த எந்த மெசேஜ் செய்தி ப்ளீஸ்""".split())
 # "Don't message me at night" and "leave me alone" may mean less than that. They lead to "Reply STOP to stop these messages".
 SOFT_STOP = _rx(r"leave me alone|(?<!\w )(?:band|bandh) (?:karo|kar do|kijiye)|(?:do not|don'?t|stop) (?:bother|disturb|trouble)(?:ing)? me", "^\\s*(?:बंद|बन्द) (?:करो|कर दो|कीजिए)|எனக்கு தொந்தரவு (?:செய்ய|பண்ண)|मुझे (?:परेशान|तंग) (?:मत|न) कर")
@@ -185,13 +186,14 @@ WANTS_IT = _rx(r"(?:i|we) (?:still |do |really |just |also |would |will )*(?:wan
                r"(?:enak+u|ennaku) (?:kandippa |adhu |athu |parcel |order )?(?:venum|vendum)",
                r"(?:पार्सल|ऑर्डर|सामान) (?:तो |अभी |मुझे )?चाहिए|मुझे (?:तो |यह |ये )?चाहिए|(?:பார்சல்|ஆர்டர்|பொருள்|எனக்கு)\S* (?:கண்டிப்பா |இன்னும் |அது |பார்சல் |ஆர்டர் )?(?:வேணும்|வேண்டும்|வேணுங்க)")
 # "My father refused it, I do want it" is about someone else's no.
-OTHERS_NO = _rx(r"(?:father|mother|wife|husband|brother|sister|son|daughter|mom|dad|papa|mummy|bhai|maid|guard|watchman|roommate|neighbou?r|someone|family|he|she|they) (?:has |have |had |wrongly )?(?:refused|cancell?ed|returned|rejected)(?: it)?")
+OTHERS_NO = _rx(r"(?:father|mother|wife|husband|brother|sister|son|daughter|mom|dad|papa|mummy|bhai|maid|guard|watchman|roommate|neighbou?r|someone|family|he|she|they) (?:has |have |had |wrongly )?(?:refused|cancell?ed|returned|rejected)(?: it)?|"
+                r"cash (?:\w+ ){0,3}nah?i?n? chahiye")  # "I do not want the trouble with cash"
 
 # "Why was my order cancelled?" asks about a return; it does not ask for one.
 ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)(?![a-z])[^.!]*(?:cancel|return|refus)[^.!]*\?|agar (?:return|cancel)|"
                             r"(?:boy|courier|driver|guy|agent) (?:has |have )?refused|अगर (?:वापस|रद्द)")
 
-PREPAID = _rx(r"upi|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|(?:credit|debit) card|net ?banking|prepaid|"
+PREPAID = _rx(r"upi|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|bhej\w* (?:do |dijiye )?link|(?:credit|debit) card|net ?banking|prepaid|"
               r"online (?:hi |la |le |mein |me |se )*(?:pay\w*|paise|kar\w*|de\w*|le (?:lo|lena|lijiye)|lelo)|(?:mobile|phone) (?:se|la) (?:pay\w*|paise)|link (?:de\w*|do|anup\w*)|pay\w* (?:\w+ )?online|(?:by|with|se) card|card se",
               r"ऑनलाइन|यूपीआई|पेटीएम|गूगल पे|फोनपे|लिंक|(?:मोबाइल|फोन|फ़ोन|कार्ड) से (?:\S+ )?(?:पेमेंट|भुगतान|पे |पैसे)|லிங்க்|ஆன்லைன|யுபிஐ|யூபிஐ|ஜிபே|கூகுள் பே")
 NOT_PREPAID = _rx(r"cash (?:mein |me |hi )?(?:pay|de|du|dunga|dungi|denge|hi)(?! nah)(?: (?!nah)\w+)?|(?<!not )(?<!n't )(?<!cant )(?<!wont )(?<!dont )pay (?:in |by |with )?cash|cash only|"
@@ -269,7 +271,7 @@ INSISTS = set("""
     told tell telling said saying already again really never ever any anything order orders ordered item product parcel not mine by from here you
     maine mene bola bol kaha raha rahi na toh to tha thi ye yeh hi bhi kabhi kuch koi sach mein me yaar
     मैंने मैने कहा बोला रहा रही ना तो था थी ही भी कभी कुछ कोई सच में ऑर्डर நான் நாங்க இதை எதுவும் சொன்னேன் ஆர்டர்""".split())
-SEND_LINK = _rx(r"(?:send|share|give) (?:me |us )?(?:the |a )?(?:payment |upi )?link|(?:bhej|de) (?:do|dijiye|dena) link|(?:payment |upi )?link (?:to |hi )?(?:bhej\w*|send|share|de|do|dedo|anup\w*)(?: (?:do|dena|dijiye|kar do|karo|pannunga|me))?",
+SEND_LINK = _rx(r"(?:send|share|give) (?:me |us )?(?:the |a )?(?:payment |upi )?link|(?:bhej|de) (?:do|dijiye|dena) link|bhejo link|(?:payment |upi )?link (?:to |hi )?(?:bhej\w*|send|share|de|do|dedo|anup\w*)(?: (?:do|dena|dijiye|kar do|karo|pannunga|me))?",
                 r"(?:पेमेंट )?लिंक (?:भेज|दे|दो)\S*(?: (?:दो|दीजिए|देना))?|(?:பேமெண்ட் )?லிங்க்\S* (?:அனுப்பு|கொடு|குடு)\S*")
 PAY_ONLINE = set("online pay payment upi link gpay phonepe paytm ऑनलाइन यूपीआई पेमेंट भुगतान ஆன்லைனில் யூபிஐ ஜிபே".split())
 PLAIN_ADDRESS = set("address pata पता एड्रेस முகவரி அட்ரஸ்".split())  # "yes, this is the address"
@@ -284,13 +286,14 @@ ALSO_YES = re.compile(r"(?:(?:that ?i?s |sounds |looks |all )?(?:good|alright|co
 
 # -- days and slots -----------------------------------------------------------
 
+KIZHAMAI = r"(?: ?k+i[zl]h?a+mai\w*)?"  # Tamil adds "day", as in "vellikizhamai"
 WEEKDAYS = [
-    _rx("mondays?|mon|som(?:vaa?r|waa?r)|thingal", "सोमवार|திங்கள்|திங்கட்"),
-    _rx("tuesdays?|tues?|mangal(?:vaa?r|waa?r)?|sevvaa?i", "मंगलवार|செவ்வாய்"),
-    _rx("wednesdays?|wed|budh(?:vaa?r|waa?r)?|(?:budh|puth)an", "बुधवार|புதன்"),
+    _rx("mondays?|mon|som(?:vaa?r|waa?r)|thingal" + KIZHAMAI, "सोमवार|திங்கள்|திங்கட்"),
+    _rx("tuesdays?|tues?|mangal(?:vaa?r|waa?r)?|sevvaa?i" + KIZHAMAI, "मंगलवार|செவ்வாய்"),
+    _rx("wednesdays?|wed|budh(?:vaa?r|waa?r)?|(?:budh|puth|pudh)an" + KIZHAMAI, "बुधवार|புதன்"),
     _rx("thursdays?|thu(?:rs?)?|thrs|guru(?:vaa?r|waa?r)|(?:veer|vir|bir)(?:vaa?r|waa?r)|brihaspati(?:vaa?r)?|v[iy]+[ay]*(?:zh|l)a(?:n|k+i[a-z]*)", "गुरुवार|गुरूवार|वीरवार|बृहस्पतिवार|வியாழ"),
-    _rx("fridays?|fri|shukra(?:vaa?r|waa?r)|velli", "शुक्रवार|வெள்ளி"),
-    _rx("saturdays?|sat|shani(?:vaa?r|waa?r)|sani", "शनिवार|சனி"),
+    _rx("fridays?|fri|shukra(?:vaa?r|waa?r)|velli" + KIZHAMAI, "शुक्रवार|வெள்ளி"),
+    _rx("saturdays?|sat|shani(?:vaa?r|waa?r)|sani" + KIZHAMAI, "शनिवार|சனி"),
     _rx("sundays?|ravi(?:vaa?r|waa?r)|itwaa?r", "रविवार|इतवार|ஞாயிறு|ஞாயிற்று"),
 ]
 MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
@@ -429,9 +432,9 @@ ADDRESS_WORD = _rx(r"address|pata|flat|house|plot|door|shop|h\.? ?no|nagar|road|
                    r"पता|मकान|फ्लैट|नगर|रोड|गली|कॉलोनी|पिन|लैंडमार्क|முகவரி|வீட்டு எண்|தெரு|நகர்|பின்\s?கோடு|சாலை")
 PIN_LABEL = r"(?:pin ?code|pin|पिन ?कोड|पिन|பின் ?கோடு|பின்)"
 PIN = re.compile(rf"{PIN_LABEL}\s*(?:is|hai|no\.?|number|है|:|-|=)*\s*(\d[\d ]{{1,8}}\d)|(?<![\d-])(\d{{3}} \d{{3}}|\d{{4,8}})(?![\d-])", re.I)
-SENTENCE = re.compile(r"(?<=[^\W\d_]{3})[.!?]+\s+|(?<=\b(?:do|ho|me|hu|lo|go|it|is|us|ok))[.!?]+\s+|(?<=\bh)[!?]+\s+|(?<=[\u0900-\u0D7F])[.!?]+\s*|[।\n]+")
-COMPLAINT = _rx(r"wrong|galat|incorrect|missing|not (?:right|correct)|(?:sahi|theek) nah?i?n?|nah?i?n? mil\w*|incomplete|adhura",
-                "गलत|ग़लत|अधूरा|सही नहीं|தவறு|தவறான|சரியில்லை")
+SENTENCE = re.compile(r"(?<=[^\W\d_]{3})[.!?]+\s+|(?<=\b(?:do|ho|me|hu|lo|go|it|is|us|ok|wo|vo|he))[.!?]+\s+|(?<=\bh)[!?]+\s+|(?<=[\u0900-\u0D7F])[.!?]+\s*|[।\n]+")
+COMPLAINT = _rx(r"wrong|galat|incorrect|missing|not (?:right|correct)|(?:sahi|theek) nah?i?n?|nah?i?n? mil\w*|incomplete|adhura|went|chala gaya|poi?yittaa?r?\w*",
+                "गलत|ग़लत|अधूरा|सही नहीं|चला गया|தவறு|தவறான|சரியில்லை|போயிட்ட|போய்ட்ட|போய்விட்ட")
 COURTESY = re.compile(r"(?:thanks?|thank you|please|ok|okay|hai|hi|hello|dhanyavad|shukriya|है|धन्यवाद|நன்றி)?")
 # "Rose Villa, MG Road" has no number but is an address; "the address is wrong" is not.
 STREET = _rx(r"road|rd|street|st|nagar|colony|apartments?|sector|lane|society|cross|layout|enclave|residency|villa|marg|vihar|gali|mohalla|salai|theru",
@@ -631,6 +634,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
 
     u.wants_change = bool(CHANGE_IT.fullmatch(NOT_WORDS.sub("", NO_COMMA.sub("", low)).strip()))
     u.day, u.slot = _find_day(rest), _find_slot(rest)
+    u.several_times = sum(bool(pattern.search(rest)) for pattern in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values())) > 1
     if u.day and not u.slot and (QUESTION.search(rest) or re.search(r"kaun ?sa|kitne baje", rest)) and not ABOUT_DELIVERY.search(rest):
         u.day = None  # "Aaj match kaun jeeta?" names a day but not for a delivery
 

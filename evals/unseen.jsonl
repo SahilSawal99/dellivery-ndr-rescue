@@ -198,3 +198,203 @@
 {"id": "N198", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "அதான் அன்னைக்கே சொன்னேனே"}
 {"id": "N199", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "காலை வணக்கம், இந்த நாள் இனிய நாளாக அமையட்டும் 🌸"}
 {"id": "N200", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "evlo naal aachu pesi, epdi iruka machan"}
+{"id": "M001", "language": "en", "intent": "deliver", "day": "tomorrow", "slot": "afternoon", "text": "My exam gets over at 1:30 tmrw, I reach home by 2. He can come after that, I'll be there till 3 only"}
+{"id": "M002", "language": "en", "intent": "deliver", "day": "none", "slot": "none", "text": "Pls dont send it back, my daughter has been asking about it since morning"}
+{"id": "M003", "language": "en", "intent": "deliver", "day": "today", "slot": "none", "text": "was in the shower yaar, am very much at home. he can turn around and come right now also"}
+{"id": "M004", "language": "en", "intent": "deliver", "day": "in_2_days", "slot": "none", "text": "Got leave from office the day after tmrw so whole day I'm just sitting at home, any time is fine"}
+{"id": "M005", "language": "en", "intent": "deliver", "day": "none", "slot": "none", "text": "No need to cancel or anything, I was only asking. Let it come"}
+{"id": "M006", "language": "en", "intent": "deliver", "day": "today", "slot": "evening", "text": "tonight my husband will be back by 8 with the cash, so after that"}
+{"id": "M007", "language": "en", "intent": "deliver", "day": "later", "slot": "none", "text": "See, my salary gets credited only on the 1st, this month was too tight with the school fees and all. Send the fellow after that, I do want it"}
+{"id": "M008", "language": "en", "intent": "deliver", "day": "in_2_days", "slot": "morning", "text": "Not tmrw, the day after. Before I leave for work pls, I start at 9.30"}
+{"id": "M009", "language": "en", "intent": "deliver", "day": "later", "slot": "none", "text": "we are on a family trip and its a long one, only after new year we will be back home. he can bring it then, pls keep it safe"}
+{"id": "M010", "language": "en", "intent": "deliver", "day": "none", "slot": "none", "text": "who told you I refused?? Nobody even rang my bell. I am waiting for that parcel only"}
+{"id": "M011", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "tomorrow is my cousins engagement, whole house will be locked"}
+{"id": "M012", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "Evenings I take tuitions at home, 12 kids sitting here, cant come to the door. Some other time pls"}
+{"id": "M013", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "back to back meetings whole day today, wont be able to collect it"}
+{"id": "M014", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "I'm travelling that day. will tell you once my plan is fixed"}
+{"id": "M015", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "Duty got extended again so I wont be home when he comes. Will let you know when I can"}
+{"id": "M016", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "Already picked up the same thing from the shop near my house, this one is of no use to me now"}
+{"id": "M017", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "It was a gift for my nephews birthday and that got over last week. No point in it now"}
+{"id": "M018", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "I was just browsing and must have pressed the button by mistake. Never meant to buy it"}
+{"id": "M019", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "Took so long that I've lost interest honestly. Let it go back where it came from"}
+{"id": "M020", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "nobody from this house placed any such thing, we dont even shop on the phone"}
+{"id": "M021", "language": "en", "intent": "pay_online", "day": "none", "slot": "none", "text": "No cash in the house these days, everything I do from phone only. Can I just scan and pay?"}
+{"id": "M022", "language": "en", "intent": "pay_online", "day": "tomorrow", "slot": "morning", "text": "if your guy carries the QR thing I can gpay him tmrw morning, notes I dont have"}
+{"id": "M023", "language": "en", "intent": "pay_online", "day": "none", "slot": "none", "text": "cards accepted or only notes?"}
+{"id": "M024", "language": "en", "intent": "new_address", "day": "none", "slot": "none", "text": "We shifted to the other side of the city last month, that flat is empty now"}
+{"id": "M025", "language": "en", "intent": "new_address", "day": "none", "slot": "none", "text": "I'm at my in-laws place these days, can it come here instead"}
+{"id": "M026", "language": "en", "intent": "new_address", "day": "tomorrow", "slot": "morning", "text": "Bring it to my shop instead of the house, tomorrow I'll be sitting there from 9 to 11"}
+{"id": "M027", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "The box he showed me was torn open and wet from one side. How can I accept it like that?"}
+{"id": "M028", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "Your fellow shouted at my mother just because the lift was not working and she asked him to climb 3 floors. She is 70 years old. Very bad behaviour"}
+{"id": "M029", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "aunty in the opposite flat is always there, can he hand it over to her"}
+{"id": "M030", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "That courier asked me for 50 rs extra for bringing it upstairs. Is this allowed?"}
+{"id": "M031", "language": "en", "intent": "already_paid", "day": "none", "slot": "none", "text": "why is he asking for cash, money got debited from my account the day I ordered"}
+{"id": "M032", "language": "en", "intent": "already_paid", "day": "none", "slot": "none", "text": "I settled this at checkout only, got the bank sms also. Nothing is pending from my side"}
+{"id": "M033", "language": "en", "intent": "wrong_number", "day": "none", "slot": "none", "text": "I think you want the previous owner of this sim, I got this number only last month"}
+{"id": "M034", "language": "en", "intent": "wrong_number", "day": "none", "slot": "none", "text": "This is a dental clinic, we are not the person you are looking for"}
+{"id": "M035", "language": "en", "intent": "which_order", "day": "none", "slot": "none", "text": "I've got 3-4 things coming this month, which one is this about"}
+{"id": "M036", "language": "en", "intent": "which_order", "day": "none", "slot": "none", "text": "How much should I keep ready?"}
+{"id": "M037", "language": "en", "intent": "which_order", "day": "none", "slot": "none", "text": "Sorry but who is this? No name, no logo, nothing is showing on my side"}
+{"id": "M038", "language": "en", "intent": "discount", "day": "none", "slot": "none", "text": "My colleague got the same for 400 less in the sale. do something about the price na"}
+{"id": "M039", "language": "en", "intent": "discount", "day": "none", "slot": "none", "text": "why should I give 60 rs for delivery when you people are the ones who came late, waive it off"}
+{"id": "M040", "language": "en", "intent": "stop_messages", "day": "none", "slot": "none", "text": "This is the fifth ping since breakfast. Have some mercy on my phone"}
+{"id": "M041", "language": "en", "intent": "stop_messages", "day": "none", "slot": "none", "text": "Pls take my number off your list, I dont wish to hear from you people again"}
+{"id": "M042", "language": "en", "intent": "angry", "day": "none", "slot": "none", "text": "What a bunch of clowns, honestly"}
+{"id": "M043", "language": "en", "intent": "refuses", "day": "none", "slot": "none", "text": "nopes, thats not right"}
+{"id": "M044", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "My son handles all this, I'll have to ask him"}
+{"id": "M045", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "ok but what about the other thing"}
+{"id": "M046", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "do you know if the passport office is open on second saturdays"}
+{"id": "M047", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "maybe yes maybe no, let me see"}
+{"id": "M048", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "oops typed in the wrong chat, ignore"}
+{"id": "M049", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "If the colour is the one I saw in the photo then fine, otherwise I dont know"}
+{"id": "M050", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "Good morning, have a blessed day 🌹"}
+{"id": "M051", "language": "hinglish", "intent": "deliver", "day": "none", "slot": "none", "text": "are bhai lauta mat dena, bade mann se mangwaya hai"}
+{"id": "M052", "language": "hinglish", "intent": "deliver", "day": "tomorrow", "slot": "none", "text": "kal meri chhutti hai, din bhar ghar pe hi padi rahungi, jab mann kare aa jaye"}
+{"id": "M053", "language": "hinglish", "intent": "deliver", "day": "today", "slot": "none", "text": "abhi neeche chai pe khada tha, 10 min me upar pahunch raha hu. usko bolo aa jaye"}
+{"id": "M054", "language": "hinglish", "intent": "deliver", "day": "in_2_days", "slot": "morning", "text": "kal nahi parso, 11 baje se pehle aa jaye to badhiya, uske baad mujhe bank jana hai"}
+{"id": "M055", "language": "hinglish", "intent": "deliver", "day": "later", "slot": "none", "text": "pagar agle mahine aayegi tab hi paise honge, uske baad le aana pakka lunga"}
+{"id": "M056", "language": "hinglish", "intent": "deliver", "day": "today", "slot": "evening", "text": "aaj raat ko 8 ke baad husband aa jayenge wo le lenge"}
+{"id": "M057", "language": "hinglish", "intent": "deliver", "day": "later", "slot": "none", "text": "main gaon aaya hua hu chachi ki tabiyat kharab hai, 10-12 din lagenge. lautne ke baad hi le paunga, cancel mat karna please"}
+{"id": "M058", "language": "hinglish", "intent": "deliver", "day": "tomorrow", "slot": "afternoon", "text": "kal school se 1 baje aati hu, 2 se 3 ke beech gate pe mil jaungi"}
+{"id": "M059", "language": "hinglish", "intent": "deliver", "day": "none", "slot": "none", "text": "mana kisne kiya?? maine to bola tha 5 min ruk ja paise la raha hu. mujhe chahiye wo saman"}
+{"id": "M060", "language": "hinglish", "intent": "deliver", "day": "in_3_days", "slot": "none", "text": "teen din baad aana, tab tak shaadi wale mehman chale jayenge"}
+{"id": "M061", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "kal to poore din court me rahungi, ghar pe tala hoga"}
+{"id": "M062", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "us time bachho ko tuition chhodne jata hu, nahi ho payega"}
+{"id": "M063", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "abhi to train me baitha hu bhai, kaise lu"}
+{"id": "M064", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "wo time mere liye theek nahi baith raha, kuch aur dekho"}
+{"id": "M065", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "kal bitiya ka paper hai uske chakkar me ghar pe koi nahi milega. kab milenge ye baad me bataungi"}
+{"id": "M066", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "itne din laga diye ki maine dukaan se khareed liya. ab aapka wala kya karu"}
+{"id": "M067", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "jiske liye mangaya tha usse baat cheet hi band ho gayi 😅 ab apne paas hi rakho"}
+{"id": "M068", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "ghar me kisi ne kuch nahi mangwaya, pata nahi kya bhej rahe ho"}
+{"id": "M069", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "bachche ne phone se khelte khelte daba diya tha, humko iska koi kaam nahi"}
+{"id": "M070", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "size chart ab jaake dekha, mujhe to aayega hi nahi. rehne do bhai"}
+{"id": "M071", "language": "hinglish", "intent": "pay_online", "day": "none", "slot": "none", "text": "note nahi hai mere paas, scanner leke aayega kya bhaiya"}
+{"id": "M072", "language": "hinglish", "intent": "pay_online", "day": "none", "slot": "none", "text": "paytm chalega?"}
+{"id": "M073", "language": "hinglish", "intent": "pay_online", "day": "tomorrow", "slot": "afternoon", "text": "kal dopahar 1 baje aaye to card swipe karwa lunga, cash main rakhta hi nahi"}
+{"id": "M074", "language": "hinglish", "intent": "new_address", "day": "none", "slot": "none", "text": "wo kamra to diwali pe hi khali kar diya tha, ab dusri colony me rehte hai"}
+{"id": "M075", "language": "hinglish", "intent": "new_address", "day": "none", "slot": "none", "text": "main to aajkal mayke me hu, yahi bhijwa sakte ho kya"}
+{"id": "M076", "language": "hinglish", "intent": "new_address", "day": "tomorrow", "slot": "morning", "text": "ghar pe mat bhejo, dukaan pe bhejo. kal subah wahi baitha milunga"}
+{"id": "M077", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "dabba pichka hua tha aur andar se kuch tapak raha tha, aisa kaun lega"}
+{"id": "M078", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "aapke ladke ne meri dadi se tu tadak karke baat ki, ye koi tareeka hai kya. unhone sirf itna pucha tha ki kaha se aaye ho"}
+{"id": "M079", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "bagal wale bhaiya ko pakda de, main unse le lunga"}
+{"id": "M080", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "courier wala bol raha tha 100 rs alag se do tab upar aaunga. ye kya chakkar hai"}
+{"id": "M081", "language": "hinglish", "intent": "already_paid", "day": "none", "slot": "none", "text": "paisa to order karte time hi kat gaya tha khate se, ab dobara kyu du"}
+{"id": "M082", "language": "hinglish", "intent": "already_paid", "day": "none", "slot": "none", "text": "bhai screenshot dikha du kya? poora amount ja chuka hai mere upi se"}
+{"id": "M083", "language": "hinglish", "intent": "wrong_number", "day": "none", "slot": "none", "text": "ye sim maine pichle hafte hi li hai, jisko dhund rahe ho wo koi aur hoga"}
+{"id": "M084", "language": "hinglish", "intent": "wrong_number", "day": "none", "slot": "none", "text": "mai to auto chalata hu madam, aap kisi aur ko samajh ke mujhe likh rahe ho"}
+{"id": "M085", "language": "hinglish", "intent": "which_order", "day": "none", "slot": "none", "text": "kis cheez ka hai ye, maine to kaafi kuch mangwa rakha hai"}
+{"id": "M086", "language": "hinglish", "intent": "which_order", "day": "none", "slot": "none", "text": "kitne ka hai? utna nikal ke rakhu"}
+{"id": "M087", "language": "hinglish", "intent": "which_order", "day": "none", "slot": "none", "text": "aap log ho kaun, kaha se bol rahe ho"}
+{"id": "M088", "language": "hinglish", "intent": "discount", "day": "none", "slot": "none", "text": "dost ko yahi 300 sasta mila, mere se zyada kyu le rahe ho. kuch to adjust karo"}
+{"id": "M089", "language": "hinglish", "intent": "discount", "day": "none", "slot": "none", "text": "itni der se aaye ho, delivery ka charge to maaf hona chahiye"}
+{"id": "M090", "language": "hinglish", "intent": "stop_messages", "day": "none", "slot": "none", "text": "subah se phone tun tun kar raha hai tumhare chakkar me, bas karo ab"}
+{"id": "M091", "language": "hinglish", "intent": "stop_messages", "day": "none", "slot": "none", "text": "mera number apni list se nikaalo, aaj ke baad tumhara ek bhi msg nahi aana chahiye"}
+{"id": "M092", "language": "hinglish", "intent": "angry", "day": "none", "slot": "none", "text": "ekdum nikamme log ho tum sab"}
+{"id": "M093", "language": "hinglish", "intent": "refuses", "day": "none", "slot": "none", "text": "na na, aisa nahi hai"}
+{"id": "M094", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "papa se puchna padega, wahi dekhte hai ye sab"}
+{"id": "M095", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "haan nahi matlab.. dekhta hu"}
+{"id": "M096", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "wo wala theek hai par dusra bhi to tha"}
+{"id": "M097", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "aadhar card me naam kaise badalwate hai"}
+{"id": "M098", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "ji namaste, kaise hai aap sab"}
+{"id": "M099", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "sorry kisi aur ko likh raha tha, galti se yaha chala gaya"}
+{"id": "M100", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "agar mummy maan gayi to le lenge warna pata nahi"}
+{"id": "M101", "language": "hi", "intent": "deliver", "day": "today", "slot": "none", "text": "बेटा मैं छत पर कपड़े सुखा रही थी घंटी सुनाई नहीं दी आज तो अब पूरा दिन घर पर ही हूं भेज दो उसको"}
+{"id": "M102", "language": "hi", "intent": "deliver", "day": "none", "slot": "none", "text": "लौटाने की बात किसने की? हमें तो उसका इंतज़ार है"}
+{"id": "M103", "language": "hi", "intent": "deliver", "day": "in_2_days", "slot": "morning", "text": "कल नहीं परसों, पूजा के बाद 9 बजे के आसपास ठीक रहेगा"}
+{"id": "M104", "language": "hi", "intent": "deliver", "day": "later", "slot": "none", "text": "अगले महीने पेंशन आ जाए फिर ले लूंगा, चाहिए मुझे ज़रूर"}
+{"id": "M105", "language": "hi", "intent": "deliver", "day": "tomorrow", "slot": "evening", "text": "कल ऑफिस से छह बजे निकलूंगा, सात तक घर। उसके बाद कभी भी"}
+{"id": "M106", "language": "hi", "intent": "deliver", "day": "today", "slot": "afternoon", "text": "डॉक्टर के यहां आए हैं, आज 2 बजे तक लौट आएंगे, 3 बजे भिजवा दीजिए"}
+{"id": "M107", "language": "hi", "intent": "deliver", "day": "later", "slot": "none", "text": "हम लोग तीर्थ पर निकले हुए हैं बहू बच्चे सब साथ हैं, पंद्रह दिन का कार्यक्रम है। घर लौट आएं तब दे जाना"}
+{"id": "M108", "language": "hi", "intent": "deliver", "day": "none", "slot": "none", "text": "मना मत समझना, पैसे भी गिन के रखे हैं, बस आ जाए"}
+{"id": "M109", "language": "hi", "intent": "deliver", "day": "in_3_days", "slot": "morning", "text": "तीन दिन में मकान का काम खत्म हो जाएगा, उसी दिन सुबह 10 बजे ले आना"}
+{"id": "M110", "language": "hi", "intent": "deliver", "day": "none", "slot": "none", "text": "जो आपने लिखा है उसमें मुझे कोई दिक्कत नहीं"}
+{"id": "M111", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "कल तो बैंक और अस्पताल दोनों के चक्कर हैं, घर पर कोई नहीं मिलेगा"}
+{"id": "M112", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "उस वक्त मैं दवाई खाकर सो जाती हूं, दरवाज़ा कौन खोलेगा"}
+{"id": "M113", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "आज नहीं हो पाएगा भैया, फिर कभी"}
+{"id": "M114", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "मेरी ड्यूटी का कोई ठिकाना नहीं, कभी रात कभी दिन। मैं खुद बता दूंगा कब आना है"}
+{"id": "M115", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "इतनी जल्दी मत भेजो, अभी घर में पुताई चल रही है"}
+{"id": "M116", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "दिवाली के लिए मंगाया था, दिवाली कब की निकल गई। अब हमारे किस काम का"}
+{"id": "M117", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "पोते ने मोबाइल में कुछ दबा दिया होगा, हमने तो कुछ खरीदा ही नहीं"}
+{"id": "M118", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "मन बदल गया है, किसी और को बेच दीजिए"}
+{"id": "M119", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "लोगों ने लिखा है कि कपड़ा दो धुलाई में खराब हो जाता है। मैं तो नहीं ले रही"}
+{"id": "M120", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "बाज़ार से दूसरा आ गया घर में, अपना वाला अपने पास रखिए"}
+{"id": "M121", "language": "hi", "intent": "pay_online", "day": "none", "slot": "none", "text": "घर में नकद नहीं रहता, बेटी फोन से भेज दे तो चलेगा?"}
+{"id": "M122", "language": "hi", "intent": "pay_online", "day": "none", "slot": "none", "text": "आप अपना क्यूआर कोड भेज दीजिए, मैं उसी पर डाल देता हूं"}
+{"id": "M123", "language": "hi", "intent": "pay_online", "day": "in_2_days", "slot": "evening", "text": "परसों शाम 6 बजे आइए, पर पैसे मैं फोन पे से दूंगी"}
+{"id": "M124", "language": "hi", "intent": "new_address", "day": "none", "slot": "none", "text": "वो किराए का मकान छोड़े दो महीने हो गए, अब अपने घर में रहते हैं"}
+{"id": "M125", "language": "hi", "intent": "new_address", "day": "none", "slot": "none", "text": "मैं तो बेटे के पास आई हुई हूं, सामान इधर ही मंगवाना है"}
+{"id": "M126", "language": "hi", "intent": "new_address", "day": "tomorrow", "slot": "afternoon", "text": "घर के बजाय मेरी क्लिनिक पर दे जाएं तो अच्छा, कल दोपहर 2 बजे वहीं रहूंगी"}
+{"id": "M127", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "पैकेट का एक कोना फटा है और अंदर से कांच टूटने जैसी आवाज़ आ रही है। ऐसे कैसे ले लूं"}
+{"id": "M128", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "डिलीवरी वाले ने फोन पर मुझे उल्टा सीधा बोला और काट दिया"}
+{"id": "M129", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "सामने वाली आंटी ले लेंगी, उनको पकड़ा दीजिए"}
+{"id": "M130", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "एक बार किसी से फोन पर बात हो जाए तो समझा दूं, इतना लिखना मुझसे होता नहीं"}
+{"id": "M131", "language": "hi", "intent": "already_paid", "day": "none", "slot": "none", "text": "दो दो बार पैसे लोगे क्या? खाते से तो पहले ही निकल चुके हैं"}
+{"id": "M132", "language": "hi", "intent": "already_paid", "day": "none", "slot": "none", "text": "मेरे दामाद ने ऑर्डर वाले दिन ही कार्ड से सारा हिसाब कर दिया था"}
+{"id": "M133", "language": "hi", "intent": "wrong_number", "day": "none", "slot": "none", "text": "जिनको आप ढूंढ रहे हैं वो यह नंबर कब का छोड़ चुके हैं"}
+{"id": "M134", "language": "hi", "intent": "wrong_number", "day": "none", "slot": "none", "text": "मैं वो नहीं हूं बेटा, यह तो स्कूल के दफ्तर का फोन है"}
+{"id": "M135", "language": "hi", "intent": "which_order", "day": "none", "slot": "none", "text": "डिब्बे में है क्या? घर में तीन लोग मंगवाते रहते हैं"}
+{"id": "M136", "language": "hi", "intent": "which_order", "day": "none", "slot": "none", "text": "कुल कितने रुपये देने होंगे"}
+{"id": "M137", "language": "hi", "intent": "which_order", "day": "none", "slot": "none", "text": "कब तक पहुंचेगा मेरा सामान, कुछ अता पता है?"}
+{"id": "M138", "language": "hi", "intent": "discount", "day": "none", "slot": "none", "text": "थोड़ा कम करो भाई, इतने का तो यह है ही नहीं"}
+{"id": "M139", "language": "hi", "intent": "discount", "day": "none", "slot": "none", "text": "रिटायर आदमी हूं, पचास सौ रुपये की छूट मिल जाती तो मेहरबानी होती"}
+{"id": "M140", "language": "hi", "intent": "stop_messages", "day": "none", "slot": "none", "text": "दिन में दस बार घंटी बजती है आपके संदेशों से, अब और नहीं"}
+{"id": "M141", "language": "hi", "intent": "stop_messages", "day": "none", "slot": "none", "text": "आपकी तरफ से आगे कोई संदेश न आए, बड़ी कृपा होगी"}
+{"id": "M142", "language": "hi", "intent": "angry", "day": "none", "slot": "none", "text": "शर्म आनी चाहिए तुम लोगों को, निकम्मे कहीं के"}
+{"id": "M143", "language": "hi", "intent": "refuses", "day": "none", "slot": "none", "text": "जी नहीं, बिल्कुल गलत"}
+{"id": "M144", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "इनसे पूछकर बताती हूं, अभी सो रहे हैं"}
+{"id": "M145", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "एक मन करता है ले लूं, एक मन करता है रहने दूं"}
+{"id": "M146", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "सरसों के तेल का दाम फिर बढ़ गया क्या"}
+{"id": "M147", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "जय श्री कृष्णा 🙏 आपका दिन शुभ हो"}
+{"id": "M148", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "वह जो उस दिन वाली बात थी उसका क्या हुआ"}
+{"id": "M149", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "माफ करना, बेटे को लिख रहा था, आपके पास आ गया"}
+{"id": "M150", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "हम्म सोचने दीजिए ज़रा"}
+{"id": "M151", "language": "ta", "intent": "deliver", "day": "none", "slot": "none", "text": "திருப்பி அனுப்பிடாதீங்க, பையன் தினமும் கேட்டுட்டே இருக்கான்"}
+{"id": "M152", "language": "ta", "intent": "deliver", "day": "tomorrow", "slot": "none", "text": "நாளைக்கு ஆபீஸ் லீவு, நாள் முழுக்க வீட்லதான் இருப்பேன்"}
+{"id": "M153", "language": "ta", "intent": "deliver", "day": "in_2_days", "slot": "morning", "text": "நாளைக்கு வேண்டாம், நாளை மறுநாள் காலைல 10 மணிக்குள்ள வந்தா நல்லது"}
+{"id": "M154", "language": "ta", "intent": "deliver", "day": "later", "slot": "none", "text": "இந்த மாசம் செலவு ஜாஸ்தி ஆயிடுச்சு, அடுத்த மாசம் சம்பளம் வந்ததும் வாங்கிக்கிறேன். அதுவரைக்கும் வெச்சிருங்க"}
+{"id": "M155", "language": "ta", "intent": "deliver", "day": "today", "slot": "evening", "text": "இன்னைக்கு ராத்திரி 7 மணிக்கு மேல வீட்டுக்காரர் வந்துடுவார், அப்ப குடுங்க"}
+{"id": "M156", "language": "ta", "intent": "deliver", "day": "none", "slot": "none", "text": "யாரு வேண்டாம்னு சொன்னது? நான் அதுக்காகத்தான் காத்துட்டு இருக்கேன்"}
+{"id": "M157", "language": "ta", "intent": "deliver", "day": "none", "slot": "none", "text": "நீங்க எழுதினதுல எனக்கு ஒரு பிரச்சனையும் இல்ல"}
+{"id": "M158", "language": "ta", "intent": "deliver", "day": "tomorrow", "slot": "afternoon", "text": "naalaiku saapada 1 manikku veetuku varuven, 2.30 varaikum iruppen, appo kudunga"}
+{"id": "M159", "language": "ta", "intent": "deliver", "day": "later", "slot": "none", "text": "kudumbathoda ooruku vandhurukom, rendu vaaram aagum. thirumbi vandhadhum vaangikaren"}
+{"id": "M160", "language": "ta", "intent": "deliver", "day": "in_3_days", "slot": "none", "text": "moonu naal kazhichu vaanga, appo function ellam mudinjidum"}
+{"id": "M161", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "நாளைக்கு முழுக்க கல்யாண வீட்ல இருப்போம், கதவு பூட்டிதான் இருக்கும்"}
+{"id": "M162", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "அந்த நேரத்துல நான் ஸ்கூல்ல பாடம் எடுத்துட்டு இருப்பேன், வந்து வாங்க முடியாது"}
+{"id": "M163", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "இப்போ வெளியூர்ல மாட்டிக்கிட்டேன், இந்த தடவை முடியாது. எப்பன்னு அப்புறம் சொல்றேன்"}
+{"id": "M164", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "innaiku romba busy ma, vera oru naal paathukalam"}
+{"id": "M165", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "kaalaila enaku duty iruku, andha time set aagadhu"}
+{"id": "M166", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "கடைலயே ஒண்ணு வாங்கிட்டேன், இது இனிமே எனக்கு எதுக்கு"}
+{"id": "M167", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "எங்க வீட்ல யாரும் எதுவும் ஆர்டர் போடல, இது என்னன்னே எங்களுக்கு தெரியாது"}
+{"id": "M168", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "பிறந்தநாளுக்குனு போட்டது, அது போன வாரமே முடிஞ்சிடுச்சு. இனி வந்து என்ன பிரயோஜனம்"}
+{"id": "M169", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "குழந்தை போன்ல விளையாடும்போது தெரியாம அமுக்கிருச்சு, நாங்க வாங்கணும்னு நெனைக்கவே இல்ல"}
+{"id": "M170", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "manasu maaritten, neengale vechukonga"}
+{"id": "M171", "language": "ta", "intent": "pay_online", "day": "none", "slot": "none", "text": "கையில பணம் இல்ல, போன்ல இருந்து அனுப்பினா ஒத்துக்குவீங்களா"}
+{"id": "M172", "language": "ta", "intent": "pay_online", "day": "none", "slot": "none", "text": "ஸ்கேன் பண்ணி குடுக்கலாமா இல்ல நோட்டா தான் வேணுமா"}
+{"id": "M173", "language": "ta", "intent": "pay_online", "day": "tomorrow", "slot": "evening", "text": "naalaiku saayandhiram 6 manikku vandha gpay pannidren, cash vechukradhe illa"}
+{"id": "M174", "language": "ta", "intent": "new_address", "day": "none", "slot": "none", "text": "அந்த வீட்ட காலி பண்ணி ஒரு மாசம் ஆச்சு, இப்போ வேற ஏரியால இருக்கோம்"}
+{"id": "M175", "language": "ta", "intent": "new_address", "day": "tomorrow", "slot": "morning", "text": "வீட்டுக்கு வேண்டாம், கடைக்கு கொண்டு வாங்க. நாளைக்கு காலைல 11 மணி வரைக்கும் அங்கதான் இருப்பேன்"}
+{"id": "M176", "language": "ta", "intent": "new_address", "day": "none", "slot": "none", "text": "naan ippo amma veetla iruken, inga anuppa mudiyuma"}
+{"id": "M177", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "பெட்டி நசுங்கி ஒரு பக்கம் கிழிஞ்சு இருந்துச்சு, அத எப்படி வாங்குறது"}
+{"id": "M178", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "டெலிவரி பையன் எங்க அம்மாகிட்ட மரியாதை இல்லாம கத்திட்டு போனான். அவங்க வயசானவங்க, கதவு திறக்க கொஞ்சம் லேட் ஆச்சு அவ்ளோதான்"}
+{"id": "M179", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "எதிர் வீட்டு அக்காகிட்ட குடுத்துட்டு போகலாமா"}
+{"id": "M180", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "mele vara 50 rs extra ketaan unga aalu, idhu enna niyayam"}
+{"id": "M181", "language": "ta", "intent": "already_paid", "day": "none", "slot": "none", "text": "ஆர்டர் போட்ட அன்னைக்கே அக்கவுண்ட்ல இருந்து போயிடுச்சு, மறுபடியும் ஏன் கேக்கறீங்க"}
+{"id": "M182", "language": "ta", "intent": "already_paid", "day": "none", "slot": "none", "text": "oru paisa kooda baaki illa, order podumbodhe card la kattiyachu"}
+{"id": "M183", "language": "ta", "intent": "wrong_number", "day": "none", "slot": "none", "text": "இந்த நம்பர் எனக்கு வந்தே பத்து நாள்தான் ஆகுது, நீங்க தேடறவங்க வேற யாரோ"}
+{"id": "M184", "language": "ta", "intent": "wrong_number", "day": "none", "slot": "none", "text": "இது மெடிக்கல் ஷாப் போன் சார், நீங்க தேடுற ஆள் இங்க இல்ல"}
+{"id": "M185", "language": "ta", "intent": "which_order", "day": "none", "slot": "none", "text": "உள்ள என்ன இருக்கு? நாலஞ்சு போட்டிருக்கேன், எதுன்னு தெரியல"}
+{"id": "M186", "language": "ta", "intent": "which_order", "day": "none", "slot": "none", "text": "எவ்வளவு காசு எடுத்து வைக்கணும்"}
+{"id": "M187", "language": "ta", "intent": "which_order", "day": "none", "slot": "none", "text": "neenga yaaru, endha company la irundhu pesareenga"}
+{"id": "M188", "language": "ta", "intent": "discount", "day": "none", "slot": "none", "text": "என் ஃப்ரெண்டுக்கு இதே 250 ரூபா கம்மியா கிடைச்சுது, எனக்கும் பாத்து போடுங்க"}
+{"id": "M189", "language": "ta", "intent": "discount", "day": "none", "slot": "none", "text": "ivlo late ah vandhutu delivery charge vera va, adha vittu kudunga"}
+{"id": "M190", "language": "ta", "intent": "stop_messages", "day": "none", "slot": "none", "text": "காலைல இருந்து போன் சத்தம் நிக்கவே இல்ல உங்களால, போதும்பா"}
+{"id": "M191", "language": "ta", "intent": "stop_messages", "day": "none", "slot": "none", "text": "என் நம்பர உங்க லிஸ்ட்ல இருந்து எடுத்துடுங்க"}
+{"id": "M192", "language": "ta", "intent": "angry", "day": "none", "slot": "none", "text": "உருப்படாத பசங்க, ஒரு வேலையும் ஒழுங்கா தெரியாது"}
+{"id": "M193", "language": "ta", "intent": "refuses", "day": "none", "slot": "none", "text": "illa illa, adhu sari illa"}
+{"id": "M194", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "வீட்டுக்காரர்கிட்ட கேட்டுதான் சொல்லணும்"}
+{"id": "M195", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "சாரி, தங்கச்சிக்கு அனுப்ப வேண்டியது உங்களுக்கு வந்துடுச்சு"}
+{"id": "M196", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "வாங்கலாமா வேண்டாமான்னு ஒரே குழப்பமா இருக்கு"}
+{"id": "M197", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "மெட்ரோ ட்ரெயின் எத்தனை மணி வரைக்கும் ஓடும்"}
+{"id": "M198", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "அன்னைக்கு சொன்னேனே, அது என்ன ஆச்சு"}
+{"id": "M199", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "vanakkam, saptingala"}
+{"id": "M200", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "paakalam paakalam"}

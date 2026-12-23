@@ -92,7 +92,7 @@ def answer(row: dict, ask_ai=None) -> tuple[bool, str, str]:
 
 
 def rules_alone(messages: list[dict]) -> list[tuple[bool, str, str]]:
-    ours, own_reader.read = own_reader.read, lambda text: None
+    ours, own_reader.read = own_reader.read, lambda *_: None
     try:
         return [answer(row) for row in messages]
     finally:

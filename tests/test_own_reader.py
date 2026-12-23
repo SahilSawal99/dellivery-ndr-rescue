@@ -7,11 +7,13 @@ from itertools import product
 import pytest
 
 from app import agent, own_reader
+from app.db import Conversation
 from app.desk import Desk
 from app.knowledge import ABOUT
 from app.masking import is_private
 from app.reader import INTENTS, Reading
 from app.replies import LANGUAGES, TEXT
+from app.understand import understand
 from evals import train_reader, unseen
 from tests.test_conversations import Chat
 from tests.test_reader import ORDER, PUZZLE, PUZZLES, STAGES, FakeReader, handle, reach
@@ -37,9 +39,9 @@ def test_it_was_trained_on_the_examples_in_this_repository():
 def test_it_still_reads_messages_it_never_saw():
     rows = unseen.messages()
     read = [row for row in rows if row["read"]]
-    assert sum(row["rules"] == row["intent"] for row in rows) >= 70
-    assert sum(row["both"] == row["intent"] for row in rows) >= 145
-    assert sum(row["read"] != row["intent"] for row in read) <= 3 and len(read) >= 70
+    assert sum(row["rules"] == row["intent"] for row in rows) >= 145
+    assert sum(row["both"] == row["intent"] for row in rows) >= 345
+    assert sum(row["read"] != row["intent"] for row in read) <= 12 and len(read) >= 210
 
 
 def test_the_chances_add_up_to_one():
@@ -121,7 +123,7 @@ def test_a_private_message_is_read_here_and_never_sent(chat):
     chat.service.reader = FakeReader(Reading("deliver"))
     text = "I am in hospital after an operation, nobody will be home that day"
     assert is_private(text) and "Which day" in chat.says(text)
-    assert chat.service.reader.asked == [] and ("APP_READ", "wants another time, 93% sure") in events(chat)
+    assert chat.service.reader.asked == [] and ("APP_READ", "wants another time, 90% sure") in events(chat)
 
 
 @pytest.mark.parametrize("text", ["pasand nahi aaya to kya fayda", "my wife bought the same thing already so no use now"])
@@ -134,3 +136,36 @@ def test_a_guess_does_not_put_a_booked_delivery_in_doubt(text):
 def test_an_address_is_not_taken_for_something_else():
     order, state = replace(ORDER, reason="ADDRESS_ISSUE"), agent.new_state() | {"awaiting": "start"}
     assert handle(order, state, "my wife bought the same thing already so no use now")[0].reading is None
+
+
+# -- when it may question the rules -------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "back to back meetings whole day today, wont be able to collect it", "kal to poore din court me rahungi, ghar pe tala hoga",
+    "வேற ஒரு நாள் பாக்கலாம், நாளைக்கு ஊர்ல இல்ல"])
+def test_a_day_when_nobody_is_home_is_not_offered_back(chat, text):
+    chat.says(text)
+    with chat.service.db.session() as s:
+        state = s.get(Conversation, chat.id).state
+    assert (state["day"], state["awaiting"]) == (None, "day")
+
+
+def test_what_the_rules_read_is_kept_when_the_reader_adds_to_it(chat):
+    said = chat.says("परसों शाम 6 बजे आइए, पर पैसे मैं फोन पे से दूंगी")
+    assert "23" in said and "ऑनलाइन" in said
+
+
+@pytest.mark.parametrize("text", [
+    "tomorrow evening", "cancel it", "yes send it back", "don't cancel it", "no wait, don't cancel it", "No, change it", "STOP",
+    "i want to talk to a person",
+    "aadmi se baat karni hai machine se nahi", "actually no, i have an exam that day. thursday afternoon", "aaj nahi ho payega, kal pakka",
+    "अभी हाथ थोड़ा तंग है, नहीं ले पाऊंगा। ऑर्डर लौटा दीजिए", "thats the only address i have", "can we reschedule?", "already paid by upi",
+    "Flat 302, Shanti Apartments, near SBI ATM, 411021", "can he come tomorrow at 5 sharp?"])
+def test_plain_words_are_never_put_in_doubt(text):
+    assert not agent.doubtful(text, understand(text))
+
+
+def test_a_doubt_writes_nothing(chat):
+    for text in ("tomorrow is a wedding in our family, everybody will be out", "Bring it to my shop instead of the house, I'll be sitting there"):
+        chat.says(text)
+    assert chat.shipment["status"] == "NDR" and chat.count("REATTEMPT_SCHEDULED") == 0

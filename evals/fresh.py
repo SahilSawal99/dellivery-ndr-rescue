@@ -1,5 +1,5 @@
 """
-160 conversations by independent testers: two AI agents (Claude), who wrote them before seeing any of our code.
+240 conversations by independent testers: three AI agents (Claude), who wrote them before seeing any of our code.
 
     python -m evals.fresh [--faults]    # free: no AI model, a pretend TMS
 
@@ -7,6 +7,7 @@ At first sight, before anything was fixed:
     batch 1 (EN01...)    69 of 80 right; 57 if the customer says yes only once
     batch 2 (EN201...)   59 of 80 right, saying yes only once. Written after batch 1 was fixed. Eight of the 21 misses
                          are an unusual yes ("lock it in"): the agent asks once more, and writes nothing until it is clear.
+    batch 3 (EN301...)   74 of 80 right, saying yes only once. Written after batch 2 was fixed.
 
 Each miss was then looked at and its cause fixed, so what this prints now is a check that they stay
 fixed, not a score. For a new score, new conversations are needed.
@@ -25,7 +26,7 @@ from pathlib import Path
 from app import dates
 from app.db import Conversation, Database
 from app.service import Service
-from app.tms import RateLimiter, TmsClient
+from app.tms import RateLimiter, TmsClient, TmsUnavailable
 from evals.fake_tms import FakeTms
 
 FILE = Path(__file__).with_name("fresh.jsonl")
@@ -73,7 +74,10 @@ def _play(row: dict, faults: bool) -> list[str]:
     tms = TmsClient("http://tms", "k", transport=fake.transport, limiter=RateLimiter(10_000), sleep=lambda _: None)
     db = Database("sqlite://")
     service = Service(db, lambda _: tms, timedelta(hours=1), None)
-    chat, _ = service.start(awb, "k")
+    try:
+        chat, _ = service.start(awb, "k")
+    except TmsUnavailable:  # seven faults in a row. The background job then tries again
+        chat, _ = service.start(awb, "k")
     replies = [service.receive(chat, turn) for turn in row["customer_turns"]]
     with db.session() as s:
         status = s.get(Conversation, chat).status
