@@ -91,7 +91,7 @@ TEXT = {
         "en": "Your delivery is already booked for {when}. Would you like to change it?",
         "hinglish": "Aapki delivery {when} ke liye pehle se booked hai. Kya aap badalna chahte hain?",
         "hi": "आपकी डिलीवरी {when} के लिए पहले से बुक है। क्या आप बदलना चाहते हैं?",
-        "ta": "உங்கள் டெலிவரி {when}க்கு ஏற்கனவே பதிவாகியுள்ளது. மாற்ற வேண்டுமா?"},
+        "ta": "உங்கள் டெலிவரி ஏற்கனவே பதிவாகியுள்ளது: {when}. மாற்ற வேண்டுமா?"},
 
     # -- asking for what is missing --
     "need_day": {
@@ -135,10 +135,15 @@ TEXT = {
         "hi": "{pincode} सही पिनकोड नहीं है, 6 अंक होने चाहिए। कृपया देखकर दोबारा भेजिए।",
         "ta": "{pincode} சரியான பின்கோடு அல்ல, 6 இலக்கங்கள் வேண்டும். சரிபார்த்து மீண்டும் அனுப்புங்கள்."},
     "pincode_unserviceable": {
-        "en": "Sorry, we do not deliver to pincode {pincode}. Is there another address, or should we send the order back?",
-        "hinglish": "Sorry, pincode {pincode} par hum deliver nahi karte. Koi aur address hai, ya order wapas bhej dein?",
-        "hi": "माफ़ कीजिए, पिनकोड {pincode} पर हम डिलीवरी नहीं करते। कोई और पता है, या ऑर्डर वापस भेज दें?",
-        "ta": "மன்னிக்கவும், பின்கோடு {pincode} க்கு டெலிவரி இல்லை. வேறு முகவரி உள்ளதா, அல்லது ஆர்டரைத் திருப்பி அனுப்பலாமா?"},
+        "en": "Sorry, we do not deliver to pincode {pincode}.",
+        "hinglish": "Sorry, pincode {pincode} par hum deliver nahi karte.",
+        "hi": "माफ़ कीजिए, पिनकोड {pincode} पर हम डिलीवरी नहीं करते।",
+        "ta": "மன்னிக்கவும், பின்கோடு {pincode} க்கு டெலிவரி இல்லை."},
+    "other_address": {
+        "en": "Is there another address, or should we send the order back?",
+        "hinglish": "Koi aur address hai, ya order wapas bhej dein?",
+        "hi": "कोई और पता है, या ऑर्डर वापस भेज दें?",
+        "ta": "வேறு முகவரி உள்ளதா, அல்லது ஆர்டரைத் திருப்பி அனுப்பலாமா?"},
     "pincode_city": {
         "en": "Pincode {pincode} does not look like a {city} pincode. Please send the correct one, or reply YES if it is right.",
         "hinglish": "Pincode {pincode} {city} ka nahi lag raha. Please sahi pincode bhejiye, ya sahi hai to YES likhein.",
@@ -173,7 +178,7 @@ TEXT = {
     # -- after the TMS accepted it --
     "done_reattempt": {
         "en": "Done. Your delivery is booked for {when}.", "hinglish": "Ho gaya. Aapki delivery {when} ke liye booked hai.",
-        "hi": "हो गया। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "முடிந்தது. உங்கள் டெலிவரி {when}க்கு பதிவாகியுள்ளது."},
+        "hi": "हो गया। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "முடிந்தது. உங்கள் டெலிவரி பதிவாகியுள்ளது: {when}."},
     "done_address": {
         "en": "Your address is updated.", "hinglish": "Aapka address update ho gaya hai.",
         "hi": "आपका पता अपडेट हो गया है।", "ta": "உங்கள் முகவரி புதுப்பிக்கப்பட்டது."},
@@ -202,6 +207,9 @@ TEXT = {
     "redirect": {
         "en": "I can only help with your {brand} delivery.", "hinglish": "Main sirf aapki {brand} delivery mein madad kar sakta hoon.",
         "hi": "मैं सिर्फ़ आपकी {brand} डिलीवरी में मदद कर सकता हूँ।", "ta": "உங்கள் {brand} டெலிவரிக்கு மட்டுமே என்னால் உதவ முடியும்."},
+    "not_understood": {
+        "en": "Sorry, I did not understand that.", "hinglish": "Maaf kijiye, main samajh nahi paya.",
+        "hi": "माफ़ कीजिए, मैं समझ नहीं पाया।", "ta": "மன்னிக்கவும், எனக்குப் புரியவில்லை."},
     "order_info": {
         "en": "This is about your {brand} order: {item}, Rs {amount} cash on delivery.", "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount} cash on delivery.",
         "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount} कैश ऑन डिलीवरी।", "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount} பணம் கொடுத்து பெறுதல்."},
@@ -238,7 +246,7 @@ FORMAL = {
         "hi": "जी ज़रूर। कृपया बताएँ क्या बदलना है।", "ta": "நிச்சயமாக. எதை மாற்ற வேண்டும் என்று தயவுசெய்து சொல்லுங்கள்."},
     "done_reattempt": {
         "en": "Thank you. Your delivery is booked for {when}.", "hinglish": "Dhanyavaad. Aapki delivery {when} ke liye booked hai.",
-        "hi": "धन्यवाद। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "நன்றி. உங்கள் டெலிவரி {when}க்கு பதிவாகியுள்ளது."},
+        "hi": "धन्यवाद। आपकी डिलीवरी {when} के लिए बुक है।", "ta": "நன்றி. உங்கள் டெலிவரி பதிவாகியுள்ளது: {when}."},
     "done_rto": {
         "en": "Thank you. The order will be sent back and we will not attempt delivery again.", "hinglish": "Dhanyavaad. Order wapas bhej diya jayega, dobara delivery nahi hogi.",
         "hi": "धन्यवाद। ऑर्डर वापस भेज दिया जाएगा, दोबारा डिलीवरी नहीं होगी।", "ta": "நன்றி. ஆர்டர் திருப்பி அனுப்பப்படும், மீண்டும் டெலிவரி முயற்சி இருக்காது."},

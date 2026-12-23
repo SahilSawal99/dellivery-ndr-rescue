@@ -59,6 +59,8 @@ def next_step(order: Order, before: dict, state: dict, step: agent.Step, lang: s
     said = {"again": say("redirect", lang, brand=order.brand), "money": say("no_promise_short", lang), "stop": say("opt_out_hint", lang),
             "order": say("order_info", lang, brand=order.brand, item=order.item, amount=order.amount),
             "all set": say("all_set", lang), "change?": say("what_to_change", lang)}
+    if step.replies[0].startswith(say("not_understood", lang)):
+        return "again"
     for name, text in said.items():
         if step.replies[0].startswith(text):
             return name

@@ -613,3 +613,78 @@ def test_nobody_came_goes_to_a_person_but_thanks_does_not(chat, monkeypatch):
     set_time(monkeypatch, 2026, 12, 22, 15, 0)
     assert "all set" in c.says("thank you")
     assert "A person will look at it" in c.says("nobody came")  # the answer used to be "You're all set"
+
+
+# -- found by an independent tester with 80 new conversations ------------------------------
+
+@pytest.mark.parametrize("slip", ["sorry 1 digit was missing, 411021", "sorry i typed 5 digits, its 411021", "ek number 0 chhut gaya, 411021",
+                                  "sorry ek 3 zyada lag gaya, 411021", "ओह, एक अंक छूट गया, 411021", "411021"])
+def test_correcting_the_pincode_keeps_the_street(chat, slip):
+    c = chat("ADDRESS_ISSUE")
+    c.says("Pls change address to Flat 302, Shanti Apartments, near SBI ATM, 41102", slip, "ok")
+    assert (c.shipment["address"]["line1"], c.shipment["address"]["pincode"]) == ("Flat 302, Shanti Apartments", "411021")
+
+
+def test_a_complaint_with_a_number_is_not_a_street(chat):
+    c = chat("ADDRESS_ISSUE")
+    assert "house or flat number" in c.says("I called your office 3 times, no one picks up", "near the temple", "411045")
+
+
+def test_a_flat_number_alone_never_replaces_the_street(chat):
+    c = chat()
+    assert "with the street" in c.says("tomorrow evening", "yes, flat 302")
+    assert "Flat 302" not in c.says("yes") and c.booked is None
+    assert "flat 302, Tulsi Road, landmark SBI ATM" in c.says("Tulsi Road", "near SBI ATM", "411021")
+
+
+def test_the_street_on_file_is_asked_for_and_never_shown(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says("near Ganesh Mandir, 411021")
+    assert "Civil Lines" not in " ".join(c.agent_texts) and "house or flat number" in c.agent_texts[-1]
+
+
+def test_a_house_with_a_name_is_an_address(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says("Rose Villa, MG Road, near SBI ATM, 411021", "yes")
+    assert c.shipment["address"]["line1"] == "Rose Villa, MG Road"
+
+
+def test_a_pincode_corrected_after_it_was_saved_keeps_the_new_street(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says(ADDRESS, "yes", "sorry, the pincode is 411045", "yes")
+    assert (c.shipment["address"]["line1"], c.shipment["address"]["pincode"]) == ("Flat 302, Shanti Apartments", "411045")
+
+
+@pytest.mark.parametrize("text", ["thats the only address i have", "no other address", "दूसरा कोई पता नहीं है", "aur koi address nahi hai", "no"])
+def test_no_address_we_can_reach_leads_to_a_return_if_they_confirm(chat, text):
+    c = chat("ADDRESS_ISSUE")
+    assert "Is there another address" in c.says("22 Lake View Road, near the water tank, 999999")
+    c.says(text)
+    assert c.shipment["status"] == "NDR"
+    c.says("yes")
+    assert c.shipment["status"] == "RTO_CONFIRMED"
+
+
+def test_another_address_does_not_keep_the_landmark_of_the_first(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says("22 Lake View Road, near the water tank, 999999")
+    assert "landmark near your home" in c.says("then my office: 4th floor, Galaxy Tower, 411001")
+
+
+@pytest.mark.parametrize("text, part", [
+    ("your boy never rings the bell", "did not understand"), ("who won the match?", "only help with your Snitch delivery")])
+def test_not_understood_is_not_the_same_as_off_topic(chat, text, part):
+    assert part in chat().says(text)
+
+
+def test_a_yes_in_capitals_does_not_change_the_language(chat):
+    assert "Ho gaya" in chat(language=None).says("kal shaam ko", "YES")
+
+
+@pytest.mark.parametrize("text, why", [
+    ("I want to talk to a person", "asked for a person"), ("I already paid for this", "says it is already paid"),
+    ("wrong number", "says it is the wrong number")])
+def test_the_desk_sees_why_it_got_the_case(chat, text, why):
+    c = chat()
+    c.says(text)
+    assert c.service.timeline(c.awb)[-1] == {"at": c.service.timeline(c.awb)[-1]["at"], "event": "CONVERSATION_NEEDS_DESK", "detail": why}

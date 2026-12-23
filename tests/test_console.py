@@ -145,6 +145,7 @@ def test_thanks_to_the_desk_never_confirms_what_the_agent_had_asked(tmp_path):
     desk.act(c.id, "reattempt", day(TUE), "evening")
     desk.resolve(c.id)
     assert desk.conversation(c.id)["suggestions"] == []  # there was still a button "Yes, correct"
+    assert c.agent_texts[-1] == "Done. Your delivery is booked for Tuesday 22 Dec, evening."  # the customer hears of it
     c.says("ok thank you")
     assert c.shipment["status"] == "REATTEMPT_SCHEDULED" and c.booked == (TUE, "evening")
 
@@ -159,6 +160,14 @@ def test_filters_and_people_first(chat, desk):
     assert desk.conversations(reason="ADDRESS_ISSUE", language="ta")["total"] == 1
     assert desk.conversations(search="b2")["total"] == 1
     assert desk.conversations(source="test")["total"] == 0
+
+
+def test_the_longest_waiting_case_is_on_top(chat, desk, monkeypatch):
+    for n in range(3):
+        monkeypatch.setattr(dates, "now", lambda n=n: datetime(2026, 12, 21, 11 + n, 0, tzinfo=dates.IST))
+        i, _ = chat.service.start(chat.tms.add(f"W{n}"), "k")
+        chat.service.receive(i, "I want to talk to a person")
+    assert [c["awb"] for c in desk.conversations()["conversations"]] == ["W0", "W1", "W2", "A1"]
 
 
 def test_metrics_count_a_rescue_only_when_it_is_booked_and_not_returned(chat, desk):

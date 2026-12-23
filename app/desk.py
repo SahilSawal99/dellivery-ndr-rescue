@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import case, func, select
 
 from . import dates
-from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, hand_over, suggestions
+from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
 from .brands import ACTIONS, STANDARD
 from .costs import Prices, cost
 from .db import BrandSettings, Conversation, Event, Message, TmsWrite, utc
@@ -35,7 +35,7 @@ class Desk:
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
                       search: str = "", source: str = "pilot", limit: int = 100) -> dict[str, Any]:
-        """The live list: cases that need a person first, then the most recent."""
+        """The live list: cases that need a person first, the longest waiting on top, then the most recent."""
         query = select(Conversation).where(Conversation.source == source)
         for column, value in ((Conversation.status, status), (Conversation.language, language),
                               (Conversation.order["reason"].as_string(), reason),
@@ -49,7 +49,8 @@ class Desk:
         urgent = case((Conversation.status == NEEDS_DESK, 0), (Conversation.status == HUMAN, 1), else_=2)
         with self.db.session() as s:
             total = s.scalar(select(func.count()).select_from(query.subquery()))
-            rows = s.scalars(query.order_by(urgent, Conversation.updated_at.desc()).limit(limit)).all()
+            waiting_longest = case((Conversation.status == NEEDS_DESK, Conversation.updated_at))
+            rows = s.scalars(query.order_by(urgent, waiting_longest, Conversation.updated_at.desc()).limit(limit)).all()
             newest = select(func.max(Message.id)).where(Message.conversation_id.in_([c.id for c in rows])).group_by(Message.conversation_id)
             last = {m.conversation_id: m for m in s.scalars(select(Message).where(Message.id.in_(newest)))}
             brands = s.scalars(select(Conversation.order["brand"].as_string()).where(Conversation.source == source).distinct())
@@ -217,6 +218,8 @@ class Desk:
                 with self.db.session() as s:
                     c = self._get(s, conversation_id)
                     c.resolved_at = c.resolved_at or self.service._now()
+                    order = Order(**c.order)
+                    self.service._say(s, c, done(order, result, c.language, self.service.rules(s, order)))  # so the customer knows it too
             elif result.outcome == "unknown":
                 raise NotAllowed("The TMS did not confirm it. It will be retried automatically; do not book it again.")
             else:

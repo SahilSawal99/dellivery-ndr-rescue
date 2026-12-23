@@ -205,3 +205,35 @@ def test_no_message_can_keep_the_server_busy(text):
     started = time.perf_counter()
     understand(text, expects_address=True)
     assert time.perf_counter() - started < 0.5  # the first one took 2.4 seconds, and nobody else was answered meanwhile
+
+
+@pytest.mark.parametrize("text, day, slot", [
+    ("naalaikku kaalaila vaanga", TUE, "morning"), ("நாளைக்கு மதியத்துக்கு மேல வாங்க", TUE, "afternoon"), ("naalaikku madhiyam", TUE, "afternoon"),
+    ("நாளைக்கு சாயந்தரம்", TUE, "evening"), ("kal 7 baje ke baad", TUE, "evening"),
+    ("tomorrow after 7", TUE, "evening"), ("kal subah 8 baje", TUE, "morning")])
+def test_days_and_times_as_they_are_spoken(text, day, slot):
+    u = understand(text)
+    assert (u.day, u.slot) == (day, slot)
+
+
+@pytest.mark.parametrize("field, texts", [
+    ("wants_human", ["मुझे किसी आदमी से बात करनी है", "யாராவது ஆபீஸர் கிட்ட பேசணும்", "kisi bande se baat karao", "let me talk to an actual person"]),
+    ("prepaid", ["मोबाइल से पेमेंट कर दूं क्या?", "online la pay panren, link anupunga", "லிங்க் அனுப்புங்க", "link de do online bhar dunga"]),
+    ("asks_discount", ["reduce 200 rs and i'll take it", "500 me doge to le lunga", "will i get my money back",
+                       "konjam rate kammi pannunga", "थोड़ा सस्ता कर दो"]),
+    ("new_address", ["house number is missing in the address", "makan number reh gaya tha", "வீட்டு நம்பர் விட்டு போச்சு", "அட்ரஸ் மாத்தணும்"]),
+    ("wants_it", ["parcel venum", "parcel chahiye mujhe", "हां मुझे पार्सल चाहिए", "Hi, yes I still want the parcel", "எனக்கு பார்சல் வேணும்"]),
+    ("abuse", ["லூசு பசங்களா, அறிவே இல்லையா உங்களுக்கு"]),
+    ("rto", ["நான் எதுவும் வாங்கலையே", "maine to kuch mangwaya hi nahi"])])
+def test_more_ways_to_say_it(field, texts):
+    for text in texts:
+        assert getattr(understand(text), field), text
+
+
+@pytest.mark.parametrize("field, texts", [
+    ("asks_discount", ["मकान नंबर छूट गया था"]), ("rto", ["My father refused it, I do want it", "mat bhejo message"]),
+    ("wants_it", ["I want my money back", "I don't want it", "order nahi chahiye", "मुझे पार्सल नहीं चाहिए"]),
+    ("no", ["அறிவே இல்லையா உங்களுக்கு"]), ("yes", ["parcel chahiye mujhe"])])
+def test_these_do_not_mean_that(field, texts):
+    for text in texts:
+        assert not getattr(understand(text), field), text

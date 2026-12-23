@@ -68,7 +68,7 @@ def test_the_desk_sees_what_the_ai_made_of_it_but_not_the_message(chat):
     c.says(PUZZLE, "my cousin will explain")
     events = [(e["event"], e["detail"]) for e in c.service.timeline(c.awb)]
     assert events[-3:] == [("AI_READ", "wants it delivered, Tuesday 22 Dec, evening"),
-                           ("AI_READ", "needs a person"), ("CONVERSATION_NEEDS_DESK", "")]
+                           ("AI_READ", "needs a person"), ("CONVERSATION_NEEDS_DESK", "asked for a person")]
     assert "cousin" not in str(events)
 
 

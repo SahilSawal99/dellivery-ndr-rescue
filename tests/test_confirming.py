@@ -40,7 +40,7 @@ def test_anything_more_than_a_clear_yes_is_not_booked(asked, text):
     "Haan, sahi hai", "haan bhai theek hai", "ji bilkul", "haan ghar par hu", "haan koi dikkat nahi", "haan budhwar shaam",
     "हाँ, सही है", "जी हाँ", "हाँ घर पर हूँ", "हाँ बुधवार शाम ठीक है", "ஆம், சரி", "ஆமாங்க", "சரி நேரத்துக்கு வாங்க", "ஆமாம் புதன்கிழமை மாலையில்",
     "haan chalega", "chalega", "theek rahega", "haan shaam ko aana", "हाँ चलेगा", "ok got it", "fine with me",
-    "சரி கொண்டு வாங்க", "ya", "yes i am at home"])
+    "சரி கொண்டு வாங்க", "ya", "yes i am at home", "yes, that works for me", "haan theek h", "ha yahi h", "haan sab sahi", "हां यही है", "हाँ।", "ஆமா கரெக்ட்"])
 def test_a_clear_yes_books_at_once(asked, text):
     asked.says(text)
     assert asked.booked == (WED, "evening")
@@ -70,7 +70,8 @@ def test_a_clear_yes_to_a_return(tmp_path, text):
 
 
 @pytest.mark.parametrize("text, mode", [
-    ("yes online", "PREPAID_PENDING"), ("haan UPI", "PREPAID_PENDING"),
+    ("yes online", "PREPAID_PENDING"), ("haan UPI", "PREPAID_PENDING"), ("Yes please, send me the link", "PREPAID_PENDING"),
+    ("हां लिंक भेजो", "PREPAID_PENDING"), ("சரி லிங்க் அனுப்புங்க", "PREPAID_PENDING"), ("ha bhej do link", "PREPAID_PENDING"),
     ("ok i will pay on delivery", "COD"), ("yes pay at home", "COD"), ("haan ghar pe payment", "COD"), ("yes cash only", "COD"), ("ok wait", "COD")])
 def test_a_yes_to_paying_online(tmp_path, text, mode):
     chat = Chat(tmp_path, "COD_NOT_READY")
