@@ -342,6 +342,16 @@ def test_when_will_it_come(chat):
     assert "Which day" in c.says("yes")  # to "would you like to change it?"
 
 
+@pytest.mark.parametrize("text", ["sorry, make it morning", "subah kar do", "सुबह कर दो"])
+def test_another_time_keeps_the_booked_day_and_needs_a_yes(chat, text):
+    c = chat()
+    c.says("Wednesday evening", "yes")
+    asked = c.says(text)
+    assert "23" in asked and c.booked == (WED, "evening")  # asked about that day, and nothing is changed yet
+    c.says("yes" if text.startswith("s") else "हाँ")
+    assert c.booked == (WED, "morning")
+
+
 def test_a_shipment_that_is_already_booked_when_we_write(chat):
     c = chat()
     c.shipment["next_attempt"] = {"date": WED, "slot": "morning"}

@@ -541,6 +541,10 @@ def _address_question(order: Order, state: dict, lang: str, is_serviceable: Call
 
 
 def _time_question(state: dict, lang: str) -> str | None:
+    booked = state["booked"]
+    if booked and state["slot"] and not state["day"] and state["awaiting"] != "day" and \
+            state["slot"] in dates.open_slots(date.fromisoformat(booked["date"])):
+        state["day"] = booked["date"]  # "make it morning": the same day, which they still have to confirm
     if not state["day"]:
         if not state["slot"] and (state["address"] or state["prepaid"]):
             return None  # fix that first; the day is asked afterwards
