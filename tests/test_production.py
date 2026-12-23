@@ -222,6 +222,22 @@ def test_a_database_from_before_migrations_keeps_its_data(tmp_path):
     assert "alembic_version" in inspect(db.engine).get_table_names()
 
 
+def test_after_a_rollback_the_older_version_starts_on_the_newer_tables(tmp_path):
+    db = Database(f"sqlite:///{tmp_path}/newer.db", create_tables=False)
+    migrate.upgrade(db)
+    with db.engine.begin() as connection:
+        connection.execute(text("UPDATE alembic_version SET version_num = '9999'"))
+        connection.execute(text("ALTER TABLE conversations ADD COLUMN from_the_future VARCHAR(10) NOT NULL DEFAULT ''"))
+    migrate.upgrade(db)
+    with db.session() as s:
+        s.add(OptOut(phone_hash="x", at=Chat(tmp_path).service._now()))
+    with db.engine.begin() as connection:
+        assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar() == "9999"  # for the next version to go on from
+        connection.execute(text("ALTER TABLE notes DROP COLUMN who"))
+    with pytest.raises(RuntimeError, match="9999.*notes.*who"):
+        migrate.upgrade(db)
+
+
 def test_a_real_database_needs_a_real_secret():
     with pytest.raises(RuntimeError, match="APP_SECRET"):
         create_app(Settings("http://tms", "postgresql+psycopg://nowhere/x", False, 60, False))
