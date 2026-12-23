@@ -22,6 +22,7 @@ class Settings:
     ops_password: str = ""
     ops_users: str = ""
     retention_days: int = 90
+    desk_sla_minutes: int = 60
     credential_keys: str = ""
     app_secret: str = "local-development"  # noqa: S105 (main.py refuses it with a real database)
     sleepy_database: bool = False
@@ -52,6 +53,7 @@ def load() -> Settings:
         ops_password=os.getenv("OPS_PASSWORD", ""),
         ops_users=os.getenv("OPS_USERS", ""),
         retention_days=int(os.getenv("RETENTION_DAYS", "90")),
+        desk_sla_minutes=int(os.getenv("DESK_SLA_MINUTES", "60")),
         credential_keys=os.getenv("CREDENTIAL_KEYS", ""),
         app_secret=os.getenv("APP_SECRET", "local-development"),
         sleepy_database=_flag("SLEEPY_DATABASE", "false"),

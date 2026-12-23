@@ -23,11 +23,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from . import dates, logs, migrate, webhooks
 from .auth import COOKIE, HOURS, Auth
 from .config import Settings, settings
-from .db import Database
+from .db import AuditLog, Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
 from .limits import caller
 from .reader import Reader
-from .service import NotFound, Service
+from .service import SHARED, NotFound, Service
 from .shared import Busy, Counts, SharedLimit, SharedTmsLimiter
 from .tms import TmsClient, TmsError
 from .vault import Vault
@@ -93,6 +93,14 @@ class BrandChoice(BaseModel):
     notes: str | None = Field(None, max_length=1500)
 
 
+class BrandName(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+
+
+class Assignment(BaseModel):
+    to: str = Field(max_length=30)
+
+
 class BrandTrial(BrandChoice):
     answers: list[BusinessRule] = Field([], max_length=20)
     notes: str = Field("", max_length=1500)
@@ -106,6 +114,7 @@ async def raw_body(request: Request) -> bytes:
 
 class TestShipment(BaseModel):
     reason: Reason
+    brand: str = Field("", max_length=100)  # one of ours; empty for whichever the sandbox picks
     language: Literal["en", "hi", "ta"]
 
 
@@ -173,6 +182,11 @@ def _run(name: str, job) -> None:
         log.exception("background job failed: %s", name)
 
 
+def _audit(service: Service, by: str, action: str) -> None:
+    with service.db.session() as s:
+        service.audit(s, by if re.fullmatch(r"[a-z0-9_-]{0,30}", by) else "?", action)
+
+
 def _own_service(config: Settings) -> Service:
     if config.database_url.startswith("postgres") and config.app_secret in ("", "local-development", "change-me"):
         raise RuntimeError("Set APP_SECRET to a long random string: it signs the logins and hides the phone numbers.")
@@ -184,13 +198,15 @@ def _own_service(config: Settings) -> Service:
     vault = Vault(db, config.credential_keys, config.app_secret)
     if moved := vault.rotate():
         log.info("%s TMS keys are now locked with the newest master key", moved)
+        with db.session() as s:
+            s.add(AuditLog(at=dates.now(), who="server", action="KEYS_ROTATED", target="", detail=f"{moved} TMS keys"))
     connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key)))
     return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts)
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
     service = service or _own_service(config)
-    desk, pace = Desk(service, config.prices), Pace(config.sleepy_database)
+    desk, pace = Desk(service, config.prices, config.desk_sla_minutes), Pace(config.sleepy_database)
     auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit)
     per_chat, per_caller, for_everyone = service.limit("chat", 60), service.limit("caller", 300), service.limit("test shipments", 10)  # a minute
     webhook_part = webhooks.secret_part(config.app_secret)
@@ -382,11 +398,14 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     def sign_in(body: SignIn, request: Request, response: Response) -> dict:
         if not auth.enabled:
             raise HTTPException(503, "The console has no password yet. Set OPS_PASSWORD on the server.")
+        audit = partial(_audit, service, body.name.strip().lower() if auth.has_names else "")
         if auth.too_many_tries(caller(request)):
             raise HTTPException(429, "Too many wrong passwords. Try again in 5 minutes.")
         cookie = auth.sign_in(body.password, body.name, caller(request))
         if cookie is None:
+            audit("SIGN_IN_FAILED")
             raise HTTPException(401, "Wrong name or password." if auth.has_names else "Wrong password.")
+        audit("SIGNED_IN")
         https = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
         response.set_cookie(COOKIE, cookie, max_age=HOURS * 3600, httponly=True, samesite="strict", secure=https)
         return {"ok": True}
@@ -398,7 +417,27 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
             raise HTTPException(401, "Please sign in.")
         return name
 
+    def may(role: str):
+        """For endpoints that not everybody may use. Hands over the name, as signed_in does."""
+        def check(name: str = Depends(signed_in)) -> str:
+            if not auth.may(name, role):
+                raise HTTPException(403, f"Your login may not do this. It needs the role {role}.")
+            return name
+        return check
+    agent, admin = may("agent"), may("admin")
+    is_demo = config.ops_password == DEMO_PASSWORD  # everybody has this password, so it cannot delete anything
+    people = [*auth.names, *([SHARED] if config.ops_password else [])]
+
     ops = APIRouter(prefix="/api/ops", dependencies=[Depends(signed_in)])
+
+    @ops.get("/me")
+    def me(name: str = Depends(signed_in)) -> dict:
+        return {"name": name or SHARED, "role": auth.role(name), "people": people, "sla_minutes": config.desk_sla_minutes,
+                "may_delete": auth.may(name, "admin") and not (is_demo and not name)}
+
+    @ops.get("/audit")
+    def audit_log(before: int = 0, _: str = Depends(admin)) -> dict:
+        return {"entries": desk.audit_log(before)}
 
     @ops.post("/sign-out")
     def sign_out(response: Response) -> dict:
@@ -407,8 +446,9 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @ops.get("/conversations")
     def list_conversations(status: str = "", reason: str = "", language: str = "", brand: str = "",
-                           search: str = "", source: Literal["pilot", "test"] = "pilot") -> dict:
-        return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source)
+                           search: str = "", source: Literal["pilot", "test"] = "pilot", only: Literal["", "mine", "late"] = "",
+                           by: str = Depends(signed_in)) -> dict:
+        return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only, by=by)
 
     @ops.get("/metrics")
     def metrics(source: Literal["pilot", "test"] = "pilot") -> dict:
@@ -423,8 +463,17 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return desk.brands()
 
     @ops.post("/brands")
-    def set_brand(body: BrandChoice, by: str = Depends(signed_in)) -> dict:
+    def set_brand(body: BrandChoice, by: str = Depends(admin)) -> dict:
         desk.set_brand(**body.model_dump(), by=by)
+        return desk.brands()
+
+    @ops.post("/brands/add")
+    def add_brand(body: BrandName, by: str = Depends(admin)) -> dict:
+        return {"added": desk.add_brand(body.name, by), **desk.brands()}
+
+    @ops.post("/brands/remove")
+    def remove_brand(body: BrandName, by: str = Depends(admin)) -> dict:
+        desk.remove_brand(body.name, by)
         return desk.brands()
 
     @ops.post("/brands/try")
@@ -437,29 +486,45 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/messages")
-    def desk_message(conversation_id: str, body: DeskMessage, by: str = Depends(signed_in)) -> dict:
+    def desk_message(conversation_id: str, body: DeskMessage, by: str = Depends(agent)) -> dict:
         desk.send(conversation_id, body.text, body.sure, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/actions")
-    def desk_action(conversation_id: str, body: DeskAction, by: str = Depends(signed_in)) -> dict:
+    def desk_action(conversation_id: str, body: DeskAction, by: str = Depends(agent)) -> dict:
         desk.act(conversation_id, body.action, body.date, body.slot, by)
+        return desk.conversation(conversation_id)
+
+    @ops.post("/conversations/{conversation_id}/assign")
+    def assign(conversation_id: str, body: Assignment, by: str = Depends(agent)) -> dict:
+        desk.assign(conversation_id, body.to, people, by)
+        return desk.conversation(conversation_id)
+
+    @ops.post("/conversations/{conversation_id}/delete-personal-data")
+    def delete_personal_data(conversation_id: str, by: str = Depends(admin)) -> dict:
+        if is_demo and not by:
+            raise HTTPException(403, "The public demo login cannot delete anything.")
+        desk.forget(conversation_id, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/conversations/{conversation_id}/{step}")
     def change_owner(conversation_id: str, step: Literal["take-over", "hand-back", "resolve"],
-                     by: str = Depends(signed_in)) -> dict:
+                     by: str = Depends(agent)) -> dict:
         {"take-over": desk.take_over, "hand-back": desk.hand_back, "resolve": desk.resolve}[step](conversation_id, by)
         return desk.conversation(conversation_id)
 
     @ops.post("/test-shipments")
-    def test_shipment(body: TestShipment) -> dict:
+    def test_shipment(body: TestShipment, _: str = Depends(agent)) -> dict:
         """Create a fresh failed delivery in the sandbox and contact the customer at once."""
         if not config.tms_api_key:
             raise NotAllowed("Set TMS_API_KEY on the server to create test shipments.")
+        if body.brand and not any(b["name"] == body.brand and b["active"] for b in desk.brands()["brands"]):
+            raise NotAllowed("That brand is not on the list.")
         for_everyone.check()  # they all share our 30 TMS requests a minute
         try:
             ndr = service.tms(config.tms_api_key).create_test_ndr(body.reason, body.language, "Asha Kumar")
+            if body.brand:  # the sandbox picks one of its own, and cannot be asked for another
+                ndr["brand"] = body.brand
             conversation_id, _ = service.start(ndr["awb"], config.tms_api_key, ndr=ndr, source="test")
         except TmsError as exc:
             log.warning("test shipment failed: %s", exc)

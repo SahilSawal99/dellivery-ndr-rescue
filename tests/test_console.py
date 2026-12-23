@@ -209,8 +209,8 @@ def test_the_dashboard_splits_the_same_totals(chat, desk):
         chat.service.receive(other, text)
     board = desk.dashboard()
     assert board["groups"]["reason"] == [
-        {"name": "CUSTOMER_NOT_REACHABLE", "customers": 1, "replied": 1, "rescued": 1, "returned": 0},
-        {"name": "CUSTOMER_REFUSED", "customers": 1, "replied": 1, "rescued": 0, "returned": 1}]
+        {"name": "CUSTOMER_NOT_REACHABLE", "customers": 1, "replied": 1, "rescued": 1, "delivered": 0, "returned": 0},
+        {"name": "CUSTOMER_REFUSED", "customers": 1, "replied": 1, "rescued": 0, "delivered": 0, "returned": 1}]
     for groups in board["groups"].values():
         for total, part in (("contacted", "customers"), ("replied", "replied"), ("rescued", "rescued"), ("returned", "returned")):
             assert sum(g[part] for g in groups) == board["metrics"][total]

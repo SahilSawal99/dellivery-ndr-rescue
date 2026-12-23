@@ -1,6 +1,8 @@
 """What the ops desk can see and do. Used by the console's API."""
+import re
+from collections import Counter
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import UTC, date, datetime, timedelta
 from statistics import median
 from typing import Any
 
@@ -10,12 +12,16 @@ from . import agent, dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
 from .brands import ACTIONS, STANDARD, Answer, Rules, one_line, tidy
 from .costs import Prices, cost
-from .db import BrandSettings, Conversation, Event, Message, TmsWrite, utc
+from .db import AuditLog, BrandSettings, Conversation, Event, Message, TmsWrite, utc
+from .escalation import is_late
 from .reader import system_prompt
 from .replies import LANGUAGES, TONES, say
-from .service import NotFound, Service
+from .service import DELIVERED, OUTCOMES, SHARED, NotFound, Service
 from .understand import offers_money
 
+BRAND_NAME = re.compile(r"[^\W_][\w .,&'’+!()/-]{0,59}")
+MAX_BRANDS = 200
+CALLED = {"tone": "tone", "languages": "languages", "actions": "what the agent may do", "answers": "business rules", "notes": "notes for the AI"}
 ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ", "APP_READ", "BRAND_ANSWERED",
            "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
 
@@ -29,13 +35,13 @@ class NeedsConfirmation(Exception):
 
 
 class Desk:
-    def __init__(self, service: Service, prices: Prices = Prices()) -> None:
-        self.service, self.db, self.prices = service, service.db, prices
+    def __init__(self, service: Service, prices: Prices = Prices(), sla_minutes: int = 60) -> None:
+        self.service, self.db, self.prices, self.sla = service, service.db, prices, sla_minutes
 
     # -- reading ------------------------------------------------------------------
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
-                      search: str = "", source: str = "pilot", limit: int = 100) -> dict[str, Any]:
+                      search: str = "", source: str = "pilot", only: str = "", by: str = "", limit: int = 100) -> dict[str, Any]:
         """The live list: cases that need a person first, the longest waiting on top, then the most recent."""
         query = select(Conversation).where(Conversation.source == source)
         for column, value in ((Conversation.status, status), (Conversation.language, language),
@@ -47,10 +53,14 @@ class Desk:
             term = search.strip()
             query = query.where(Conversation.awb.icontains(term, autoescape=True)
                                 | Conversation.order["name"].as_string().icontains(term, autoescape=True))
+        if only == "mine":
+            query = query.where(Conversation.assigned_to == (by or SHARED), Conversation.status.in_((NEEDS_DESK, HUMAN)))
+        if only == "late":
+            query = query.where(Conversation.status == NEEDS_DESK, Conversation.desk_since < self.service._now() - timedelta(minutes=self.sla))
         urgent = case((Conversation.status == NEEDS_DESK, 0), (Conversation.status == HUMAN, 1), else_=2)
         with self.db.session() as s:
             total = s.scalar(select(func.count()).select_from(query.subquery()))
-            waiting_longest = case((Conversation.status == NEEDS_DESK, Conversation.updated_at))
+            waiting_longest = case((Conversation.status == NEEDS_DESK, func.coalesce(Conversation.desk_since, Conversation.updated_at)))
             rows = s.scalars(query.order_by(urgent, waiting_longest, Conversation.updated_at.desc()).limit(limit)).all()
             newest = select(func.max(Message.id)).where(Message.conversation_id.in_([c.id for c in rows])).group_by(Message.conversation_id)
             last = {m.conversation_id: m for m in s.scalars(select(Message).where(Message.id.in_(newest)))}
@@ -71,21 +81,26 @@ class Desk:
                       "bookable": [{"date": d.isoformat(), "slots": dates.open_slots(d)} for d in dates.bookable_days()]}
         return {**detail, "timeline": self.service.timeline(detail["awb"], source)}
 
-    @staticmethod
-    def _summary(c: Conversation) -> dict[str, Any]:
+    def _summary(self, c: Conversation) -> dict[str, Any]:
+        due = c.desk_since and utc(c.desk_since) + timedelta(minutes=self.sla)
         return {"id": c.id, "awb": c.awb, "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
                 "language": c.language, "status": c.status, "booked": c.state["booked"], "done": c.state["done"],
+                "outcome": c.outcome, "outcome_at": iso(c.outcome_at) if c.outcome_at else None,
+                "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "due_at": iso(due) if due and not c.desk_answered_at else None,
                 "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
 
     def metrics(self, source: str = "pilot") -> dict[str, Any]:
         """
-        "Rescued" here means the TMS accepted a re-attempt from us and the parcel
-        was not returned. The sandbox never reports a delivery, so this is an
-        upper limit on the real figure, and the console says so.
+        Three figures that must not be mixed up:
+        "rescued": the TMS accepted a re-attempt from us and the parcel was not
+        returned. A booking, shown as "Booked". The name is from our first version;
+        "outcomes": where those parcels are now, as the TMS last told us;
+        "delivered": the TMS said so. Only this is a real rescue.
         """
         with self.db.session() as s:
             rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at,
-                                    Conversation.customer_replied_at).where(Conversation.source == source)).all()
+                                    Conversation.customer_replied_at, Conversation.outcome, Conversation.desk_since, Conversation.desk_reason,
+                                    Conversation.desk_answered_at).where(Conversation.source == source)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
                 Conversation.source == source, TmsWrite.status == "ok")).all()
             contacted = set(s.scalars(select(Message.conversation_id).join(Conversation).where(
@@ -102,21 +117,36 @@ class Desk:
         share = lambda part: round(100 * part / len(contacted), 1) if contacted else 0.0
         resolved = sum(r.resolved_at is not None for r in rows)
         replied = sum(r.customer_replied_at is not None for r in rows)
+        outcomes = {name: sum(r.outcome == name for r in rows) for name in OUTCOMES}
+        delivered, spent = outcomes[DELIVERED], dict(messages=sent, desk_cases=desk_cases, ai_readings=ai_readings)
         return {"contacted": len(contacted), "replied": replied, "replied_percent": share(replied),
                 "resolved": resolved, "resolved_percent": share(resolved),
                 "rescued": len(rescued), "rescued_percent": share(len(rescued)), "returned": len(returned),
                 "messages_sent": sent, "handed_to_desk": desk_cases, "ai_readings": ai_readings,
-                "cost": cost(self.prices, messages=sent, desk_cases=desk_cases, rescued=len(rescued), ai_readings=ai_readings),
+                "outcomes": outcomes, "delivered": delivered, "delivered_percent": share(delivered),
+                "cost": cost(self.prices, rescued=len(rescued), **spent),
+                "cost_per_delivered": cost(self.prices, rescued=delivered, **spent)["per_rescue_with_desk"],
+                "desk": self._desk_figures([r for r in rows if r.desk_since]),
                 "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
+
+    def _desk_figures(self, cases: list) -> dict[str, Any]:
+        """How fast people answered, and why the cases came. A customer's latest case counts."""
+        now = self.service._now()
+        late = [r for r in cases if is_late(utc(r.desk_since), r.desk_answered_at and utc(r.desk_answered_at), now, self.sla)]
+        waits = [(utc(r.desk_answered_at) - utc(r.desk_since)).total_seconds() / 60 for r in cases if r.desk_answered_at]
+        return {"sla_minutes": self.sla, "cases": len(cases), "late_now": sum(r.desk_answered_at is None for r in late),
+                "on_time_percent": round(100 * (len(cases) - len(late)) / len(cases), 1) if cases else None,
+                "median_wait_minutes": round(median(waits), 1) if waits else None,
+                "reasons": dict(Counter(r.desk_reason for r in cases).most_common())}
 
     def dashboard(self, source: str = "pilot") -> dict[str, Any]:
         """The metrics, the same results split by reason, language and brand, and what happened last."""
         c = Conversation
         with self.db.session() as s:
             rows = s.execute(select(c.id, c.language, c.order["reason"].as_string(), c.order["brand"].as_string(),
-                                    c.customer_replied_at).where(c.source == source)).all()
+                                    c.customer_replied_at, c.outcome).where(c.source == source)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
                 c.source == source, TmsWrite.status == "ok")).all()
             # Left out: first contacts, which would push everything else off, and what a TMS line already says.
@@ -129,10 +159,11 @@ class Desk:
         def split(name: Callable) -> list[dict[str, Any]]:
             groups: dict[str, dict[str, Any]] = {}
             for row in rows:
-                group = groups.setdefault(name(row), {"name": name(row), "customers": 0, "replied": 0, "rescued": 0, "returned": 0})
+                group = groups.setdefault(name(row), {"name": name(row), "customers": 0, "replied": 0, "rescued": 0, "delivered": 0, "returned": 0})
                 group["customers"] += 1
                 group["replied"] += row.customer_replied_at is not None
                 group["rescued"] += row.id in rescued
+                group["delivered"] += row.outcome == DELIVERED
                 group["returned"] += row.id in returned
             return sorted(groups.values(), key=lambda g: (-g["customers"], g["name"]))
 
@@ -144,19 +175,65 @@ class Desk:
     # -- settings per brand ---------------------------------------------------------
 
     def brands(self) -> dict[str, Any]:
-        """Every brand we have had a customer for, with its settings, and how each tone sounds."""
+        """Every brand that was added or had a customer, with its settings, and how each tone sounds."""
         with self.db.session() as s:
-            names = s.scalars(select(Conversation.order["brand"].as_string()).distinct()).all()
+            names = self._with_customers(s)
             saved = {row.brand: row for row in s.scalars(select(BrandSettings))}
-        return {"brands": [self._brand(name, saved.get(name)) for name in sorted({*names, *saved}, key=str.lower)],
+        return {"brands": [{**self._brand(name, saved.get(name)), "customers": names[name]} for name in sorted({*names, *saved}, key=str.lower)],
                 "ai_model": self.service.reader is not None,
                 "examples": {tone: say("hello", "en", tone, name="Asha", brand="{brand}", item="Kurta", amount=399) for tone in TONES}}
+
+    @staticmethod
+    def _with_customers(s) -> Counter:
+        brand = Conversation.order["brand"].as_string()
+        return Counter(dict(s.execute(select(brand, func.count()).group_by(brand)).all()))
+
+    def add_brand(self, name: str, by: str = "") -> str:
+        """A new brand with the standard settings, or a removed one with its old settings. Returns its name."""
+        name = one_line(name)
+        if not BRAND_NAME.fullmatch(name):
+            raise NotAllowed("Use letters, numbers and simple signs for the brand's name, 60 at most.")
+        with self.service._lock("brands"), self.db.session() as s:
+            saved = {row.brand.lower(): row for row in s.scalars(select(BrandSettings))}
+            row = saved.get(name.lower())
+            if (row and row.active) or (not row and name.lower() in map(str.lower, self._with_customers(s))):
+                raise NotAllowed(f"{name} is already on the list.")
+            if len(saved) >= MAX_BRANDS:
+                raise NotAllowed(f"There can be {MAX_BRANDS} brands at most.")
+            if row:
+                row.active, row.changed_at, row.changed_by = True, self.service._now(), by
+            else:
+                row = self._standard(name, by)
+                s.add(row)
+            self.service.audit(s, by, "BRAND_ADDED", row.brand)
+            return row.brand
+
+    def remove_brand(self, name: str, by: str = "") -> None:
+        """
+        Nobody new is contacted for it. Conversations that are open go on with its
+        settings, because those customers were promised an answer. A brand that never
+        had a customer is really deleted.
+        """
+        with self.service._lock("brands"), self.db.session() as s:
+            row, customers = s.get(BrandSettings, name), self._with_customers(s)[name]
+            if row is None and not customers:
+                raise NotFound(name)
+            if customers:
+                row = row or s.merge(self._standard(name, by))
+                row.active, row.changed_at, row.changed_by = False, self.service._now(), by
+            else:
+                s.delete(row)
+            self.service.audit(s, by, "BRAND_REMOVED", name, "its settings are kept" if customers else "it had no customers")
+
+    def _standard(self, name: str, by: str) -> BrandSettings:
+        return BrandSettings(brand=name, tone=STANDARD.tone, languages=list(STANDARD.languages), actions=list(STANDARD.actions),
+                             answers=[], notes="", active=True, changed_at=self.service._now(), changed_by=by)
 
     @staticmethod
     def _brand(name: str, row: BrandSettings | None) -> dict[str, Any]:
         rules = row or STANDARD
         return {"name": name, "tone": rules.tone, "languages": list(rules.languages), "actions": list(rules.actions),
-                "answers": list(rules.answers), "notes": rules.notes,
+                "answers": list(rules.answers), "notes": rules.notes, "active": row.active if row else True,
                 "changed_at": iso(row.changed_at) if row else None, "changed_by": row.changed_by if row else ""}
 
     def set_brand(self, name: str, tone: str, languages: list[str], actions: list[str], by: str = "",
@@ -170,10 +247,20 @@ class Desk:
         if tone not in TONES or not languages:
             raise NotAllowed("Choose a tone and at least one language.")
         with self.service._lock(f"brand:{name}"), self.db.session() as s:
-            old = s.get(BrandSettings, name)
-            s.merge(BrandSettings(brand=name, tone=tone, languages=languages, actions=actions, changed_at=self.service._now(), changed_by=by,
-                                  answers=answers if answers is not None else old.answers if old else [],
-                                  notes=notes.replace("\x00", "").strip() if notes is not None else old.notes if old else ""))
+            row = s.get(BrandSettings, name)
+            if row is None:
+                row = self._standard(name, by)
+                s.add(row)
+            new = {"tone": tone, "languages": languages, "actions": actions}
+            if answers is not None:
+                new["answers"] = answers
+            if notes is not None:
+                new["notes"] = notes.replace("\x00", "").strip()
+            changed = [CALLED[key] for key, value in new.items() if getattr(row, key) != value]
+            for key, value in new.items():
+                setattr(row, key, value)
+            row.changed_at, row.changed_by = self.service._now(), by
+            self.service.audit(s, by, "BRAND_CHANGED", name, ", ".join(changed) or "saved without a change")
 
     @staticmethod
     def _tidy(answers: list[dict[str, Any]], brand: str) -> list[dict[str, Any]]:
@@ -225,6 +312,7 @@ class Desk:
             s.add(Message(conversation_id=c.id, sender="desk", text=text[:1000], at=c.updated_at))
             if by:
                 self.service._event(s, c, "DESK_WROTE", f"by {by}")
+            self.service.audit(s, by, "MESSAGE_SENT", c.awb, "it mentions money, and they confirmed it" if offers_money(text) else "")
 
     def act(self, conversation_id: str, action: str, day: date | None = None, slot: str | None = None,
             by: str = "") -> None:
@@ -247,6 +335,8 @@ class Desk:
                     raise NotAllowed("That slot is already booked.")
                 if by:
                     self.service._event(s, c, "DESK_ASKED_FOR_RETURN" if action == "rto" else "DESK_ASKED_FOR_REATTEMPT", f"by {by}")
+                self.service.audit(s, by, "RETURN_ASKED" if action == "rto" else "REATTEMPT_ASKED", c.awb,
+                                   f"{payload['date']} {slot}" if action == "reattempt" else "")
             results = self.service._write(c, [(action, payload)])  # an address that still waited may go first
             result = results[-1]
             self.service._remember(conversation_id, [r for r in results if r.outcome == "ok"])
@@ -273,11 +363,45 @@ class Desk:
             if c.status == status:
                 return
             c.status, c.updated_at = status, self.service._now()
+            if status == HUMAN:
+                c.assigned_to = by or SHARED
+                if c.desk_since and c.desk_answered_at is None:
+                    c.desk_answered_at = c.updated_at
+            elif status == WAITING:
+                c.assigned_to = ""
             c.state = {**c.state}
             hand_over(c.state, to_desk=False)
             if status == RESOLVED:
                 c.resolved_at = c.resolved_at or c.updated_at
             self.service._event(s, c, event, f"by {by}" if by else "")
+            self.service.audit(s, by, event, c.awb)
+
+    def assign(self, conversation_id: str, to: str, people: list[str], by: str = "") -> None:
+        """Say whose case it is. That alone does not stop its clock: they still have to take it."""
+        if to and to not in people:
+            raise NotAllowed("There is no such person.")
+        with self.service._lock(conversation_id), self.db.session() as s:
+            c = self._get(s, conversation_id)
+            if c.status not in (NEEDS_DESK, HUMAN):
+                raise NotAllowed("Only a case for the desk can be given to somebody.")
+            if c.assigned_to != to:
+                c.assigned_to = to
+                self.service._event(s, c, "DESK_ASSIGNED", " ".join(filter(None, [f"to {to}" if to else "to nobody", by and f"by {by}"])))
+                self.service.audit(s, by, "DESK_ASSIGNED", c.awb, f"to {to or 'nobody'}")
+
+    def forget(self, conversation_id: str, by: str = "") -> None:
+        """Delete what we know about this customer: messages, name, address. STOP and the figures stay."""
+        with self.db.session() as s:
+            self._get(s, conversation_id)
+            if s.scalar(select(func.count(TmsWrite.id)).where(TmsWrite.conversation_id == conversation_id, TmsWrite.status == "pending")):
+                raise NotAllowed("The TMS has not confirmed the last change yet. Try again once it has.")
+        self.service.forget(conversation_id, by)
+
+    def audit_log(self, before: int = 0, limit: int = 50) -> list[dict[str, Any]]:
+        query = select(AuditLog).order_by(AuditLog.id.desc()).limit(limit)
+        with self.db.session() as s:
+            return [{"id": a.id, "at": iso(a.at), "who": a.who, "action": a.action, "target": a.target, "detail": a.detail}
+                    for a in s.scalars(query.where(AuditLog.id < before) if before else query)]
 
     @staticmethod
     def _must_be_ours(c: Conversation) -> None:
@@ -295,4 +419,4 @@ class Desk:
 
 
 def iso(value: datetime) -> str:
-    return utc(value).isoformat()
+    return utc(value).astimezone(UTC).isoformat()  # PostgreSQL hands times back in its own zone

@@ -3,7 +3,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import UTC, datetime
 
-from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine, func, select
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine, func, select, true
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -57,6 +57,11 @@ class Conversation(Base):
     outcome: Mapped[str] = mapped_column(String(20), default="", server_default="", index=True)
     outcome_at: Mapped[datetime | None]
     outcome_checked_at: Mapped[datetime | None]
+    # For the desk (escalation.py): who has the case, why it came, when, and when a person took it.
+    assigned_to: Mapped[str] = mapped_column(String(30), default="", server_default="")
+    desk_reason: Mapped[str] = mapped_column(String(20), default="", server_default="")
+    desk_since: Mapped[datetime | None]
+    desk_answered_at: Mapped[datetime | None]
     updated_at: Mapped[datetime] = mapped_column(index=True)
 
     @property
@@ -117,6 +122,17 @@ class Event(Base):
     at: Mapped[datetime]
 
 
+class AuditLog(Base):
+    """Who did what in the console. Only ever added to. Never holds what a customer said, or who they are."""
+    __tablename__ = "audit_log"
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    at: Mapped[datetime] = mapped_column(index=True)
+    who: Mapped[str] = mapped_column(String(30))
+    action: Mapped[str] = mapped_column(String(40))
+    target: Mapped[str] = mapped_column(String(100), default="")
+    detail: Mapped[str] = mapped_column(String(300), default="")
+
+
 class BrandSettings(Base):
     """One brand's choices (brands.py). No row: the standard ones."""
     __tablename__ = "brand_settings"
@@ -128,6 +144,7 @@ class BrandSettings(Base):
     notes: Mapped[str] = mapped_column(Text, default="", server_default="")  # for the AI model
     changed_at: Mapped[datetime]
     changed_by: Mapped[str] = mapped_column(String(30), default="")  # empty for the shared login
+    active: Mapped[bool] = mapped_column(default=True, server_default=true())  # False: removed, so nobody new is contacted for it
 
 
 class OptOut(Base):

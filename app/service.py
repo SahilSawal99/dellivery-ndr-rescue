@@ -1,7 +1,7 @@
 """Joins the agent to the database and the TMS."""
 import logging
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from contextlib import AbstractContextManager
 from dataclasses import asdict
 from datetime import UTC, date, datetime, timedelta
@@ -12,7 +12,23 @@ from sqlalchemy import delete, func, or_, select, update
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
 from .brands import STANDARD, Answer, Rules
-from .db import BrandSettings, Claim, Conversation, Credential, Database, Event, Message, OptOut, TmsWrite, WebhookEvent, new_id, upsert, utc
+from .db import (
+    AuditLog,
+    BrandSettings,
+    Claim,
+    Conversation,
+    Credential,
+    Database,
+    Event,
+    Message,
+    OptOut,
+    TmsWrite,
+    WebhookEvent,
+    new_id,
+    upsert,
+    utc,
+)
+from .escalation import reason_of
 from .masking import hash_phone
 from .reader import Reader
 from .replies import LANGUAGES, say
@@ -24,6 +40,8 @@ from .webhooks import News
 
 log = logging.getLogger(__name__)
 MAX_MESSAGE = 1000
+SHARED = "shared login"
+AUDIT_KEPT = timedelta(days=365)
 READ_BY = {"ai": "AI_READ", "app": "APP_READ", "brand": "BRAND_ANSWERED"}
 BOOKED, ON_ITS_WAY, DELIVERED, FAILED_AGAIN, RETURNED = OUTCOMES = ("booked", "out_for_delivery", "delivered", "failed_again", "returned")
 # The TMS's words for them. The sandbox only ever shows the first three; the others are our guess (docs/discovery.md).
@@ -212,6 +230,10 @@ class Service:
             return
         if step.status != c.status:
             self._event(s, c, f"CONVERSATION_{step.status.upper()}", step.note)
+        if step.status == NEEDS_DESK and c.status != NEEDS_DESK:
+            self._escalated(c, step.note)
+        elif c.status == NEEDS_DESK and step.status != NEEDS_DESK:
+            c.desk_since = None  # the customer and the agent solved it before a person came
         c.state, c.language, c.status = state, language, step.status
         if step.status == RESOLVED and c.resolved_at is None:
             c.resolved_at = self._now()
@@ -220,6 +242,9 @@ class Service:
         for reply in step.replies:
             self._say(s, c, reply)
 
+    def _escalated(self, c: Conversation, note: str) -> None:
+        c.desk_since, c.desk_answered_at, c.desk_reason = self._now(), None, reason_of(note)
+
     def _stop_other_chats(self, s, c: Conversation) -> None:
         """STOP is about the person, not the parcel: end their other chats, and tell the TMS for those parcels too."""
         if s.get(OptOut, c.phone_hash) is None:
@@ -227,7 +252,7 @@ class Service:
         for other in s.scalars(select(Conversation).where(
                 Conversation.phone_hash == c.phone_hash, Conversation.source == "pilot", Conversation.id != c.id,
                 Conversation.status != OPTED_OUT, Conversation.credential_id.is_not(None))):
-            other.status, other.updated_at = OPTED_OUT, self._now()
+            other.status, other.updated_at, other.desk_since = OPTED_OUT, self._now(), None
             self._event(s, other, "CONVERSATION_OPTED_OUT", "STOP in another chat")
             s.add(TmsWrite(conversation_id=other.id, awb=other.awb, action="opt_out", payload={}, created_at=self._now()))
 
@@ -514,7 +539,9 @@ class Service:
                     self._event(s, c, "REMINDER_SENT")
                 else:
                     c.status, c.updated_at = NEEDS_DESK, self._now()
-                    self._event(s, c, "CONVERSATION_NEEDS_DESK", "went quiet halfway" if c.customer_replied_at else "no reply after one reminder")
+                    note = "went quiet halfway" if c.customer_replied_at else "no reply after one reminder"
+                    self._escalated(c, note)
+                    self._event(s, c, "CONVERSATION_NEEDS_DESK", note)
                 count += 1
         return count
 
@@ -564,7 +591,8 @@ class Service:
         with self.db.session() as s:
             names = {f"ndr:{owner}:{r['ndr_id']}": r["ndr_id"] for r in rows for owner in ("pilot", self.vault.fingerprint(api_key))}
             seen = {names[name] for name in s.scalars(select(Claim.name).where(Claim.name.in_(names)))}
-        return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs]
+            removed = set(s.scalars(select(BrandSettings.brand).where(BrandSettings.active.is_(False))))
+        return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs and r.get("brand") not in removed]
 
     def forget_old(self, days: int) -> int:
         """
@@ -576,20 +604,38 @@ class Service:
         cutoff = self._now() - timedelta(days=days)
         with self.db.session() as s:
             old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.credential_id.is_not(None))).all()
-            for c in old:
-                c.credential_id = None
-                c.order = {**c.order, "name": "", "surname": "", "line1": "", "remark": ""}
-                c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
-                if c.status in (WAITING, NEEDS_DESK, HUMAN):
-                    c.status = CLOSED
-            ids = [c.id for c in old]
-            s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]"))
-            s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
-            s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
-            s.flush()
-            s.execute(delete(Credential).where(Credential.id.not_in(
-                select(Conversation.credential_id).where(Conversation.credential_id.is_not(None)))))  # keys nobody needs any more
+            self._forget(s, old)
+            s.execute(delete(AuditLog).where(AuditLog.at < self._now() - AUDIT_KEPT))
+            s.execute(delete(WebhookEvent).where(WebhookEvent.received_at < cutoff))
         return len(old)
+
+    def forget(self, conversation_id: str, by: str = "") -> None:
+        """The same for one customer, now, because they asked for it."""
+        with self._lock(conversation_id), self.db.session() as s:
+            c = s.get(Conversation, conversation_id)
+            if c is None or c.forgotten:
+                raise NotFound(conversation_id)
+            self._forget(s, [c])
+            self.audit(s, by, "PERSONAL_DATA_DELETED", c.awb)
+
+    def _forget(self, s, old: Sequence[Conversation]) -> None:
+        for c in old:
+            c.credential_id = None
+            c.order = {**c.order, "name": "", "surname": "", "line1": "", "remark": ""}
+            c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
+            if c.status in (WAITING, NEEDS_DESK, HUMAN):
+                c.status, c.desk_since = CLOSED, c.desk_since if c.desk_answered_at else None
+        ids = [c.id for c in old]
+        s.execute(update(Message).where(Message.conversation_id.in_(ids)).values(text="[deleted]"))
+        s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
+        s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status == "pending").values(status="expired"))
+        s.flush()
+        s.execute(delete(Credential).where(Credential.id.not_in(
+            select(Conversation.credential_id).where(Conversation.credential_id.is_not(None)))))  # keys nobody needs any more
+
+    def audit(self, s, by: str, action: str, target: str = "", detail: str = "") -> None:
+        """In the same transaction as what was done, so neither can be there without the other."""
+        s.add(AuditLog(at=self._now(), who=by or SHARED, action=action, target=target[:100], detail=detail[:300]))
 
     @staticmethod
     def rules(s, order: Order) -> Rules:
