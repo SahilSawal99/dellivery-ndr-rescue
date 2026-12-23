@@ -95,13 +95,25 @@ def detect_language(text: str) -> str | None:
 # -- intents ------------------------------------------------------------------
 
 STOP_ALONE = re.compile(r"(?:please |pls |just )?(?:stop(?: stop)*|unsubscribe(?: me)?|opt out|स्टॉप|ஸ்டாப்)(?: it| now| please| pls| all)?")
+# An opt-out cannot be undone. So one of these must be a clause of its own, with only the words in AROUND_STOP beside it.
 STOP_PHRASE = _rx(
-    r"(?:remove|take|delete) (?:me|my number) (?:from|off)(?: .*)?|stop (?:sending|messaging|texting|contacting|spamming|these|this chat|the messages|all messages|messages|msgs?)(?: .*)?|"
-    r"(?:do not|don'?t|never) (?:message|text|msg|contact|whatsapp)(?: me)?|(?:do not|don'?t|no) (?:send )?(?:me )?(?:any )?(?:more )?(?:messages?|texts?)|(?:aur )?(?:message|messages) nah?i?n? chahiye|unsubscribe|opt(?: me)? out|"
-    r"(?:message|msg|messages) (?:mat|na|band|bandh|nahi) (?:karo|kar do|kro|karna|karein|karen|kariye|bhejo|bhejna|bhejein)|(?:message |msg |stop )?(?:bhejna|karna) (?:band|bandh) (?:karo|kar do|kijiye).*",
-    r"(?:मैसेज|संदेश|मेसेज)\s*(?:मत|न|ना)\s*(?:भेज|कर)|(?:मैसेज|संदेश|मेसेज)\s*(?:बंद|बन्द)|(?:செய்தி|மெசேஜ்)\S*\s*(?:அனுப்பாதீர்கள்|அனுப்ப வேண்டாம்|அனுப்பாதே|அனுப்பாதீங்க|பண்ணாதீங்க|பண்ண வேண்டாம்|நிறுத்து)|(?:भेजना|करना)\s*(?:बंद|बन्द)\s*(?:कर|कीजिए)|அனுப்புவதை நிறுத்து")
-# An opt-out cannot be undone, and "don't disturb me now" is not one. So these only lead to "Reply STOP to stop these messages".
+    r"stop (?:sending|messaging|texting|contacting|spamming|writing|these|this chat|(?:the |all |your )?(?:messages?|msgs?|texts?))|"
+    r"(?<!you )(?<!they )(?<!courier )(?<!boy )(?<!guys )(?<!he )(?<!i )(?:do not|don'?t|never) (?:message|text|msg|contact|whatsapp|send (?:me |us )?(?:any |more |these |such )*(?:messages?|msgs?|texts?))|"
+    r"(?:do not|don'?t) want (?:to (?:get|receive) )?(?:any |more |these |your |such )*(?:messages?|msgs?|texts?)|no more (?:messages?|msgs?|texts?)|"
+    r"(?:remove|take|delete) (?:me|my number) (?:from|off)|unsubscribe|opt(?: me)? out|"
+    r"(?:messages?|msgs?) (?:mat|na|band|bandh|nahi) (?:karo|kar do|kro|karna|karein|karen|kariye|kijiye|bhejo|bhejna|bhejein|bhejiye)|(?:messages?|msgs?) nah?i?n? chahiye|"
+    r"(?:bhejna|karna) (?:band|bandh) (?:karo|kar do|kijiye)",
+    r"(?:मैसेज|संदेश|मेसेज)\s*(?:(?:मत|न|ना)\s*(?:भेज|कर)\S*|(?:बंद|बन्द)(?:\s*(?:कर|कीजिए)\S*)?)|(?:भेजना|करना)\s*(?:बंद|बन्द)\s*(?:कर|कीजिए)\S*|"
+    r"(?:செய்தி|மெசேஜ்)\S*\s*(?:அனுப்பாதீர்கள்|அனுப்ப வேண்டாம்|அனுப்பாதே|அனுப்பாதீங்க|பண்ணாதீங்க|பண்ண வேண்டாம்|நிறுத்து\S*)|அனுப்புவதை நிறுத்து\S*")
+AROUND_STOP = set("""
+    me us my number this that these those any more again anymore ever now on from off here list whatsapp chat message messages msg msgs text texts sending
+    just so but you your i said told already asked want not interested no stop at
+    mujhe mujhko hame humko aur ab abhi aage se dobara phir fir kabhi koi bhi ye yeh sab aap log kripya na plz bhejna karna
+    मुझे हमें अब आगे से दोबारा फिर कभी और कोई भी ये सब आप लोग मैसेज भेजना करना எனக்கு இனி இனிமே இனிமேல் இனிமேலும் இந்த எந்த மெசேஜ் செய்தி ப்ளீஸ்""".split())
+# "Don't message me at night" and "leave me alone" may mean less than that. They lead to "Reply STOP to stop these messages".
 SOFT_STOP = _rx(r"leave me alone|(?:do not|don'?t|stop) (?:bother|disturb|trouble)(?:ing)? me", "எனக்கு தொந்தரவு (?:செய்ய|பண்ண)|मुझे (?:परेशान|तंग) (?:मत|न) कर")
+CLAUSE = re.compile(r"[.,;:!?\n।]+|(?<![a-z])(?:and|aur|or|ya)(?![a-z])|और|மற்றும்")
+WORDS = re.compile(r"[\w\u0900-\u0D7F]+")
 
 ABUSE = _rx(
     r"idiots?|useless|stupid|fools?|bloody|f+u+c+k\w*|f\*+\w*|shit\w*|bastards?|assholes?|bitch|morons?|go to hell|"
@@ -204,10 +216,20 @@ SAYS_STOP = set("stop band bandh बंद बन्द நிறுத்து
 PLAIN_STOP = SAYS_STOP | set("message messages मैसेज மெசேஜ்".split())
 # Also fine when the question was about sending the order back.
 PLAIN_RETURN = set("cancel return back order parcel wapas रद्द कैंसिल कैंसल वापस ऑर्डर ரத்து கேன்சல் ஆர்டர்".split())
-RETURN_AGAIN = re.compile(r"(?:\w+ )?(?:i )?(?:do not|dont) (?:want|need)(?: it| this| the order)?|(?:\w+ )?nah?i?n? chahiye|(?:हाँ )?नहीं चाहिए|(?:ஆம் )?வேண்டாம்")
-# "I told you I did not order this": insisting is a yes to the return. The client's rule is not to argue.
-NEVER_ORDERED = _rx(r"never ordered|(?:did ?n'?t|did not) (?:order|place)(?:ed)?|not my (?:order|parcel)|maine (?:order )?nah?i?n? (?:kiya|mangaya|mangwaya)|"
-                    r"order (?:hi )?nah?i?n? kiya", "ऑर्डर (?:ही )?नहीं किया|नहीं मं?गवाया|नहीं मँगवाया|ஆர்டர் (?:செய்யவில்லை|பண்ணவில்லை|பண்ணல)")
+RETURN_IT = _rx(
+    r"(?:send|take) (?:it|this|(?:the |my )?(?:order|parcel)) back|return (?:it|this|kar\w*|kr\w*)|"
+    r"(?:wapas|waapas|wapis|vapas|vapis) (?:kar|kr|bhej|le|lo)\w*(?: (?:do|dena|dijiye|jao|jaiye|jana|lo))?|lauta (?:do|dena|dijiye)|"
+    r"(?:i )?(?:do not|don'?t) (?:want|need)(?: it| this| the order| anymore)*|nah?i?n? chahiye",
+    r"(?:वापस )?लौटा (?:दो|दें|देना|दीजिए)|वापस (?:भेज|कर|ले)\S*(?: (?:दो|दें|देना|दीजिए|जाओ|जाइए|जाना|लो))?|नहीं चाहिए|"
+    r"(?:திருப்பி|திரும்ப|வாபஸ்)\s*(?:அனுப்பு|அனுப்பி|எடுத்து)\S*|(?:ரிட்டர்ன்|கேன்சல்|ரத்து)\s*(?:பண்ணு|பண்ணி|செய்யு)\S*|வேண்டாம்")
+# "I told you I did not order this": insisting is a yes to the return, because the client's rule is not to argue.
+# But "wait, let me ask my wife, I did not order it" is not settled, so beside it only the words in INSISTS may stand.
+NEVER_ORDERED = _rx(r"never ordered|(?:did ?n'?t|did not) (?:order|place)(?:ed)?|not my (?:order|parcel)|maine (?:ye |yeh )?(?:order )?(?:hi )?nah?i?n? (?:kiya|mangaya|mangwaya)|"
+                    r"order (?:hi )?nah?i?n? kiya|nah?i?n? (?:mangaya|mangwaya|mangvaya)", "ऑर्डर (?:ही )?नहीं किया|नहीं मं?गवाया|नहीं मँगवाया|नहीं मंगाया|ஆர்டர் (?:செய்யவில்லை|பண்ணவில்லை|பண்ணல)")
+INSISTS = set("""
+    told tell telling said saying already again really never ever any anything order orders ordered item product parcel not mine by from here you
+    maine mene bola bol kaha raha rahi na toh to tha thi ye yeh hi bhi kabhi kuch koi sach mein me yaar
+    मैंने मैने कहा बोला रहा रही ना तो था थी ही भी कभी कुछ कोई सच में ऑर्डर நான் நாங்க இதை எதுவும் சொன்னேன் ஆர்டர்""".split())
 PAY_ONLINE = set("online pay payment upi link gpay phonepe paytm ऑनलाइन ஆன்லைனில்".split())
 # Fine next to a yes to a delivery, but not next to a yes to sending the order back.
 PLAIN_DELIVERY = set("""
@@ -484,8 +506,9 @@ def normalise(text: str) -> str:
 
 
 def _besides_yes(text: str) -> set[str]:
-    if RETURN_AGAIN.fullmatch(re.sub(r"[^\w\s\u0900-\u0D7F]", "", text).strip()) or (NEVER_ORDERED.search(text) and "?" not in text):
-        return {"return"}
+    if NEVER_ORDERED.search(text) and "?" not in text:
+        return {"return"} | set(WORDS.findall(RETURN_IT.sub(" ", NEVER_ORDERED.sub(" ", text)).replace("'", ""))) - PLAIN - PLAIN_RETURN - INSISTS
+    text = RETURN_IT.sub(" return ", text)
     text = ADDRESS_RIGHT.sub(lambda m: m.group() if re.search("same|wahi|वही|அதே", m.group()) else " ", text).replace("'", "")
     text = AT_HOME.sub(" home ", re.sub(r"(?<![a-z])with me(?![a-z])|^\s*ya+\W*$", " ", text))
     by_then = {"by"} if "க்குள்" in text else set()  # "by evening" is not "in the evening"
@@ -494,8 +517,19 @@ def _besides_yes(text: str) -> set[str]:
     text = re.sub(rf"(?<!\d)\d{{1,2}}(?:st|nd|rd|th)?\s*(?:{MONTHS})[a-z]*", " ", text)
     for pattern in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values()):
         text = re.sub(rf"(?:{pattern.pattern})[\u0B80-\u0BFF]*", " ", text)  # Tamil adds endings: "மாலையில்"
-    left = set(re.findall(r"[\w\u0900-\u0D7F]+", text)) - PLAIN
+    left = set(WORDS.findall(text)) - PLAIN
     return left | by_then | ({"?"} if "?" in text else set())
+
+
+def _stop(low: str) -> tuple[bool, bool]:
+    """(they tell us to stop writing, they may mean that)"""
+    maybe = bool(SOFT_STOP.search(low))
+    for clause in CLAUSE.split(low):
+        if m := STOP_PHRASE.search(clause):
+            if not set(WORDS.findall((clause[:m.start()] + " " + clause[m.end():]).replace("'", ""))) - PLAIN - AROUND_STOP:
+                return True, False
+            maybe = True
+    return False, maybe
 
 
 def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bool = False) -> Understanding:
@@ -504,8 +538,9 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u = Understanding(language=detect_language(text))
     bare = re.sub(r"[^\w\s\u0900-\u0D7F]", "", low).strip()
 
-    u.stop = bool(STOP_ALONE.fullmatch(bare) or STOP_PHRASE.search(low) or re.match(r"\s*STOP\s*[.!,]", text))
-    u.asks_to_stop = bool(SOFT_STOP.search(low)) and not u.stop
+    u.stop, u.asks_to_stop = _stop(low)
+    if STOP_ALONE.fullmatch(bare) or re.match(r"\s*STOP\s*[.!,]", text):
+        u.stop, u.asks_to_stop = True, False
     u.abuse = bool(ABUSE.search(low) or (brand.lower() != "bewakoof" and BEWAKOOF.search(low)))
     u.wants_human = bool(HUMAN.search(low))
     u.wrong_number = bool(WRONG_NUMBER.search(low))

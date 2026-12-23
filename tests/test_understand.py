@@ -78,6 +78,30 @@ def test_these_are_not_opt_outs(text):
     assert not understand(text).stop
 
 
+@pytest.mark.parametrize("text", [
+    "Dont send me any more messages pls", "rehne do yaar STOP, ab msg mat karna", "मुझे अब कोई मैसेज मत भेजना", "இனிமே எனக்கு மெசேஜ் அனுப்பாதீங்க",
+    "I don't want these messages", "no more messages please", "not interested, stop messaging me",
+    "stop texting me and remove my number from this list"])
+def test_an_opt_out_with_a_few_words_around_it(text):
+    assert understand(text).stop
+
+
+@pytest.mark.parametrize("text", [  # nine ordinary complaints: seven of them used to opt the customer out for good
+    "No call no message, i was at home whole day", "there was no message or call from your side", "no msg no call nothing, very bad",
+    "i got no messages from courier", "Why no message before coming? i was home", "you dont message before coming thats why i missed it",
+    "i didnt get any call or message", "koi call ya message nahi aaya", "no one called me, no text also",
+    "dont call me, text me", "your courier dont message or call before coming"])
+def test_a_complaint_that_no_message_came_is_not_an_opt_out(text):
+    u = understand(text)
+    assert not (u.stop or u.asks_to_stop)
+
+
+@pytest.mark.parametrize("text", ["don't message me at night", "stop messaging my wife's number, use mine", "raat ko message mat karo"])
+def test_an_opt_out_with_a_limit_is_asked_about(text):
+    u = understand(text)
+    assert u.asks_to_stop and not u.stop
+
+
 @pytest.mark.parametrize("text", ["gpay kar dunga", "can I pay by card", "online payment karna hai", "UPI se de sakta hu?",
                                   "ऑनलाइन पेमेंट कर दूँ?", "யுபிஐ மூலம் செலுத்தலாமா"])
 def test_wants_to_prepay(text):

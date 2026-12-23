@@ -283,8 +283,7 @@ def _merge(state: dict, u: Understanding) -> bool:
     """Add what the customer said to the decision. True if it changed anything."""
     before = (state["day"], state["slot"], dict(state["address"]), state["prepaid"], state["rto"])
     if u.rto:
-        _clear(state)
-        state["rto"] = True
+        state.update(day=None, slot=None, address={}, prepaid=False, rto=True)
     else:
         if u.day:
             state["day"] = u.day.isoformat()

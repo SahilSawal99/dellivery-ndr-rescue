@@ -60,7 +60,9 @@ def test_wanting_the_order_never_confirms_its_return(tmp_path, text):
 @pytest.mark.parametrize("text", [
     "yes", "yes cancel it", "yes return it", "yes please return", "I don't want it", "nahi chahiye", "I told you I never ordered this",
     "मैंने ऑर्डर नहीं किया", "haan wapas kar do",
-    "haan cancel kar do", "हाँ रद्द कर दो", "ஆம், சரி"])
+    "haan cancel kar do", "हाँ रद्द कर दो", "ஆம், சரி",
+    "yes send it back", "yes take it back", "haan wapas bhej do", "haan wapas le jao", "हां लौटा दो", "हां वापस भेज दो", "ஆமா ரிட்டர்ன் பண்ணுங்க",
+    "maine bola na, maine nahi mangaya"])
 def test_a_clear_yes_to_a_return(tmp_path, text):
     chat = Chat(tmp_path, "CUSTOMER_REFUSED")
     chat.says("cancel the order", text)
@@ -74,6 +76,17 @@ def test_a_yes_to_paying_online(tmp_path, text, mode):
     chat = Chat(tmp_path, "COD_NOT_READY")
     chat.says("pay online", text)
     assert chat.shipment["payment_mode"] == mode
+
+
+@pytest.mark.parametrize("text", [
+    "wait let me ask my wife, i didnt order it", "i didnt order it but maybe my son did, dont send it back yet",
+    "hold on, checking with family. i did not order it myself", "maybe my brother ordered, i never ordered",
+    "ruko bhai se puchta hu, maine nahi mangaya tha", "maine nahi mangaya, shayad papa ne mangaya ho",
+    "रुकिए, मैंने नहीं मंगवाया, पापा से पूछता हूं", "இருங்க, நான் ஆர்டர் பண்ணல, அண்ணன் கிட்ட கேக்குறேன்"])
+def test_still_finding_out_who_ordered_it_is_not_a_yes_to_the_return(tmp_path, text):
+    chat = Chat(tmp_path, "CUSTOMER_REFUSED")
+    assert "send the order back" in chat.says("i never ordered this")
+    assert chat.says(text) and chat.shipment["status"] == "NDR"
 
 
 def test_unclear_three_times_goes_to_a_person(asked):
