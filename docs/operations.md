@@ -7,7 +7,7 @@
 | `/health` | The server is up. Render restarts it when this fails |
 | `/ready` | The database answers and no TMS write has been stuck for over an hour. Otherwise 503, with the reason. It also says whether the AI reader is on, off or paused, and whether new failures are being contacted (`outreach`: on, off, or limit reached). 503 too when none could be read for over an hour |
 | [The uptime check](../.github/workflows/uptime.yml) | Asks the live `/ready` every 3 hours. GitHub emails the owner when it fails |
-| The console, **System** | How the TMS, the AI, webhooks and waiting writes do, and what somebody should look at now. Each new alert is also written to the log as `ALERT:`, so the host can send it on |
+| The console, **System** | How the TMS, the AI, webhooks and waiting writes do, and what somebody should look at now. Each new alert is also written to the log as `ALERT:`. With `ALERT_URL`, it goes to the team's chat (below) |
 | The console, **Dashboard** | **Needs a person** should not keep growing. Also how many were contacted, booked and delivered, and what each costs |
 
 ## Someone reports a problem
@@ -25,9 +25,17 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | A password leaked | Change `OPS_PASSWORD` or `OPS_USERS` on Render. Everyone using the old one is signed out |
 | `/ready` says the AI reader is paused | Customers still get answers, from the rules and our own reader. Search the log for `AI reading failed`: 401 is a wrong key, 402 no credit, 403 the key's limit, 503 no provider that stores nothing. It tries again by itself every 5 minutes |
 | `/ready` says `limit reached` | `MAX_AUTO_CONTACTS` customers have been written to. That protects a demo; raise it for a pilot |
+| A message says "not delivered", or "not sure it was sent" | WhatsApp could not reach them, or its answer got lost. The desk has the first kind of case already: phone them. For the second, look whether they answered before you write again |
+| "WhatsApp fails often" | Most often the token has ended. Make a permanent one: [whatsapp.md](whatsapp.md) |
 | The AI misunderstands people | Nothing is booked without their yes, and the timeline shows what it read. "Read by AI" is the AI model; `AI_READINGS_PER_DAY=0` switches it off. "Read by our own reader" is the one inside the server: [teach it](#teaching-our-own-reader) |
 | Customers keep asking something the agent cannot answer | Add a business rule on the **Brands** page (below) |
 | The agent says something wrong | Take over in the console. Add the customer's words to `tests/test_wording.py`, then fix the rule |
+
+## Alerts in the team's chat
+
+Make an "incoming webhook" in Slack, Google Chat or another chat that accepts `{"text": "..."}`, and set `ALERT_URL` to its address. Every 10 minutes the server looks for trouble: the TMS or WhatsApp failing often, changes stuck for an hour, customers waiting too long for a person. Each is told **once**, and once more when it is over. The audit log keeps both. Nothing about a customer is in them.
+
+The address is a secret: whoever has it can write in your chat. And a server that is down cannot send an alert, so keep the uptime check as well.
 
 ## A brand's business rules
 
@@ -63,6 +71,10 @@ A test fails if the examples have changed and the reader was not trained again.
 ## Cases for a person
 
 A case comes to the desk with its reason, and should have a person within `DESK_SLA_MINUTES` (60, **our assumption**). The clock runs day and night. **Late** in the list shows the ones over it, **Mine** your own. Whoever takes over a case gets it; **Whose case** gives it to somebody else.
+
+After **Take over**, the desk can book a day, return the order, correct the address or switch to online payment. Each goes to the TMS first, and the customer is told only what the TMS confirmed. A new address alone brings no parcel, so book a day after it.
+
+**Contacted within 30 minutes** on the dashboard runs from the failed attempt, as the TMS gives it, to our first message. On WhatsApp that is when it was sent. Failures from before this app was switched on are left out.
 
 ## Adding and removing a brand
 

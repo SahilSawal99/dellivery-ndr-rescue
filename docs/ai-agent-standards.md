@@ -65,17 +65,17 @@ A rule has words to look for, such as "size change", and the answer. Rare words 
 
 This is retrieval without generation: the agent finds text, and never rewrites it. With a language model connected, the same rules are also in its prompt, so it can pick one when the customer uses other words.
 
-Measured on 349 questions about ten typical shop rules, all written by agents that had not seen the code: **the right rule for 201, a wrong one for 10, none for 138.** With none, the customer hears that the agent did not understand, and after three times a person takes over. A rule finds more when it lists more ways to ask.
+Measured on 349 questions about ten typical shop rules, all written by agents that had not seen the code: **the right rule for 199, a wrong one for 8, none for 142.** With none, the customer hears that the agent did not understand, and after three times a person takes over. A rule finds more when it lists more ways to ask.
 
 ## Our own small reader
 
-[own_reader.py](../app/own_reader.py) adds up what each piece of a word speaks for. It learned from 7,749 made-up messages in four languages ([evals/examples](../evals/examples)), written by Claude agents. It needs no key, costs nothing, takes under a millisecond, and no message leaves the server. It answers only when it is at least 50% sure.
+[own_reader.py](../app/own_reader.py) adds up what each piece of a word speaks for. It learned from 13,692 made-up messages in four languages ([evals/examples](../evals/examples)), written by Claude agents. It needs no key, costs nothing, takes under a millisecond, and no message leaves the server. It answers only when it is at least 50% sure. In Hindi and Tamil it also compares words by how they sound, so different spellings of one word look alike. When it is at least 60% sure, it may also question what a rule found.
 
-| Messages it had never seen | Rules alone | With our reader | Our reader spoke | and was wrong |
+| Messages that were not in its training | Rules alone | With our reader | Our reader spoke | and was wrong |
 |---|---|---|---|---|
-| 200, worded to be hard | 73 right | **149 right** | 77 times | 1 time |
-| 120 older ones, also hard | 26 right | **77 right** | 61 times | 5 times |
+| 400, worded to be hard | 147 right | **348 right** | 219 times | 11 times |
+| 120 older ones, also hard | 26 right | **84 right** | 71 times | 7 times |
 
-**Read these numbers with care.** Claude agents wrote the examples, and Claude also wrote the tests. They worked apart, but they sound alike. Real customers will be harder. A wrong reading leads to a wrong question, never to a booking: that takes the customer's yes.
+**Read these numbers with care.** Some misses among the 400 were read and led to fixes. At first sight, a fresh 200 went from 151 to 158 with the new training. Claude agents wrote the examples, and Claude also wrote the tests. They worked apart, but they sound alike. Real customers will be harder. A wrong reading leads to a wrong question, never to a booking: that takes the customer's yes.
 
 To train it again, see [operations.md](operations.md#teaching-our-own-reader).

@@ -17,6 +17,8 @@ One container and one PostgreSQL database. More containers can run beside it wit
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
 | `MESSAGE_PRICE_RS`, `DESK_MINUTE_RS`, `DESK_MINUTES_PER_CASE` | Optional. Prices for the "Cost per rescue" figure; see [cost.md](cost.md) |
 | `SLEEPY_DATABASE` | `true` with Neon, `false` with a database that is always on |
+| `WHATSAPP_...` | Optional: WhatsApp beside the web chat. All steps: [whatsapp.md](whatsapp.md) |
+| `ALERT_URL` | Optional: tells the team's chat what is wrong. See [operations.md](operations.md#alerts-in-the-teams-chat) |
 | `OPENROUTER_API_KEY` | Optional: lets an AI read the messages our rules cannot. See below |
 
 ## Render and Neon (what we use: no card needed)

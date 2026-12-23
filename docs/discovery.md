@@ -25,7 +25,7 @@ A failed attempt goes into a spreadsheet and the desk phones the customer. They 
 | RTO rate, pilot brands | 31% | below 24% | Returned / shipped, against other brands |
 | Re-attempt success | not given | above 70% | Delivered / re-attempts we booked |
 | Median time to resolve | not given | under 2 hours | First message to the TMS accepting the outcome |
-| Contacted within 30 minutes | not measured | every NDR | Failed attempt to first message |
+| Contacted within 30 minutes | unknown | every NDR | Failed attempt to first message |
 | Cost per rescue | about Rs 144 ([estimate](cost.md)) | under Rs 10, before desk time | Messages, AI and hosting / shipments rescued |
 
 A shipment is **rescued** only when it is delivered. The console shows bookings and deliveries apart. The sandbox never reports a delivery, so we guessed the TMS's words for it **(assumption)**.
@@ -39,7 +39,7 @@ One conversation per failed delivery, ending in a new slot, a corrected address,
 ## Not in scope, and why
 
 - **Refunds, discounts, compensation.** The client ruled them out.
-- **Real WhatsApp.** It needs business verification and approved templates. A web chat stands in for it.
+- **Going live on WhatsApp.** It is built, but needs the client's verified account and approved templates. A web chat stands in for it.
 - **Voice calls.** They need a paid telephony account. After one unanswered reminder the desk gets the case.
 - **Changing a returned delivery.** The parcel may be on its way back, so a person decides.
 - **Predicting failures.** It needs history we do not have.

@@ -3,6 +3,9 @@
 ```mermaid
 flowchart LR
     customer([Customer]) --> chat[Chat page]
+    customer <-. "when switched on" .-> meta[WhatsApp]
+    meta <-.-> channel[channel.py, whatsapp.py<br/>inbox, templates,<br/>delivery states]
+    channel --> service
     tests([Contest tests]) --> hooks[Test hooks]
     desk([Ops desk]) --> console[Ops console]
     chat --> service
@@ -79,6 +82,18 @@ The state of a chat and the state of a parcel are two things. A chat is resolved
 
 **Webhooks** ([webhooks.py](app/webhooks.py)) make this faster, not truer. One is stored, answered at once and worked on in the background; a second copy is recognised. Nothing in it is believed: we take the parcel's number and ask the TMS. The TMS signs nothing, so the address holds a long secret part. With `TMS_WEBHOOK_SECRET` set, only signed ones from the last five minutes are accepted.
 
+## WhatsApp
+
+Off without a token; [how to switch it on](docs/whatsapp.md). It is one more door to the same `Service.receive`, so the agent does not know which door a customer used.
+
+- **In:** Meta's signature is checked, each message is stored once under its id, and Meta is answered at once. Then each customer's messages are worked on in the order they came, by one server at a time.
+- **Out:** `Service` saves its reply as always, and the channel sends what waits. A message is claimed before it is sent. If Meta's answer is lost, the message is **not** sent again, because Meta has no idempotency key. This is the opposite of a TMS write, where the key makes a second try safe.
+- **24 hours:** after a customer's last message we may write freely for that long. Later, only an approved template goes out.
+- **Who it is:** the phone number, as a keyed hash. We keep no number. To write first, we ask the TMS for it again.
+- **Not delivered:** the desk gets the case at once instead of after an unanswered reminder.
+
+It is tested against a pretend WhatsApp only.
+
 ## When the rules do not understand
 
 The rules read every message first. Only when they find nothing to act on, and there are words they do not know, does the agent look further:
@@ -88,6 +103,8 @@ The rules read every message first. Only when they find nothing to act on, and t
 | 1. The brand's business rules ([knowledge.py](app/knowledge.py)) | Finds the brand's own answer by its "words to look for", and sends it word for word | No |
 | 2. An AI model ([reader.py](app/reader.py)) | Only if `OPENROUTER_API_KEY` is set. **Off on the live site** | Yes, with personal details hidden (below) |
 | 3. Our own small reader ([own_reader.py](app/own_reader.py)) | Trained on made-up messages. Speaks only when at least 50% sure | No |
+
+Our own reader is also asked when the rules did find something but other words are left over. "Tomorrow is my cousin's wedding" has a day in it and is no wish for that day. Only when the reader is at least 60% sure of something else does its reading count. STOP, addresses, payments already made and wrong numbers are never put in doubt.
 
 While the customer is giving an address, neither reader is asked. Business rules are skipped only while we wait for the street or the landmark, where any words may be the answer. After a booking, our own reader may not suggest a return or online payment: a guess must not put a booked delivery in doubt. How well each one does is in [the README](README.md#test-it).
 
@@ -129,10 +146,10 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 | Choice | Why | The price |
 |---|---|---|
 | Rules first. A reader only gets what they cannot understand, and never decides | Most messages get the same answer every time, at once, free, and never leave the server | More than one way to understand a message, so more to test. With an AI model, an unclear one takes a second or more longer |
-| Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 77 of 120 hard messages, against 102 with one. Real customers' words will differ from the examples |
+| Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 84 of 120 hard messages, against 103 with one. Real customers' words will differ from the examples |
 | Locks and limits in PostgreSQL, no Redis | One service less to run, secure and pay for | A few more small queries for each message: several milliseconds |
 | Webhooks are only a hint | A forged or repeated one can do no harm | One more request to the TMS for each |
-| Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 138 of 349 in our test |
+| Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 142 of 349 in our test |
 | Fixed reply texts | It cannot promise a refund, because no such sentence exists | Less natural than generated text |
 | Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
 | Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |
@@ -153,7 +170,7 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 - **TMS keys:** nobody. Each is encrypted with a key of its own, and that key with a master key that is not in the database ([vault.py](app/vault.py)). They are opened in one place, just before a call to the TMS.
 - **Logs:** no phone numbers, emails, keys, chat links or database error texts.
 - **After 90 days:** nobody. Messages, names and addresses are deleted ([operations.md](docs/operations.md)).
-- **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Their bookings use the same safe write path as the agent's.
+- **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Whatever they change, a day, an address, the payment or a return, uses the same safe write path as the agent's.
 
 ## What the TMS really does (tested on the sandbox)
 
@@ -187,6 +204,8 @@ erDiagram
         datetime resolved_at
         string outcome "the parcel, as the TMS says"
         string assigned_to
+        string channel "web or whatsapp"
+        datetime failed_at "the courier at the door"
         datetime desk_since "the clock for lateness"
         string desk_reason
     }
@@ -218,6 +237,14 @@ erDiagram
         string conversation_id FK
         string sender "customer, agent or desk"
         text text
+        string delivery "WhatsApp: new, sent, read..."
+        string wamid "WhatsApp's id for it"
+    }
+    incoming {
+        string id PK "WhatsApp's id, so a copy is seen"
+        string phone_hash
+        string text "emptied once it is answered"
+        string status
     }
     tms_writes {
         int id PK
