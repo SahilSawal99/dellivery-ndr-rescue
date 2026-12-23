@@ -12,6 +12,7 @@ flowchart LR
     hooks --> service
     console --> rules[desk.py<br/>takeover, metrics]
     rules --> service[service.py<br/>saves, locks, sends]
+    links[links.py<br/>who may open a chat] --> service
     service --> agent[agent.py<br/>what to do]
     agent --> understand[understand.py<br/>what did they say?]
     agent -. "only if unclear" .-> knowledge[knowledge.py<br/>the brand's own rules]
@@ -75,10 +76,13 @@ PostgreSQL does this, and not Redis: we need the database anyway, a second servi
 | **rejected** | First we look whether the parcel is already as we wanted it; then it counts as done. If not, the customer is asked again or the desk gets the case |
 | **expired**: the booked time passed while we waited | The TMS is asked whether it had booked. If not, the customer chooses another day |
 | **replaced** | The customer changed their mind before it was done. It is never sent |
+| **dead**: no answer for 24 hours | After ten tries it is sent only every ten minutes, and after a day not at all. The desk gets the case. **Try again** on the System page uses the same key |
+
+A refused login at the TMS (401, 403) says nothing about the parcel, so it counts as "we do not know", not as "rejected".
 
 ## What became of the parcel
 
-The state of a chat and the state of a parcel are two things. A chat is resolved when the customer has decided. A parcel is `booked`, `out_for_delivery`, `delivered`, `failed_again` or `returned`, and only the TMS decides which. From the booked day on we ask it, for ten days. The dashboard shows bookings and deliveries apart, and a booking never counts as a delivery.
+The state of a chat and the state of a parcel are two things. A chat is resolved when the customer has decided. A parcel is `booked`, `out_for_delivery`, `delivered`, `failed_again` or `returned`, and only the TMS decides which. From the booked day on we ask it, for ten days. The dashboard shows bookings and deliveries apart, and a booking never counts as a delivery. The timeline says who told us (our own write, a webhook, or our question) and when the TMS says it happened. A word we do not know changes nothing and is shown as it is.
 
 **Webhooks** ([webhooks.py](app/webhooks.py)) make this faster, not truer. One is stored, answered at once and worked on in the background; a second copy is recognised. Nothing in it is believed: we take the parcel's number and ask the TMS. The TMS signs nothing, so the address holds a long secret part. With `TMS_WEBHOOK_SECRET` set, only signed ones from the last five minutes are accepted.
 
@@ -164,13 +168,14 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 
 ## Who can see what
 
-- **Customer:** only their own chat, through a link with a random 128-bit id. The page never receives the phone, address or AWB.
+- **Customer:** only their own chat, through a link with a random key, `/chat#<key>`. What stands after `#` is not sent to a server, so it is in no log; the page passes it in a header. We store only its hash. It ends after 7 days, or when the desk ends it ([links.py](app/links.py)). The page never receives the phone, address or AWB.
 - **Desk:** the console, after signing in. A **viewer** reads, an **agent** also works on cases, an **admin** also changes brands, reads the audit log and deletes a customer's data. The cookie is signed and cannot be read by scripts. Ten wrong passwords in five minutes lock out that caller, not the desk.
 - **AI provider:** only unclear messages, with this customer's details hidden, and only when the key is set.
 - **TMS keys:** nobody. Each is encrypted with a key of its own, and that key with a master key that is not in the database ([vault.py](app/vault.py)). They are opened in one place, just before a call to the TMS.
 - **Logs:** no phone numbers, emails, keys, chat links or database error texts.
 - **After 90 days:** nobody. Messages, names and addresses are deleted ([operations.md](docs/operations.md)).
-- **Desk rules:** they must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Whatever they change, a day, an address, the payment or a return, uses the same safe write path as the agent's.
+- **Production** does not start with the demo's settings, such as a shared password or open test hooks ([deployment.md](docs/deployment.md#demo-or-production)). The full list is in [security-and-privacy.md](docs/security-and-privacy.md).
+- **Desk rules:** a case belongs to one person, and taking it from them needs a second click. They must take over before writing, cannot message someone who opted out (STOP works during a takeover too), and are warned before mentioning a discount or refund. Whatever they change, a day, an address, the payment or a return, uses the same safe write path as the agent's.
 
 ## What the TMS really does (tested on the sandbox)
 
@@ -191,8 +196,10 @@ erDiagram
     conversations }o--o| opt_outs : "same phone_hash"
     conversations }o--|| credentials : "uses"
     conversations ||--o{ claims : holds
+    conversations ||--o{ notes : "for colleagues"
+    conversations ||--o{ chat_links : "opened by"
     conversations {
-        string id PK "random, also the chat link"
+        string id PK "random"
         string awb
         string ndr_id
         string source "pilot, test or demo"
@@ -208,6 +215,22 @@ erDiagram
         datetime failed_at "the courier at the door"
         datetime desk_since "the clock for lateness"
         string desk_reason
+        string priority "normal or high"
+        string resolution "how a person ended it"
+        string tms_status "the TMS's own word"
+        float ai_cost_usd
+    }
+    chat_links {
+        string key_hash PK "never the key"
+        string conversation_id
+        datetime expires_at
+        datetime revoked_at
+    }
+    notes {
+        int id PK
+        string conversation_id
+        string who
+        text text
     }
     credentials {
         string id PK
@@ -252,7 +275,8 @@ erDiagram
         string action
         json payload
         string idempotency_key UK
-        string status "pending, ok, rejected, replaced, expired"
+        string status "pending, ok, rejected, replaced, expired, dead"
+        datetime tried_at
     }
     events {
         int id PK
@@ -260,6 +284,8 @@ erDiagram
         string conversation_id
         string type
         string detail "no personal data"
+        string source "our write, webhook or polling"
+        datetime said_at "when the TMS says it happened"
     }
     brand_settings {
         string brand PK "no row: the standard settings"

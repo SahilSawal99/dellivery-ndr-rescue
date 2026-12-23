@@ -9,7 +9,7 @@ from app import dates
 from app.db import AuditLog, Conversation, Event, Message, Note, TmsWrite, WebhookEvent
 from app.desk import Desk, NotAllowed, Taken
 from app.service import GIVE_UP, QUICK_TRIES, NotFound
-from tests.test_conversations import Chat
+from tests.test_conversations import Chat, set_time
 from tests.test_desk_work import web
 
 
@@ -94,11 +94,12 @@ def test_the_agent_is_silent_while_a_person_has_it_and_goes_on_after(chat, desk,
 
 # -- how urgent -------------------------------------------------------------------------------
 
-def test_who_waits_for_a_person_comes_first(chat, desk):
+def test_who_waits_for_a_person_comes_first(chat, desk, monkeypatch):
     silent, _ = chat.service.start(chat.tms.add("B1"), "k")
     asks, _ = chat.service.start(chat.tms.add("C1"), "k")
     with chat.service.db.session() as s:
         chat.service.to_desk(s, s.get(Conversation, silent), "no reply after one reminder")
+    set_time(monkeypatch, 2026, 12, 21, 10, 5)
     chat.service.receive(asks, "i want to talk to a person")
     order = lambda: [c["id"] for c in desk.conversations()["conversations"][:2]]
     assert order() == [asks, silent]

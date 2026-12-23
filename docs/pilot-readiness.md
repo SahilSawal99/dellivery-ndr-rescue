@@ -1,0 +1,60 @@
+# Is it ready for a pilot?
+
+24 December 2026. For Dellivery: Ritu (operations), Karan (TMS) and Fatima (legal).
+
+**Not yet.** The software does its part: a failed delivery becomes a conversation, a clear yes becomes exactly one booking, and nothing is called delivered before the TMS says so. But three things it depends on have never been tried for real, and they need an account or a decision that this project cannot make.
+
+## The result
+
+| Area | Status |
+|---|---|
+| AI model tested against live API | **BLOCKED** |
+| WhatsApp real integration | **BLOCKED** |
+| TMS integration | **PASS** with the sandbox. The production TMS was never tried |
+| Customer deletion | **PASS** |
+| Chat-link security | **PASS** |
+| Delivery verification | **BLOCKED**. Tested with fixtures only |
+| Multi-server reliability | **PASS**, with three servers and a pretend TMS |
+| Security checks | **PASS** for the automatic ones. No outside firm has tested it |
+| Regression tests | **PASS** |
+| Production pilot readiness | **NOT READY** |
+
+## What is blocked, and who can clear it
+
+| | What is missing | Who | Then |
+|---|---|---|---|
+| **AI model** | Credit on the OpenRouter account. Today it answers "402 Payment Required" | Whoever owns the account | `python -m evals.ai_eval --live`, a few minutes. Until then, unclear messages are read by our own small reader, which needs no account. **A pilot can start without the model** |
+| **WhatsApp** | A business account that Meta has verified, a number, its token and app secret, and 20 approved templates | Dellivery, with Meta. Verification takes days | [The steps](whatsapp.md). Start with your own phone |
+| **Delivery result** | The sandbox never says "out for delivery" or "delivered", so we have guessed those words | Karan's team: the exact words, and one test parcel that is really delivered | One look at the timeline. If the words differ, one line in the code |
+
+## Before the first real customer
+
+1. The WhatsApp and delivery points above.
+2. Legal's answer on WhatsApp, and on the AI provider if it is used.
+3. A second server and database for production. The public demo must never see real customers. [The checklist](security-and-privacy.md#before-the-first-real-customer).
+4. Somebody who speaks Hindi, and somebody who speaks Tamil, reads our messages. An AI wrote them.
+5. Nightly backups. The free database can go back only 6 hours.
+
+## How we would start
+
+One brand (remove the others on the **Brands** page), a person at the desk all day, and 50 customers to begin with. `MAX_AUTO_CONTACTS` counts them in all, not for each day, so raise it by hand every morning. Watch for a week:
+
+| Look at | Stop if |
+|---|---|
+| Bookings the customer did not want | There is one. Ask ten customers a day by phone |
+| Customers written to after STOP | There is one |
+| Handed to a person | More than 4 in 10. In our tests about 1 in 4 conversations did not end right by itself |
+| Contacted within 30 minutes | Fewer than 9 in 10 |
+| Really delivered, of those booked | It is no better than without the agent. **Measure that first:** nobody has given us today's figure |
+
+To stop at once: set `MAX_AUTO_CONTACTS=0` and restart. Nobody new is written to, and customers in a chat still get answers.
+
+## The evidence
+
+| Claim | Where |
+|---|---|
+| The whole flow, in four languages, and 11 things that go wrong | [integration-tests.md](integration-tests.md), `python -m evals.pilot` |
+| How well it understands | [ai-evaluation.md](ai-evaluation.md) |
+| Links, deletion, logins, secrets | [security-and-privacy.md](security-and-privacy.md) |
+| Backup, restore and rollback | [operations.md](operations.md#backups), [deployment.md](deployment.md#going-back-to-an-earlier-version) |
+| Every push is checked | [checks.yml](../.github/workflows/checks.yml) |

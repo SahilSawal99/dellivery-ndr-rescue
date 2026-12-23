@@ -8,6 +8,7 @@ One container and one PostgreSQL database. More containers can run beside it wit
 |---|---|
 | `DATABASE_URL` | From the database. `postgres://` and `postgresql://` both work |
 | `TMS_API_KEY` | From `POST /v1/sandbox/tenants` on the TMS sandbox |
+| `APP_ENV` | `demo` for the public demo, `production` for real customers. See below |
 | `APP_SECRET` | A long random string: `openssl rand -hex 32` |
 | `OPS_PASSWORD` | `ndr-desk-demo`, the public demo login in the README |
 | `OPS_USERS`, `RETENTION_DAYS` | Optional. A login for each person, and when old personal data is deleted; see [operations.md](operations.md) |
@@ -20,6 +21,20 @@ One container and one PostgreSQL database. More containers can run beside it wit
 | `WHATSAPP_...` | Optional: WhatsApp beside the web chat. All steps: [whatsapp.md](whatsapp.md) |
 | `ALERT_URL` | Optional: tells the team's chat what is wrong. See [operations.md](operations.md#alerts-in-the-teams-chat) |
 | `OPENROUTER_API_KEY` | Optional: lets an AI read the messages our rules cannot. See below |
+
+## Demo or production
+
+The public demo runs with `APP_ENV=demo`: a shared password that everybody may know, and open test hooks. **Real customers need a second server and database, with `APP_ENV=production`.** That one does not start, and says why, if any of these is wrong:
+
+| Must be so | Why |
+|---|---|
+| `DATABASE_URL` is PostgreSQL, `TMS_BASE_URL` begins with `https://` | |
+| `APP_SECRET` has 32 or more characters, and `CREDENTIAL_KEYS` is set | They sign the logins and lock the TMS keys |
+| `OPS_USERS` names each person, and `OPS_PASSWORD` is empty | So that it is known who did what |
+| `SAMPLE_DATA` is off | |
+| `EVAL_HOOKS_ENABLED` is off | Anybody could start chats. `EVAL_HOOKS_IN_PRODUCTION=true` allows it on purpose |
+
+There is no `/docs` page in production, and nobody can create test deliveries. If `APP_ENV` is not set, PostgreSQL means production, unless the password is the public one.
 
 ## Render and Neon (what we use: no card needed)
 
@@ -49,6 +64,22 @@ Remove the key, or set `AI_READINGS_PER_DAY=0`, to switch it off. `AI_MODEL` cho
 1. Create a project and add a **PostgreSQL** addon.
 2. Add a **combined service** from this repo. Build type: Dockerfile. Port: 8000, public. Health check: `/health`.
 3. Add the settings above, with `DATABASE_URL` linked to the addon and `SLEEPY_DATABASE` set to `false`.
+
+## Going back to an earlier version
+
+1. In Render, open the service, then **Events**, find the last good version, and choose **Rollback**. Customers' messages wait in the database meanwhile.
+2. Look at `/ready`, then run the live check.
+3. Fix it on GitHub. The next version that passes the checks goes live by itself.
+
+An earlier version **starts on the newer tables**, and the log says so. It leaves them as they are, so the next version simply goes on. This holds for versions from 24 December 2026 on. To go back **further**, to one from before the chat links, first undo the tables from a computer with the newer code:
+
+```bash
+DATABASE_URL=... alembic downgrade 0009     # deletes chat links, notes and priorities. Make a backup first
+```
+
+We tried both: the older version without this step stops with "Can't locate revision", and with it, it starts.
+
+A rollback does not undo bookings. What the TMS has confirmed stays.
 
 ## Check it
 

@@ -123,6 +123,14 @@ def gone(service, *private):
         assert value and value not in left, f"{value!r} is still there: {[row[:200] for row in left.splitlines() if value in row]}"
 
 
+def test_the_phone_number_is_in_no_table(line):
+    """Unless the customer types it into the chat themselves."""
+    line.fails()
+    for text in ("tomorrow evening", "yes", "STOP"):
+        line.says(text)
+    assert "Test" in everything(line.db) and PHONE[-10:] not in everything(line.db)
+
+
 def test_after_a_finished_conversation_nothing_personal_is_left(chat):
     chat.says("flat 12 sai krupa society, near ganesh mandir, 411045", "yes", "tomorrow evening", "yes")
     with chat.service.db.session() as s:

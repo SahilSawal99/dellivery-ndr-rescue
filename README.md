@@ -9,6 +9,8 @@ An agent that chats with customers whose delivery failed, fixes the problem in E
 Built for India AI Open, Round 2 (Forward Deployed Engineer).
 Read [docs/discovery.md](docs/discovery.md) for the problem, [ARCHITECTURE.md](ARCHITECTURE.md) for the design, and [docs/ai-agent-standards.md](docs/ai-agent-standards.md) for how it compares with OpenAI's guide to building agents.
 
+**Is it ready for real customers? Not yet.** [docs/pilot-readiness.md](docs/pilot-readiness.md) says what is proven, what is blocked, and by whom. The evidence: [AI evaluation](docs/ai-evaluation.md), [what was tested against real services](docs/integration-tests.md), [security and privacy](docs/security-and-privacy.md).
+
 ## Run it
 
 ```bash
@@ -30,7 +32,7 @@ Settings are listed in [.env.example](.env.example).
 | Page | Login |
 |---|---|
 | Ops console, `/console` | Password `ndr-desk-demo` (no username) |
-| Customer chat, `/chat/{id}` | None. Create a link with **Try as a customer** in the console |
+| Customer chat, `/chat#<key>` | None. Create a link with **Try as a customer** in the console. It works for 7 days |
 
 This password is public on purpose, so that anyone can review the project. It opens a demo that holds only made-up sandbox customers.
 
@@ -47,6 +49,10 @@ python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued 
 python -m evals.by_language                                  # each of the four languages by itself; fails below its floor
 python -m evals.load_test 100 3                               # 100 customers at once, the TMS taking 3 seconds
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
+python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
+python -m evals.pilot --sandbox                              # the same flow with the real sandbox, as far as the booking
+python -m evals.ai_eval                                      # 128 held-out messages, without and with our own reader; --live adds the AI model
+python -m evals.whatsapp_live                                # the real WhatsApp. BLOCKED without credentials
 
 # These two need TEST_DATABASE_URL, an empty throwaway PostgreSQL database:
 python -m evals.cluster                                      # three servers, lost answers, one server killed
@@ -55,7 +61,10 @@ python -m evals.restore_drill                                # the database is l
 
 | Check | Result (22 to 24 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 1,899 passed |
+| Unit tests, on SQLite and on PostgreSQL | 2,001 passed |
+| **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
+| The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
+| **128 held-out messages**, rules alone, then with our own reader. At first sight 82.8% and 89.8%; [what changed](docs/ai-evaluation.md) | 87.5%, then **94.5%** right; wrong action offered 2.3%; nothing written unasked |
 | Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
 | Database restored from a backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
 | 300 sample conversations | 300 correct |
@@ -73,7 +82,7 @@ python -m evals.restore_drill                                # the database is l
 | **200 of those at first sight:** the reader before, then trained on more examples | **151, then 158.** The other 16 came from fixes made after reading the misses |
 | 349 customer questions about ten made-up brand rules | The right rule for 199, a wrong one for 8, none for 142 |
 | The testers' first two sets of 80 at first sight | 69 and 59; with our own reader 70 and 61; with that agent 71 and 61 |
-| The AI model the app is set to use (Claude Haiku 5.5) | **Not measured yet**: it needs an OpenRouter account with credit |
+| The AI model the app is set to use (Claude Haiku 5.5) | **Not measured yet**: the API answers "402 Payment Required", because the account has no credit |
 
 Each language by itself. The floors in CI stop a change that helps one and hurts another:
 
@@ -85,7 +94,7 @@ Each language by itself. The floors in CI stop a change that helps one and hurts
 | Our reader spoke, and was wrong | 4 of 63 | 7 of 80 | 6 of 73 | 1 of 74 |
 | TMS changes nobody asked for | 0 | 0 | 0 | 0 |
 
-Every push runs the tests on both databases, the languages, the migrations, the load test, three servers at once, the restore, a container start, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
+Every push runs the tests on both databases, the pilot run, the languages, the migrations, the load test, three servers at once, the restore, a container start, proof that production refuses the demo's settings, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
 
 **About our own reader.** It learned from 13,692 made-up messages, and none from these tests. When it spoke, it was wrong 11 times in 219 and 7 times in 71. The honest gain of the last training is small, 151 to 158 of 200: the rest came after we had seen the misses. Claude agents wrote the examples and Claude wrote the tests, so real customers will be harder than this. [How it works](docs/ai-agent-standards.md#our-own-small-reader).
 
@@ -108,7 +117,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done. Lost, refused and expired writes are cleared up by asking the TMS what it has |
 | M3 | Conversation agent, four languages, one reminder | Done. One reminder after an hour of silence, at any point of the chat; still silent, and the desk gets it |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
-| M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed, whose case it is, and how late it is. The desk can book, return, correct an address or switch to online payment for the customer. Logins can have a role, and an audit log keeps who did what. A **System** page shows the TMS, the AI, webhooks and waiting writes. Dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
+| M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed, whose case it is, and how late it is. A case belongs to one person at a time, with notes, urgency and how it ended. The desk can book, return, correct an address or switch to online payment for the customer. Logins can have a role, and an audit log keeps who did what. A **System** page shows the TMS, the AI, webhooks and waiting writes. Dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
 | M6 | Safety: masking, no promises, STOP | Done. STOP ends every chat with that phone number. The customer's name, phone and address are hidden from the AI, and a message that may hold an address, a spoken number, someone's name, an illness or orders to a machine is not sent to it. TMS keys are stored encrypted. [What this cannot catch](ARCHITECTURE.md#the-ai-that-reads-unclear-messages) |
 | | Our own small reader for messages the rules cannot understand | Done, and **on** on the live site. No key, no cost, and no message leaves the server |
 | | AI model for the same messages | Built, and measured with a Claude agent in place of the model. **Off on the live site** until a key with credit is set; `/ready` says which. Our own reader then steps in only when the model gives no answer |
@@ -117,7 +126,11 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | | Contacted within 30 minutes, measured from the failed attempt | Done, on the dashboard. The sandbox's old failures from before we started are left out |
 | | Alerts to the team's chat | Built: each problem is told once, and once more when it is over. Off until `ALERT_URL` is set |
 | | Webhooks from the TMS | Done, beside the polling, because the TMS drops some. It signs nothing today, so nothing in one is believed: we ask the TMS |
-| | What became of each parcel: booked, out for delivery, delivered, failed again, sent back | Done, apart from the state of the chat. **"Out for delivery" and "delivered" are our guess of the TMS's words:** the sandbox never shows them |
+| | Customer's chat link | Done: a random key, stored as a hash, for 7 days; the desk can end it |
+| | Deleting a customer | Done: after 90 days by itself, or at once by an admin |
+| | A change the TMS does not confirm for 24 hours | Done: the desk gets the case, and can try again with the same key |
+| | A mode for production that refuses unsafe settings | Done: `APP_ENV=production`. The live demo is `demo` |
+| | What became of each parcel: booked, out for delivery, delivered, failed again, sent back | Done, with who told us and when; apart from the state of the chat. **"Out for delivery" and "delivered" are our guess of the TMS's words:** the sandbox never shows them |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
 | G2 | Settings per brand: tone, languages, what the agent may do, and the brand's own business rules | Done; the **Brands** page in the console, where brands are also added and removed. A rule can be tried before it is saved, and the system prompt can be read there. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
 | Bonus | Pincode serviceability check, Hindi and Tamil script | Done |
@@ -126,7 +139,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 
 ## What it is not ready for
 
-It is ready to be tried, and for a small pilot once the AI provider is agreed and fluent speakers have read the Hindi and Tamil. It is not ready for all brands:
+It is ready to be tried. Before a small pilot with real customers, the blocked points in [the readiness report](docs/pilot-readiness.md) have to be cleared:
 
 - **Free hosting.** One small server, though more can run beside it. No backups beyond 6 hours until a nightly one is set up ([how](docs/operations.md#backups)), and when the whole server stops, only an email says so, up to three hours later.
 - **WhatsApp has never been tried for real.** It is built from Meta's documentation and needs their approval first. Until then customers get a web link, which many will not open from a stranger.
@@ -170,3 +183,4 @@ It is ready to be tried, and for a small pilot once the AI provider is agreed an
 | 23 Dec 2026 | Claude Code (Claude Opus) | Business rules per brand, the new system prompt, and our own small reader. Eight agents wrote the 7,749 example messages; others, kept apart from them, wrote the 200 unseen messages, the 400 brand questions and the brand rules used to measure it. The first way of finding a rule, by comparing whole sentences, was right in only 2 to 10% of cases, so it was replaced |
 | 23 Dec 2026 | Claude Code (Claude Opus) | Made it safe for several servers: locks, claims and rate limits in the database, encrypted TMS keys, clearing up of lost writes, webhooks, parcel outcomes, desk owners and lateness, roles and an audit log, monitoring, and the restore drill. The made-up customers in **Sample** were written by a script ([evals/make_sample.py](evals/make_sample.py)); the agent's answers to them are its own |
 | 24 Dec 2026 | Claude Code (Claude Opus) | Better understanding: agents wrote 5,943 more example messages, others a new blind test of 200 messages and 80 conversations. Hindi and Tamil are now also compared by sound, and our reader may question a rule. WhatsApp, tested against a pretend one; address and payment changes for the desk; the 30-minute figure; alerts. The new tests also showed that together they kept over 100 database connections open, which is fixed |
+| 24 Dec 2026 | Claude Code (Claude Opus) | Readiness for a pilot: chat links that end, full deletion, one owner for each case with notes, urgency and results, who said each status and when, limits on retries, a mode for production, the pilot run, 128 held-out messages, and the reports. The checks found four faults, all fixed: "message mat bhejo" counted as a return, "make it morning" asked for the day again, an older version did not start after a rollback, and a login refused by the TMS counted as "no" |

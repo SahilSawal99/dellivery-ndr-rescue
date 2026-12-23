@@ -19,7 +19,9 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | Customers are told "not confirmed yet" | The TMS is slow or down. Nothing to do: saved writes are retried with the same key. Do **not** book again by hand |
 | `/ready` says writes are stuck | Look in the log for `TMS write ... not confirmed`. If the TMS is back and they stay, ask the TMS team about those AWBs |
 | `/ready` says the database does not answer | Check Neon's status and its monthly hours |
-| A bad version went live | Render, Events, **Rollback** to the one before. Then fix it on GitHub |
+| A bad version went live | Render, Events, **Rollback** to the one before. [What to know first](deployment.md#going-back-to-an-earlier-version) |
+| The server does not start, "set up for production and does not start like this" | The log lists each setting that is not safe for real customers. [What they are](deployment.md#demo-or-production) |
+| **System** shows something under "Given up" | The TMS did not answer for 24 hours, or a webhook failed again and again. Each has a case at the desk. If the TMS is back, choose **Try again**: it uses the same key, so nothing is booked twice. Or set it aside |
 | The System page says webhooks could not be worked on | Nothing is lost: polling finds those parcels. Search the log for `webhook` |
 | A server died while booking | Nothing to do. Its locks end by themselves, and another server, or the same one after its restart, finishes the write with the same key |
 | A password leaked | Change `OPS_PASSWORD` or `OPS_USERS` on Render. Everyone using the old one is signed out |
@@ -74,6 +76,13 @@ A case comes to the desk with its reason, and should have a person within `DESK_
 
 After **Take over**, the desk can book a day, return the order, correct the address or switch to online payment. Each goes to the TMS first, and the customer is told only what the TMS confirmed. A new address alone brings no parcel, so book a day after it.
 
+- **Somebody else has it:** the console says who, and asks before you take it from them. Only the one who has a case can answer in it.
+- **Notes** are for colleagues. The customer and the AI never see them.
+- **Urgent** cases come first, then the longest waiting. The agent marks some by itself: a customer who asked for a person, says they have paid, or waits for a change that the TMS refused. You can change it.
+- **How it ended** has to be chosen when you finish a case. It feeds the dashboard.
+
+**All figures, and how we know them**, on the dashboard, says for each number whether the TMS, WhatsApp or only we say so.
+
 **Contacted within 30 minutes** on the dashboard runs from the failed attempt, as the TMS gives it, to our first message. On WhatsApp that is when it was sent. Failures from before this app was switched on are left out.
 
 ## Adding and removing a brand
@@ -88,7 +97,9 @@ After **Take over**, the desk can book a day, return the order, correct the addr
 | Phone number | Never stored, only a keyed hash | |
 | STOP | For ever, as that hash | |
 | Webhooks | 90 days, only the parcel's number | Deleted |
-| Audit log | 1 year. It never holds what a customer said | Deleted |
+| WhatsApp messages in our inbox | `QUEUE_RETENTION_DAYS` (10). The text goes as soon as it is answered | Deleted |
+| A customer's chat link | `CHAT_LINK_DAYS` (7), or until **End all links** | Opens nothing |
+| Audit log | `AUDIT_RETENTION_DAYS` (365). It never holds what a customer said | Deleted |
 | Backups | 30 days (below) | Deleted |
 
 **A customer asks to be deleted:** an admin opens the conversation and chooses **Delete personal data**. It works at once and the audit log keeps that it was done. Then write the AWB in a list outside this system: a restored backup would bring the data back, and it must be deleted again. The public demo login cannot delete.
@@ -137,7 +148,7 @@ What is still lost: the messages since the backup, changes to brands, and part o
 alembic revision --autogenerate -m "what changed"   # then read what it wrote
 ```
 
-The server applies it when it starts. The checks on GitHub prove that every migration goes up, matches the code, and comes back down.
+Give a new column a `server_default`, and take nothing away that the version before still uses: after a rollback, that version runs on these tables. The server applies it when it starts. The checks on GitHub prove that every migration goes up, matches the code, and comes back down.
 
 ## Updating dependencies
 

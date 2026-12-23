@@ -2,7 +2,7 @@
 
 The agent can talk to customers on WhatsApp, through Meta's Cloud API. The same rules answer there as in the web chat.
 
-**It has never talked to the real WhatsApp.** It was written from Meta's documentation and tested against a pretend one ([fake_whatsapp.py](../evals/fake_whatsapp.py), [test_whatsapp.py](../tests/test_whatsapp.py)). Start with your own phone (step 6) before any customer.
+**It has never talked to the real WhatsApp, and no test here has used Meta.** It was written from Meta's documentation and tested against a pretend one ([fake_whatsapp.py](../evals/fake_whatsapp.py), [test_whatsapp.py](../tests/test_whatsapp.py)). Start with your own phone (step 6) before any customer.
 
 ## What Dellivery has to do first
 
@@ -24,7 +24,8 @@ The agent can talk to customers on WhatsApp, through Meta's Cloud API. The same 
 
 5. In Meta's app, set the webhook to `https://YOUR-URL/api/webhooks/whatsapp` with that verify token, and subscribe to `messages`.
 6. Put only **your own number** in `WHATSAPP_TO`. A new failed delivery with that number now arrives on your phone. Answer it, book a day, then write STOP. In the console the messages should say "arrived" or "read".
-7. Only then `everyone`.
+7. `python -m evals.whatsapp_live --server https://YOUR-URL` asks Meta about the number and the templates, and checks that your server takes only signed webhooks. It lists what is left to check by hand. Without the settings it says **BLOCKED**.
+8. Only then `everyone`.
 
 A customer whose number is not in `WHATSAPP_TO` gets the web chat, as before.
 
@@ -40,6 +41,8 @@ A customer whose number is not in `WHATSAPP_TO` gets the web chat, as before.
 | The number has no WhatsApp, or the customer blocked us | The desk gets the case at once, and can phone |
 | WhatsApp is busy or down | Tried again for two hours, in the right order |
 | Its answer got lost | "Not sure it was sent". **Not sent again:** Meta has no key that would stop a copy, and we do not spam |
+| The server dies between two steps | The message and our answer are saved together, so it is either answered once or worked on again |
+| A message fails again and again | The desk gets it, with the customer's words |
 | STOP | Nothing more is sent to that number, for any parcel |
 
 The customer's number is not stored. It comes with their message, and otherwise from the TMS.
