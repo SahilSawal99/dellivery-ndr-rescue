@@ -29,6 +29,10 @@ jobs:
         run: pytest -q
       - name: Each language is at or above its floor
         run: python -m evals.by_language
+      - name: From the failed delivery to the delivered parcel, and everything that can go wrong (pretend TMS and WhatsApp)
+        run: python -m evals.pilot 2>/dev/null
+      - name: The held-out messages (our own readers; no AI is called)
+        run: python -m evals.ai_eval
 
   postgres:
     runs-on: ubuntu-latest
@@ -61,6 +65,16 @@ jobs:
       - name: The container starts and is ready
         run: |
           docker build -q -t ndr .
-          docker run -d --name ndr --network host -e APP_SECRET=ci-only-not-a-real-secret -e DATABASE_URL=postgresql://postgres:ci@127.0.0.1:5432/postgres ndr
+          docker run -d --name ndr --network host -e APP_ENV=demo -e APP_SECRET=ci-only-not-a-real-secret -e DATABASE_URL=postgresql://postgres:ci@127.0.0.1:5432/postgres ndr
           for _ in $(seq 30); do curl -sf localhost:8000/ready && exit 0; sleep 1; done
           docker logs ndr; exit 1
+      - name: For production, it does not start with the demo's settings, and starts with safe ones
+        run: |
+          docker rm -f ndr
+          base="--network host -e APP_ENV=production -e DATABASE_URL=postgresql://postgres:ci@127.0.0.1:5432/postgres"
+          if timeout 60 docker run --rm $base -e APP_SECRET=ci -e OPS_PASSWORD=ndr-desk-demo -e EVAL_HOOKS_ENABLED=true ndr > refused.txt 2>&1; then exit 1; fi
+          for word in APP_SECRET CREDENTIAL_KEYS OPS_PASSWORD OPS_USERS EVAL_HOOKS_ENABLED; do grep -q "$word" refused.txt || { cat refused.txt; exit 1; }; done
+          docker run -d --name ndr $base -e APP_SECRET=$(openssl rand -hex 32) -e CREDENTIAL_KEYS=ci=$(openssl rand -base64 32) -e OPS_USERS=ci=$(openssl rand -hex 12) ndr
+          for _ in $(seq 30); do curl -sf localhost:8000/ready && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/api/eval/conversations -H 'Content-Type: application/json' -d '{"awb":"X","tms_api_key":"x"}')" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/docs)" = 404

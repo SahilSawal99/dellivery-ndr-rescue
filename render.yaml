@@ -8,6 +8,7 @@ services:
     healthCheckPath: /health
     autoDeployTrigger: checksPass  # only what passed .github/workflows/checks.yml goes live
     envVars:
+      - { key: APP_ENV, value: demo }  # a public login and open test hooks: "production" would refuse to start with these
       - { key: DATABASE_URL, sync: false }
       - { key: TMS_API_KEY, sync: false }
       - { key: APP_SECRET, generateValue: true }
