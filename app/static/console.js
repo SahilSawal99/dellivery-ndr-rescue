@@ -505,7 +505,7 @@ function drawSystem(system, audit) {
   const seconds = (ms) => ms === null ? "–" : ms >= 1e5 ? "over 10 s" : `under ${ms / 1000} s`;
   const tile = (name, value, facts) => el("div", { class: "card health" }, el("h2", { text: name }), el("p", { class: "value", text: value }),
     el("dl", { class: "facts" }, ...facts.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])));
-  const percent = (calls) => calls.calls ? `${100 - calls.failed_percent}% answered` : "Not used yet";
+  const percent = (calls) => calls.calls ? `${Math.round(100 - calls.failed_percent)}% answered` : "Not used yet";
   draw($("health"), [system, Math.floor(Date.now() / 6e4)], () => [
     tile("TMS", percent(tms), [["Calls", tms.calls], ["Failed", tms.failed], ["Half answered", seconds(tms.typical_ms)], ["95% answered", seconds(tms.slowest_ms)]]),
     tile("Changes in the TMS", writes.pending ? `${writes.pending} waiting` : "None waiting", [["Oldest", writes.oldest ? ago(writes.oldest) : "–"], ["Confirmed on a later try", writes.confirmed_later], ["Refused", writes.refused], ["Expired", writes.expired]]),

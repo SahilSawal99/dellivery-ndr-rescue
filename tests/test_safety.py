@@ -136,3 +136,12 @@ def test_a_write_that_waits_and_a_late_case_raise_an_alert(chat, monkeypatch):
     told = Desk(chat.service).system()
     assert told["writes"]["pending"] == 1 and len(told["alerts"]) == 2
     assert "for the TMS" in told["alerts"][0] and "waited too long" in told["alerts"][1]
+
+
+def test_a_customer_who_never_wrote_is_not_waiting_for_us(chat, monkeypatch):
+    for hour in (12, 14):  # the reminder, and then the desk
+        set_time(monkeypatch, 2026, 12, 21, hour)
+        chat.service.send_due_reminders()
+    set_time(monkeypatch, 2026, 12, 21, 18)
+    assert chat.status == "needs_desk" and Desk(chat.service).metrics()["desk"]["late_now"] == 1
+    assert Desk(chat.service).system()["alerts"] == []

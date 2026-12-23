@@ -414,6 +414,7 @@ class Desk:
             refused, expired = s.scalar(of("rejected")), s.scalar(of("expired"))
             late = s.scalar(select(func.count(Conversation.id)).where(
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
+                Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us
                 Conversation.desk_since < service._now() - timedelta(minutes=self.sla)))
         figures = service.monitor.figures()
         newest = figures["webhooks"]["newest"]

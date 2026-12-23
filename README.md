@@ -55,12 +55,13 @@ python -m evals.restore_drill                                # the database is l
 
 | Check | Result (22 and 23 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 1,638 passed |
-| Three servers, 24 customers, every message sent to all three at once, 8 TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
+| Unit tests, on SQLite and on PostgreSQL | 1,639 passed |
+| Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
 | Database restored from a backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
+| A real webhook from the TMS, on the live site | Arrived within 20 seconds of a new failed delivery, and was accepted |
 | 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 3.4 s, health check in under 0.1 s. This leaves out the TMS's limit of 30 requests a minute: with it, 40 of the 100 first hear "not confirmed yet", and are booked, once, a little later |
 | Single messages with new wording, at first sight | 73%, 72%, then 80% right in three batches |
 | **Whole conversations by independent testers, at first sight** | **69 of 80, then 59 of 80** in a second, stricter batch |
