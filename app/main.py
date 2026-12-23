@@ -22,13 +22,14 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from . import dates, logs, migrate, webhooks
 from .auth import COOKIE, HOURS, Auth
-from .config import Settings, settings
+from .config import DEMO_PASSWORD, Settings, settings
 from .db import AuditLog, Database
 from .desk import Desk, NeedsConfirmation, NotAllowed
 from .limits import caller
 from .monitor import Monitor
 from .reader import Reader
-from .service import SHARED, NotFound, Service
+from .sample import Samples
+from .service import SAMPLE, SHARED, NotFound, Service
 from .shared import Busy, Counts, SharedLimit, SharedTmsLimiter
 from .tms import TmsClient, TmsError
 from .vault import Vault
@@ -42,7 +43,6 @@ NIGHT_ENDS = 8  # o'clock in India; it starts at midnight
 THREADS = 200  # a customer waiting for a slow TMS holds one; the default of 40 ran out
 HOOKS_AT_ONCE = 100  # the test hooks take any TMS key, so they may never use up all the threads
 MAX_BODY = 64 * 1024
-DEMO_PASSWORD = "ndr-desk-demo"  # noqa: S105 (public: it is in the README)
 CHAT_ID = re.compile("[0-9a-f]{32}")
 Reason = Literal["CUSTOMER_NOT_REACHABLE", "ADDRESS_ISSUE", "FUTURE_DELIVERY_REQUESTED", "CUSTOMER_REFUSED", "COD_NOT_READY"]
 
@@ -238,7 +238,16 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         def background(seconds: int, name: str, *jobs) -> None:
             threading.Thread(target=_every, args=(seconds, stop, name, pace, service.db, *jobs), daemon=True).start()
 
+        samples = Samples(service.db, service.vault)
+
+        def first_samples() -> None:
+            with service.db.only_one("sample data") as ours:
+                if ours:
+                    samples.refresh() if config.sample_data else samples.clear()
         if config.worker_enabled:
+            threading.Thread(target=_run, daemon=True, args=("sample data", first_samples)).start()
+            if config.sample_data:
+                background(TIDY_SECONDS, "sample data", samples.refresh)
             background(TIDY_SECONDS, "checking for trouble", desk.system, service.monitor.forget_old)
             if config.retention_days:
                 background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(config.retention_days), service.counts.forget_old)
@@ -368,7 +377,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         if c["forgotten"]:
             raise NotFound(conversation_id)
         return {"brand": c["brand"], "item": c["order"]["item"], "amount": c["order"]["amount"], "language": c["language"],
-                "closed": c["status"] == "opted_out", "with_person": c["status"] == "human", "suggestions": c["suggestions"],
+                "closed": c["status"] == "opted_out" or c["source"] == SAMPLE, "with_person": c["status"] == "human", "suggestions": c["suggestions"],
                 "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 
     @app.post("/api/chat/{conversation_id}/messages")
@@ -445,6 +454,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     @ops.get("/me")
     def me(name: str = Depends(signed_in)) -> dict:
         return {"name": name or SHARED, "role": auth.role(name), "people": people, "sla_minutes": config.desk_sla_minutes,
+                "sample": config.sample_data,
                 "may_delete": auth.may(name, "admin") and not (is_demo and not name)}
 
     @ops.get("/system")
@@ -462,16 +472,16 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @ops.get("/conversations")
     def list_conversations(status: str = "", reason: str = "", language: str = "", brand: str = "",
-                           search: str = "", source: Literal["pilot", "test"] = "pilot", only: Literal["", "mine", "late"] = "",
+                           search: str = "", source: Literal["pilot", "test", "demo"] = "pilot", only: Literal["", "mine", "late"] = "",
                            by: str = Depends(signed_in)) -> dict:
         return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only, by=by)
 
     @ops.get("/metrics")
-    def metrics(source: Literal["pilot", "test"] = "pilot") -> dict:
+    def metrics(source: Literal["pilot", "test", "demo"] = "pilot") -> dict:
         return desk.metrics(source)
 
     @ops.get("/dashboard")
-    def dashboard(source: Literal["pilot", "test"] = "pilot") -> dict:
+    def dashboard(source: Literal["pilot", "test", "demo"] = "pilot") -> dict:
         return desk.dashboard(source)
 
     @ops.get("/brands")

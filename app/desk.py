@@ -16,7 +16,7 @@ from .db import AuditLog, BrandSettings, Conversation, Event, Message, TmsWrite,
 from .escalation import is_late
 from .reader import system_prompt
 from .replies import LANGUAGES, TONES, say
-from .service import DELIVERED, OUTCOMES, SHARED, NotFound, Service
+from .service import DELIVERED, OUTCOMES, SAMPLE, SHARED, NotFound, Service
 from .understand import offers_money
 
 BRAND_NAME = re.compile(r"[^\W_][\w .,&'’+!()/-]{0,59}")
@@ -83,7 +83,7 @@ class Desk:
 
     def _summary(self, c: Conversation) -> dict[str, Any]:
         due = c.desk_since and utc(c.desk_since) + timedelta(minutes=self.sla)
-        return {"id": c.id, "awb": c.awb, "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
+        return {"id": c.id, "source": c.source, "awb": c.awb, "name": c.order["name"], "brand": c.order["brand"], "reason": c.order["reason"],
                 "language": c.language, "status": c.status, "booked": c.state["booked"], "done": c.state["done"],
                 "outcome": c.outcome, "outcome_at": iso(c.outcome_at) if c.outcome_at else None,
                 "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "due_at": iso(due) if due and not c.desk_answered_at else None,
@@ -186,7 +186,7 @@ class Desk:
     @staticmethod
     def _with_customers(s) -> Counter:
         brand = Conversation.order["brand"].as_string()
-        return Counter(dict(s.execute(select(brand, func.count()).group_by(brand)).all()))
+        return Counter(dict(s.execute(select(brand, func.count()).where(Conversation.source != SAMPLE).group_by(brand)).all()))
 
     def add_brand(self, name: str, by: str = "") -> str:
         """A new brand with the standard settings, or a removed one with its old settings. Returns its name."""
@@ -306,7 +306,7 @@ class Desk:
         if offers_money(text) and not sure:
             raise NeedsConfirmation("This mentions a discount, refund or free delivery. Nobody may promise those. Send it anyway?")
         with self.service._lock(conversation_id), self.db.session() as s:
-            c = self._get(s, conversation_id)
+            c = self._get_to_change(s, conversation_id)
             self._must_be_ours(c)
             c.updated_at = self.service._now()
             s.add(Message(conversation_id=c.id, sender="desk", text=text[:1000], at=c.updated_at))
@@ -327,7 +327,7 @@ class Desk:
             raise NotAllowed("Unknown action.")
         with self.service._lock(conversation_id):
             with self.db.session() as s:
-                c = self._get(s, conversation_id)
+                c = self._get_to_change(s, conversation_id)
                 self._must_be_ours(c)
                 if "rto" in c.state["done"]:
                     raise NotAllowed("This order is already going back to the brand.")
@@ -342,7 +342,7 @@ class Desk:
             self.service._remember(conversation_id, [r for r in results if r.outcome == "ok"])
             if result.outcome == "ok":
                 with self.db.session() as s:
-                    c = self._get(s, conversation_id)
+                    c = self._get_to_change(s, conversation_id)
                     c.resolved_at = c.resolved_at or self.service._now()
                     order = Order(**c.order)
                     self.service._say(s, c, done(order, result, c.language, self.service.rules(s, order)))  # so the customer knows it too
@@ -353,7 +353,7 @@ class Desk:
 
     def _set_status(self, conversation_id: str, status: str, event: str, by: str = "", only_from: str | None = None) -> None:
         with self.service._lock(conversation_id), self.db.session() as s:
-            c = self._get(s, conversation_id)
+            c = self._get_to_change(s, conversation_id)
             if c.status == OPTED_OUT:
                 raise NotAllowed("This customer opted out. Nobody may message them.")
             if c.forgotten:
@@ -381,7 +381,7 @@ class Desk:
         if to and to not in people:
             raise NotAllowed("There is no such person.")
         with self.service._lock(conversation_id), self.db.session() as s:
-            c = self._get(s, conversation_id)
+            c = self._get_to_change(s, conversation_id)
             if c.status not in (NEEDS_DESK, HUMAN):
                 raise NotAllowed("Only a case for the desk can be given to somebody.")
             if c.assigned_to != to:
@@ -392,7 +392,7 @@ class Desk:
     def forget(self, conversation_id: str, by: str = "") -> None:
         """Delete what we know about this customer: messages, name, address. STOP and the figures stay."""
         with self.db.session() as s:
-            self._get(s, conversation_id)
+            self._get_to_change(s, conversation_id)
             if s.scalar(select(func.count(TmsWrite.id)).where(TmsWrite.conversation_id == conversation_id, TmsWrite.status == "pending")):
                 raise NotAllowed("The TMS has not confirmed the last change yet. Try again once it has.")
         self.service.forget(conversation_id, by)
@@ -430,6 +430,12 @@ class Desk:
             raise NotAllowed("This customer opted out. Nobody may message them.")
         if c.status != HUMAN:
             raise NotAllowed("Take over the conversation first.")
+
+    def _get_to_change(self, s, conversation_id: str) -> Conversation:
+        c = self._get(s, conversation_id)
+        if c.source == SAMPLE:
+            raise NotAllowed("This customer is made up, so nothing can be changed here. Use “Try as a customer” to work on a real conversation.")
+        return c
 
     @staticmethod
     def _get(s, conversation_id: str) -> Conversation:

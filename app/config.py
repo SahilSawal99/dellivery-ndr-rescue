@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from .costs import Prices
 
+DEMO_PASSWORD = "ndr-desk-demo"  # noqa: S105 (public: it is in the README)
+
 
 def _flag(name: str, default: str) -> bool:
     return os.getenv(name, default).strip().lower() in {"1", "true", "yes", "on"}
@@ -21,6 +23,7 @@ class Settings:
     max_auto_contacts: int = 100
     ops_password: str = ""
     ops_users: str = ""
+    sample_data: bool = False
     retention_days: int = 90
     desk_sla_minutes: int = 60
     credential_keys: str = ""
@@ -52,6 +55,7 @@ def load() -> Settings:
         max_auto_contacts=int(os.getenv("MAX_AUTO_CONTACTS", "100")),
         ops_password=os.getenv("OPS_PASSWORD", ""),
         ops_users=os.getenv("OPS_USERS", ""),
+        sample_data=_flag("SAMPLE_DATA", str(os.getenv("OPS_PASSWORD") == DEMO_PASSWORD)),
         retention_days=int(os.getenv("RETENTION_DAYS", "90")),
         desk_sla_minutes=int(os.getenv("DESK_SLA_MINUTES", "60")),
         credential_keys=os.getenv("CREDENTIAL_KEYS", ""),

@@ -168,6 +168,17 @@ def test_any_time_offers_the_earliest(chat):
     assert c.booked == ("2026-12-21", "morning")
 
 
+@pytest.mark.parametrize("text", [
+    "நான் ஆர்டர் பண்ணவே இல்ல", "ஆர்டர் போடவே இல்லை", "मैंने ऑर्डर किया ही नहीं", "never placed any order", "maine order kiya hi nahi"])
+@pytest.mark.parametrize("reason", ["ADDRESS_ISSUE", "CUSTOMER_NOT_REACHABLE"])
+def test_never_ordered_goes_back_whatever_we_asked_about(chat, reason, text):
+    c = chat(reason)
+    c.says(text)
+    assert c.count("RTO_CONFIRMED") == 0  # asked first
+    c.says("yes")
+    assert c.count("RTO_CONFIRMED") == 1
+
+
 # -- address -----------------------------------------------------------------
 
 def test_an_unserviceable_pincode_is_refused_before_writing(chat):

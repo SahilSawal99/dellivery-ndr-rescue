@@ -43,6 +43,7 @@ from .webhooks import News
 log = logging.getLogger(__name__)
 MAX_MESSAGE = 1000
 SHARED = "shared login"
+SAMPLE = "demo"  # the source of made-up customers (sample.py): shown in the console, and left alone by everything else
 AUDIT_KEPT = timedelta(days=365)
 READ_BY = {"ai": "AI_READ", "app": "APP_READ", "brand": "BRAND_ANSWERED"}
 BOOKED, ON_ITS_WAY, DELIVERED, FAILED_AGAIN, RETURNED = OUTCOMES = ("booked", "out_for_delivery", "delivered", "failed_again", "returned")
@@ -203,7 +204,7 @@ class Service:
         with self._lock(conversation_id):
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
-                if c is None or c.forgotten:
+                if c is None or c.forgotten or c.source == SAMPLE:
                     raise NotFound(conversation_id)
                 s.add(Message(conversation_id=c.id, sender="customer", text=text, at=self._now()))
                 c.customer_replied_at = c.updated_at = self._now()
@@ -463,7 +464,8 @@ class Service:
             return "done"
         with self.db.session() as s:
             ids = s.scalars(select(Conversation.id).where(
-                Conversation.awb == news.awb, Conversation.credential_id.is_not(None), Conversation.outcome.in_((BOOKED, ON_ITS_WAY)))).all()
+                Conversation.source != SAMPLE, Conversation.awb == news.awb, Conversation.credential_id.is_not(None),
+                Conversation.outcome.in_((BOOKED, ON_ITS_WAY)))).all()
         for conversation_id in ids:
             self._look_up_outcome(conversation_id)
         return "done" if ids else "skipped"
@@ -529,7 +531,8 @@ class Service:
         """Silence, at any point of the chat: one reminder. Still silent: the desk. Never a second reminder."""
         cutoff, count = self._now() - self.reminder_after, 0
         with self.db.session() as s:
-            ids = s.scalars(select(Conversation.id).where(Conversation.status == WAITING, Conversation.updated_at <= cutoff)).all()
+            ids = s.scalars(select(Conversation.id).where(
+                Conversation.status == WAITING, Conversation.updated_at <= cutoff, Conversation.source != SAMPLE)).all()
         for conversation_id in ids:
             with self._lock(conversation_id), self.db.session() as s:
                 self.locks.check(conversation_id, s)
@@ -611,7 +614,8 @@ class Service:
         """
         cutoff = self._now() - timedelta(days=days)
         with self.db.session() as s:
-            old = s.scalars(select(Conversation).where(Conversation.updated_at < cutoff, Conversation.credential_id.is_not(None))).all()
+            old = s.scalars(select(Conversation).where(
+                Conversation.updated_at < cutoff, Conversation.credential_id.is_not(None), Conversation.source != SAMPLE)).all()
             self._forget(s, old)
             s.execute(delete(AuditLog).where(AuditLog.at < self._now() - AUDIT_KEPT))
             s.execute(delete(WebhookEvent).where(WebhookEvent.received_at < cutoff))
