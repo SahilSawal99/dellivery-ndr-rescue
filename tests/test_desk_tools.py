@@ -3,7 +3,7 @@ from datetime import timedelta
 
 import httpx
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app import dates
 from app.brands import STANDARD
@@ -141,6 +141,11 @@ def test_what_failed_before_we_were_switched_on_does_not_count(chat, desk):
 def test_the_sample_shows_both(chat, desk):
     Samples(chat.service.db, chat.service.vault).refresh()
     speed = desk.metrics(SAMPLE)["speed"]
+    with desk.db.session() as s:  # as an older version wrote them
+        s.execute(update(Conversation).where(Conversation.source == SAMPLE).values(failed_at=None))
+    assert desk.metrics(SAMPLE)["speed"]["counted"] == 0
+    assert Samples(chat.service.db, chat.service.vault).refresh()[0] > 50 and desk.metrics(SAMPLE)["speed"] == speed
+    assert Samples(chat.service.db, chat.service.vault).refresh() == (0, 0)
     assert speed["counted"] > 50 and 80 < speed["in_time_percent"] < 100 and speed["median_minutes"] < 5
 
 
