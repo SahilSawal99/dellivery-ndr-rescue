@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from app import dates
 from app.config import Settings
 from app.db import Base, Conversation, Database
+from app.desk import Desk
 from app.logs import JsonFormatter
 from app.main import create_app
 from app.masking import mask
@@ -53,6 +54,11 @@ class Chat:
     @property
     def shipment(self):
         return self.tms.shipments[self.awb]
+
+    @property
+    def agent_texts(self):
+        with self.service.db.session() as s:
+            return self.service._agent_texts(s, self.id)
 
     @property
     def status(self):
@@ -419,6 +425,84 @@ def test_during_an_outage_it_never_claims_success_and_finishes_later_once(chat):
     assert c.service.finish_pending_writes() == 1
     assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
     assert c.service.finish_pending_writes() == 0
+
+
+def test_asking_again_after_every_response_was_lost_books_once(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    c.tms.faults = ["lost"] * 7
+    assert "not confirmed yet" in c.says("yes")
+    assert "booked for Tuesday" in c.says("tomorrow evening", "yes")
+    c.service.finish_pending_writes()
+    assert c.count("REATTEMPT_SCHEDULED") == 1
+
+
+@pytest.mark.parametrize("crash", ["before we saw the answer", "before we saved the chat"])
+@pytest.mark.parametrize("background_first", [True, False])
+def test_a_crash_during_a_booking_books_once_and_the_customer_hears_of_it(chat, monkeypatch, crash, background_first):
+    c = chat()
+    c.says("tomorrow evening")
+
+    class Crash(BaseException):
+        pass
+
+    def crashing(original):
+        def run(*args, **kwargs):
+            original(*args, **kwargs)
+            raise Crash
+        return run
+
+    with monkeypatch.context() as m:
+        target, name = (c.client, "write") if crash == "before we saw the answer" else (c.service, "_send")
+        m.setattr(target, name, crashing(getattr(target, name)))
+        with pytest.raises(Crash):
+            c.says("yes")
+    if background_first:
+        c.service.finish_pending_writes()
+    c.says("yes")
+    assert c.count("REATTEMPT_SCHEDULED") == 1 and c.booked == (TUE, "evening")
+    assert any("Your delivery is booked for Tuesday 22 Dec, evening" in text for text in c.agent_texts)
+
+
+def test_a_late_write_is_told_to_the_customer(chat):
+    c = chat("COD_NOT_READY")
+    c.says("pay online")
+    c.tms.faults = ["500"] * 7
+    assert "not confirmed yet" in c.says("yes")
+    c.service.finish_pending_writes()
+    assert "Pay here: https://pay.example/A1" in c.agent_texts[-1]
+
+
+def test_a_late_write_does_not_interrupt_the_desk(chat):
+    c = chat()
+    c.says("tomorrow evening")
+    c.tms.faults = ["500"] * 7
+    c.says("yes")
+    Desk(c.service).take_over(c.id)
+    said = len(c.agent_texts)
+    c.service.finish_pending_writes()
+    assert c.booked == (TUE, "evening") and len(c.agent_texts) == said and c.status == "human"
+
+
+def test_an_address_that_waited_for_the_tms_goes_before_the_booking(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says(ADDRESS)
+    c.tms.faults = ["500"] * 7
+    assert "not confirmed yet" in c.says("yes")
+    c.says("tomorrow evening", "yes")
+    assert c.shipment["address"]["pincode"] == "411021" and c.booked == (TUE, "evening")
+    assert [e["event"] for e in c.shipment["timeline"][1:]] == ["ADDRESS_UPDATED", "REATTEMPT_SCHEDULED"]
+
+
+def test_a_late_refusal_of_the_address_books_nothing_and_asks_for_another(chat):
+    c = chat("ADDRESS_ISSUE")
+    c.says(ADDRESS + ", tomorrow evening")
+    c.tms.faults = ["500"] * 7
+    c.says("yes")
+    c.tms.unserviceable.add("411021")
+    for _ in range(2):
+        c.service.finish_pending_writes()  # the second run used to book the slot, to the old address
+    assert c.booked is None and "we do not deliver to pincode 411021" in c.agent_texts[-1]
 
 
 def test_a_new_decision_cancels_an_unfinished_old_one(chat):

@@ -210,9 +210,10 @@ class Desk:
                     raise NotAllowed("That slot is already booked.")
                 if by:
                     self.service._event(s, c, "DESK_ASKED_FOR_RETURN" if action == "rto" else "DESK_ASKED_FOR_REATTEMPT", f"by {by}")
-            result = self.service._write(c, [(action, payload)])[0]
+            results = self.service._write(c, [(action, payload)])  # an address that still waited may go first
+            result = results[-1]
+            self.service._remember(conversation_id, [r for r in results if r.outcome == "ok"])
             if result.outcome == "ok":
-                self.service._remember(conversation_id, action, payload)
                 with self.db.session() as s:
                     c = self._get(s, conversation_id)
                     c.resolved_at = c.resolved_at or self.service._now()

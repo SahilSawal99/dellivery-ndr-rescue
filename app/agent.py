@@ -492,25 +492,46 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
             return Step([say("opted_out", lang)], status=OPTED_OUT)
         if r.outcome == "unknown":
             hand_over(state)
+            state["asked_address"] |= r.action == "address"  # we have it, and it is still being sent
             return Step([" ".join(said + [say("tms_down", lang)])], status=NEEDS_DESK)
         if r.outcome == "rejected":
             return _rejected(state, lang, r, said)
-        if r.action not in state["done"]:
-            state["done"].append(r.action)
+        note_done(state, r)
         if r.action == "reattempt":
-            state["booked"] = {"date": r.payload["date"], "slot": r.payload["slot"]}
             said.append(_done_reattempt(state, lang, rules))
         elif r.action == "prepaid":
             said.append(say("done_prepaid", lang, link=r.response.get("payment_link") or ""))
         else:
-            if r.action == "rto":
-                state["booked"] = None
             said.append(say(f"done_{r.action}", lang, rules.tone))
     hand_over(state, to_desk=False)
     if "rto" not in state["done"] and not state["booked"]:
         said.append(say("when_to_come", lang, days=_days(lang)))
         state["awaiting"] = "day"
     return Step([" ".join(said)], status=RESOLVED)
+
+
+def note_done(state: dict, r: WriteResult) -> None:
+    """The TMS accepted this. Keep it in the state, whoever asked for it."""
+    if r.action != "opt_out":
+        state["done"] = sorted({*state["done"], r.action})
+    if r.action == "reattempt":
+        state["booked"] = {"date": r.payload["date"], "slot": r.payload["slot"]}
+    elif r.action == "rto":
+        state["booked"] = None
+
+
+def is_open_decision(order: Order, state: dict, writes: list[tuple[str, dict[str, Any]]]) -> bool:
+    """
+    Is this what the conversation was last about? After an outage nothing is
+    pending in the state; after a crash it still waits for the yes to these.
+    A refused address goes back into the state, so that its pincode can be corrected.
+    """
+    if _pending(state) and _writes(order, state) != writes:
+        return False
+    for action, payload in writes:
+        if action == "address":
+            state["address"] = {k: v for k, v in payload.items() if k != "city"}
+    return True
 
 
 def _done_reattempt(state: dict, lang: str, rules: Rules) -> str:
