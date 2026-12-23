@@ -471,3 +471,11 @@ def test_the_puzzles_really_are_puzzling():
 def test_the_rules_alone_do_not_get_worse_at_the_unclear_messages():
     """17 of 120 on first sight. Not a good score: it is why the AI is here."""
     assert sum(unclear.answer(row)[0] for row in unclear.rows()) >= 17
+
+
+def test_a_good_reader_still_adds_as_much(monkeypatch):
+    """With the readings a Claude agent gave, so no model is called."""
+    monkeypatch.setattr(dates, "now", lambda: unclear.NOW)
+    results = unclear.with_claude(unclear.rows())
+    assert sum(ok for ok, *_ in results) >= 101
+    assert [did for ok, did, read in results if read and did.startswith("wrote")] == []  # a reading never writes

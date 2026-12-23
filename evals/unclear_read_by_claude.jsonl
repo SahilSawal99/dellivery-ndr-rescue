@@ -1,0 +1,84 @@
+{"text": "My roommate sent him away, I had no idea. Do bring it.", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "Not this week, I'm travelling", "intent": "another_time", "day": "none", "slot": "none"}
+{"text": "sounds good to me", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "Something came up, push it by one day", "intent": "deliver", "day": "in_2_days", "slot": "none"}
+{"text": "Found it cheaper on another site, so no thanks", "intent": "return", "day": "none", "slot": "none"}
+{"text": "It was a gift and the occasion is over, no use for it now", "intent": "return", "day": "none", "slot": "none"}
+{"text": "I've had second thoughts about buying this", "intent": "return", "day": "none", "slot": "none"}
+{"text": "I haven't bought anything from anyone", "intent": "return", "day": "none", "slot": "none"}
+{"text": "Could I settle this from my phone?", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "We've moved out of that place", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "I don't stay there anymore", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "The box he showed me was torn open, I want someone senior to look into this", "intent": "person", "day": "none", "slot": "none"}
+{"text": "Your guy shouted at my mother. I want to complain.", "intent": "person", "day": "none", "slot": "none"}
+{"text": "The money went out of my account when I ordered", "intent": "already_paid", "day": "none", "slot": "none"}
+{"text": "You have the wrong guy, I'm not her", "intent": "wrong_number", "day": "none", "slot": "none"}
+{"text": "Remind me what I bought?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "What's the total I have to hand over?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "Knock off a hundred and I'll take it", "intent": "discount", "day": "none", "slot": "none"}
+{"text": "Quit pinging me every day about this", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "You people are a joke, third time this has happened", "intent": "angry", "day": "none", "slot": "none"}
+{"text": "galti se mana kar diya tha bhai ne, de jao", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "abhi gaon aaya hua hoon, laut ke lunga", "intent": "deliver", "day": "later", "slot": "none"}
+{"text": "haan mere ko chalega", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "yaar ek din aage khiska do", "intent": "deliver", "day": "in_2_days", "slot": "none"}
+{"text": "uske ek din baad rakho", "intent": "deliver", "day": "in_2_days", "slot": "none"}
+{"text": "iski ab koi zaroorat nahi", "intent": "return", "day": "none", "slot": "none"}
+{"text": "mood badal gaya, rehne do", "intent": "return", "day": "none", "slot": "none"}
+{"text": "chhodo, tum hi le jao isko", "intent": "return", "day": "none", "slot": "none"}
+{"text": "scanner bhej do, abhi daal deta hoon", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "cash nahi rakhta main, phone se ho jayega?", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "woh makaan chhod diya humne", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "ab main wahan nahi rehta", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "delivery wale ne badtameezi ki thi, shikayat karni hai", "intent": "person", "day": "none", "slot": "none"}
+{"text": "paise toh order karte waqt hi kat gaye the", "intent": "already_paid", "day": "none", "slot": "none"}
+{"text": "aap galat aadmi ko message kar rahe ho", "intent": "wrong_number", "day": "none", "slot": "none"}
+{"text": "isme hai kya cheez?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "sau rupaye kam kar lo toh le lunga", "intent": "discount", "day": "none", "slot": "none"}
+{"text": "mera number hata do apni list se", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "bas karo yaar, roz roz mat likho mujhe", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "tum log kisi kaam ke nahi ho", "intent": "angry", "day": "none", "slot": "none"}
+{"text": "bhai kal ka match kaun jeeta?", "intent": "unclear", "day": "none", "slot": "none"}
+{"text": "बच्चे ने ग़लती से मना कर दिया, आप दे जाइए", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "अभी मैं शहर से बाहर हूँ, लौटकर लूँगा", "intent": "deliver", "day": "later", "slot": "none"}
+{"text": "हाँ मुझे मंज़ूर है", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "इसे एक दिन आगे बढ़ा दीजिए", "intent": "deliver", "day": "in_2_days", "slot": "none"}
+{"text": "उसके एक दिन बाद रखिए", "intent": "deliver", "day": "in_2_days", "slot": "none"}
+{"text": "बाज़ार से ख़रीद लिया, अब क्या करूँगा इसका", "intent": "return", "day": "none", "slot": "none"}
+{"text": "अब इसकी ज़रूरत नहीं रही", "intent": "return", "day": "none", "slot": "none"}
+{"text": "मन बदल गया है, रहने दीजिए", "intent": "return", "day": "none", "slot": "none"}
+{"text": "मैंने तो कुछ मंगाया ही नहीं था", "intent": "return", "day": "none", "slot": "none"}
+{"text": "छोड़िए, आप ही ले जाइए इसे", "intent": "return", "day": "none", "slot": "none"}
+{"text": "क्यूआर भेज दो, अभी डाल देता हूँ", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "नकद नहीं रखता, मोबाइल से दे सकता हूँ?", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "वह घर हमने छोड़ दिया है", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "मैं अब वहाँ नहीं रहता", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "डिलीवरी वाले ने बदतमीज़ी की, शिकायत करनी है", "intent": "person", "day": "none", "slot": "none"}
+{"text": "पैसे तो ऑर्डर के समय ही कट गए थे", "intent": "already_paid", "day": "none", "slot": "none"}
+{"text": "आप ग़लत आदमी को मैसेज कर रहे हैं", "intent": "wrong_number", "day": "none", "slot": "none"}
+{"text": "इसमें है क्या चीज़?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "कुल कितनी रक़म देनी होगी?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "मेरा नंबर अपनी सूची से हटा दीजिए", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "रोज़ रोज़ मत लिखो मुझे, बस हो गया", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "तुम लोग किसी काम के नहीं हो", "intent": "angry", "day": "none", "slot": "none"}
+{"text": "कल का मैच कौन जीता?", "intent": "unclear", "day": "none", "slot": "none"}
+{"text": "இப்போ ஊர்ல இல்ல, வந்ததும் வாங்கிக்கறேன்", "intent": "deliver", "day": "later", "slot": "none"}
+{"text": "எனக்கு ஓகே தான், அப்படியே பண்ணுங்க", "intent": "deliver", "day": "none", "slot": "none"}
+{"text": "ஒரு நாள் தள்ளி போடுங்க", "intent": "deliver", "day": "in_2_days", "slot": "none"}
+{"text": "இனிமே இது தேவையில்லை", "intent": "return", "day": "none", "slot": "none"}
+{"text": "மனசு மாறிடுச்சு, விட்டுடுங்க", "intent": "return", "day": "none", "slot": "none"}
+{"text": "விடுங்க, நீங்களே எடுத்துட்டு போயிடுங்க", "intent": "return", "day": "none", "slot": "none"}
+{"text": "ஸ்கேனர் அனுப்புங்க, இப்பவே போட்டுடறேன்", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "கையில காசு இல்ல, மொபைல்ல குடுக்கலாமா?", "intent": "pay_online", "day": "none", "slot": "none"}
+{"text": "அந்த வீட்டை காலி பண்ணிட்டோம்", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "நான் இப்போ அங்க இல்ல, வேற இடத்துக்கு மாறிட்டேன்", "intent": "new_address", "day": "none", "slot": "none"}
+{"text": "டெலிவரி பையன் மரியாதை இல்லாம பேசினான், புகார் குடுக்கணும்", "intent": "person", "day": "none", "slot": "none"}
+{"text": "ஆர்டர் பண்ணும்போதே காசு கட் ஆயிடுச்சு", "intent": "already_paid", "day": "none", "slot": "none"}
+{"text": "neenga thappana aalukku anuppureenga", "intent": "wrong_number", "day": "none", "slot": "none"}
+{"text": "idhula enna irukku?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "motham evlo kudukkanum?", "intent": "which_order", "day": "none", "slot": "none"}
+{"text": "nooru rooba korachukonga, vaangikaren", "intent": "discount", "day": "none", "slot": "none"}
+{"text": "என் நம்பரை உங்க லிஸ்ட்ல இருந்து எடுத்துடுங்க", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "dhinamum idhe madhiri ezhudhi tholla pannadheenga", "intent": "stop_messages", "day": "none", "slot": "none"}
+{"text": "neenga ellam oru velaikkum aaga maateenga", "intent": "angry", "day": "none", "slot": "none"}
+{"text": "nethu match yaar jeichaanga?", "intent": "unclear", "day": "none", "slot": "none"}

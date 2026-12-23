@@ -1,8 +1,13 @@
 """
 Unclear messages: how many do the rules alone understand, and how many with the AI?
 
-    python -m evals.unclear                          # the rules alone, free
-    OPENROUTER_API_KEY=... python -m evals.unclear   # and with the AI, about Rs 1
+    python -m evals.unclear                          # the rules alone, and with a Claude agent's readings; free
+    OPENROUTER_API_KEY=... python -m evals.unclear   # and with the AI itself, about Rs 1
+
+The second line comes from evals/unclear_read_by_claude.jsonl. On 23 December 2026 a Claude agent (Opus 5.6) was given
+what the app would have sent: the same prompt, question and masked message for each, shuffled, and neither the right
+answers nor any code. It is **not** the model the app is set to use (Haiku 5.5, smaller) and it read them in one go,
+not in 5 seconds each. So it shows what a good reader adds, not what the live site would score.
 
 evals/unclear.jsonl has 30 meanings in 4 languages, worded to be hard. Claude Code
 wrote them before the rules and the prompt were finished, and neither was changed
@@ -31,6 +36,7 @@ from app.reader import Reader
 from app.replies import LANGUAGES, say
 
 FILE = Path(__file__).with_name("unclear.jsonl")
+READ_BY_CLAUDE = Path(__file__).with_name("unclear_read_by_claude.jsonl")
 NOW = datetime(2026, 12, 21, 10, 0, tzinfo=dates.IST)  # a Monday, so no Sunday in range
 BOOKED = {"date": "2026-12-22", "slot": "evening"}
 
@@ -85,6 +91,13 @@ def answer(row: dict, ask_ai=None) -> tuple[bool, str, str]:
     return did in row["right"], did, step.read_by_ai
 
 
+def with_claude(messages: list[dict]) -> list[tuple[bool, str, str]]:
+    """The same answers, with the readings that a Claude agent gave."""
+    lines = READ_BY_CLAUDE.read_text(encoding="utf-8").splitlines()
+    read = {line.pop("text"): Reader._checked(line) for line in map(json.loads, lines)}
+    return [answer(row, lambda *_, row=row: read.get(row["text"])) for row in messages]
+
+
 class Bills(logging.Handler):
     """Collects the time and price that the reader logs for each reading."""
     def __init__(self) -> None:
@@ -101,7 +114,7 @@ class Bills(logging.Handler):
 def main() -> None:
     dates.now = lambda: NOW
     messages, bills = rows(), Bills()
-    results = {"rules alone": [answer(row) for row in messages]}
+    results = {"rules alone": [answer(row) for row in messages], "read by a Claude agent": with_claude(messages)}
     if settings.openrouter_api_key:
         logging.getLogger("app.reader").addHandler(bills)
         logging.getLogger("app.reader").setLevel(logging.INFO)
