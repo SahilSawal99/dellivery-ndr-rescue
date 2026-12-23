@@ -362,6 +362,7 @@ function drawTalk(c) {
   if (view.frame !== frame) {
     view.frame = frame;
     const ours = c.status === "human";
+    const why = c.timeline.findLast((e) => e.event === "CONVERSATION_NEEDS_DESK")?.detail;
     $("talk").replaceChildren(
       el("header", {},
         el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = "conversations"; } }, icon("back")),
@@ -371,7 +372,7 @@ function drawTalk(c) {
         el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
       el("div", { id: "messages", class: "messages", role: "log", "aria-label": "Messages", tabindex: "0" }),
       ours ? composer(c) : el("div", { class: "foot" }, el("div", { class: "owner" },
-        el("span", { text: c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? "The agent has asked for a person." : "The agent is handling this conversation." }),
+        el("span", { text: c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? `Needs a person${why ? `: ${why}` : ""}.` : "The agent is handling this conversation." }),
         c.status !== "opted_out" && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: async () => { await act("take-over", "take-over"); $("reply")?.focus(); } }))));
   }
   drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => ({ agent: "Agent", desk: "Desk" })[m.from]);

@@ -40,7 +40,7 @@ The screens never guess. A success message appears only after the server has con
 
 1. `Service.receive` locks the conversation, so two quick messages cannot both book.
 2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP". If it finds nothing it can use, an AI model may be asked what the message means (below).
-3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked. After three messages in a row that get us no further, a person takes over.
+3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked. After three messages in a row that get us no further, a person takes over, and the old question is forgotten: a later "ok, thank you" confirms nothing. More than three days after a booked delivery, only a person can change it.
 4. `Service._write` saves each write **with a new idempotency key**, then sends it.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
 
@@ -50,8 +50,8 @@ Optional: it is on when `OPENROUTER_API_KEY` is set. The rules read every messag
 
 | Question | Answer |
 |---|---|
-| What is sent? | The message with the customer's name, street, phone and email hidden, our last question in English, and the dates to choose from |
-| What is never sent? | A message with a digit, an address word or a landmark in it, and anything written while we wait for an address |
+| What is sent? | The message with the customer's name, street, phone, email and UPI ID hidden, and other names as far as capital letters show them, our last question in English, and the dates to choose from |
+| What is never sent? | A message with a digit, a number in words, an address word, a landmark, "my name is", "give it to ..." or an illness in it, and anything written while we wait for an address |
 | What comes back? | One meaning from a list of 14, a day, and a time of day. Anything else is thrown away |
 | What can it cause? | A question to the customer, or a hand-over to a person. It never counts as a yes or as STOP, so it cannot change anything in the TMS |
 | What if it is slow or down? | We wait about 5 seconds, once. Then the rules answer as if it did not exist. After 3 failures in a row it is left alone for 5 minutes |
@@ -60,7 +60,7 @@ Optional: it is on when `OPENROUTER_API_KEY` is set. The rules read every messag
 | Who may process it? | Only companies that store nothing and train on nothing. Every request demands it |
 | Who sees what it did? | The desk. The timeline says "Unclear message, read by AI" and what it made of it |
 
-**What hiding cannot catch:** somebody else's name, or a name in another script, in an ordinary sentence ("my brother Ravi will take it"). So before real customers use this, Dellivery has to agree to the provider.
+**What hiding cannot catch:** a name without a capital letter, or in another script, in an ordinary sentence ("ravi will be home"), and the name of a town. So before real customers use this, Dellivery has to agree to the provider.
 
 ## Settings per brand
 

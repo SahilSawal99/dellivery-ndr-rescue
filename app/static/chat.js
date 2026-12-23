@@ -102,9 +102,15 @@ $("composer").addEventListener("submit", (event) => {
 sendOnEnter($("text"));
 
 // The answers, a notice or the phone's keyboard take room from the messages. Keep the newest one in sight.
-let atEnd = true;
-box.addEventListener("scroll", () => { atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80; });
-new ResizeObserver(() => { if (atEnd) box.scrollTop = box.scrollHeight; }).observe(box);
+let atEnd = true, height = box.clientHeight;
+box.addEventListener("scroll", () => {
+  // If the box has just become smaller, this is not the customer scrolling up.
+  if (box.clientHeight === height) atEnd = box.scrollHeight - box.scrollTop - height < 80;
+});
+new ResizeObserver(() => {
+  height = box.clientHeight;
+  if (atEnd) box.scrollTop = box.scrollHeight;
+}).observe(box);
 
 box.append(typing()); // until the first answer
 refresh();
