@@ -1,0 +1,400 @@
+exchange|en|if the kurti is tight can i get a bigger size instead?
+exchange|en|Hello, do you do size exchange? I usually wear M but some brands run small
+exchange|en|what if shoes dont fit me.. will u replace with other size
+exchange|en|Suppose the lipstick shade doesn't suit me, can I swap it for another shade
+exchange|en|exchange possible or not
+exchange|en|Is there any charge for exchanging the size? Or free
+exchange|en|sir colour looks different in photo and real many times, if i dont like it can u give other colour
+exchange|en|My daughter is between two sizes. In case L is loose will you send M and take the L back?
+exchange|en|i want to know abt exchange before i take the parcel, jeans waist is always a problem for me
+exchange|en|Do you people allow swapping for a different size after delivery? Last shop refused me
+exchange|hinglish|size chota nikla to badal doge kya
+exchange|hinglish|bhaiya agar fit nahi aaya toh dusra size mil jayega?
+exchange|hinglish|Exchange ka kya system hai aapke yaha, colour pasand na aaye to
+exchange|hinglish|kurta lamba hua toh chhota wala bhej denge na aap
+exchange|hinglish|mujhe doubt h size pe.. L mangaya h but XL b lag sakta h, parcel lene ke baad change ho jyega?
+exchange|hinglish|size exchnge free hai ya paise lagenge
+exchange|hinglish|Ji namaste, joota agar tight hua to kya wapas leke bada number de dete ho
+exchange|hinglish|photo me maroon dikh raha tha agar red nikla to badli ho sakta hai kya
+exchange|hinglish|ek baar pehen ke dekhungi, nahi jama toh doosra rang milega?
+exchange|hinglish|adla badli hoti h kya size ki
+exchange|hi|साइज छोटा पड़ गया तो बदल देंगे क्या?
+exchange|hi|अगर रंग पसंद नहीं आया तो दूसरा कलर मिल सकता है
+exchange|hi|भैया एक्सचेंज होता है कि नहीं
+exchange|hi|नमस्ते, मैंने बेटी के लिए फ्रॉक मंगाई है, नाप ठीक नहीं बैठा तो बड़ी वाली भेज देंगे ना?
+exchange|hi|जूते टाइट निकले तो क्या करना होगा, बदलने की सुविधा है?
+exchange|hi|एक्सचेंज करने का अलग से चार्ज लगता है क्या
+exchange|hi|मुझे M और L में कन्फ्यूजन था, L ढीला हुआ तो M दे दोगे?
+exchange|hi|कृपया बताएं कि पहनकर देखने के बाद साइज़ बदला जा सकता है या नहीं।
+exchange|hi|ब्लाउज की फिटिंग का भरोसा नहीं रहता, अदला बदली करते हो आप लोग?
+exchange|hi|फोटो में नीला हल्का लग रहा है, गहरा निकला तो दूसरे शेड में बदलवा सकते हैं?
+exchange|ta|சைஸ் சரியா இல்லனா மாத்தி தருவீங்களா?
+exchange|ta|கலர் பிடிக்கலன்னா வேற கலர் குடுப்பீங்களா
+exchange|ta|வணக்கம், சுடிதார் டைட்டா இருந்தா பெரிய அளவு அனுப்ப முடியுமா?
+exchange|ta|எக்ஸ்சேஞ்ச் வசதி இருக்கா உங்ககிட்ட
+exchange|ta|ஷூ போட்டு பாத்துட்டு பத்தலன்னா அடுத்த சைஸ் வாங்கிக்கலாமா சார்
+exchange|ta|பையனுக்கு எடுத்த சட்டை லூசா இருந்தா சின்னதா மாற்றிக்கொள்ள வழி உண்டா? அதுக்கு தனியா காசு கட்டணுமா
+exchange|ta|லிப்ஸ்டிக் ஷேடு எனக்கு செட் ஆகலன்னா வேற ஷேடு மாத்திக்கலாமா
+exchange|ta|size pathalana maathi tharuveengala
+exchange|ta|anna dress loose ah irundha exchange panna mudiyuma illa apdiye vechukanuma
+exchange|ta|Colour photo la irukura maari illana vera colour kudupingla?
+open_box|en|can i open the box first and then pay the delivery boy
+open_box|en|Is open box delivery available? Want to check the earphones are inside
+open_box|en|i will pay only after seeing the item ok?
+open_box|en|Will the delivery person wait while I check the product? I got a stone in a parcel once
+open_box|en|pls tell courier guy to let me see the dress before giving cash
+open_box|en|Checking allowed before payment or no
+open_box|en|Last time from another site I received an empty carton, so I need to look inside before I hand over money. Is that fine with you?
+open_box|en|can we try it on at the door and then pay
+open_box|en|if i open the packet and its wrong item do i still have to pay??
+open_box|en|Delivery fellow told me opening is not permitted till cash is given. Is this your rule?
+open_box|hinglish|pehle khol ke dekhunga fir paise dunga chalega?
+open_box|hinglish|parcel open karke check kar sakte h kya payment se pehle
+open_box|hinglish|delivery wala bolta hai pehle paisa do phir kholo, ye sahi hai kya
+open_box|hinglish|Bina dekhe paise nahi dungi mai, dekhne doge na
+open_box|hinglish|open box delivry milegi kya trimmer ki
+open_box|hinglish|dabba khali nikla to? isliye saamne kholna hai mujhe
+open_box|hinglish|bhai saman check krne dega na courier wala
+open_box|hinglish|kya main packet phaad ke kapda dekh sakti hu usko cash dene se pehle ji
+open_box|hinglish|aajkal fraud bahut ho rahe, andar ka maal dekhenge tab pement karenge
+open_box|hinglish|agar kholne ke baad galat saman nikla to wahi ke wahi lauta sakte hai bina paise diye?
+open_box|hi|पैसे देने से पहले पार्सल खोलकर देख सकते हैं क्या
+open_box|hi|पहले सामान देखूंगा तब पेमेंट करूंगा, ठीक है?
+open_box|hi|डिलीवरी वाला डिब्बा खोलने देगा ना?
+open_box|hi|क्या आपके यहां ओपन बॉक्स डिलीवरी की सुविधा उपलब्ध है?
+open_box|hi|पिछली बार किसी और साइट से मोबाइल कवर की जगह साबुन निकला था, इसलिए सामने खोलकर चेक करना है
+open_box|hi|बिना चेक किए पैसा नहीं दूंगी
+open_box|hi|लड़का बोल रहा था खोलना मना है पहले कैश दो, ऐसा क्यों
+open_box|hi|मैडम पैकेट खोल के कपड़ा देख लें फिर रुपये दें तो चलेगा?
+open_box|hi|घर पर बुजुर्ग हैं, पैसे लेने से पहले कूरियर वाला उनके सामने पार्सल खोलकर दिखा देगा क्या
+open_box|hi|अंदर क्या है ये देखे बगैर भुगतान करना जरूरी है क्या
+open_box|ta|காசு குடுக்குறதுக்கு முன்னாடி பார்சல பிரிச்சு பாக்கலாமா?
+open_box|ta|ஓபன் பாக்ஸ் டெலிவரி உண்டா
+open_box|ta|பொருள் சரியா இருக்கான்னு பாத்துட்டு தான் பணம் தருவேன், ஓகேவா?
+open_box|ta|டெலிவரி பையன் பாக்ஸ திறக்க விட மாட்டேங்கிறார், முதல்ல பணம் கேக்கிறார். இது உங்க ரூல்ஸா
+open_box|ta|தயவுசெய்து சொல்லுங்கள், பணம் செலுத்தும் முன் உள்ளே உள்ள பொருளை சரிபார்க்க அனுமதி உள்ளதா?
+open_box|ta|உள்ள வேற ஏதாவது இருந்தா என்ன பண்றது, அதான் வாங்கும்போதே தொறந்து பாக்கணும்
+open_box|ta|ஹெட்செட் வேலை செய்யுதான்னு செக் பண்ணிட்டு கேஷ் குடுக்கலாமா மேடம்
+open_box|ta|parcel open panni paathutu cash kudukalama
+open_box|ta|munnadi oru thadava empty box vandhuchu vera site la, so pirichu paakama kaasu thara maten
+open_box|ta|courier kaarar wait pannuvara naan check panra varaikum? apram thaan pay pannuven
+bill|en|will i get a bill with the parcel
+bill|en|Need GST invoice in my company's name, is it possible?
+bill|en|is the invoice inside the box or you send by mail
+bill|en|bill pls
+bill|en|Good morning, I'm buying this for office use so I have to claim it. Can you add our GSTIN?
+bill|en|i didnt get any receipt on whatsapp.. where can i download
+bill|en|Do you give a proper tax invoice or just a packing slip?
+bill|en|My firm reimburses only against original bill so kindly make sure it has firm name on it
+bill|en|can u make the bill in my husbands name instead of mine
+bill|en|Is GST included in the price and will it show separately on paper?
+bill|hinglish|bill milega kya saath me
+bill|hinglish|pakka bill dete ho ya kaccha
+bill|hinglish|GST wala invoice chahiye company ke naam pe, ho jayega?
+bill|hinglish|bhaiya rasid dabbe ke andar hi hogi na
+bill|hinglish|Mujhe office me lagana hai, to invoice pe firm ka naam daal dena please
+bill|hinglish|invoice pdf me bhej skte ho kya whatsapp pe hi
+bill|hinglish|gst number dena ho to kaha du, order krte time option nhi aaya tha
+bill|hinglish|bina bill ke to nahi bhejte na aap log??
+bill|hinglish|Bill kiske naam se banega, papa ke naam ka chahiye tha
+bill|hinglish|dukaan ke liye liya hai maal, input credit lena h, tax invoice banega?
+bill|hi|क्या साथ में बिल आएगा?
+bill|hi|पक्का बिल चाहिए मुझे
+bill|hi|जीएसटी नंबर डलवाकर इनवॉइस मिल सकता है क्या कंपनी के नाम से
+bill|hi|रसीद पार्सल के अंदर रखी होगी या अलग से भेजेंगे
+bill|hi|सर मुझे ऑफिस में जमा करना है, बिल पर फर्म का नाम लिखवा दीजिए
+bill|hi|बिल का पीडीएफ व्हाट्सएप कर दोगे क्या
+bill|hi|हेयर ड्रायर की पर्ची मिलेगी ना, बाद में काम पड़ता है
+bill|hi|आप लोग बिना बिल का सामान बेचते हो या इनवॉइस देते हो?
+bill|hi|महोदय, हमारी संस्था के नाम से कर चालान बन सकता है क्या? किस जानकारी की आवश्यकता होगी?
+bill|hi|बिल में टैक्स अलग से दिखेगा कि सब मिलाकर एक ही रकम लिखी होगी
+bill|ta|பார்சல் கூட பில் வருமா?
+bill|ta|கம்பெனி பேர்ல ஜிஎஸ்டி பில் போட்டு தர முடியுமா
+bill|ta|இன்வாய்ஸ் பாக்ஸ் உள்ளயே இருக்குமா இல்ல மெயில்ல வருமா?
+bill|ta|ஆபீஸ்ல கணக்கு காட்டணும், அதனால ரசீது கண்டிப்பா வேணும் சார்
+bill|ta|ஒழுங்கான பில் குடுப்பீங்களா இல்ல சும்மா ஸ்லிப் மட்டும் தானா
+bill|ta|எங்கள் நிறுவனத்தின் பெயரும் ஜிஎஸ்டி எண்ணும் ரசீதில் சேர்க்க இயலுமா?
+bill|ta|பில் என் அப்பா பேருக்கு மாத்தி போடலாமா
+bill|ta|bill irukka ithuku
+bill|ta|gst invoice venum, shop ku vaanguren. epdi details kudukanum
+bill|ta|Invoice copy whatsapp la anupuveengala pls
+warranty|en|does this trimmer have warranty
+warranty|en|how many months guarantee on the smartwatch?
+warranty|en|If the speaker stops working after some days who will repair it? You or the brand?
+warranty|en|warranty card will be there inside na
+warranty|en|is there any guarantee that colour wont fade after wash
+warranty|en|Hi, is the power bank covered by manufacturer warranty, and is there a service centre in smaller towns?
+warranty|en|what if it gets spoiled in one week, any gaurantee from ur side
+warranty|en|No warranty mentioned on your page. Please clarify
+warranty|en|need to know about replacement warranty before i accept it. earbuds always die on one side
+warranty|en|Does water damage come under warranty for this watch or not?
+warranty|hinglish|iski warranty kitni hai
+warranty|hinglish|guarantee h kya koi, kharab ho gaya to kon dekhega
+warranty|hinglish|bhai earbuds pe waranty milti h ya nhi
+warranty|hinglish|warranty card andar milega ya online register karna padega?
+warranty|hinglish|Do din me band pad gaya to? kuch garanti do
+warranty|hinglish|straightener jal gaya to badal ke doge warranty me?
+warranty|hinglish|repair ke liye service center kaha hota hai iska, mere sheher me hai kya
+warranty|hinglish|Company ki warranty hai ya dukaan ki aap khud dete ho
+warranty|hinglish|gaurantee likh ke milegi na
+warranty|hinglish|ye jo charger hai iske upar ek saal wali warrenty lagti hai kya madam
+warranty|hi|इस पर वारंटी है क्या?
+warranty|hi|गारंटी कितने महीने की मिलेगी
+warranty|hi|घड़ी बंद हो गई तो कौन ठीक करेगा, आप या कंपनी
+warranty|hi|वारंटी कार्ड डिब्बे में रहेगा ना
+warranty|hi|चलते चलते खराब हो जाए तो नया पीस मिलेगा? वारंटी में क्या क्या आता है
+warranty|hi|भाई साहब गारंटी वाली चीज़ है या बस भगवान भरोसे 😅
+warranty|hi|कृपया ब्लूटूथ स्पीकर की वारंटी अवधि और सर्विस सेंटर की जानकारी दें।
+warranty|hi|बैटरी की भी वारंटी रहती है या सिर्फ मशीन की
+warranty|hi|कपड़े का रंग नहीं जाएगा इसकी गारंटी देते हो?
+warranty|hi|वारन्टी के लिए कागज संभाल के रखना पड़ेगा क्या
+warranty|ta|இதுக்கு வாரண்டி இருக்கா?
+warranty|ta|கேரண்டி எத்தனை மாசம்
+warranty|ta|ஒரு வாரத்துல ரிப்பேர் ஆனா யாரு பொறுப்பு? நீங்க சரி பண்ணி தருவீங்களா
+warranty|ta|வாட்ச்க்கு கம்பெனி வாரண்டி கார்டு உள்ள வருமா
+warranty|ta|ட்ரிம்மர் சீக்கிரம் கெட்டு போயிடுமோன்னு பயமா இருக்கு, கேரன்டி ஏதாவது தரீங்களா?
+warranty|ta|வாரண்டில சரி பண்ண சர்வீஸ் சென்டர் எங்க ஊர் பக்கம் இருக்குமா
+warranty|ta|இந்த இயர்போனுக்கான உத்தரவாதக் காலம் எவ்வளவு என்று தெரிவிக்கவும்
+warranty|ta|warranty undaa illaya clear ah sollunga
+warranty|ta|power bank ku guarantee evlo naal sir
+warranty|ta|work aagama pona pudhusu tharuveengala warranty la?
+original|en|is this original or first copy
+original|en|What material is the kurta? Pure cotton or mix?
+original|en|reviews are saying fake product.. is it true
+original|en|the price is so low, hope its not duplicate
+original|en|Is the serum a genuine brand item? I have sensitive skin and can't take risk with local stuff
+original|en|bag is real leather or rexine
+original|en|Before I take the delivery please confirm quality is good. cloth should not be thin see-through type
+original|en|how do i verify its authentic, any hologram or barcode on it?
+original|en|are u authorised seller of this brand
+original|en|Does the face cream have parabens or mercury, what are the ingredients
+original|hinglish|original hai na ya copy
+original|hinglish|kapda kaisa hai, cotton hai ki polyster
+original|hinglish|itna sasta kaise, duplicate to nahi hai??
+original|hinglish|Quality achi hogi na bhaiya, pichli baar kahi aur se liya tha bilkul bekaar nikla
+original|hinglish|ye lipstik asli brand ki hai ya local maal
+original|hinglish|dhone pe rang to nahi chhodega kapda
+original|hinglish|saree ka material batao pehle, silk asli h ya art silk
+original|hinglish|dabbe pe batch aur expiry likha hota h na? nakli cream se daag pad jate hai
+original|hinglish|mere dost ne bola ye site first copy bechti hai, sach batana
+original|hinglish|Chain ka polish utar jayega kya, kis cheez ki bani hai
+original|hi|असली है या नकली?
+original|hi|कपड़ा कौन सा है इसमें, सूती या सिंथेटिक
+original|hi|सामान ओरिजिनल ही भेजते हो ना आप लोग
+original|hi|इतने कम दाम में ब्रांडेड कैसे दे रहे हो, मुझे तो शक हो रहा है
+original|hi|क्वालिटी कैसी है, पतला तो नहीं है?
+original|hi|ये क्रीम किन चीजों से बनी है, स्किन पर कोई नुकसान तो नहीं करेगी
+original|hi|पर्स चमड़े का है कि रेक्सीन का
+original|hi|क्या आप यह प्रमाणित कर सकते हैं कि परफ्यूम कंपनी का मूल उत्पाद है?
+original|hi|लोग कमेंट में लिख रहे हैं घटिया माल है, सही बात है क्या
+original|hi|डुप्लीकेट निकला तो? पहले ही साफ बता दो
+original|ta|இது ஒரிஜினல் தானா?
+original|ta|துணி காட்டனா பாலிஸ்டரா
+original|ta|விலை ரொம்ப கம்மியா இருக்கே, டூப்ளிகேட் இல்லையே?
+original|ta|க்வாலிட்டி நல்லா இருக்குமா அக்கா, துவைச்சா சாயம் போகுமா
+original|ta|இந்த ஃபேஸ் க்ரீம்ல என்னென்ன சேர்த்திருக்காங்க, கெமிக்கல் அதிகமா
+original|ta|போலி பொருள் இல்லை என்பதை எப்படி உறுதி செய்வது?
+original|ta|பட்டுப்புடவைன்னு போட்டிருக்கீங்க, உண்மையான பட்டா இல்ல ஆர்ட் சில்க்கா
+original|ta|idhu brand original ah illa first copy ah
+original|ta|material enna nu sollunga, romba thin ah irukuma
+original|ta|review la ellarum fake nu potrukanga bayama iruku, nambi vaangalama
+neighbour|en|can the security guard take it
+neighbour|en|I'm in office till evening, my mother will be home, she can receive and pay
+neighbour|en|give it to next door aunty pls, she has the cash
+neighbour|en|Is it ok if my neighbour collects the parcel on my behalf?
+neighbour|en|nobody at home tmrw. can u leave with watchman downstairs, i will gpay
+neighbour|en|does it have to be me only or any family member can take
+neighbour|en|My brother will collect. Does he need to show any ID or OTP?
+neighbour|en|pls hand over at the medical shop below my flat, owner knows me
+neighbour|en|Would the courier agree to deliver to my roommate if I share the code with her?
+neighbour|en|only kids are there at home in afternoon, will he give it to my son? money i will keep on table
+neighbour|hinglish|guard ko de dena
+neighbour|hinglish|padosi le sakta hai kya mera parcel
+neighbour|hinglish|main ghar pe nahi rahungi, sasu maa le lengi paise de dungi unko
+neighbour|hinglish|bhai ghar par hoga usko de do chalega?
+neighbour|hinglish|Kya OTP mera hi lagega agar wife parcel le to
+neighbour|hinglish|samne wali dukan pe rakhwa do yaar, unko bol diya hai maine
+neighbour|hinglish|neeche watchman h usko pakda dena paise bhi wahi dega
+neighbour|hinglish|mai to duty pe rehta hu din bhar.. papa receive kr skte h na?
+neighbour|hinglish|koi bhi ghar wala le sakta hai ya jiske naam se order hai wahi lega
+neighbour|hinglish|bagal wale uncle ko saunp sakte ho kya agar me na milu to
+neighbour|hi|पड़ोसी को दे सकते हैं क्या
+neighbour|hi|गार्ड के पास छोड़ दीजिए, पैसे उसको दे रखे हैं
+neighbour|hi|मैं बाहर हूं, मम्मी ले लेंगी पार्सल
+neighbour|hi|क्या मेरी जगह मेरा छोटा भाई सामान ले सकता है?
+neighbour|hi|घर पर सिर्फ दादाजी रहेंगे, उनको फोन चलाना नहीं आता तो ओटीपी मत मांगना। वो ले सकते हैं ना
+neighbour|hi|ऊपर वाली भाभी को पकड़ा देना, मैं शाम को उनसे ले लूंगी
+neighbour|hi|क्या पार्सल लेने के लिए मेरा स्वयं उपस्थित होना अनिवार्य है अथवा परिवार का कोई सदस्य ले सकता है?
+neighbour|hi|चौकीदार रिसीव करे तो चलेगा आपके यहां?
+neighbour|hi|बीवी घर पे है वो पैसे देकर ले लेगी, लड़के को बता दो
+neighbour|hi|नीचे किराने की दुकान वाले को देने का नियम है या नहीं
+neighbour|ta|பக்கத்து வீட்ல குடுத்துடலாமா?
+neighbour|ta|செக்யூரிட்டி கிட்ட குடுங்க, நான் அப்புறம் வாங்கிக்கிறேன்
+neighbour|ta|நான் வேலைக்கு போயிடுவேன், அம்மா வாங்கிக்கலாமா
+neighbour|ta|என் சார்பாக குடும்பத்தில் வேறு யாராவது பார்சலைப் பெற்றுக்கொள்ள முடியுமா?
+neighbour|ta|வீட்ல யாரும் இல்ல சார், மாடி வீட்டு அக்கா கிட்ட காசு குடுத்து வெச்சிருக்கேன் அவங்க வாங்கிப்பாங்க
+neighbour|ta|தம்பி வாங்குனா ஓடிபி கேப்பாங்களா
+neighbour|ta|கீழ இருக்குற டீ கடைல குடுத்துட்டு போக சொல்லுங்க, பரவாயில்லையா
+neighbour|ta|watchman kita kuduthuta ok va
+neighbour|ta|husband veetla irupaar avar vaangikalama illa naan thaan irukanuma
+neighbour|ta|naan oorla illa, neighbour vaanguvanga. cash avanga tharuvanga
+part_payment|en|can i pay half now and half later
+part_payment|en|Is EMI available on this?
+part_payment|en|i have only some cash with me today, can i give the balance on salary day
+part_payment|en|Can I pay a small advance online and rest when it comes?
+part_payment|en|do you accept pay later apps or instalments
+part_payment|en|its bit costly to pay at one go.. any option for monthly payment
+part_payment|en|Sir, may I pay in two parts? I am a student
+part_payment|en|some amount by upi and remaining in cash to delivery boy, is it ok
+part_payment|en|If I give a token amount will you hold the parcel for me? Balance on delivery
+part_payment|en|any no cost emi on debit card? full amount is not possible for me this month
+part_payment|hinglish|aadha abhi aadha baad me de du?
+part_payment|hinglish|kisto me ho sakta hai kya
+part_payment|hinglish|emi ka option h kya cod pe
+part_payment|hinglish|Thoda advance online kar deta hu baaki delivery pe le lena
+part_payment|hinglish|abhi pure paise nahi hai, kuch de dungi baki agle mahine chalega kya
+part_payment|hinglish|thoda cash thoda phonepe se de sakte hai kya ek sath
+part_payment|hinglish|do baar me payment kar sakta hu? salary late hai is baar
+part_payment|hinglish|bhaiya puri rakam dena mushkil hai koi installment wala system hai to batao
+part_payment|hinglish|token deke order pakka kar lu kya, baki jab parcel aayega
+part_payment|hinglish|pay later chalta hai kya aapke yaha ya full hi dena padega
+part_payment|hi|आधे पैसे अभी दे दूं, आधे बाद में?
+part_payment|hi|किस्तों में भुगतान हो सकता है क्या
+part_payment|hi|ईएमआई मिलेगी इस पर?
+part_payment|hi|थोड़ा एडवांस ऑनलाइन कर देती हूं, बाकी डिलीवरी पर दे दूंगी, ठीक रहेगा?
+part_payment|hi|अभी हाथ थोड़ा तंग है, कुछ रकम अगले हफ्ते ले लेना भैया
+part_payment|hi|कुछ नकद और कुछ यूपीआई से दे सकते हैं क्या
+part_payment|hi|एक साथ पूरा पैसा देना जरूरी है या दो बार में भी चलेगा
+part_payment|hi|श्रीमान, क्या आंशिक भुगतान की कोई व्यवस्था उपलब्ध है?
+part_payment|hi|बयाना दे दूं तो बचे हुए पैसे सामान मिलने पर लोगे ना
+part_payment|hi|महीने महीने करके चुका सकती हूं क्या, एक बार में नहीं हो पाएगा मुझसे
+part_payment|ta|பாதி இப்ப பாதி அப்புறம் குடுக்கலாமா?
+part_payment|ta|இஎம்ஐ இருக்கா
+part_payment|ta|தவணை முறையில் பணம் செலுத்த வாய்ப்பு உள்ளதா?
+part_payment|ta|கொஞ்சம் அட்வான்ஸ் ஜிபேல போடுறேன், மீதி பொருள் வந்ததும் கையில தரேன், சரியா
+part_payment|ta|சம்பளம் வரல இன்னும், முழு காசும் ஒரே தடவையா குடுக்க முடியாது. ரெண்டு தடவையா வாங்கிப்பீங்களா
+part_payment|ta|கேஷ் கொஞ்சம், யுபிஐ கொஞ்சம்னு பிரிச்சு கட்டலாமா
+part_payment|ta|மாசா மாசம் கட்டுற மாதிரி ஏதாவது வசதி உண்டா அண்ணா
+part_payment|ta|full amount ipo illa, konjam konjama tharalama
+part_payment|ta|emi option iruka illa motha panamum kattanuma
+part_payment|ta|half payment online la pannita delivery ku balance kudutha podhuma
+change_item|en|add one more lipstick to my order please
+change_item|en|can i change colour from black to navy in this same order? it has not reached me yet
+change_item|en|I ordered two by mistake, want only one piece
+change_item|en|make it size L instead of M before you send it again
+change_item|en|Is it possible to include a phone cover also in the same parcel
+change_item|en|sorry i selected wrong shade, pls change to nude one before it comes
+change_item|en|Can you increase the quantity to three? My sisters also want the same
+change_item|en|remove the socks from order, keep only the shoes
+change_item|en|hi since the parcel is still with courier, can I replace the red top with the green top in it
+change_item|en|want to edit my order
+change_item|hinglish|ek aur piece add kar do isi order me
+change_item|hinglish|colour change karna hai order me, kala ki jagah neela bhej do
+change_item|hinglish|galti se do order ho gaye ek hi chahiye, quantity kam kr do
+change_item|hinglish|abhi parcel aaya nahi hai to kya size M se L karwa sakti hu isi me
+change_item|hinglish|bhaiya iske sath ek kajal bhi daal dena paise jod lena
+change_item|hinglish|order me kuch change ho skta h kya abhi
+change_item|hinglish|Pink wala galat select ho gaya tha white kar dijiye na please delivery se pehle
+change_item|hinglish|do ki jagah teen kar do t shirt
+change_item|hinglish|mujhe charger hata ke sirf earphone chahiye is order me, ho payega?
+change_item|hinglish|bachhe ke liye ek cap bhi jodni thi, alag se order karu ya isi me ho jayega
+change_item|hi|इसी ऑर्डर में एक चीज और जोड़नी है
+change_item|hi|रंग बदल दीजिए, लाल की जगह पीला भेजिए
+change_item|hi|दो पीस कर दो एक की जगह
+change_item|hi|गलती से काला चुन लिया था, डिलीवरी से पहले सफेद हो सकता है क्या?
+change_item|hi|ऑर्डर में से एक कुर्ती हटा दो, बस एक ही भेजना
+change_item|hi|क्या मैं इसी पार्सल में फेसवॉश भी मंगवा सकती हूं, दोबारा ऑर्डर ना करना पड़े
+change_item|hi|सामान अभी पहुंचा नहीं है तो उसमें साइज XL करवा दो ना भाई
+change_item|hi|कृपया मेरे मौजूदा ऑर्डर की मात्रा बढ़ाकर चार कर दें।
+change_item|hi|ऑर्डर एडिट कैसे होगा, मॉडल दूसरा चाहिए था मुझे
+change_item|hi|पार्सल दुबारा भेजोगे तो साथ में चार्जिंग केबल भी रख देना, उसका पैसा भी दे दूंगा
+change_item|ta|இதே ஆர்டர்ல இன்னொன்னு சேர்க்க முடியுமா?
+change_item|ta|கருப்பு வேணாம், நீல கலர் மாத்தி அனுப்புங்க
+change_item|ta|தெரியாம ரெண்டு போட்டுட்டேன், ஒன்னு மட்டும் போதும்
+change_item|ta|பார்சல் இன்னும் வரல, அதுக்குள்ள சைஸ L க்கு மாத்த முடியுமா மேடம்
+change_item|ta|எனது ஆர்டரில் எண்ணிக்கையை மூன்றாக உயர்த்த விரும்புகிறேன், இயலுமா?
+change_item|ta|கூட ஒரு காஜலும் வெச்சு அனுப்புங்க, காசு சேர்த்து தரேன்
+change_item|ta|ஆர்டர்ல இருந்து பெல்ட்ட எடுத்துடுங்க சட்டை மட்டும் வரட்டும்
+change_item|ta|order la colour change pannanum, green ku badhila maroon
+change_item|ta|innum oru piece add pannunga same order laye
+change_item|ta|Thappa vera model select panniten, delivery ku munnadi maathalama
+return_days|en|what is your return policy
+return_days|en|within how many days can we return if not satisfied
+return_days|en|Just asking, if I don't like it after wearing once will you take it back?
+return_days|en|do i get full money back on return or only store credit
+return_days|en|is return free or i have to pay courier charges. only want to know in advance
+return_days|en|How does refund work for COD orders? Cash or bank transfer?
+return_days|en|return window starts from delivery date or order date?
+return_days|en|Are cosmetics returnable once seal is opened? asking before i accept the parcel
+return_days|en|in case product is bad, what is the last date to send back
+return_days|en|some sites say no return on sale items.. same with u?
+return_days|hinglish|return kitne din tak hota h
+return_days|hinglish|pasand nahi aaya to wapas ho jayega na? kitna time milta hai
+return_days|hinglish|return policy kya hai aapki
+return_days|hinglish|wapsi ka process samjha do zara, abhi karna nahi hai bas puch rahi hu
+return_days|hinglish|Cash diya to refund kaise aayega account me ya haath me
+return_days|hinglish|sale wale item bhi return hote hai kya
+return_days|hinglish|agar baad me wapis karna pada to pickup ghar se hoga ya courier khud karna padega
+return_days|hinglish|tag hatane ke bad return lete ho ya nahi
+return_days|hinglish|ek hafte baad bhi lauta sakte h kya ya usse pehle hi karna hota hai
+return_days|hinglish|lene se pehle janna tha return me paise katte hai kya
+return_days|hi|वापसी कितने दिन के अंदर कर सकते हैं?
+return_days|hi|रिटर्न पॉलिसी बता दीजिए
+return_days|hi|पसंद न आए तो लौटा सकते हैं क्या, कितना टाइम मिलता है
+return_days|hi|अभी वापस नहीं करना, सिर्फ जानना है कि नियम क्या है आपका
+return_days|hi|लौटाने पर पूरे पैसे मिलते हैं या कुछ कटता है
+return_days|hi|नकद दिया हो तो रिफंड किस तरह मिलता है
+return_days|hi|सील खुलने के बाद क्रीम वापस लेते हो या नहीं?
+return_days|hi|सामान वापस करने की अवधि डिलीवरी के दिन से गिनी जाती है क्या?
+return_days|hi|कल को खराब निकला तो रिटर्न का क्या तरीका है, लेने कोई घर आएगा?
+return_days|hi|दस पंद्रह दिन बाद भी रिटर्न चलता है या तुरंत करना होता है
+return_days|ta|எத்தனை நாளுக்குள்ள ரிட்டர்ன் பண்ணலாம்?
+return_days|ta|ரிட்டர்ன் பாலிசி என்ன
+return_days|ta|பிடிக்கலன்னா திருப்பி அனுப்பலாமா, எவ்ளோ டைம் இருக்கும்
+return_days|ta|இப்ப திருப்பி தர போறதில்ல, சும்மா தெரிஞ்சுக்க கேக்குறேன். பணம் முழுசா திரும்ப வருமா
+return_days|ta|கேஷ் ஆன் டெலிவரில வாங்குனா ரீஃபண்ட் எப்படி குடுப்பீங்க
+return_days|ta|பொருளைத் திரும்ப அனுப்புவதற்கான விதிமுறைகளை விளக்க முடியுமா?
+return_days|ta|ஆஃபர்ல வாங்குன டிரஸ்க்கும் ரிட்டர்ன் உண்டா இல்லையா
+return_days|ta|return eduka veetuku varuvangala illa naanga anupanuma
+return_days|ta|oru vaaram kalichu kuda return pannalama sir
+return_days|ta|use pannitu pudikalana thirumba edupingla? rules enna
+gift|en|can you gift wrap it
+gift|en|its a birthday present for my wife so pls dont put the price anywhere
+gift|en|Do you have gift packing? How much extra for that
+gift|en|please hide the bill, its a surprise
+gift|en|Can a small happy anniversary note be kept inside the box?
+gift|en|this is going to my friends house directly. she should not see the cost of it
+gift|en|any nice wrapping paper option, normal courier bag looks so dull for rakhi
+gift|en|Is the MRP tag removable? Giving this to my boss's kid
+gift|en|want to send as a gift, is it possible to put a card with my message
+gift|en|Does the label outside show the amount? My sister will open it and I don't want her to know what I paid
+gift|hinglish|gift pack karke bhej sakte ho?
+gift|hinglish|price tag hata dena please kisi ko present dena hai
+gift|hinglish|bhabhi ka birthday hai, achhi si packing kar doge kya
+gift|hinglish|gift wrapping ka charge alag se lagta h kya
+gift|hinglish|surprise hai unke liye to bill mat rakhna andar
+gift|hinglish|dabbe pe daam to nahi likha hoga na? tohfa hai
+gift|hinglish|Shadi me dena hai ye set, rangeen paper me lapet ke mil jayega?
+gift|hinglish|ek chhota sa card daal doge happy birthday likh ke
+gift|hinglish|jisko gift bhej raha hu usko rate pata nahi chalna chahiye
+gift|hinglish|gift bag milta hai kya sath me ya khud lena padega
+gift|hi|गिफ्ट पैक हो जाएगा क्या?
+gift|hi|किसी को तोहफे में देना है, कीमत मत लिखना ऊपर
+gift|hi|दाम वाला स्टिकर हटाकर भेजिएगा, उपहार है
+gift|hi|मम्मी के लिए सरप्राइज है, बिल अंदर मत डालना प्लीज
+gift|hi|गिफ्ट रैपिंग की सुविधा है? उसका कितना लगेगा
+gift|hi|क्या डिब्बे में शुभकामना संदेश वाला कार्ड रखवाया जा सकता है?
+gift|hi|सहेली की शादी में देना है, पैकिंग सुंदर सी होनी चाहिए
+gift|hi|राखी पर बहन को भेज रहा हूं, उसे रेट नहीं दिखना चाहिए
+gift|hi|चमकीले कागज में लपेटकर दे दोगे क्या भैया
+gift|hi|जन्मदिन का गिफ्ट है साधारण पन्नी में मत भेज देना, कोई अच्छा बॉक्स है?
+gift|ta|கிஃப்ட் பேக்கிங் பண்ணி தருவீங்களா?
+gift|ta|விலை தெரியாம அனுப்ப முடியுமா, பரிசா குடுக்கணும்
+gift|ta|பிறந்தநாள் கிஃப்ட் இது, பில்ல உள்ள வெக்காதீங்க ப்ளீஸ்
+gift|ta|கிஃப்ட் ராப் பண்ண தனி சார்ஜ் எவ்வளவு
+gift|ta|வாழ்த்து அட்டை ஒன்றை உள்ளே வைத்து அனுப்ப இயலுமா?
+gift|ta|தங்கச்சி கல்யாணத்துக்கு குடுக்குறேன், நல்ல கலர் பேப்பர் சுத்தி அழகா பேக் பண்ணுங்க
+gift|ta|ரேட் ஸ்டிக்கர கிழிச்சிட்டு அனுப்புங்க, அவருக்கு சர்ப்ரைஸ்
+gift|ta|gift wrap option iruka
+gift|ta|idhu en friend ku present, price tag eduthutu anupunga
+gift|ta|box mela amount theriyuma? gift kudukuren so rate theriya koodathu

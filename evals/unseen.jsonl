@@ -1,0 +1,200 @@
+{"id": "N001", "language": "en", "intent": "deliver", "day": "today", "slot": "evening", "text": "office gets over by 6, reach home 7ish. if your boy can come around then today itself I'll keep the cash ready"}
+{"id": "N002", "language": "en", "intent": "deliver", "day": "tomorrow", "slot": "morning", "text": "its my daughters bday gift, party is tomorrow at 5 so anything before noon that day is perfect"}
+{"id": "N003", "language": "en", "intent": "deliver", "day": "none", "slot": "none", "text": "who told you I cancelled?? I am very much waiting for it only, send him again"}
+{"id": "N004", "language": "en", "intent": "deliver", "day": "in_2_days", "slot": "afternoon", "text": "Not today, not tomorrow. The day after that I have my week off, so any time between 1 and 3 he can come"}
+{"id": "N005", "language": "en", "intent": "deliver", "day": "later", "slot": "none", "text": "broke till salary comes 😅 will take it then, dont send it back pls"}
+{"id": "N006", "language": "en", "intent": "deliver", "day": "none", "slot": "none", "text": "What you wrote is fine by me"}
+{"id": "N007", "language": "en", "intent": "deliver", "day": "in_3_days", "slot": "none", "text": "Cousin's wedding is going on.. today mehendi, tomorrow sangeet, day after the wedding. The day after that we will be lying dead tired at home, send it then"}
+{"id": "N008", "language": "en", "intent": "deliver", "day": "today", "slot": "none", "text": "had just gone down to get milk when he came 😭 I'm home now and I will not move till he comes"}
+{"id": "N009", "language": "en", "intent": "deliver", "day": "tomorrow", "slot": "afternoon", "text": "on night shift these days, I sleep till 1 or so. tmrw 2-3ish is when I'm human again, come then"}
+{"id": "N010", "language": "en", "intent": "deliver", "day": "tomorrow", "slot": "morning", "text": "Kids school van comes at 8 and I leave by 9:30. So if he can make it in between that tomorrow then good"}
+{"id": "N011", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "Flight got delayed, I'm still sitting at the airport. no way I'll be home by then"}
+{"id": "N012", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "hmm that time I'll be in class, phone also not allowed"}
+{"id": "N013", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "Is there any other slot? That one clashes with my physio"}
+{"id": "N014", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "painters are in the house that day, total mess everywhere. some other day pls"}
+{"id": "N015", "language": "en", "intent": "another_time", "day": "none", "slot": "none", "text": "We'll all be out for a function then and the house will be locked, so no use sending him"}
+{"id": "N016", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "Already picked up the same thing from the shop downstairs, yours took too long"}
+{"id": "N017", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "hello yes so see I had ordered this for my husband but he only went and bought one himself so now two we will have what is the use you please take it back"}
+{"id": "N018", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "It was meant for a wedding that got over last week. What will I do with it now, let it go back"}
+{"id": "N019", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "nobody in this house ordered any such thing. dont send parcels on your own and ask money for it"}
+{"id": "N020", "language": "en", "intent": "return", "day": "none", "slot": "none", "text": "saw the reviews after ordering, horrible. let the seller keep it"}
+{"id": "N021", "language": "en", "intent": "pay_online", "day": "none", "slot": "none", "text": "I don't keep cash at home, can your guy carry one of those QR things?"}
+{"id": "N022", "language": "en", "intent": "pay_online", "day": "tomorrow", "slot": "morning", "text": "ATM here is empty since 2 days. If you send some link I'll clear it right now and he can drop the parcel tomorrow by 11 am"}
+{"id": "N023", "language": "en", "intent": "pay_online", "day": "none", "slot": "none", "text": "change is always a problem with these boys. can I settle it from my phone before he comes?"}
+{"id": "N024", "language": "en", "intent": "new_address", "day": "none", "slot": "none", "text": "We shifted last month, that flat is someone else's now. Can it come to the new place?"}
+{"id": "N025", "language": "en", "intent": "new_address", "day": "none", "slot": "none", "text": "I'm at my sister's till next month, can you send it here instead? will share the location"}
+{"id": "N026", "language": "en", "intent": "new_address", "day": "in_2_days", "slot": "none", "text": "Hostel closed for vacations so I'm at my parents place now. Can it come here instead? Day after tomorrow works"}
+{"id": "N027", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "The box he was carrying was fully wet and torn at one side, I could see the thing inside. For that reason only I didn't take. What now?"}
+{"id": "N028", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "Your delivery fellow shouted at my mother because she was slow on the stairs. She is 71 years old. Whom do I complain to"}
+{"id": "N029", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "nobody home but aunty in the opposite flat is always there, can she take it for me"}
+{"id": "N030", "language": "en", "intent": "person", "day": "none", "slot": "none", "text": "the boy is asking 50 rupees extra for his own pocket for climbing 3 floors, this is not right. please look into this fellow"}
+{"id": "N031", "language": "en", "intent": "already_paid", "day": "none", "slot": "none", "text": "Amount got debited when I placed the order, I have the bank sms also. Then why is he asking cash"}
+{"id": "N032", "language": "en", "intent": "already_paid", "day": "none", "slot": "none", "text": "I don't owe you anything, this was cleared on the website last week itself"}
+{"id": "N033", "language": "en", "intent": "wrong_number", "day": "none", "slot": "none", "text": "I think you have saved someone else's number, I got this sim only last month"}
+{"id": "N034", "language": "en", "intent": "wrong_number", "day": "none", "slot": "none", "text": "There is no one by that name here, this is a dental clinic"}
+{"id": "N035", "language": "en", "intent": "which_order", "day": "none", "slot": "none", "text": "I've ordered some 4-5 things for diwali, which one is this now"}
+{"id": "N036", "language": "en", "intent": "which_order", "day": "none", "slot": "none", "text": "How much should I keep ready? don't remember what the bill was"}
+{"id": "N037", "language": "en", "intent": "which_order", "day": "none", "slot": "none", "text": "And you are...? Never heard of you people"}
+{"id": "N038", "language": "en", "intent": "discount", "day": "none", "slot": "none", "text": "same thing is showing 200 less on the site now. adjust that much and I'll take it"}
+{"id": "N039", "language": "en", "intent": "discount", "day": "none", "slot": "none", "text": "You're ten days late. Some money should come back to me for this, no?"}
+{"id": "N040", "language": "en", "intent": "stop_messages", "day": "none", "slot": "none", "text": "This is the fifth msg since morning, I'm in office yaar. have some mercy"}
+{"id": "N041", "language": "en", "intent": "stop_messages", "day": "none", "slot": "none", "text": "Kindly take my number off your list, I don't wish to hear from you"}
+{"id": "N042", "language": "en", "intent": "angry", "day": "none", "slot": "none", "text": "what a bunch of jokers. useless fellows, all of you"}
+{"id": "N043", "language": "en", "intent": "refuses", "day": "none", "slot": "none", "text": "absolutely not"}
+{"id": "N044", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "Driving right now, will read this in a while"}
+{"id": "N045", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "do you people also ship things abroad? want to send pickles to my son"}
+{"id": "N046", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "if it's the blue one bring it, if it's the black one then take it back"}
+{"id": "N047", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "okay so basically what happened is"}
+{"id": "N048", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "I'll tell you one thing, life is not easy these days"}
+{"id": "N049", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "full power cut here since night, phone at 3%"}
+{"id": "N050", "language": "en", "intent": "unclear", "day": "none", "slot": "none", "text": "now even I'm confused 😅"}
+{"id": "N051", "language": "hinglish", "intent": "deliver", "day": "today", "slot": "evening", "text": "aath baje tak ghar pahunch jaunga bhai, uske baad aaj hi bhej do ladke ko"}
+{"id": "N052", "language": "hinglish", "intent": "deliver", "day": "tomorrow", "slot": "morning", "text": "Kal bhabhi ghar pe hongi lekin subah subah hi, 10 baje wo school nikal jaati hain. usse pehle aa gaye to le lengi"}
+{"id": "N053", "language": "hinglish", "intent": "deliver", "day": "in_2_days", "slot": "none", "text": "parso chhutti hai meri, us din kabhi bhi aa jana"}
+{"id": "N054", "language": "hinglish", "intent": "deliver", "day": "later", "slot": "none", "text": "pagaar aate hi le lunga bhai, abhi jeb khali hai. wapas mat bhejna"}
+{"id": "N055", "language": "hinglish", "intent": "deliver", "day": "none", "slot": "none", "text": "kisne bola nahi chahiye?? do hafte se raah dekh rahi hu iski"}
+{"id": "N056", "language": "hinglish", "intent": "deliver", "day": "none", "slot": "none", "text": "aap jo keh rahe ho theek hai, waise hi kar do"}
+{"id": "N057", "language": "hinglish", "intent": "deliver", "day": "later", "slot": "none", "text": "Abhi to gaon aaya hua hu khet ka kaam chal raha hai, agle hafte lautunga tab dena"}
+{"id": "N058", "language": "hinglish", "intent": "deliver", "day": "tomorrow", "slot": "afternoon", "text": "kal half day hai office me, 2 baje tak ghar aa jaungi. 3 baje ke aas paas bhej do"}
+{"id": "N059", "language": "hinglish", "intent": "deliver", "day": "today", "slot": "evening", "text": "Aaj pooja me baithi hu abhi, aarti ke baad bhej dijiyega 7 ke aas paas"}
+{"id": "N060", "language": "hinglish", "intent": "deliver", "day": "in_3_days", "slot": "none", "text": "aaj kal aur parso teeno din paper hai mera, uske agle din pakka le lungi"}
+{"id": "N061", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "us waqt to main metro me rehta hu, koi aur time hoga kya"}
+{"id": "N062", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "us din ghar me shaadi hai sab hall pe honge, darwaza kholne wala koi nahi milega"}
+{"id": "N063", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "Abhi date mat fix karo, duty ka pata chalte hi batata hu kab aana hai"}
+{"id": "N064", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "itni jaldi nahi ho payega yaar, thoda aage khiska do"}
+{"id": "N065", "language": "hinglish", "intent": "another_time", "day": "none", "slot": "none", "text": "beta bimaar hai doctor ke chakkar lag rahe hain, us din ka mat rakho please"}
+{"id": "N066", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "wo to biwi se ladke gusse me order kar diya tha, ab zarurat nahi hai 😅"}
+{"id": "N067", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "Dukaan se le liya maine, kitna intezaar karta"}
+{"id": "N068", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "jisko gift dena tha usse ab baat hi band hai. aap hi rakh lo"}
+{"id": "N069", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "humne kuch mangwaya hi nahi, zabardasti ka parcel mat chipkao"}
+{"id": "N070", "language": "hinglish", "intent": "return", "day": "none", "slot": "none", "text": "size hi galat daal diya tha maine, jaane do wapas. naya order kar lungi baad me"}
+{"id": "N071", "language": "hinglish", "intent": "pay_online", "day": "none", "slot": "none", "text": "Cash to hai nahi, scanner leke aayega kya ladka?"}
+{"id": "N072", "language": "hinglish", "intent": "pay_online", "day": "tomorrow", "slot": "evening", "text": "paise abhi phone se daal du kya? phir kal shaam ko 6 baje parcel chhod jaye"}
+{"id": "N073", "language": "hinglish", "intent": "pay_online", "day": "none", "slot": "none", "text": "mere paas sirf card hai, machine rehti hai kya unke paas"}
+{"id": "N074", "language": "hinglish", "intent": "new_address", "day": "none", "slot": "none", "text": "Wo makaan to khaali kar diya humne, ab doosri colony me rehte hain. wahan bhej sakte ho?"}
+{"id": "N075", "language": "hinglish", "intent": "new_address", "day": "none", "slot": "none", "text": "main to hostel aa gaya wapas, ghar pe mat bhejo yahin mangwa do na"}
+{"id": "N076", "language": "hinglish", "intent": "new_address", "day": "in_2_days", "slot": "none", "text": "parso dukaan pe de dena ghar ki jagah, dukaan ka pata bhej deta hu"}
+{"id": "N077", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "Dabba pichka hua tha aur andar se chhan chhan ki awaaz aa rahi thi, kuch toota hua lagta hai. isliye nahi liya"}
+{"id": "N078", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "aapka ladka gate pe khade hoke gaali de raha tha, puri society ne suna. iska kya karoge"}
+{"id": "N079", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "din me koi nahi rehta, neeche guard ke paas chhod de to chalega?"}
+{"id": "N080", "language": "hinglish", "intent": "person", "day": "none", "slot": "none", "text": "Ladka aaya hi nahi aur likh diya ki ghar band tha! main din bhar darwaze pe baitha tha. iski shikayat kahan karu"}
+{"id": "N081", "language": "hinglish", "intent": "already_paid", "day": "none", "slot": "none", "text": "order karte waqt hi paise kat gaye the khate se, dobara kyu du"}
+{"id": "N082", "language": "hinglish", "intent": "already_paid", "day": "none", "slot": "none", "text": "Beti ne pura bill pehle hi bhar diya tha, aap log apna hisaab check karo"}
+{"id": "N083", "language": "hinglish", "intent": "wrong_number", "day": "none", "slot": "none", "text": "bhai main koi aur hu, ye sim mujhe abhi abhi mila hai"}
+{"id": "N084", "language": "hinglish", "intent": "wrong_number", "day": "none", "slot": "none", "text": "Aap jinko dhoondh rahe ho wo yahan nahi hain, ye to kirana store ka number hai"}
+{"id": "N085", "language": "hinglish", "intent": "which_order", "day": "none", "slot": "none", "text": "kaunsa saman hai ye? ghar me sab kuch na kuch mangwate rehte hain"}
+{"id": "N086", "language": "hinglish", "intent": "which_order", "day": "none", "slot": "none", "text": "Kitne nikaal ke rakhu? bill yaad nahi"}
+{"id": "N087", "language": "hinglish", "intent": "which_order", "day": "none", "slot": "none", "text": "aur kitne din lagenge isko pahunchne me, pata to chale"}
+{"id": "N088", "language": "hinglish", "intent": "discount", "day": "none", "slot": "none", "text": "bhai sau rupaye chhod do na, itne me hi de do"}
+{"id": "N089", "language": "hinglish", "intent": "discount", "day": "none", "slot": "none", "text": "koi coupon voupon laga do yaar, bahut mehnga pad raha hai"}
+{"id": "N090", "language": "hinglish", "intent": "stop_messages", "day": "none", "slot": "none", "text": "din me dus baar phone tunn tunn bajta hai aapki wajah se, bas karo ab"}
+{"id": "N091", "language": "hinglish", "intent": "stop_messages", "day": "none", "slot": "none", "text": "mera peecha chhod do bhai, roz roz wahi message"}
+{"id": "N092", "language": "hinglish", "intent": "angry", "day": "none", "slot": "none", "text": "ekdum nikamme log ho tum sab, dimaag naam ki cheez hi nahi hai"}
+{"id": "N093", "language": "hinglish", "intent": "refuses", "day": "none", "slot": "none", "text": "na ji na, bilkul nahi"}
+{"id": "N094", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "haan.. nahi matlab... ruko"}
+{"id": "N095", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "Mummy se puchh ke batati hu"}
+{"id": "N096", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "wapas bhej do ya kal le aao, mujhe kya farak padta hai"}
+{"id": "N097", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "bhai match dekh rahe ho kya, kya khela hai aaj"}
+{"id": "N098", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "jo hoga dekha jayega"}
+{"id": "N099", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "kya hi bolu ab"}
+{"id": "N100", "language": "hinglish", "intent": "unclear", "day": "none", "slot": "none", "text": "ye message padh nahi paa raha, chashma nahi mil raha abhi"}
+{"id": "N101", "language": "hi", "intent": "deliver", "day": "today", "slot": "none", "text": "बेटा मैं तो आज सारा दिन घर पर ही हूँ, घुटनों में दर्द है कहीं जाना नहीं। जब मर्ज़ी भेज दो"}
+{"id": "N102", "language": "hi", "intent": "deliver", "day": "tomorrow", "slot": "morning", "text": "हां हेलो देखो कल मैं बच्चों को स्कूल छोड़ कर नौ बजे तक लौट आती हूं उसके बाद ग्यारह बजे तक घर पर मिलूंगी तो तभी भेजना"}
+{"id": "N103", "language": "hi", "intent": "deliver", "day": "none", "slot": "none", "text": "मना किसने किया भाई, मुझे तो सामान चाहिए ही चाहिए"}
+{"id": "N104", "language": "hi", "intent": "deliver", "day": "in_2_days", "slot": "afternoon", "text": "परसों दो बजे के आसपास खेत से लौट आऊंगा, तब ले आना"}
+{"id": "N105", "language": "hi", "intent": "deliver", "day": "later", "slot": "none", "text": "पेंशन आ जाए तो ले लेंगे, तब तक संभाल कर रखना"}
+{"id": "N106", "language": "hi", "intent": "deliver", "day": "later", "slot": "none", "text": "हम लोग तीर्थ पर निकले हैं, दस बारह दिन में लौटेंगे फिर पहुंचा देना"}
+{"id": "N107", "language": "hi", "intent": "deliver", "day": "none", "slot": "none", "text": "जैसा आपने लिखा है वैसा ही कर लीजिए, हमें कोई दिक्कत नहीं"}
+{"id": "N108", "language": "hi", "intent": "deliver", "day": "today", "slot": "evening", "text": "आज रात नौ बजे दुकान बंद करके घर पहुंचूंगा, लड़का तब आ सके तो दे जाए"}
+{"id": "N109", "language": "hi", "intent": "deliver", "day": "in_3_days", "slot": "morning", "text": "आज नहीं, कल नहीं, परसों भी नहीं। उसके अगले दिन सुबह दस बजे से पहले आ जाओ"}
+{"id": "N110", "language": "hi", "intent": "deliver", "day": "none", "slot": "none", "text": "फोन साइलेंट पर था इसलिए उठा नहीं पाया माफ करना, एक बार और भेज दो लड़के को"}
+{"id": "N111", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "उस दिन तो हमारे यहां तेरहवीं है, उस दिन मत भेजिए"}
+{"id": "N112", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "उस वक्त मैं ड्यूटी पर होता हूं, निकलना नामुमकिन है"}
+{"id": "N113", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "थोड़ा रुक जाइए, अभी पक्का नहीं बता सकती किस दिन घर पर रहूंगी"}
+{"id": "N114", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "कोई दूसरा दिन नहीं मिल सकता क्या? उस दिन तो बिटिया को देखने वाले आ रहे हैं"}
+{"id": "N115", "language": "hi", "intent": "another_time", "day": "none", "slot": "none", "text": "इतने बजे तो घर पर ताला लगा रहता है"}
+{"id": "N116", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "जिसके लिए मंगवाई थी वो तो विदेश चला गया, अब यह किस काम की। ले जाओ"}
+{"id": "N117", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "पोते ने खेल खेल में बटन दबा दिया था, हमें इसकी कोई जरूरत नहीं"}
+{"id": "N118", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "बाजार में मिल गई थी सो खरीद ली, अब आप कष्ट मत करो"}
+{"id": "N119", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "हमारे घर से किसी ने ऐसा कुछ नहीं मंगवाया, यह कहां से आ गया"}
+{"id": "N120", "language": "hi", "intent": "return", "day": "none", "slot": "none", "text": "अब मन नहीं रहा लेने का, दुकानदार को लौटा दीजिए"}
+{"id": "N121", "language": "hi", "intent": "pay_online", "day": "none", "slot": "none", "text": "नकद तो घर में रहता नहीं आजकल, मोबाइल से दे दूं तो चलेगा?"}
+{"id": "N122", "language": "hi", "intent": "pay_online", "day": "today", "slot": "evening", "text": "लड़के के पास वो स्कैन करने वाला कोड होगा ना? आज शाम छह बजे आए तो उसी से दे दूंगी"}
+{"id": "N123", "language": "hi", "intent": "pay_online", "day": "none", "slot": "none", "text": "गूगल वाले से पैसे ले लेते हो क्या, मुझे तो नहीं आता पर बहू कर देगी"}
+{"id": "N124", "language": "hi", "intent": "new_address", "day": "none", "slot": "none", "text": "मेरा तबादला हो गया है, अब दूसरे शहर में हूं। वहां पहुंच सकता है क्या"}
+{"id": "N125", "language": "hi", "intent": "new_address", "day": "none", "slot": "none", "text": "मैं अभी मायके आई हुई हूं दो महीने यहीं रहूंगी, यहां का पता दूं तो भेज दोगे?"}
+{"id": "N126", "language": "hi", "intent": "new_address", "day": "tomorrow", "slot": "none", "text": "घर की जगह कल दफ्तर में दे देना, पता अलग से लिख देता हूं"}
+{"id": "N127", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "पैकेट पहले से खुला हुआ था और टेप दोबारा चिपकाया था, मैंने इसीलिए हाथ नहीं लगाया"}
+{"id": "N128", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "आपके आदमी ने मेरे बुजुर्ग पिताजी से बहुत बदतमीजी की है, यह बर्दाश्त नहीं होगा"}
+{"id": "N129", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "बगल वाली दीदी ले लेंगी मेरी तरफ से, उनको पकड़ा दे तो हो जाएगा क्या"}
+{"id": "N130", "language": "hi", "intent": "person", "day": "none", "slot": "none", "text": "लड़का बाइक से मेरा गमला तोड़ कर भाग गया, इसका नुकसान कौन भरेगा"}
+{"id": "N131", "language": "hi", "intent": "already_paid", "day": "none", "slot": "none", "text": "पैसे तो उसी दिन कट गए थे जिस दिन ऑर्डर किया, पासबुक में चढ़ा हुआ है"}
+{"id": "N132", "language": "hi", "intent": "already_paid", "day": "none", "slot": "none", "text": "हिसाब तो मैं कब का चुका चुकी हूं, अब किस बात के पैसे मांग रहे हो"}
+{"id": "N133", "language": "hi", "intent": "wrong_number", "day": "none", "slot": "none", "text": "भैया मैं वो नहीं हूं जिसे आप समझ रहे हैं, यह नंबर तो छह साल से मेरे पास है"}
+{"id": "N134", "language": "hi", "intent": "wrong_number", "day": "none", "slot": "none", "text": "आपका मैसेज किसी और के लिए होगा, हम तो ऐसे किसी आदमी को जानते नहीं"}
+{"id": "N135", "language": "hi", "intent": "which_order", "day": "none", "slot": "none", "text": "इसमें है क्या आखिर? मैंने तो पिछले महीने बहुत कुछ मंगाया था"}
+{"id": "N136", "language": "hi", "intent": "which_order", "day": "none", "slot": "none", "text": "पहले यह बताओ आप हो कौन, आजकल ठगी बहुत हो रही है"}
+{"id": "N137", "language": "hi", "intent": "which_order", "day": "none", "slot": "none", "text": "कितना देना पड़ेगा लड़के को? छुट्टे करा के रखूं"}
+{"id": "N138", "language": "hi", "intent": "discount", "day": "none", "slot": "none", "text": "इतना महंगा? पिछली बार तो पचास कम लगे थे, उतने में ही दे दो"}
+{"id": "N139", "language": "hi", "intent": "discount", "day": "none", "slot": "none", "text": "देर आपकी तरफ से हुई है तो डिलीवरी का पैसा हम क्यों दें, वो माफ करो"}
+{"id": "N140", "language": "hi", "intent": "stop_messages", "day": "none", "slot": "none", "text": "सुबह से चार बार लिख चुके हो, आदमी को चैन से जीने दो"}
+{"id": "N141", "language": "hi", "intent": "stop_messages", "day": "none", "slot": "none", "text": "फोन की मेमोरी भर दी आप लोगों ने लिख लिख कर, अब बख्श दो"}
+{"id": "N142", "language": "hi", "intent": "angry", "day": "none", "slot": "none", "text": "गधे पाल रखे हैं क्या कंपनी में, एक नंबर के निकम्मे हो"}
+{"id": "N143", "language": "hi", "intent": "refuses", "day": "none", "slot": "none", "text": "जी नहीं, हमें मंजूर नहीं"}
+{"id": "N144", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "अरे वो वाला नहीं, दूसरा वाला"}
+{"id": "N145", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "भैया आपके यहां बाइक वाले लड़कों की भर्ती चल रही है क्या"}
+{"id": "N146", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "पता नहीं, घर में सबकी अलग अलग राय है"}
+{"id": "N147", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "ले भी सकता हूं नहीं भी, अभी सोचा नहीं"}
+{"id": "N148", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "राम राम भाई साहब, और सब बढ़िया"}
+{"id": "N149", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "हेलो हेलो आवाज नहीं आ रही है हेलो"}
+{"id": "N150", "language": "hi", "intent": "unclear", "day": "none", "slot": "none", "text": "एक मिनट, गैस पर दूध रखा है"}
+{"id": "N151", "language": "ta", "intent": "deliver", "day": "none", "slot": "none", "text": "வேண்டாம்னு நான் எப்போ சொன்னேன்? குளிச்சிட்டு இருந்தேன் அதான் கதவு திறக்கல, மறுபடி அனுப்புங்க"}
+{"id": "N152", "language": "ta", "intent": "deliver", "day": "tomorrow", "slot": "morning", "text": "நாளைக்கு அம்மா கோயிலுக்கு போயிட்டு காலைல பத்து மணிக்கு வந்துடுவாங்க, பதினொன்றரைக்குள்ள வந்தா அவங்களே வாங்கிக்குவாங்க"}
+{"id": "N153", "language": "ta", "intent": "deliver", "day": "today", "slot": "evening", "text": "இன்னைக்கு நைட் எட்டு மணிக்கு மேலதான் வீட்ல இருப்பேன், அப்போ வந்தா வாங்கிக்கிறேன்"}
+{"id": "N154", "language": "ta", "intent": "deliver", "day": "in_2_days", "slot": "none", "text": "நாளைக்கும் லீவு கிடைக்கல. அதுக்கு அடுத்த நாள் முழுக்க வீட்லதான் இருப்பேன், அப்போ கொண்டு வாங்க"}
+{"id": "N155", "language": "ta", "intent": "deliver", "day": "later", "slot": "none", "text": "சம்பளம் வந்ததும் காசு குடுத்து வாங்கிக்கிறேன், அதுவரைக்கும் திருப்பி அனுப்பிடாதீங்க"}
+{"id": "N156", "language": "ta", "intent": "deliver", "day": "none", "slot": "none", "text": "நீங்க சொன்ன மாதிரியே செஞ்சிடுங்க, எனக்கு ஒன்னும் பிரச்சனை இல்ல"}
+{"id": "N157", "language": "ta", "intent": "deliver", "day": "later", "slot": "none", "text": "திருவிழாவுக்கு ஊருக்கு வந்திருக்கோம், அடுத்த வாரம் திரும்பி வந்ததும் குடுங்க"}
+{"id": "N158", "language": "ta", "intent": "deliver", "day": "in_3_days", "slot": "morning", "text": "3 naal kalichu veetuku vandhuruven, annaiku kaalaila oru 10 maniku kudunga"}
+{"id": "N159", "language": "ta", "intent": "deliver", "day": "tomorrow", "slot": "afternoon", "text": "naalaiku madhiyam saapida veetuku varuven oru 1.30 ku, appo kudutha correct ah irukum"}
+{"id": "N160", "language": "ta", "intent": "deliver", "day": "today", "slot": "none", "text": "ipo dhan veetuku vandhen, paiyan pakkathula irundha ippove anuppunga anna"}
+{"id": "N161", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "அந்த நேரத்துல நான் பஸ்ல இருப்பேன், முடியாதுங்க"}
+{"id": "N162", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "அன்னைக்கு வீட்ல யாரும் இருக்க மாட்டோம், கல்யாணத்துக்கு போறோம்"}
+{"id": "N163", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "வேற நாள் பாத்துக்கலாமா, ஆஸ்பத்திரிக்கு அலைஞ்சிட்டு இருக்கோம். எப்போனு அப்புறம் சொல்றேன்"}
+{"id": "N164", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "andha time set aagadhu, veetla plumbing vela nadakudhu. epo nu apram solren"}
+{"id": "N165", "language": "ta", "intent": "another_time", "day": "none", "slot": "none", "text": "avlo seekiram mudiyadhu, konjam thalli podunga"}
+{"id": "N166", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "பொறந்தநாளுக்கு வாங்கினது, பொறந்தநாளே முடிஞ்சு போச்சு. இனிமே இது எதுக்கு, எடுத்துட்டு போங்க"}
+{"id": "N167", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "பக்கத்து கடையிலயே வாங்கிட்டேன், இனி உங்களுது தேவைப்படாது"}
+{"id": "N168", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "எங்க வீட்ல யாரும் இத ஆர்டர் பண்ணலயே, எப்படி வந்துச்சு இது"}
+{"id": "N169", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "manasu maaritten sorry, seller ke thirumba anuppidunga"}
+{"id": "N170", "language": "ta", "intent": "return", "day": "none", "slot": "none", "text": "adhu en thambi theriyama potta order, engaluku thevai illa"}
+{"id": "N171", "language": "ta", "intent": "pay_online", "day": "none", "slot": "none", "text": "கையில காசு இல்ல, பையன் கிட்ட ஸ்கேன் பண்ற அட்டை இருக்குமா?"}
+{"id": "N172", "language": "ta", "intent": "pay_online", "day": "in_2_days", "slot": "morning", "text": "நாளன்னைக்கு காலையில வரும்போது கார்டு தேய்க்கிற மிஷின் கொண்டு வர சொல்லுங்க, அதுலயே குடுத்துடுறேன்"}
+{"id": "N173", "language": "ta", "intent": "pay_online", "day": "none", "slot": "none", "text": "account la dhan kaasu iruku kaila illa, gpay panna ok va"}
+{"id": "N174", "language": "ta", "intent": "new_address", "day": "none", "slot": "none", "text": "பழைய வீட்டு அட்ரஸ் தப்பா போட்டுட்டேன், புதுசு தர்றேன் அங்க குடுங்க"}
+{"id": "N175", "language": "ta", "intent": "new_address", "day": "none", "slot": "none", "text": "நான் இப்போ பொண்ணு வீட்ல இருக்கேன் தம்பி, இங்கயே அனுப்பிடுங்க. விலாசம் அவளே சொல்லுவா"}
+{"id": "N176", "language": "ta", "intent": "new_address", "day": "tomorrow", "slot": "morning", "text": "veetla yaarum illa, naalaiku kaalaila kadaiku kondu vandhurunga. kada address apram anupren"}
+{"id": "N177", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "பார்சல் நசுங்கி போயிருந்துச்சு, உள்ள இருந்து எண்ணெய் கசியுது. அத எப்படி வாங்குறது"}
+{"id": "N178", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "உங்க பையன் எங்க அப்பாவ மரியாதை இல்லாம பேசிட்டு போறான், இத யார்கிட்ட சொல்றது"}
+{"id": "N179", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "மாடி வீட்டு அக்கா கிட்ட குடுத்துட்டு போக சொல்லுங்க, அவங்க எப்பவும் இருப்பாங்க"}
+{"id": "N180", "language": "ta", "intent": "person", "day": "none", "slot": "none", "text": "paiyan parcel ah keela pottutan, kannadi saaman adhu. udanjirukum nu nenaikiren, enna panradhu ipo"}
+{"id": "N181", "language": "ta", "intent": "already_paid", "day": "none", "slot": "none", "text": "ஆர்டர் போடும்போதே பணம் போயிடுச்சு, பேங்க் மெசேஜ் கூட வந்துச்சு. மறுபடி எதுக்கு கேக்குறீங்க"}
+{"id": "N182", "language": "ta", "intent": "already_paid", "day": "none", "slot": "none", "text": "kaasu rendu naal munnadiye anuppiten, screenshot iruku. ipo yen cash kekuringa"}
+{"id": "N183", "language": "ta", "intent": "wrong_number", "day": "none", "slot": "none", "text": "நீங்க கேக்குற ஆளு இந்த நம்பர மாத்திட்டார் போல, இப்ப இது என்கிட்ட இருக்கு"}
+{"id": "N184", "language": "ta", "intent": "wrong_number", "day": "none", "slot": "none", "text": "யாருக்கோ அனுப்ப வேண்டியத எனக்கு அனுப்பிட்டு இருக்கீங்க"}
+{"id": "N185", "language": "ta", "intent": "which_order", "day": "none", "slot": "none", "text": "என்ன பொருள்னு ஞாபகமே இல்ல, கொஞ்சம் சொல்றீங்களா"}
+{"id": "N186", "language": "ta", "intent": "which_order", "day": "none", "slot": "none", "text": "பையன் கிட்ட குடுக்க எவ்வளவு எடுத்து வைக்கணும்"}
+{"id": "N187", "language": "ta", "intent": "which_order", "day": "none", "slot": "none", "text": "eppo dhan varum idhu? oru vaarama wait panren"}
+{"id": "N188", "language": "ta", "intent": "discount", "day": "none", "slot": "none", "text": "பழைய கஸ்டமர் நான், விலைய கொஞ்சம் பாத்து போட்டு குடுங்க"}
+{"id": "N189", "language": "ta", "intent": "discount", "day": "none", "slot": "none", "text": "kondu varadhuku thaniya 80 ah? adha vitrunga anna"}
+{"id": "N190", "language": "ta", "intent": "stop_messages", "day": "none", "slot": "none", "text": "ஒரே நாள்ல எத்தனை தடவ அனுப்புவீங்க, போன ஆஃப் பண்ணி வைக்கணும் போல"}
+{"id": "N191", "language": "ta", "intent": "stop_messages", "day": "none", "slot": "none", "text": "night 11 maniku um ping, kaalaila 6 maniku um ping.. thoonga vidunga pa"}
+{"id": "N192", "language": "ta", "intent": "angry", "day": "none", "slot": "none", "text": "சரியான வெட்டி பசங்க நீங்க, ஒரு வேலையும் உருப்படியா தெரியாது"}
+{"id": "N193", "language": "ta", "intent": "refuses", "day": "none", "slot": "none", "text": "ம்ஹூம், அதுக்கு நான் சம்மதிக்க மாட்டேன்"}
+{"id": "N194", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "சும்மா பாத்தேன், ஒன்னும் இல்ல"}
+{"id": "N195", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "அங்கயும் மழையா? இங்க கொட்டி தீக்குது"}
+{"id": "N196", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "குழந்தை போன எடுத்து ஏதோ மெசேஜ் அனுப்பிடுச்சு, கண்டுக்காதீங்க"}
+{"id": "N197", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "வாங்கலாமா வேண்டாமான்னு ஒரே குழப்பமா இருக்கு"}
+{"id": "N198", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "அதான் அன்னைக்கே சொன்னேனே"}
+{"id": "N199", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "காலை வணக்கம், இந்த நாள் இனிய நாளாக அமையட்டும் 🌸"}
+{"id": "N200", "language": "ta", "intent": "unclear", "day": "none", "slot": "none", "text": "evlo naal aachu pesi, epdi iruka machan"}

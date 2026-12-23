@@ -1,0 +1,1713 @@
+deliver|none|none|சரிங்க
+deliver|none|none|ok anna anupunga
+deliver|tomorrow|morning|நாளைக்கு காலைல 10 மணிக்கு மேல வாங்க, வீட்ல தான் இருப்பேன்
+deliver|today|evening|இன்னைக்கு சாயந்திரம் ஆபீஸ் முடிஞ்சு 6 மணிக்கு வந்துடுவேன், அப்ப குடுங்க
+deliver|tomorrow|none|naalaiku kondu vanga bro
+deliver|later|none|நான் இப்போ ஊருக்கு வந்திருக்கேன், அடுத்த வாரம் தான் திரும்பி வருவேன். அதுக்கப்புறம் கொண்டு வாங்க
+deliver|none|none|போன் சைலண்ட்ல இருந்துச்சு கவனிக்கல சாரி... திரும்ப அனுப்புங்க ப்ளீஸ்
+deliver|in_2_days|none|நாளன்னைக்கு வீட்ல இருப்பேன்
+deliver|none|evening|evening 5 ku mela yaravadhu veetla irupanga
+deliver|none|none|ஆமாங்க அட்ரஸ் கரெக்ட் தான்
+deliver|today|none|இப்பவே வந்தாலும் ஓகே, வாசல்ல தான் உக்காந்திருக்கேன்
+deliver|later|none|சம்பளம் வரட்டும், வந்ததும் காசு ரெடியா வச்சிருக்கேன், அப்ப கொண்டாங்க
+deliver|none|none|அது என் பொண்ணு பிறந்தநாளுக்கு வாங்கினது, எப்படியாவது கொண்டு வந்து குடுத்துடுங்க
+deliver|tomorrow|afternoon|நாளை மதியம் சாப்பாட்டு நேரத்துல வந்தா நல்லா இருக்கும்
+deliver|none|none|hmm ok
+deliver|none|none|👍
+deliver|in_3_days|none|மூணு நாள் கழிச்சு வாங்க சார், அதுவரைக்கும் வீடு பூட்டி இருக்கும்
+deliver|none|none|cash ready ah iruku sir, courier anna va vara sollunga
+deliver|none|morning|காலைல வந்தா போதும், 9 மணிக்குள்ள, அப்புறம் வேலைக்கு போயிடுவேன்
+deliver|today|evening|innaiku night 8 varaikum kadaila than irupen vandhu kudunga
+deliver|none|none|அனுப்பி வைங்க தம்பி
+deliver|none|none|seri vaanga
+deliver|today|none|இன்னிக்கே கிடைச்சா ரொம்ப உதவியா இருக்கும், நாளைக்கு கிளம்புறேன் ஊருக்கு
+deliver|tomorrow|evening|நாளைக்கு சாய்ந்தரம் 5 மணி போல வரச்சொல்லுங்க, நான் பேங்க் போயி பணம் எடுத்து வச்சிடறேன்
+deliver|none|none|காலிங் பெல் வேல செய்யல அதான் கேக்கல போல, வந்தா கதவ தட்ட சொல்லுங்க
+deliver|later|none|marriage ku native vandhuruken, thirumba vandha odane vangikren
+deliver|none|afternoon|2 மணில இருந்து 4 மணி வரைக்கும் வீட்ல ஆள் இருக்கும்
+deliver|none|none|டபுள் ஓகே 👌
+deliver|in_2_days|evening|naalaiku marunaal evening vandha naan irupen
+deliver|none|none|எங்க வீட்டுக்காரம்மா இருப்பாங்க, அவங்க கிட்ட காசு குடுத்து வச்சிருக்கேன்
+deliver|none|none|எனக்கு அந்த மருந்து அவசரமா வேணும் சார் தயவு செஞ்சு சீக்கிரம் அனுப்புங்க
+deliver|tomorrow|none|இன்னைக்கு பவர் கட், லிஃப்ட் ஓடல. நாளைக்கு கொண்டாங்க
+deliver|none|none|yes yes correct
+deliver|none|morning|மதியத்துக்கு மேல நான் இருக்க மாட்டேன், அதனால 11 மணிக்குள்ள முடிச்சுக்கோங்க
+deliver|in_3_days|none|இன்னும் மூணு நாள்ல வீட்டுக்கு வந்துடுவேன், அப்ப தாங்க
+deliver|none|none|aama aama anupunga, naan than order pannen
+deliver|today|afternoon|இப்ப கிளாஸ்ல இருக்கேன், இன்னைக்கு 3 மணிக்கு ரூமுக்கு வந்துடுவேன் அப்ப ஓகே
+deliver|later|none|பத்து நாள் கழிச்சு தான் நான் ஃப்ரீ, அப்ப வர சொல்லுங்க
+deliver|none|none|நேத்து பூரா வெயிட் பண்ணேன் யாருமே வரல... இந்த தடவையாவது கரெக்டா வாங்க
+deliver|none|evening|velai mudichu vara 7 aagum, adhuku mela eppo venalum varalam
+deliver|none|none|கண்டிப்பா வேணும் சார், கேன்சல் பண்ணிடாதீங்க
+deliver|none|none|vandhudunga
+deliver|today|none|இன்னைக்கு லீவு தான், எப்ப வேணாலும் வாங்க
+deliver|tomorrow|morning|naalaiku kaalaila 8 to 9 kulla vandha correct ah irukum, apram college kelambiduven
+deliver|none|none|அவரு கால் பண்ணப்ப குளிச்சிட்டு இருந்தேன், மிஸ் ஆயிடுச்சு. மறுபடியும் வர சொல்லுங்க
+deliver|in_2_days|morning|நாளைக்கு இல்ல அதுக்கு அடுத்த நாள் காலைல வாங்க
+deliver|none|none|சரி அப்படியே பண்ணிடுங்க
+deliver|later|none|தாத்தா தவறிட்டாரு, காரியம் எல்லாம் முடிய ஒரு வாரம் ஆகும். அதுக்கு அப்புறம் குடுங்க
+deliver|none|none|perfect 👍 waiting
+deliver|none|evening|டியூஷன் பசங்க 6 மணிக்கு போயிடுவாங்க, அதுக்கப்புறம் வந்தா நிம்மதியா வாங்கிக்கலாம்
+deliver|none|none|ஐயோ போயிட்டாரா, நான் மாடில துணி காயப்போட்டுட்டு இருந்தேன். ப்ளீஸ் திரும்ப அனுப்புங்க
+deliver|tomorrow|afternoon|நாளைக்கு லஞ்ச் பிரேக்ல வீட்டுக்கு வருவேன், 1 மணிக்கு குடுக்க முடியுமா
+deliver|none|none|thats fine for me
+deliver|today|evening|இன்னைக்கு ராத்திரிக்குள்ள வந்தா போதும், நான் முழிச்சு தான் இருப்பேன்
+deliver|none|none|இந்த தடவ காசு எண்ணி டேபிள் மேல வச்சிருக்கேன், வந்தா குடுத்துடுவேன்
+deliver|later|none|next week anupunga, ipo hospital la iruken
+deliver|in_3_days|evening|மூணாவது நாள் சாயங்காலம் வாங்க, அன்னைக்கு தான் ஊர்ல இருந்து இறங்குறேன்
+deliver|none|none|ஓகேங்ணா
+deliver|tomorrow|none|nalaiki vanga da thambi, amma irupa veetla
+deliver|none|none|அதே இடம் தான், பச்சை கேட் போட்ட வீடு, மாத்தம் எதும் இல்ல
+deliver|none|none|வாங்க வாங்க
+deliver|none|none|book pannidunga
+deliver|tomorrow|evening|பசங்க ஸ்கூல் விட்டு வந்த அப்புறம் நாளைக்கு 5 மணிக்கு குடுத்தீங்கன்னா அவங்களும் சந்தோஷப்படுவாங்க
+deliver|today|none|enna sir theru mukkula than nikren, ipove kudunga
+deliver|none|none|எவ்ளோ நாளா காத்துட்டு இருக்கேன் தெரியுமா அதுக்காக
+deliver|later|none|உண்டியல் உடைச்சு கூட பணம் பத்தல 😅 அடுத்த மாசம் வாங்க, ரெடியா வச்சிருப்பேன்
+deliver|none|morning|வெயில் ஏறுறதுக்கு முன்னாடி காலைலயே வந்துட்டா நல்லது
+deliver|none|none|sure
+deliver|none|none|வீடு கண்டுபிடிக்க கஷ்டமா இருந்தா பிள்ளையார் கோயில் கிட்ட நிக்க சொல்லுங்க, நான் வந்து கூட்டிட்டு வரேன்
+deliver|in_2_days|none|day after tomorrow ok va iruku enaku
+deliver|tomorrow|none|இன்னைக்கு முடிஞ்சா பாருங்க இல்லன்னா நாளைக்கு கண்டிப்பா வேணும், நாளைக்கே வச்சுக்கோங்க
+deliver|none|evening|மாலை நேரம் வசதியா இருக்கும்
+deliver|none|none|oh thirumbi poitaara, marubadiyum kondu vaanga naan iruken
+deliver|in_3_days|morning|3 நாள் கழிச்சு காலைல 10 மணிக்கு வந்தா வாங்கிக்கிறேன்
+deliver|none|none|மன்னிச்சுக்கோங்க தம்பி அலைய விட்டுட்டேன், இந்த வாட்டி காத்துட்டு இருப்பேன்
+deliver|later|none|project submission mudiyatum, oru 10 days apram anupunga
+deliver|none|none|சரி சார் அந்த நேரமே இருக்கட்டும்
+deliver|today|afternoon|இன்னைக்கு மத்தியானம் தூங்க மாட்டேன், வந்தா பெல் அடிங்க
+deliver|none|none|ok da done
+deliver|none|afternoon|மதியம் 12க்கு மேல 3க்குள்ள வாங்க
+deliver|none|none|வர சொல்லுங்கோ
+deliver|none|none|enaku ok dhan
+deliver|tomorrow|morning|நாளைக்கு காலைல வாக்கிங் முடிச்சு ஏழரை மணிக்கு வந்துடுவேன், எட்டு மணிக்கு குடுத்தா சரியா இருக்கும்
+deliver|none|none|எல்லாம் கரெக்டா தான் போட்டிருக்கேன், தேடி பாத்தா கிடைக்கும் வீடு
+deliver|today|none|innaike anupuna nalladhu
+deliver|later|none|ஆஸ்பத்திரில இருந்து டிஸ்சார்ஜ் ஆக ஒரு வாரம் ஆகும், வீட்டுக்கு வந்ததும் வாங்கிக்கறேன்
+deliver|none|none|பணம் எடுத்துட்டு வந்துட்டேன், இனி பிரச்சனை இல்ல
+deliver|none|evening|office la irundhu vara late aagum so 7.30 ku mela vaanga
+deliver|in_2_days|afternoon|ரெண்டு நாள் கழிச்சு மதியம் ஒரு மணிக்கு ஓகேவா
+deliver|none|none|வேற யாருக்கும் குடுத்துடாதீங்க அது எனக்கு தான்
+deliver|tomorrow|none|குட்டி பாப்பாவுக்கு டயப்பர் தீந்து போச்சு, நாளைக்காவது வந்துடுமா? கண்டிப்பா கொண்டு வாங்க
+deliver|none|none|k anna
+deliver|none|afternoon|காலைல சமையல், சாயந்திரம் கோயில், நடுவுல 1 மணி 2 மணிக்கு தான் ஃப்ரீ
+deliver|later|none|leave mudinju hostel vandha apram kudunga, innum 2 weeks iruku
+deliver|today|evening|இப்ப பஸ்ல இருக்கேன், ராத்திரி 7 மணிக்கு வீட்ல இருப்பேன் வாங்க
+deliver|none|none|நீங்க சொன்னா சரி தான்
+deliver|in_3_days|none|inum 3 days la varen veetuku, apo vangikren
+deliver|none|none|ஆமா நான் தான் அது, என் பார்சல் தான், வர சொல்லுங்க
+deliver|tomorrow|evening|நாளை இரவு 8 மணிக்குள் கொடுத்துவிடவும். நன்றி.
+deliver|none|none|super nandri nga
+deliver|tomorrow|evening|நாளைக்கு lab முடிஞ்சு அஞ்சு மணிக்கு room-ல இருப்பேன்
+deliver|today|evening|இன்னைக்கு class முடியட்டும், 6 மணிக்கு மேல hostel gate-ல நிக்குறேன்
+deliver|none|none|ஹான் அனுப்புங்க bro
+deliver|none|none|seri thala vaanga
+deliver|tomorrow|morning|நாளைக்கு first hour free, 10 மணிக்குள்ள வந்தா வாங்கிப்பேன்
+deliver|none|none|ஐயோ போன் silent-ல இருந்துச்சு, திரும்ப வர சொல்லுங்க ப்ளீஸ்
+deliver|today|none|innaiku full ah room la dhan iruken
+deliver|in_2_days|none|naalaiku exam iruku bro, adhukku adutha naal free dhan
+deliver|none|none|இதுக்காக ஒரு வாரமா வாசலையே பாத்துட்டு இருக்கேன், ப்ளீஸ் இன்னொரு வாட்டி வர சொல்லுங்க
+deliver|later|none|செமஸ்டர் லீவு முடிஞ்சு திரும்பி வந்ததும் குடுங்க
+deliver|today|evening|ஆபீஸ்ல இருந்து இன்னைக்கு ஏழு மணிக்கு வந்துடுவேன் அப்போ ஓகே
+deliver|tomorrow|none|tmrw wfh dhan, eppo venalum varalam
+deliver|none|none|kasu redy ah eduthu vechuten
+deliver|none|none|அந்த shoe போட்டுட்டு தான் sports day போகணும், சீக்கிரம் கொண்டு வாங்க
+deliver|none|evening|night 8 mani ku mela na always ok
+deliver|later|none|stipend credit ஆனதும் வாங்க, அடுத்த வாரம் கண்டிப்பா கைல காசு இருக்கும்
+deliver|today|afternoon|lunch break-க்கு வீட்டுக்கு வருவேன், இன்னைக்கு ஒரு மணிக்கு வந்துடுங்க
+deliver|none|none|👍 வாங்க
+deliver|none|none|ok bro done
+deliver|in_3_days|none|இன்னும் மூணு நாள்ல ரூமுக்கு வந்துடுவேன், அப்போ கொண்டு வாங்க
+deliver|none|none|courier anna call pannapo bike ottitu irundhen, marubadi anupunga
+deliver|tomorrow|morning|naalaiku kaalaila 9 ku munnadi vandhurunga, apram office kelambiduven
+deliver|none|none|ஆமாங்க அதே இடம் தான், மாறல
+deliver|none|none|எப்போ வந்தாலும் சரி, ரூம்ல யாராச்சும் இருப்போம்
+deliver|today|evening|meeting 5.30 ku mudiyum, adhukapram vaanga innaike mudichidalam
+deliver|none|none|என் best friend-க்கு பர்த்டே கிஃப்ட் அது, எப்படியாச்சும் என் கைக்கு வரணும் bro
+deliver|none|none|yes yes plz
+deliver|none|morning|எனக்கு second shift, காலைல தான் ஆள் இருப்பேன்
+deliver|in_2_days|evening|நாளன்னைக்கு ஈவ்னிங் project submission முடிஞ்சு ஃப்ரீ ஆயிடுவேன்
+deliver|none|none|neenga sonna time ke set aagum
+deliver|today|evening|வயல்ல வேலை முடிஞ்சு பொழுது சாயிறப்ப வீட்டுக்கு வந்துடுவேன், இன்னைக்கே குடுத்துடுங்க
+deliver|none|none|வாங்க தம்பி வாங்க
+deliver|tomorrow|morning|நாளைக்கு விடியக்காலைல பால் கறந்துட்டு வீட்லதான் இருப்பேன்
+deliver|none|none|எம் பேத்திக்கு ஆசையா வாங்குனது, அவ வந்து கேப்பா, பத்திரமா கொண்டாந்து குடுங்க சாமி
+deliver|none|none|கடை காலைல இருந்து ராத்திரி வரைக்கும் தொறந்துதான் இருக்கும், நீங்க எப்ப வேணாலும் வரலாம்
+deliver|today|none|inniku kadaiya vittu engeyum pogala, vaanga
+deliver|later|none|நெல்லு வித்த காசு அடுத்த வாரம் வரும், அப்ப வாங்க வாங்கிக்கிறேன்
+deliver|none|none|பாட்டிக்கு காது சரியா கேக்காது, போன் எடுக்கல, திரும்ப அனுப்பி விடுப்பா
+deliver|in_2_days|none|நாளைக்கழிச்சு சந்தை முடிஞ்சுடும், அன்னைக்கு வந்தா சரியா இருக்கும்
+deliver|none|afternoon|மதியம் சாப்பாட்டுக்கு வீட்டுக்கு வருவேன், அந்நேரம் வந்தா பாத்துக்கலாம்
+deliver|none|none|சரிங்க, இந்த தடவ போன கைலயே வச்சிருக்கேன், கூப்பிட்டதும் எடுத்துடறேன் கொண்டு வாங்க
+deliver|later|none|திருவிழா முடிஞ்சு பத்து நாள் கழிச்சு வாங்கய்யா
+deliver|tomorrow|evening|naalaiku saayangaalam kadaila kootam irukadhu, appo vandhu kudunga
+deliver|none|none|ஆமா கண்ணு அந்த மருந்து ஸ்ப்ரேயர் தான், அது இல்லாம வேலை நிக்குது
+deliver|none|none|ஆமாங்க அதே வீடு தான், முப்பது வருசமா இங்கதான் இருக்கோம்
+deliver|in_3_days|none|moonu naal kazhichu vaanga thambi, adhukulla arupu mudinju aalungaluku kooli kuduthutu veetla irupom
+deliver|none|none|காச எடுத்து சாமி படத்துக்கிட்ட வச்சிருக்கேன், வந்து வாங்கிக்கோங்க
+deliver|today|evening|இன்னைக்கு விளக்கு வச்சதும் வாங்க, வீட்ல ஆள் இருப்போம்
+deliver|tomorrow|none|நாளைக்கு பையன் ஊர்ல இருந்து வர்றான், அவன்கிட்ட குடுத்துடுங்க
+deliver|none|none|நீங்க சொன்ன மாதிரியே செய்யுங்க தம்பி, எனக்கு எந்த சிரமமும் இல்ல
+deliver|none|none|உங்க பையன் வந்தப்ப தோட்டத்துல தண்ணி கட்டிட்டு இருந்தேன், மறுபடி வந்தா நல்லாருக்கும்
+deliver|none|morning|காலங்காத்தால வந்தா நல்லது, அப்புறம் காட்டுக்கு போயிடுவோம்
+deliver|none|none|ஓகே தம்பி நல்லது
+deliver|in_2_days|morning|naalannaiku kaalaila 10 manikku vaanga, koil ku poitu vandhuruven
+deliver|today|none|vanthurunga inniku, motor repair ku andha part romba avasaram
+deliver|none|none|மலைல குளிரு தாங்கல தம்பி, அந்த கம்பளிக்குத்தான் உக்காந்திருக்கேன், சீக்கிரமா அனுப்பி விடுங்க
+deliver|later|evening|அடுத்த வாரம் சாயந்தரமா வந்தா வீட்டுக்காரர் இருப்பாரு, வாங்கிக்குவோம்
+deliver|none|none|மழைல கரண்டு இல்ல, போன் ஆஃப் ஆயிடுச்சுங்க, இன்னொரு தடவ வந்துட்டு போங்க
+deliver|none|none|sari ayya
+deliver|none|none|ரொம்ப சந்தோஷம் தம்பி, பேரப்புள்ளைங்க வாசல்லயே உக்காந்து வழி பாத்துட்டு இருக்காங்க, கொண்டாங்க
+deliver|tomorrow|afternoon|நைட் டியூட்டி முடிஞ்சு தூங்கி எந்திரிக்க ஒரு மணி ஆகும், நாளைக்கு அதுக்கு மேல வாங்க
+deliver|none|none|வண்டி ஓட்டிட்டு இருந்தேன் அதான் எடுக்கல, திரும்ப குடுத்து விடுங்க
+deliver|today|evening|shift 3 mani ku mudiyum, 5 ku veetla irupen innaiku
+deliver|none|none|ok sister anupunga
+deliver|later|none|லோடு எறக்கிட்டு ஊர் திரும்பினதும் குடுங்க, ஒரு பத்து நாள் ஆகும்
+deliver|tomorrow|morning|naalaiku week off bro, late ah ezhundhu veetla dhan irupen, kaalaila 10 ku vandhurunga
+deliver|none|none|ICU-ல போன் எடுத்துட்டு போக முடியாது, அதான் மிஸ் ஆயிடுச்சு, மறுபடியும் முயற்சி பண்ணுங்க
+deliver|none|none|யூனிஃபார்ம் ஷூ அது, இல்லாம டியூட்டி போக முடியல, கொண்டு வாங்க
+deliver|in_2_days|none|இன்னும் ரெண்டு நாள்ல டிஸ்சார்ஜ், அப்ப வீட்ல இருப்போம்
+deliver|today|none|இன்னைக்கு ஆஃப் தான் எனக்கு, வரலாம்
+deliver|none|evening|6 mani shift mudinju varuven, apram eppavum ok
+deliver|later|none|சம்பளம் போட்டதும் வாங்கிக்கிறேன் அண்ணா, அப்ப வாங்க
+deliver|none|none|சாரி சார், அப்ப டியூட்டில இருந்தேன், மறுபடி ஒரு வாட்டி வந்தா கண்டிப்பா வாங்கிக்கிறேன்
+deliver|none|none|உங்களுக்கு வசதியான நேரத்துல வாங்க, ஷிஃப்ட் மாத்திக்கறேன்
+deliver|in_3_days|evening|மூணு நாள் கழிச்சு day shift வருது, சாயங்காலம் ஆறு மணிக்கு மேல வீட்ல இருப்பேன்
+deliver|today|afternoon|2 manikku trip mudichitu veetuku varen, appo kudunga innaike
+deliver|none|none|சரிங்க சார்
+deliver|none|none|மனைவி வீட்ல இருப்பாங்க, அவங்க கைல குடுத்துடுங்க காசு குடுப்பாங்க
+deliver|tomorrow|evening|naalaiku first shift, saayandhram free
+deliver|none|none|அம்மாவுக்கு walker அது, ஆபரேஷன் முடிஞ்சு நடக்க கஷ்டப்படுறாங்க, சீக்கிரம் வேணும்
+deliver|none|morning|நைட் ஷிஃப்ட் முடிஞ்சு எட்டு மணிக்கு வருவேன், பத்து மணி வரைக்கும் முழிச்சிருப்பேன்
+deliver|none|none|ok noted, waiting
+deliver|today|evening|இப்ப ஓடிட்டு இருக்கேன், இன்னைக்கு ராத்திரி எட்டு மணிக்கு வீடு சேருவேன், அப்ப வந்தா வாங்கிக்கலாம்
+deliver|none|none|ஹெல்மெட் இல்லாம நேத்து போலீஸ்கிட்ட மாட்டிக்கிட்டேன், அந்த பார்சல் சீக்கிரம் வந்தா நல்லா இருக்கும்
+deliver|later|none|அடுத்த மாசம் தான் லீவு கிடைக்கும், அப்ப கொண்டு வாங்க
+deliver|none|none|போன தடவ ward-ல rounds போய்ட்டு இருந்தேன், call பாக்கல, இந்த வாட்டி எடுக்கறேன் மா
+deliver|tomorrow|none|நாளைக்கு லீவு போட்டுட்டேன், துணி துவைச்சுட்டு வீட்லயே தான் இருப்பேன், எப்ப வந்தாலும் சரி
+deliver|in_2_days|evening|naalannaiku 5 mani ku mela vandha correct
+deliver|none|none|ஆமா அது என்னோடது தான், குடுங்க
+deliver|none|none|வந்ததும் ஒரு ஹார்ன் அடிக்க சொல்லுங்க, கீழ இறங்கி வந்து வாங்கிக்கிறேன்
+deliver|today|afternoon|பாப்பா தூங்குற நேரம் ரெண்டு மணி, இன்னைக்கு அப்ப வந்தா நிம்மதியா வாங்குவேன்
+deliver|none|none|வீட்ல கடைசி டயப்பரும் தீர்ந்து போச்சு, ராத்திரி எப்படி சமாளிக்கறதுன்னு தெரியல, அவசரமா வேணும்
+deliver|none|none|வாங்க அண்ணா பரவால்ல
+deliver|tomorrow|morning|naalaiku pasanga school ponadhum vaanga, oru 9.30 ku
+deliver|later|none|கல்யாணம் எல்லாம் முடிஞ்சு அடுத்த வாரம் தான் ஃப்ரீ, அப்ப கொண்டு வாங்க
+deliver|none|none|kolandhaiku paal kuduthutu irundhen, bell ketkala, thirumba varreengala
+deliver|today|evening|ஸ்கூல் விட்டு வீட்டுக்கு வர 5 ஆகும், இன்னைக்கு அப்ப குடுங்க
+deliver|none|none|மாமியார் இருப்பாங்க வீட்ல, அவங்ககிட்ட குடுங்க, காசு குடுத்து வச்சிட்டு போறேன்
+deliver|in_2_days|none|naalaiku train la thirumbi varom, adutha naal veetla irupom
+deliver|tomorrow|none|நாளைக்கு எங்கயும் போகல, வீட்லதான்
+deliver|none|none|அந்த பட்டுப்பாவாடைய பொண்ணு கேட்டுட்டே இருக்கா, சீக்கிரம் குடுத்துடுங்க
+deliver|none|none|seri nga anupidunga
+deliver|later|none|திருப்பதில இருந்து வந்ததும் வாங்கிக்கிறோம்
+deliver|today|none|வளைகாப்பு நாளைக்கு, அதனால இன்னைக்கே கைல கிடைச்சா தான் நல்லது
+deliver|none|morning|pasanga illadha neram, kaalaila 10 to 12 vaanga
+deliver|in_3_days|none|இன்னும் மூணு நாள்ல அம்மா வீட்ல இருந்து வந்துடுவேன், அப்ப ஓகே
+deliver|none|none|cooker satham la phone kekala 😅 marubadi vara sollunga
+deliver|none|none|ஓகேங்க, அப்படியே வச்சுக்கலாம்
+deliver|tomorrow|evening|நாளைக்கு parents meeting முடிஞ்சு நாலரைக்கு வீட்ல இருப்பேன்
+deliver|none|none|தங்கச்சி புது வீட்டுக்கு குடுக்க வாங்குனது அது, எப்படியாச்சும் கொண்டு வந்து குடுத்துடுங்க
+deliver|none|evening|ஹஸ்பண்ட் ஆறு மணிக்கு மேல தான் வருவாரு, அப்ப வந்தா காசு குடுத்துடுவாரு
+deliver|today|none|விருந்தாளிங்க வந்திருக்காங்க, இன்னைக்கு பூரா எங்கயும் நகர மாட்டோம், எந்நேரமும் வரலாம்
+deliver|none|none|ஹோம் ஒர்க் பண்ண வச்சுட்டு இருந்தேன், போன் பாக்கல, இப்ப ரெடி
+deliver|in_2_days|afternoon|நாளன்னைக்கு மதியம் சமையல் முடிச்சுட்டு ஃப்ரீ தான், ஒரு மணிக்கு வாங்க
+deliver|none|none|yes ma
+deliver|later|morning|next week school leave, kaalaila vandha vaangipom
+deliver|none|none|மறந்தே போயிட்டேன் இந்த ஆர்டர, நல்லவேளை ஞாபகப்படுத்துனீங்க, கொண்டு வாங்க
+deliver|none|none|haan adhe veedu dhan ma, gate open ah irukum
+deliver|tomorrow|none|இன்னைக்கு ஊசி போட போறோம் குழந்தைக்கு, நாளைக்கு வந்துடுங்களேன்
+deliver|none|none|எல்லாரும் வீட்லதான் இருக்கோம் பா
+deliver|none|none|இன்னா ப்ரோ, ஆளு வரட்டும், நான் இங்கயே தான் குந்தினு இருக்கேன்
+deliver|today|evening|gym mudichitu 8 ku varen, appo vandhudu thala innaiku
+deliver|tomorrow|morning|நாளைக்கு காலைல முதல் வேலையா என் பார்சல கொண்டு வந்துடுங்க
+deliver|none|none|மன்னிச்சுக்கோங்க, unknown நம்பர்னு கட் பண்ணிட்டேன், கூரியர்னு தெரியல, மறுபடி அனுப்புங்க
+deliver|none|none|adhan bro venum, kondaa
+deliver|later|none|kaiyil kaasu illa ippo bro, sambalam vandhadhum kandippa vaangikiren, adhu varaikum pathirama vechirunga
+deliver|none|none|ஊரே என் பார்சலுக்கு வெயிட்டிங் 😄 கொண்டு வாங்க சார்
+deliver|today|none|இன்னைக்கு விட்டா அப்புறம் ஒரு மாசம் இருக்க மாட்டேன், இன்னைக்கே முடிச்சுடுங்க
+deliver|none|none|k
+deliver|in_2_days|none|ரெண்டு நாள் கழிச்சு ஆள் இருப்போம், வரலாம்
+deliver|none|none|கண்டிஷன் ஒண்ணும் இல்ல, வந்தா வாங்கிப்பேன்
+deliver|tomorrow|afternoon|naalaiku lunch time la vandha correct ah irukum
+deliver|none|none|ஜுரம் அடிச்சு படுத்திருந்தேன், கதவு தட்டுனது கேக்கல, இப்ப பரவால்ல குடுத்து விடுங்க
+deliver|none|evening|கடை பூட்டிட்டு ஏழரைக்கு மேல தான் வீட்டுக்கு, அப்ப வந்தா சந்தோஷம்
+deliver|none|none|haan ji fine
+deliver|in_3_days|morning|மூணு நாள் கழிச்சு காலைல வந்தீங்கன்னா நான் ரெடியா இருப்பேன்
+deliver|none|none|எவ்ளோ நாளா எதிர்பாத்துட்டு இருக்கேன் தெரியுமா, திருப்பி மட்டும் அனுப்பிடாதீங்க
+deliver|today|afternoon|இன்னைக்கு ஒரு மணிக்கு வீடு போய் சேந்துடுவேன், அப்ப அனுப்புஙக
+deliver|none|none|எனக்கு நோ ப்ராப்ளம்
+deliver|later|none|sabarimala poitu vandhu vaangikiren, oru 10 naal wait pannunga
+deliver|tomorrow|none|நாளைக்கு பக்கா, காசோட நிப்பேன் வாசல்ல
+deliver|none|none|super anna, adhaye fix pannunga
+deliver|none|none|லிஃப்ட் ரிப்பேர்னு உங்க ஆளு மேல வரல, நான் கீழ இறங்கி வர்றேன் இந்த தடவ
+deliver|today|evening|traffic la iruken, 6.30 ku reach aayiduven, innaiku appo kudunga
+deliver|none|none|சீக்கிரம் பா, கை துருதுருங்குது பிரிச்சு பாக்க
+deliver|later|evening|அடுத்த வாரம் எப்ப வேணாலும், ஆனா சாயங்காலமா பாத்து வாங்க
+deliver|none|none|atha order panadhe naan dhan, kudungo
+deliver|none|morning|kaalai 11 ku munnadi vandha kadaila iruppen
+deliver|none|none|போன தடவ சில்லறை இல்லாம போச்சு, இப்ப எண்ணி வச்சிருக்கேன்
+another_time|none|none|அந்த நேரம் முடியாதுங்க, வேற டைம் பாருங்க
+another_time|none|none|நாளைக்கு நான் வெளிய போறேன், வேற நாள் சொல்லுங்க
+another_time|none|none|appo naan office la irupen pa
+another_time|none|none|வேற நாள்
+another_time|none|none|அன்னைக்கு வீட்ல விசேஷம், யாரும் ஃப்ரீயா இருக்க மாட்டோம்
+another_time|none|none|இன்னைக்கு வேணாம் சார், உடம்பு சரியில்ல படுத்திருக்கேன்
+another_time|none|none|vera time irukka?
+another_time|none|none|சாயந்திரம்னா செட் ஆகாது, டியூட்டி இருக்கு எனக்கு
+another_time|none|none|கொஞ்சம் தள்ளி வச்சுக்கலாமா, இப்ப ரொம்ப பிஸி
+another_time|none|none|நாங்க எல்லாரும் ஆஸ்பத்திரில இருக்கோம், இப்ப வராதீங்க
+another_time|none|none|date maathunga pls
+another_time|none|none|அந்த டைம்ல பசங்கள ஸ்கூல்ல இருந்து கூட்டிட்டு வர போயிடுவேன்
+another_time|none|none|இல்லங்க அன்னைக்கு நான் ஊர்ல இல்ல
+another_time|none|none|அப்ப நான் ட்ரெயின்ல இருப்பேன்
+another_time|none|none|time set aagala
+another_time|none|none|காலைல கோயிலுக்கு போயிடுவோம் எல்லாரும், வேற நேரம் வச்சுக்கலாம்
+another_time|none|none|நாளைக்கு எக்ஸாம் இருக்கு, அன்னிக்கு மட்டும் வேணாம்
+another_time|none|none|konjam late aagum pola, vera slot podunga
+another_time|none|none|இந்த டைம்லாம் யாரு வீட்ல இருப்பா, எல்லாரும் வேலைக்கு போற ஆளுங்க
+another_time|none|none|தேதிய மாத்தி குடுங்க சார்
+another_time|none|none|எனக்கு அப்ப நைட் ஷிஃப்ட் முடிஞ்சு தூங்குற நேரம்ங்க
+another_time|none|none|naalaiku mudiyadhu bro
+another_time|none|none|நீங்க சொன்ன நேரத்துல டாக்டர் அப்பாயின்ட்மென்ட் இருக்கு, மாத்த முடியுமா
+another_time|none|none|இப்ப வேணாம் அப்புறமா கொண்டு வாங்க
+another_time|none|none|நான் சொல்றப்ப வந்தா போதும்ங்க, இப்ப வீட்ல ஆள் இல்ல
+another_time|none|none|andha neram veedu pooti irukum
+another_time|none|none|அன்னைக்கு கல்யாணத்துக்கு போகணும் சார்
+another_time|none|none|இல்ல வேற டேட் குடுங்க
+another_time|none|none|morning la romba kashtam, cooking, kids ellam. vera neram sollunga
+another_time|none|none|ரெண்டு நாளா காய்ச்சல், எழுந்து கதவ கூட திறக்க முடியல. குணமான பிறகு சொல்றேன்
+another_time|none|none|இன்னைக்கு மட்டும் வந்துடாதீங்க
+another_time|none|none|naan appo flight la irupen
+another_time|none|none|நேரம் ஒத்து வரலயே, மாத்திக்கலாமா
+another_time|none|none|மதிய நேரம் கடைல கூட்டம் ஜாஸ்தி, என்னால எழுந்து வர முடியாது
+another_time|none|none|vera naal vachukalam pa
+another_time|none|none|சாவி என்கிட்ட இல்ல, வீட்டுக்காரரும் வெளியூர். கொஞ்ச நாள் பொறுத்து வரீங்களா
+another_time|none|none|postpone pannunga
+another_time|none|none|நாளைக்கு எங்க ஊர்ல திருவிழா, ரோடு எல்லாம் பிளாக், வராதீங்க
+another_time|none|none|அந்த டைம் மீட்டிங் இருக்கு
+another_time|none|none|அப்ப வீட்ல குழந்தை தூங்கும், பெல் அடிச்சா எழுந்துடும். வேற நேரம் ப்ளீஸ்
+another_time|none|none|not that day
+another_time|none|none|சாயங்காலம் வேண்டாம், வாக்கிங் போயிடுவேன்
+another_time|none|none|நாளைக்கு முடியாதுங்களே, தோட்டத்துல தேங்கா போடுற ஆளுங்க வராங்க
+another_time|none|none|veliya irukken ipo, vera eppavavadhu vaanga
+another_time|none|none|இந்த நேரத்துக்கு பதிலா வேற நேரம் கிடைக்குமா
+another_time|none|none|மாமனார் வீட்ல துக்கம், எப்ப திரும்புவோம்னு தெரியாது. இப்ப வேண்டாம்
+another_time|none|none|naalaiku interview iruku athanala no
+another_time|none|none|இன்னைக்கு செம மழை, நீங்களும் வர வேணாம் நானும் வெளிய வரல. இன்னொரு நாள் பாக்கலாம்
+another_time|none|none|டைமிங் மாத்துங்க
+another_time|none|none|நீங்க சொல்ற நேரமெல்லாம் நான் வீட்ல இருக்கறதில்ல, பாத்து மாத்துங்க
+another_time|none|none|yaarum irukka matanga andha time la, maathi podunga
+another_time|none|none|அவ்ளோ சீக்கிரம் எல்லாம் எழுந்துக்க மாட்டேன் சார், கொஞ்சம் மாத்தி வைங்க
+another_time|none|none|அந்த நேரத்துல தண்ணி லாரி வரும், தெருவே அடைச்சிடும். வேற நேரம் சொல்லுங்க
+another_time|none|none|busy that time sorry
+another_time|none|none|அவசரம் இல்ல, மெதுவா இன்னொரு நாள் கொண்டு வாங்க
+another_time|none|none|naalaiku exam hall la iruken phone kooda eduka mudiyadhu
+another_time|none|none|இன்னைக்கு வெளியூர்ல மாட்டிக்கிட்டேன், வண்டி பஞ்சர். வர முடியாது வீட்டுக்கு
+another_time|none|none|கொஞ்சம் ஒத்தி வைங்க சார்
+another_time|none|none|vera date kedaikuma
+another_time|none|none|அப்ப பூஜை நடக்கும் வீட்ல, நடுவுல எழுந்து வர முடியாது
+another_time|none|none|enaku andha slot venam vera kudunga
+another_time|none|none|நான் ஃப்ரீ ஆகுறப்ப மெசேஜ் பண்றேன், அப்ப வந்தா போதும்
+another_time|none|none|வேற நேரத்துல வர முடியுமா
+another_time|none|none|kovil thiruvizha nu ellarum ooruku poirukom, eppo varuvom nu solla mudiyala. ipo venam
+another_time|none|none|நாளைக்கு வேணாம், அதுக்கு அப்புறம் எப்ப வேணா பாத்துக்கலாம்
+another_time|none|none|அப்போ எனக்கு lab இருக்கே bro
+another_time|none|none|andha time class la iruppen, phone eh eduka mudiyadhu, sir romba strict
+another_time|none|none|இன்னைக்கு முடியாது, project review ஓடிட்டு இருக்கு
+another_time|none|none|naan oorla illa ippo, thatha ku mudiyala nu hospital la iruken, thirumbura naal theriyala
+another_time|none|none|ரூம்ல யாரும் இருக்க மாட்டாங்களே அப்போ
+another_time|none|none|நாளைக்கு எனக்கு பேப்பர் இருக்கு, அன்னைக்கு கதவ கூட திறக்க மாட்டேன்
+another_time|none|none|vera oru nal pakalama
+another_time|none|none|hostel warden அந்த நேரத்துல வெளிய விட மாட்டாரு
+another_time|none|none|எப்போ ஃப்ரீ ஆவேன்னு தெரியல, பாத்துட்டு நாள் சொல்றேன்
+another_time|none|none|client call iruku andha slot la, shift panna mudiyuma
+another_time|none|none|konjam thalli podunga bro
+another_time|none|none|அந்த டைம்ல ஆபீஸ்ல மாட்டிப்பேன், டிராஃபிக்ல வீடு வந்து சேரவே நடு ராத்திரி ஆயிடும்
+another_time|none|none|industrial visit போறோம், நீங்க சொல்ற நாள் நான் இருக்க மாட்டேன்
+another_time|none|none|naalaiku full day record submit panna college la oditu irupen, chance e illa, vera edhavadhu time paarunga
+another_time|none|none|காலைல 8 மணிக்கு நான் பஸ்ல இருப்பேன் பா
+another_time|none|none|இப்போ கைல காசு இல்ல, கொஞ்ச நாள் போகட்டும்
+another_time|none|none|indha vaaram release iruku nu office laye thoongitu iruken, veetla yaarum iruka maatanga, konjam thalli podunga
+another_time|none|none|அன்னைக்கு நண்பன் கல்யாணம்
+another_time|none|none|too early bro, andha neram thoongitu irupen
+another_time|none|none|சாயங்காலம் tuition இருக்கு, செட் ஆகாது
+another_time|none|none|அறுவடை நேரம்ங்க, மிஷின் வாடகைக்கு வந்திருக்கு, வீட்ல ஒரு ஆள் கூட இருக்க மாட்டோம்
+another_time|none|none|நாளைகு சந்தைக்கு போயிடுவேன்
+another_time|none|none|andha neram kaatla iruppen, maatuku pullu aruthu varave iruttidum, veetla yaarum illa
+another_time|none|none|கடைல கூட்டமா இருக்கும் அப்போ, பாக்க முடியாது தம்பி
+another_time|none|none|கோயில் திருவிழா நடக்குது, நான் தான் காப்பு கட்டியிருக்கேன், இப்ப பார்சல் வாங்க தோதுப்படாது
+another_time|none|none|இன்னைக்கு கட்சி கூட்டத்துக்கு வேன்ல கிளம்பிட்டோம், ஊருல ஒரு ஆம்பள கூட இருக்க மாட்டோம்
+another_time|none|none|சுகர் டெஸ்டுக்கு டவுன் டாக்டர்கிட்ட போறேன் அன்னைக்கு, எத்தன மணிக்கு விடுவாங்கன்னு தெரியாது, வீடு பூட்டி இருக்கும்
+another_time|none|none|இன்னோரு நாளைக்கு வெச்சுகலாமா தம்பி
+another_time|none|none|பொறவு ஒரு நாள் கொண்டு வாங்க, இப்ப நேரமில்ல
+another_time|none|none|அன்னைக்கு எனக்கு தோதுப்படாது தம்பி, வேற ஏதாச்சும் நாள் இருந்தா சொல்லுங்க பாக்கலாம்
+another_time|none|none|நான் வெளியூர் வந்திருக்கேன், எப்ப திரும்புவேன்னு தெரியாது
+another_time|none|none|மதியம் கடைய சாத்திட்டு தூங்கிடுவேன், அந்த நேரம் வராதீங்க
+another_time|none|none|துக்க வீட்டுக்கு வந்திருக்கோம், இந்த வாரம் யாரும் வர வேண்டாம்
+another_time|none|none|load edukka poren, kadaila aal irukadhu appo
+another_time|none|none|நீங்க சொல்ற நேரத்துல தண்ணி முறை இருக்கு, வயல விட்டு நகர முடியாது
+another_time|none|none|பையன் இருந்தா தான் காசு குடுக்க முடியும், அவன் எப்ப வருவான்னு தெரியல
+another_time|none|none|inniku vendam, innoru naal paakalam
+another_time|none|none|காலைல முடியாதுங்க, பால் சொசைட்டிக்கு போகணும்
+another_time|none|none|கை முடையா இருக்கு இப்போ, கொஞ்சம் பொறுத்து வாங்க
+another_time|none|none|kadaila varusha kanakku stock eduthutu iruken, inniku thala thookave neram illa, vera naal vaanga
+another_time|none|none|இன்னைக்கு நைட் டியூட்டி, பகல்ல தூங்கணும்
+another_time|none|none|அந்த நேரம் ஹைவேல சரக்கு வண்டி ஓட்டிட்டு இருப்பேன், ஊருக்குள்ள வரவே வாய்ப்பு இல்ல
+another_time|none|none|mazhai vellam nu emergency duty pottutaanga, eppo veetuku anupuvaanga nu engaluke theriyadhu
+another_time|none|none|ஷிஃப்ட் ஷெட்யூல் இன்னும் வரல, வந்தா தான் நாள் சொல்ல முடியும்
+another_time|none|none|அந்த நேரம் ஆபரேஷன் தியேட்டர்ல இருப்பேன், ஆறு ஏழு மணி நேரம் வெளிய வர முடியாது
+another_time|none|none|டைபாய்டுன்னு ஆஸ்பத்திரில அட்மிட் பண்ணிட்டாங்க, எப்ப வீட்டுக்கு விடுவாங்கன்னு டாக்டர் இன்னும் சொல்லல
+another_time|none|none|அன்னைக்கு ஆள் இல்லன்னு ரெண்டு ஷிஃப்ட் சேத்து போட்டுட்டாங்க, வீட்டுக்கே வர மாட்டேன்
+another_time|none|none|வண்டி சர்வீஸ் விட போகணும், அந்த டைம் ஒத்து வராது
+another_time|none|none|பகல்ல வராதீங்க ப்ளீஸ், நைட் வேலை பாத்துட்டு தூங்குவோம்
+another_time|none|none|naalaiku bandobast duty, vera naal podunga
+another_time|none|none|இப்ப வண்டில சவாரி இருக்கு, அப்புறமா ஒரு நாள் கொண்டாங்க
+another_time|none|none|அப்பா ICU-ல இருக்காரு, இப்ப பார்சல் எல்லாம் வாங்க முடியாது
+another_time|none|none|trip la iruken, eppo varuven nu sure illa
+another_time|none|none|நீங்க சொன்ன டைம்ல தான் எனக்கு பஞ்ச் இன்
+another_time|none|none|leave kidaikala, andha date set aagala
+another_time|none|none|ஒன்பது மணிக்கு நான் கம்பெனி பஸ் ஏறிடுவேன்
+another_time|none|none|வொய்ஃப்க்கு டெலிவரி டேட் நெருங்குது, ஆஸ்பத்திரி வீடுன்னு ஓடிட்டு இருக்கேன், வேற நாள் பாருங்க
+another_time|none|none|konjam thalli vechukalam sir
+another_time|none|none|அந்த நேரம் ரயில்வே டிராக் வேலைல இருப்பேன் சார், போன் கூட எடுக்க முடியாது
+another_time|none|none|salary innum varala, ippo vandha kudukka kaasu illa
+another_time|none|none|குழந்தை இப்பதான் தூங்குது, பெல் அடிச்சா எழுந்துடும், அந்த நேரம் வேணாம்
+another_time|none|none|அண்ணன் பையன் கல்யாணத்துக்கு எல்லாரும் கிளம்பிட்டோம், எப்ப திரும்புவோம்னு இப்ப சொல்ல முடியாது
+another_time|none|none|school la irupen appo, 4 mani varaikum class
+another_time|none|none|சீமந்தம் இருக்கு அன்னைக்கு, வீடு பூரா ஆளு
+another_time|none|none|ippo dhan train yeri ukkandhom, return ticket innum confirm aagala, veetla yaarum illa
+another_time|none|none|டூர் வந்திருக்கோம் ஃபேமிலியோட, எப்ப வருவோம்னு இன்னும் முடிவு பண்ணல
+another_time|none|none|நாளைக்கு பசங்க ஸ்கூல்ல ஆண்டு விழா, சின்னவன் டான்ஸ் ஆடுறான், நாங்க யாரும் வீட்ல இருக்க மாட்டோம்
+another_time|none|none|பக்கத்து வீட்டு விசேஷம், அப்ப இருக்க மாட்டேனே
+another_time|none|none|அந்த டைம் பசங்கள கூப்பிட ஸ்கூலுக்கு போயிடுவேன்
+another_time|none|none|vera eppavadhu vaanga ma
+another_time|none|none|இப்ப தான் குழந்தை பொறந்திருக்கு, வீட்டுக்கு ஆள் வர்றது கொஞ்ச நாள் வேணாம்
+another_time|none|none|exam paper correction iruku, indha vaaram full ah busy
+another_time|none|none|ஏர்போர்ட்ல இருக்கேன், ஃப்ளைட் ஏற போறேன்
+another_time|none|none|அந்த நேரம் பாப்பாவுக்கு டாக்டர் அப்பாயின்ட்மெண்ட் இருக்கு, ரெண்டு வாரமா காத்திருந்து கிடைச்சது அது
+another_time|none|none|காலைல பூஜை இருக்கு, யாரும் வர முடியாது
+another_time|none|none|அவர் இல்லாத நேரம் வாங்க முடியாது, எப்ப வருவாருன்னு கேக்கணும்
+another_time|none|none|நாளைக்கு கோயிலுக்கு நேர்த்திக்கடன் செலுத்த போறோம்
+another_time|none|none|reschedule pannunga please, can't make it
+another_time|none|none|அன்னைக்கு நிச்சயதார்த்தம், தலைக்கு மேல வேலை
+another_time|none|none|மாசக்கடைசி மா, இப்ப பணம் இல்ல, அப்புறம் ஒரு நாள் வாங்க
+another_time|none|none|இப்ப ஒரே பிசி, அப்புறமா பாத்துக்கலாம் பார்சல
+another_time|none|none|அந்த நேரம் செட் ஆவாது நைனா
+another_time|none|none|not today bro, vera day
+another_time|none|none|அன்னைக்கு கோர்ட்ல என் கேஸ் ஹியரிங், போகலன்னா வாரண்ட் போட்டுடுவாங்க, அதனால ஆள் இருக்க மாட்டேன்
+another_time|none|none|நாளைக்கு கடை அடைப்பு, நான் வர மாட்டேன்
+another_time|none|none|kaalu fracture, keezha iranga mudiyala ippo, konja naal pogattum
+another_time|none|none|எல்லாரும் குடும்பத்தோட வெளிய போறோம், யாரும் இருக்க மாட்டோம்
+another_time|none|none|andha slot vendam, vera slot iruka
+another_time|none|none|இன்னைக்கு தலை வெடிக்குது வேலைல, இன்னொரு நாள் வெச்சுக்கோங்க
+another_time|none|none|நாளைக்கு எனக்கு இன்டர்வியூ, காலைல இருந்து நைட் வரைக்கும் அங்கயே தான், அன்னைக்கு மட்டும் வேணாம் ப்ளீஸ்
+another_time|none|none|சரக்கு எடுக்க சூரத் போறேன், வர்ற நாள் இன்னும் முடிவாகல
+another_time|none|none|யோவ் நடு மதியம் யாருய்யா வீட்ல இருப்பா
+another_time|none|none|ஷூட்டிங் இருக்கு அண்ணா அன்னைக்கு ஃபுல்லா
+another_time|none|none|inniku nu sonna epdi, munnadiye sollanum la, mudiyadhu inniku
+another_time|none|none|அப்பாவுக்கு உடம்பு சரியில்லன்னு ஊருக்கு வந்துட்டேன், திரும்பி வர நாள் தெரியல
+another_time|none|none|time change pannanum ya
+another_time|none|none|கேட்டரிங் ஆர்டர் இருக்கு, அந்த நாள் மூச்சு விட நேரமில்ல
+another_time|none|none|mrng la set aagadhu boss
+another_time|none|none|வீட்ல பெயிண்ட் அடிக்கிறாங்க, இந்த வாரம் எதுவும் உள்ள கொண்டு வர முடியாது
+another_time|none|none|neenga solra neram naan flight la irupen
+return|none|none|வேணாம்ங்க, திருப்பி அனுப்பிடுங்க
+return|none|none|நான் எதுவும் ஆர்டர் பண்ணலையே
+return|none|none|return panidunga
+return|none|none|ஏற்கனவே கடைல வாங்கிட்டேன், இனி எதுக்கு அது
+return|none|none|கேன்சல் பண்ணுங்க
+return|none|none|பையன் தெரியாம போன்ல ஏதோ அமுக்கிட்டான், எனக்கு இது தேவையில்ல சார்
+return|none|none|romba late ah vandhuchu, function mudinju pochu, ini thevai illa
+return|none|none|வீட்டுக்காரர் திட்றாரு, இந்த பொருள் வேண்டாம்னு சொல்லிட்டாரு
+return|none|none|இவ்ளோ நாள் கழிச்சு கொண்டு வந்தா யாருக்கு வேணும், நீங்களே வச்சுக்கோங்க
+return|none|none|i dont want this parcel bro
+return|none|none|மனசு மாறிடுச்சு, பார்சல் வேண்டாம்
+return|none|none|ரிவ்யூ பாத்தேன் எல்லாம் மோசமா இருக்கு, நான் வாங்கல
+return|none|none|app la already cancel pannitene, yen innum anupuringa
+return|none|none|எனக்கு வேண்டாம் இந்த பொருள்
+return|none|none|order panna nyabagame illa, naan pannala
+return|none|none|தம்பி நாங்க இந்த மாதிரி ஆன்லைன்லலாம் எதும் வாங்கறது இல்ல, யாரோ ஏமாத்தறாங்க போல, எடுத்துட்டு போயிடுங்க
+return|none|none|வந்த இடத்துக்கே அனுப்பிடுங்க
+return|none|none|வேற சைஸ் ஆர்டர் போட்டுட்டேன், இது இனி யூஸ் ஆகாது
+return|none|none|cancel it pls
+return|none|none|என் ஃப்ரெண்டு அதே ஷூ கிஃப்ட் குடுத்துட்டான், ரெண்டு வச்சு என்ன பண்றது
+return|none|none|பணம் இப்போ டைட்டா இருக்கு, இந்த பார்சல விட்டுடுங்க
+return|none|none|interest poiduchu, parcel vendam
+return|none|none|குழந்தைக்கு வாங்கினேன், அது இப்ப வளந்துடுச்சு 😂 இனி பத்தாது, ரிட்டர்ன் எடுத்துக்கோங்க
+return|none|none|ஆர்டர ரத்து பண்ணிடுங்க
+return|none|none|naan edhuvume book pannala, enaku ethuku anupureenga
+return|none|none|பழைய மிக்ஸியே ரிப்பேர் பண்ணிட்டோம், புதுசு வாங்கற ஐடியாவ விட்டாச்சு
+return|none|none|வாபஸ் எடுத்துக்கோங்க
+return|none|none|போட்டோல இருக்கற கலர் வேற, வர்றது வேற கலராம். அப்ப எனக்கு வேணாம்
+return|none|none|vera website la kammi rate ku vangiten, so idhu venam
+return|none|none|யாரோ என் நம்பர போட்டு ஆர்டர் பண்ணிருக்காங்க, நான் வாங்க மாட்டேன்
+return|none|none|அம்மா கேட்டாங்கன்னு தான் போட்டேன், இப்ப அவங்களே வேணாங்கறாங்க
+return|none|none|parcel ah vaanga maaten, thirupi eduthutu ponga
+return|none|none|நான் ஆர்டரே போடல, இது ஏதோ தப்பா வந்திருக்கு
+return|none|none|தேவை முடிஞ்சு போச்சு சார், அனுப்பிடுங்க பின்னாடியே
+return|none|none|return pickup madhiri panni kuduthurunga, thevai illa
+return|none|none|ஒரு மாசமா வருது வருதுன்னு சொல்லி இப்ப தான் வருது, நான் வேற வாங்கியாச்சு
+return|none|none|இதுக்கு இவ்ளோ காசா, சத்தியமா வேணாம்பா இந்த பொருள்
+return|none|none|cancel cancel cancel
+return|none|none|குடும்பத்தோட வெளிநாடு ஷிஃப்ட் ஆகுறோம், இனி அந்த பொருள் வச்சு என்ன பண்ண, கேன்சல் பண்ணிடுங்க
+return|none|none|அந்த பொருள் இனிமே எனக்கு தேவைப்படாது
+return|none|none|yaaru order pannadhu? naan illa. eduthutu ponga
+return|none|none|ஆர்டர கேன்சல் பண்ண எங்க அமுக்கணும், வேணாம் எனக்கு
+return|none|none|கிஃப்ட் குடுக்க வாங்கினேன், பங்ஷன் நேத்தே முடிஞ்சு போச்சு. இப்ப வந்து என்ன பிரயோஜனம்
+return|none|none|not needed anymore
+return|none|none|வாங்கற மாதிரி இல்லங்க, ரிட்டர்ன் போட்டுடுங்க
+return|none|none|குவாலிட்டி சரி இல்லன்னு அண்ணி சொன்னாங்க, அவங்களுக்கும் இதே தான் வந்துச்சாம். எனக்கு வேணாம்
+return|none|none|break up aayiduchu bro avalukku vaangina gift, ini ethuku 💔 cancel pannidu
+return|none|none|திருப்பி எடுத்துட்டு போயிடுங்க
+return|none|none|நான் புக் பண்ணது இல்ல சார், என் நம்பர்ல யாரோ விளையாடிருக்காங்க
+return|none|none|order venam sir
+return|none|none|டாக்டர் வேற மாத்திரை எழுதி குடுத்துட்டாரு, இது இனி சாப்பிட கூடாதாம். அனுப்பிடுங்க திரும்ப
+return|none|none|இத்தன தடவ அலைஞ்சது போதும், எனக்கு பார்சலே வேணாம்
+return|none|none|இந்த பார்சல நான் எடுத்துக்க மாட்டேன்
+return|none|none|wrong color order pottuten, adha cancel pannidunga
+return|none|none|எங்க வீட்ல யாரும் எதும் வாங்கலீங்க, ஏதோ குழப்பம்
+return|none|none|ரிட்டர்ன் ப்ளீஸ்
+return|none|none|குறைஞ்ச விலைன்னு அவசரப்பட்டு போட்டுட்டேன், இப்ப யோசிச்சா தேவையே இல்ல அந்த பொருள்
+return|none|none|adhu fake product nu theriyudhu, naan vaanga maaten
+return|none|none|கஸ்டமர் வேணாம்னு சொன்னதா எழுதி திருப்பி அனுப்பிடுங்க தம்பி
+return|none|none|ஊருக்கே போயிட்டேன் நிரந்தரமா, அந்த கட்டில் இனி எனக்கு எதுக்கு. வேணாம்
+return|none|none|don't send it, cancelled from my side
+return|none|none|ஒரே பொருள் ரெண்டு தடவ ஆர்டர் ஆயிடுச்சு, ஒன்னு ஏற்கனவே வந்துடுச்சு. இத எடுத்துட்டு போயிடுங்க
+return|none|none|parcel thirupi anuppunga anna
+return|none|none|புருஷன் தெரிஞ்சா கொன்னுடுவாரு 😂 சத்தமில்லாம ரிட்டர்ன் பண்ணிடுங்க
+return|none|none|பார்சல் வேணாம் நன்றி
+return|none|none|ஏற்கனவே கடைல வாங்கிட்டேன் bro
+return|none|none|naan idhu order e pannala
+return|none|none|roommate சும்மா விளையாட்டுக்கு போட்டுட்டான், எனக்கு இதுல interest இல்ல
+return|none|none|எக்ஸாமே முடிஞ்சு போச்சு, இனி அந்த புக் வச்சு என்ன பண்றது
+return|none|none|mood poiduchu, neengale vechukonga
+return|none|none|ரொம்ப late ஆனதால வேற phone case வாங்கிட்டேன்
+return|none|none|திருப்பி அனுப்பிடுங்க
+return|none|none|reviews paathen bro, ellarum mokka nu solranga, eduthutu poidunga
+return|none|none|function ku podalaam nu dress order potten, function e mudinju photo um potachu, ippo adha vechu enna panna
+return|none|none|அப்பாக்கு தெரிஞ்சா கொன்னுடுவாரு, இத கேன்சல் பண்ணிடுங்க
+return|none|none|size பாக்காம போட்டுட்டேன், அது எனக்கு வராது விட்டுடுங்க
+return|none|none|nan college vitu oorukke vandhuten, andha cycle lock ku velaye illa
+return|none|none|யாரு போட்டாங்கன்னே தெரியல, நான் எதுவும் வாங்கல
+return|none|none|இப்போ அதுக்கு அவசியம் இல்லாம போச்சு
+return|none|none|laptop e pochu, andha charger vechu enna panradhu
+return|none|none|வேற app-ல கம்மியா கிடைச்சுது, அங்கயே எடுத்துட்டேன்
+return|none|none|break up ஆயிடுச்சு bro, அந்த gift-அ யாருக்கு குடுக்கறது
+return|none|none|vendam bro vitrunga
+return|none|none|பேரன் தெரியாம அமுத்திட்டான், எங்களுக்கு எதுக்குங்க அதெல்லாம்
+return|none|none|எடுத்துடு போயிடுங்க தம்பி
+return|none|none|nanga ethuvum vangalaye
+return|none|none|இந்த வயசுல எனக்கு எதுக்குப்பா இது
+return|none|none|டவுன்ல அதே சாமான் வாங்கியாந்துட்டோம்
+return|none|none|mechanic vandhu pazhaya part eh sari pannitaru, motor nalla oduthu, ini adhu edhuku veen selavu
+return|none|none|யாரோ எங்க பேர்ல போட்டுட்டாங்க, நாங்க கேக்கவே இல்லயே
+return|none|none|எந்த மாட்டுக்கு மருந்து போட்டேனோ அதுவே செத்துப்போச்சு தம்பி, இனி அந்த பாட்டில் எனக்கு எதுக்கு
+return|none|none|வேணாங்கய்யா, வந்த வழியா அனுப்பிடுங்க
+return|none|none|veetukaarar thittararu, idhellam edhukku nu, eduthutu ponga
+return|none|none|நடவு முடிஞ்சு போச்சு தம்பி, இப்ப வந்து என்ன பிரயோஜனம்
+return|none|none|எங்களுக்கு சரக்கு போடுறவர் நேரா கடைக்கே கொண்டாந்து எறக்கிட்டாரு, இத வச்சு நான் என்ன பண்ண
+return|none|none|எனக்கு ஆர்டர் போடவே தெரியாது, நான் எதுவும் கேக்கல
+return|none|none|tv la paathu aasa pattu potten, ippo manasu maari pochu
+return|none|none|ரிட்டர்ன் போட்டுடுங்க
+return|none|none|அந்த அம்மா இறந்து போயிட்டாங்க, இனி அந்த வீல்சேர் தேவைப்படாது
+return|none|none|கடைல அந்த ஐட்டம் ஓடல, சரக்கு வச்சு என்ன பண்றது, எடுத்துக்கோங்க
+return|none|none|அது வராமலே வேலை நல்லபடியா முடிஞ்சுது, விட்டுடுங்க
+return|none|none|ஸ்டோர்லயே யூனிஃபார்ம் குடுத்துட்டாங்க, இது எதுக்கு
+return|none|none|வேலையே போயிடுச்சு அண்ணா, இப்ப இதெல்லாம் வாங்குற நிலைமைல இல்ல
+return|none|none|nan podala sir antha ordar
+return|none|none|படுக்கைல இருந்த பாட்டிக்காக வாங்குன bed அது, போன வாரம் அவங்க தவறிட்டாங்க, இனி அத பாக்கவே மனசு வராது
+return|none|none|EMI katta mudiyama vandiye vithuten sir, ippo andha seat cover ah yaaruku poduradhu
+return|none|none|எடுக்க மாட்டேன், அனுப்பிடுங்க திரும்ப
+return|none|none|waited 15 days, hospital kadaila vaangiten
+return|none|none|இது என் வொய்ஃப் கோவத்துல போட்டது, ரெண்டு பேரும் பேசி வேணாம்னு முடிவு பண்ணிட்டோம்
+return|none|none|thirupi anupunga anna
+return|none|none|அந்த டார்ச்ச கம்பெனியே குடுத்துட்டாங்க, சொந்தமா வாங்க தேவையில்ல
+return|none|none|ரெண்டு தடவ தப்பா ஆர்டர் ஆயிடுச்சு, ஒண்ணு வந்துடுச்சு, இது extra
+return|none|none|app la yaaro vilayadirukaanga, naan ketkala
+return|none|none|குவாலிட்டி சரியில்லன்னு நண்பன் சொன்னான், நான் எடுக்கல
+return|none|none|cancl panidunga sir
+return|none|none|ஊருக்கு மாற்றல் ஆயிடுச்சு, அந்த பெரிய fan தூக்கிட்டு போக முடியாது விட்டுடுங்க
+return|none|none|பையனுக்கு வாங்குனது, அவன் வெளிநாட்டுக்கு படிக்க போயிட்டான், இங்க யாரும் அத தொடக்கூட மாட்டோம்
+return|none|none|காசு செலவுக்கே பத்தல, இத எப்படி வாங்குறது, நீங்களே எடுத்துக்கோங்க
+return|none|none|டாக்டர் வேற brand எழுதிட்டாரு, இது வாங்கி பிரயோஜனம் இல்ல
+return|none|none|குழந்தைக்கு அந்த சைஸ் இப்ப பத்தாது, வளந்துட்டா
+return|none|none|கல்யாணமே முடிஞ்சு போச்சு, இனி அந்த சேலை எதுக்கு
+return|none|none|kolandhai phone vechu vilayadumbodhu order aayiduchu sorry
+return|none|none|நாத்தனார் அதையே வாங்கிட்டு வந்துட்டாங்க, ரெண்டு எதுக்கு வீட்ல
+return|none|none|enaku pudikala ma color, paathen photo la, venaam
+return|none|none|நாங்க ஒண்ணும் ஆர்டர் பண்ணலயே பா, பெரிய பொண்ணும் இல்லங்கறா
+return|none|none|பொறந்த நாள் அன்னைக்கு வந்திருந்தா சந்தோஷமா வாங்கியிருப்பேன், இப்ப கேக்கும் வெட்டியாச்சு பலூனும் வெடிச்சாச்சு
+return|none|none|டாக்டர் அந்த பால் பவுடர் குடுக்க கூடாதுன்னு சொல்லிட்டாங்க, எடுத்துட்டு போங்க
+return|none|none|மனசு மாரிடுச்சு மா
+return|none|none|avar already vaangitu vandhutaru supermarket la irundhu
+return|none|none|ஆடி தள்ளுபடில கடைக்கு போனப்ப அதே டிசைன் பாதி விலைல இருந்துச்சு, அங்கயே எடுத்துட்டோம் மா
+return|none|none|pona varam vandhirundha ok, ippo use illa
+return|none|none|ஸ்கூல் ப்ராஜெக்ட்க்கு வேணும்னு போட்டது, அது நேத்தே submit பண்ணிட்டாங்க
+return|none|none|வேண்டாம்மா, திருப்பி அனுப்பிடுங்க
+return|none|none|indha order pathi enaku edhuvume theriyadhu, naan pannala
+return|none|none|ஹஸ்பண்ட் கிட்ட சொல்லாம போட்டேன், இப்ப வீட்ல சண்டை, தயவுசெஞ்சு கொண்டு வராதீங்க
+return|none|none|nalla illa nu ellarum solraanga, naan vaangala
+return|none|none|பொண்ணுக்கு அந்த பொம்மை வேற யாரோ கிஃப்ட் குடுத்துட்டாங்க
+return|none|none|எனக்கு லாட்டரி அடிச்சா வாங்குறேன், இப்ப எடுத்துட்டு போங்க
+return|none|none|தூக்க கலக்கத்துல ஆர்டர் போட்டேன் போல, காலைல தெளிஞ்சுடுச்சு, வேணாம் ப்ரோ
+return|none|none|adhe item pakathu kadaila paadhi vilai, vaangiten
+return|none|none|இந்த மாதிரி சர்வீஸுக்கு அப்புறம் உங்க பொருளே தேவையில்ல, எடுத்துக்கோங்க
+return|none|none|naan en order pannen ne theriyala, venda
+return|none|none|கஸ்டமர் ஆர்டர் கேன்சல் பண்ணிட்டாங்க, அதனால எனக்கும் சரக்கு வேணாம்
+return|none|none|vera yaarukachum kudunga, enaku illa
+return|none|none|எங்கிட்ட ஏற்கனவே ரெண்டு இருக்கு, மூணாவது எதுக்கு
+return|none|none|kovathula sollala, nijama ini adhu vendaam
+return|none|none|ஜிம்மே போறது இல்ல, அந்த டம்பிள் வச்சு என்ன பண்ண
+return|none|none|ஆர்டரா? நானா? கனவுல கூட பண்ணல
+return|none|none|too late, moved on 😂
+return|none|none|கடைய மூடிட்டேன் அண்ணா, அந்த சரக்கு இறக்க இடமே இல்ல
+return|none|none|semma duplicate nu kelvi patten, thookitu ponga
+return|none|none|அது வாங்கணும்ங்கற ஐடியாவே போயிடுச்சு
+return|none|none|தம்பி எங்ககிட்ட கேக்காம போட்டுட்டான், நாங்க யாரும் எடுக்க மாட்டோம்
+return|none|none|டயட்டே விட்டுட்டேன், அந்த ப்ரோட்டீன் டப்பா உங்களுக்கே
+return|none|none|yaaro pottadhu, vaapas eduthukonga
+pay_online|none|none|gpay பண்ணலாமா?
+pay_online|none|none|கைல காசு இல்ல, போன்பே இருக்கு
+pay_online|none|none|QR code அனுப்புங்க, ஸ்கேன் பண்ணி போட்டுடறேன்
+pay_online|none|none|upi id kudunga sir anupiduren
+pay_online|none|none|கார்டு தேய்க்கிற மெஷின் கொண்டு வருவாரா?
+pay_online|tomorrow|none|நாளைக்கு வாங்க, ஆனா ஆன்லைன்ல தான் கட்டுவேன்
+pay_online|none|none|இப்போல்லாம் யாரு சார் கேஷ் வச்சிருக்கா, லிங்க் அனுப்புங்க
+pay_online|none|none|ATM la panam illa, online la katta mudiyuma
+pay_online|none|none|ஆமா ஆன்லைன்ல கட்டிடறேன்
+pay_online|today|evening|inniku evening varumbodhu paytm panren ok va
+pay_online|none|none|ஜீபே நம்பர் சொல்லுங்க
+pay_online|none|none|பையன் வெளிநாட்ல இருக்கான், அவன் தான் காசு போடுவான், அக்கவுண்ட்ல போட முடியுமா
+pay_online|none|none|cash illa, phonepe ok va?
+pay_online|tomorrow|evening|நாளை மாலை வரும்போது ஸ்கேனர் எடுத்துட்டு வாங்க, யூபிஐ தான் பண்ணுவேன்
+pay_online|none|none|சில்லறை பிரச்சனை வேணாம், ஆன்லைன்லயே கட்டிக்கலாம்
+pay_online|none|none|link anupunga ipove pay panniduren
+pay_online|none|none|கிரெடிட் கார்டுல கட்ட வழி இருக்கா சார்
+pay_online|none|none|netbanking pannalama
+pay_online|none|none|யூபிஐ ஓகேவா உங்களுக்கு
+pay_online|in_2_days|none|நாளன்னைக்கு வாங்க, பணம் மட்டும் முன்னாடியே ஜிபேல போட்டுடறேன்
+pay_online|none|none|எனக்கு ஆன்லைன் பேமெண்ட் தான் வசதி
+pay_online|none|none|kaasu eduka bank ku poga mudiyala, gpay pannalama sir
+pay_online|none|none|கூரியர் அண்ணா கிட்ட க்யூஆர் கோடு இருக்குமா
+pay_online|tomorrow|morning|naalaiku morning vaanga upi la pay panren
+pay_online|none|none|பணத்தை இப்பவே போன்ல அனுப்பிடலாமா
+pay_online|none|none|டெபிட் கார்டு எடுத்துக்குவீங்களா
+pay_online|none|none|ஆமாங்க அதுவே பெட்டர், பேமெண்ட் லிங்க் குடுங்க
+pay_online|later|none|அடுத்த வாரம் வாங்க, அப்ப ஜிபேல பணம் போட்டுடறேன்
+pay_online|none|none|கேஷ் குடுக்க முடியாது, டிஜிட்டல்ல தான் எல்லாமே எங்களுக்கு
+pay_online|none|none|cod ah online payment ah maathi kudunga
+pay_online|none|none|யூபிஐ ஐடி அனுப்புங்க
+pay_online|none|none|amount ah gpay la potuta courier kitta cash kuduka vendam thana
+pay_online|none|none|எனக்கு ஏடிஎம் கார்டு தொலஞ்சு போச்சு, போன்ல மட்டும் தான் பணம் இருக்கு
+pay_online|none|none|card accept pannuvangala
+pay_online|today|none|இன்னைக்கே வாங்க, ஸ்கேன் பண்ணி பணம் போட்டுடறேன்
+pay_online|none|none|கையில ரொக்கம் வச்சுக்கறது இல்ல சார், வேற வழில கட்டலாமா
+pay_online|none|none|seri online eh pannidalam
+pay_online|none|none|டோர்ல ஸ்கேன் பண்ணி பே பண்ணலாம்ல
+pay_online|none|none|மாமா அக்கவுண்ட்ல இருந்து போட சொல்றேன், எந்த நம்பருக்கு போடணும்
+pay_online|tomorrow|afternoon|நாளை மதியம் 2 மணிக்கு வந்தா பேடிஎம் பண்ணிடறேன்
+pay_online|none|none|போன்லயே பணம் கட்ட முடியுமா
+pay_online|none|none|change illa nu solluvanga, so gpay better
+pay_online|none|none|காசு எடுக்க போனா மெஷின் வேலை செய்யல, ஆன்லைன்ல கட்ட லிங்க் கிடைக்குமா
+pay_online|none|none|upi
+pay_online|none|none|கிரெடிட் கார்டு பாயிண்ட்ஸ் வரும்ல, அதுல கட்டிக்கறேனே
+pay_online|today|afternoon|இன்னைக்கு மதியம் வாங்க, பாப்பா ஜிபேல பணம் அனுப்பிடும்
+pay_online|none|none|cash kuduka ishtam illa online iruntha sollunga
+pay_online|none|none|ஆன்லைன் பேமெண்ட் பண்றது எப்படின்னு சொல்லுங்க, பண்ணிடறேன்
+pay_online|none|morning|kaalaila vaanga scan panni kaasu potudren
+pay_online|none|none|ஆமா லிங்க் அனுப்புங்க
+pay_online|none|none|cash எடுக்க ATM போகணும், scan பண்ணி அனுப்பலாமா
+pay_online|none|none|gpay iruka bro
+pay_online|none|none|கைல நோட்டே வச்சுக்கறது இல்ல, எல்லாம் போன்ல தான்
+pay_online|none|none|link anupunga ippove potudren
+pay_online|tomorrow|none|நாளைக்கு roommate வாங்கிப்பான், amount நான் இப்பவே phonepe பண்ணிடவா
+pay_online|none|none|credit card எடுப்பாங்களா உங்க ஆளு
+pay_online|none|none|change illa bro, QR kaatuvara
+pay_online|today|evening|innaiku 7 ku vaanga, paytm la potudren
+pay_online|none|none|purse-அ ஊர்ல விட்டுட்டு வந்துட்டேன், நம்பர் குடுங்க transfer பண்றேன்
+pay_online|none|none|என்கிட்ட debit card மட்டும் தான் இருக்கு, ஓகேவா
+pay_online|none|none|hostel la cash vekka mudiyadhu, app la katta vazhi iruka
+pay_online|none|none|அப்பா அக்கவுண்ட்ல இருந்து அனுப்ப சொல்றேன், details குடுங்க
+pay_online|none|none|உங்க ஆளு கிட்ட QR இருந்தா என் மகன் போன்ல இருந்து போட்டுடுவான்
+pay_online|none|none|பையன் வெளிநாட்டுல இருக்கான், அவனே அனுப்பி வச்சிடறானாம், எப்படி கட்டணும்
+pay_online|none|none|எங்கிட்ட எப்பவும் கரெக்ட்டா காசு இருக்காது தம்பி, கடை ஃபோன்ல இருந்து தட்டி விட்டா ஏத்துக்குவீங்களா
+pay_online|none|none|கைல ரொக்கம் இல்ல, பேங்க்ல தான் இருக்கு, அப்படியே மாத்தி விடலாமா
+pay_online|none|none|kadai gpay la irundhu anupren, number sollunga
+pay_online|today|evening|இன்னைக்கு சாயந்தரம் பேரன் வருவான், அவன் ஸ்கேன் பண்ணி கட்டிடுவான்
+pay_online|none|none|சில்லறை தட்டுப்பாடு தம்பி, போன்ல போட்டா ஒத்துக்குவீங்களா
+pay_online|none|none|ATM card vechu kattalama
+pay_online|none|none|2000 ரூவா ரொக்கமா வச்சுக்க பயமா இருக்கு, பேங்க் மூலமா கட்ட முடியுமா
+pay_online|tomorrow|none|naalaiku kondaanga, cash illama scan la mudichikalam
+pay_online|none|none|எனக்கு தெரியாது, மருமக போன்ல இருந்து பணம் போடுவா, சரிதானே
+pay_online|none|none|account number kudunga, neft pannidren
+pay_online|none|none|duty-ல cash வச்சுக்க விடமாட்டாங்க, போன்ல போடலாமா
+pay_online|none|none|உங்க ஆளு வரும்போது ஸ்கேன் பண்ற அட்டை கொண்டு வந்தா சிரமம் இல்லாம முடிச்சுடலாம் அண்ணா
+pay_online|none|none|வீட்ல அம்மா மட்டும் தான், நான் இங்க இருந்தே அனுப்பிடறேன், எந்த நம்பர்
+pay_online|none|none|cash collection ellam owner ku poidum, enkitta gpay dhan
+pay_online|none|morning|காலைல வந்தா போதும், காசு போன்ல அனுப்பிடுவேன்
+pay_online|none|none|card swipe machine கொண்டு வருவாரா
+pay_online|none|none|500 notu dhan iruku, change problem, paytm ok va
+pay_online|tomorrow|evening|naalaiku 6 ku vaanga, bhim la pay panren
+pay_online|none|none|பணமா குடுக்கறது கஷ்டம் sir, netbanking இருக்கா
+pay_online|none|none|நோட்டுக்கு பதிலா கார்டுல தேய்க்கலாமா சார்
+pay_online|none|none|ஆஸ்பத்திரில இருக்கேன், ATM இங்க இல்ல, லிங்க் இருந்தா அனுப்புங்க கட்டிடறேன்
+pay_online|none|none|ippo dhan salary account la vizhundhuchu, apdiye transfer panna mudiyuma
+pay_online|none|none|கணவர் வெளிய இருக்காரு, அவரே ஃபோன்ல அனுப்பிடுவாராம், நம்பர் சொல்லுங்க
+pay_online|none|none|cash thedi eduka mudiyala kolandhaiyoda, gpay pannalama
+pay_online|none|none|வீட்ல மாமியார் மட்டும் இருப்பாங்க, காசு நான் முன்னாடியே போட்டுடட்டுமா
+pay_online|none|none|travel la irken, ingrnthu pay pana mudyuma
+pay_online|tomorrow|afternoon|நாளைக்கு ரெண்டு மணிக்கு வாங்க, காசுக்கு ஸ்கேனர் கொண்டு வாங்க
+pay_online|none|none|kalyana selavula cash ellam kaali, credit card eduthukuveengala
+pay_online|none|none|மொய் கவர்ல போட்டு எல்லா நோட்டும் போச்சு, போன்ல தட்டி விடவா
+pay_online|none|none|google pay number same ah ma
+pay_online|none|none|ஆன்லைன்லயே கட்டிடறேன், எப்படின்னு சொல்லுங்க
+pay_online|later|none|ஊருக்கு போயிட்டு அடுத்த வாரம் வருவேன், காசு இப்பவே ஆப்ல போட்டுடவா
+pay_online|none|none|டீச்சர் சம்பளம் பேங்க்ல தான் வருது, அப்படியே அனுப்ப வழி இருக்கா
+pay_online|none|none|UPI id sollunga ma
+pay_online|none|none|நான் கேஷ் யூஸ் பண்ணியே ரெண்டு வருஷம் ஆச்சு, வேற வழி இருக்கா
+pay_online|today|none|innaike vaanga, kaasu phone la dhan varum ok va
+pay_online|none|none|ஸ்கேனர் இருந்தா ஒரு செகண்ட்ல முடிஞ்சுடும்
+pay_online|none|none|bharatpe qr iruka unga kitta
+pay_online|none|none|பேங்க் ட்ரான்ஸ்ஃபர் ஒத்துக்குவீங்களா, GST-க்கு கணக்கு காட்டணும்
+pay_online|none|none|purse la oru notu kooda illa, ellam mobile la dhan iruku
+pay_online|none|none|கார்டு தேச்சுக்கலாமா
+pay_online|none|none|ivlo cash yaaru bro kaila vechupaanga, link podu
+pay_online|in_2_days|none|naalannaiku vaanga, amount ah inniku nite transfer pannidren
+pay_online|none|none|கேஷ்லாம் பழைய காலம் ப்ரோ 😄 ஜிபே தான்
+pay_online|none|none|cod ah prepaid ah maathika mudiyuma
+pay_online|none|none|வீட்ல இருக்கறவங்ககிட்ட காசு இல்ல, நான் ஆபீஸ்ல இருந்தே கட்டிடறேன், எப்படி
+new_address|none|none|வீடு மாத்திட்டோம், பழைய வீட்டுக்கு போகாதீங்க
+new_address|none|none|ஆபீஸுக்கு கொண்டு வர முடியுமா?
+new_address|none|none|address maarirchu bro
+new_address|none|none|அட்ரஸ் தப்பா போட்டுட்டேன், மாத்தணும்
+new_address|none|none|நான் இப்போ அம்மா வீட்ல இருக்கேன், அங்க அனுப்புங்க
+new_address|tomorrow|morning|நாளைக்கு காலைல வாங்க ஆனா வேற இடத்துக்கு, புது லொகேஷன் அனுப்பறேன்
+new_address|none|none|hostel ah kaali pannitu vera room ku vandhuten
+new_address|none|none|அந்த அட்ரஸ்ல இப்போ வேற யாரோ குடி இருக்காங்க, நாங்க போயி ரெண்டு மாசம் ஆச்சு
+new_address|none|none|pincode மட்டும் தப்பா இருக்கு, அத சரி பண்ணணும்
+new_address|none|none|புது வீட்டுக்கு குடி வந்துட்டோம் சார், அங்க வர முடியுமா
+new_address|none|none|innum andha veetla illa, shift aayachu
+new_address|none|none|என் தங்கச்சி வீட்டுக்கு அனுப்பிடுங்க, அட்ரஸ் தரேன்
+new_address|none|none|ஏரியா பேரு தப்பு
+new_address|tomorrow|none|நாளைக்கு கொண்டு வாங்க, ஆனா கடைக்கு வரணும் வீட்டுக்கு இல்ல
+new_address|none|none|lockdown apo potta pazhaya address adhu, ipo vera oorla iruken
+new_address|none|none|டோர் நம்பர் மாறி போச்சு அதான் கண்டுபிடிக்க முடியல போல, சரியான நம்பர் தரட்டுமா
+new_address|none|none|வேலை பாக்கற இடத்துக்கு வர சொல்றீங்களா, பகல்ல அங்க தான் இருப்பேன்
+new_address|none|none|location change pannanum
+new_address|none|none|இப்ப நான் இருக்கறது வேற இடம்
+new_address|none|none|veedu maari 2 weeks aachu, new address anupava?
+new_address|none|none|பார்சல் என் மாமியார் வீட்டுக்கு போகணும், எங்க வீட்டுக்கு இல்ல
+new_address|none|none|அட்ரஸ்ல தெரு பேரே விட்டுப்போச்சு சாரி, சரியா திருப்பி தரேன்
+new_address|today|evening|innaiku evening office ku vara mudiyuma, veetuku venam
+new_address|none|none|ஸ்கூலுக்கு அனுப்புங்க, நான் அங்க டீச்சர், பகல் பூரா அங்க தான்
+new_address|none|none|address wrong
+new_address|in_2_days|none|நாளன்னைக்கு என் ரூம் மாத்திடுவேன், அன்னைக்கு புது ரூமுக்கே கொண்டு வந்துடுங்க
+new_address|none|none|அது நான் வாடகைக்கு இருந்த வீடு, காலி பண்ணிட்டேன்
+new_address|none|none|அட்ரஸ் சேஞ்ச் பண்ணணும்
+new_address|none|none|இப்போ வீட்ல இல்ல, அக்கா வீட்ல பிரசவத்துக்கு வந்திருக்கேன் மூணு மாசம் இங்க தான். இங்க அனுப்ப முடியுமா
+new_address|none|none|company maaritten, pazhaya office ku anupadheenga
+new_address|none|none|பிளாட் நம்பர் தப்பா குடுத்துட்டேன் போல
+new_address|none|none|naan ippo vera city la iruken, inga anupa mudiyuma
+new_address|tomorrow|evening|நாளைக்கு சாயந்திரம் என் ஜிம்முக்கு கொண்டு வந்து குடுக்க முடியுமா, வீட்டுக்கு வேணாம்
+new_address|none|none|அந்த வீடு இடிச்சு கட்டிட்டு இருக்காங்க, நாங்க தற்காலிகமா பக்கத்து தெருவுல இருக்கோம்
+new_address|none|none|அங்க இல்ல, வேற அட்ரஸ்க்கு வேணும்
+new_address|none|none|gate no maari iruku adhula, correct address type panni anupren
+new_address|none|none|கொடுத்த முகவரி சரியில்லை, புது முகவரி தருகிறேன்
+new_address|none|none|en friend room ku anupunga, naan anga than thangiruken
+new_address|none|none|வீட்டுக்கு வர ரோடு தோண்டி போட்டிருக்காங்க, மெயின் ரோட்ல இருக்க என் கடைக்கு அனுப்பிடுங்க
+new_address|none|none|shift aayiten
+new_address|later|none|அடுத்த வாரம் புது வீட்டுக்கு போயிடுவோம், அங்கேயே கொண்டு வந்து குடுத்துடுங்க
+new_address|none|none|இல்லங்க அட்ரஸ் தப்பு, நான் சரியானத அனுப்பறேன்
+new_address|none|none|adhu en permanent address, ipo work ku vera area la iruken
+new_address|tomorrow|none|நாளைக்கு என் தம்பி வீட்ல இருப்பேன், அங்க கொண்டு வர முடியுமா
+new_address|none|none|வேற இடத்துக்கு மாத்தி விட முடியுமா பார்சல
+new_address|none|none|நான் இப்போ வேற hostel மாரிட்டேன்
+new_address|none|none|pg maathiten bro, pudhu edathuku anupa mudiyuma
+new_address|none|none|ரூம் காலி பண்ணி ரெண்டு மாசம் ஆச்சு
+new_address|tomorrow|none|நாளைக்கு office-ல இருப்பேன், அங்க குடுத்துடுங்களேன்
+new_address|none|none|college ku kondu vandhu tharuveengala
+new_address|none|none|semester leave-க்கு ஊருக்கு வந்துட்டேன், இங்க அனுப்ப முடியுமா
+new_address|none|none|நீங்க போன இடம் என் பழைய ரூம் bro, அங்க இப்ப யாரோ ஒரு ஃபேமிலி இருக்காங்க
+new_address|none|evening|சாயங்காலம் library-ல தான் உக்காந்திருப்பேன், அந்த பக்கம் வர முடியுமா
+new_address|none|none|job kidachu bangalore shift aayiten, anga anupa mudiyuma
+new_address|none|none|வீட்டுக்கு வேணாம், அம்மா திட்டுவாங்க, friend வீட்டுக்கு அனுப்புங்க
+new_address|today|none|innaiku akka veetla dhan iruken anga vandhu kudunga
+new_address|none|none|address தப்பா போட்டுட்டேன், மாத்தணும்
+new_address|none|none|இப்போ அந்த flat-ல நாங்க இல்ல, வேற area-க்கு வந்துட்டோம்
+new_address|none|none|நாங்க இப்போ மக வீட்ல இருக்கோம்
+new_address|none|none|கடைய இடம் மாதிட்டோம்
+new_address|none|none|pasanga padippu mudinjadhum veedu kaali pannitu sontha oorukke vandhutom, inga kondu vandhu tharuveengala
+new_address|none|none|வீட்டுக்கு வழி சரியில்ல, கடைக்கு கொண்டு வந்து குடுத்துடுங்க
+new_address|none|none|அது பழைய குடோன், இப்ப புது குடோன்ல தான் சரக்கு எறக்குறோம்
+new_address|none|none|thottathu veetuku kondu vara mudiyuma
+new_address|tomorrow|morning|நாளைக்கு காலைல மார்க்கெட்ல இருப்பேன், அங்கயே வந்து குடுங்களேன்
+new_address|none|none|எங்க ஊருக்குள்ள வண்டி வராது, பக்கத்து ஊருக்கு கொண்டு வந்தா வாங்கிக்கிறோம்
+new_address|none|none|கண் ஆபரேஷனுக்காக மகன் வீட்டுக்கு வந்துட்டேன், இனி இங்கயே தான் இருப்பேன், இந்த ஊருக்கு அனுப்பி விடுப்பா
+new_address|none|none|நான் குடுத்த விலாசம் தப்பு போல, வேற எழுதி அனுப்பவா
+new_address|none|none|சம்பந்தி வீட்ல தங்கியிருக்கோம், பழைய வீட்டுக்கு திரும்ப போறதா இல்ல
+new_address|today|none|inniku kadaiku leave, veetu pakkam kondu vaanga
+new_address|none|none|வாடகை வீடு மாறிட்டோம்ங்க, ரெண்டு தெரு தள்ளி வந்துட்டோம்
+new_address|none|none|டிரான்ஸ்ஃபர் ஆயிடுச்சு, இப்ப வேற ஸ்டேஷன்ல இருக்கேன்
+new_address|none|none|hospitl ku kondu vanthu tharingla, anga than iruken
+new_address|none|none|கம்பெனி கேட்டுக்கு வந்து குடுத்தா நல்லா இருக்கும்
+new_address|none|none|quarters maathitaanga
+new_address|today|evening|இன்னைக்கு ஆறு மணிக்கு ஆட்டோ ஸ்டாண்ட்ல இருப்பேன், அங்கயே கொண்டு வாங்க
+new_address|none|none|அந்த வீட்ல இப்ப வேற குடித்தனம் இருக்காங்க, நாங்க மாறிட்டோம்
+new_address|none|none|oore maariten sir, andha edathula ippo illa
+new_address|tomorrow|none|naalaiku depot la duty, anga kudutha vaangipen
+new_address|none|none|வீட்டுக்கு போறதே மாசத்துக்கு ஒரு தடவ, வேலை இடத்துக்கு அனுப்ப முடியுமா
+new_address|none|none|pincode thappa pochu, maathi tharen
+new_address|none|none|ஊர்ல அண்ணன் வீட்டுக்கு திருப்பி விட முடியுமா அந்த பார்சல
+new_address|none|none|camp la iruken, anga varuma
+new_address|none|none|புது ரூம் எடுத்துட்டேன் கம்பெனி பக்கத்துல, இங்க கொண்டாங்க
+new_address|none|none|பிரசவத்துக்கு அம்மா வீட்டுக்கு வந்துட்டேன், இங்க அனுப்ப முடியுமா
+new_address|none|none|nanga vidu maritom ma
+new_address|none|none|ஸ்கூல் ஆபீஸ்ல வந்து குடுத்துடுங்களேன், பகல் பூரா அங்கதான்
+new_address|tomorrow|evening|naalaiku saayangalam mandapathula irupom, anga kondu vara mudiyuma
+new_address|none|none|கல்யாண மண்டபத்துக்கே கொண்டு வந்துடுங்க, வீட்ல யாரும் இல்ல
+new_address|none|none|அது என் நாத்தனார் வீடு, இப்ப எங்க சொந்த வீட்டுக்கு வந்துட்டோம்
+new_address|none|none|naan pagal la veetla iruka maaten, husband office ku anupunga, avar reception la vandhu vaangipaar
+new_address|none|none|போன வாரம் தான் கிரகப்பிரவேசம் முடிஞ்சு புது வீட்டுக்கு வந்தோம், பழைய வீட்டு சாவிய குடுத்துட்டோம்
+new_address|none|none|door number maathi kuduthuten pola ma, correct ah anupava
+new_address|in_2_days|none|நாளன்னைக்குல இருந்து மாமியார் வீட்ல இருப்போம், அங்க அனுப்புங்க
+new_address|none|none|வேர விலாசம் தரலாமா
+new_address|none|none|பசங்க ஸ்கூலுக்காக வேற ஏரியா மாறிட்டோம், பழைய இடத்துக்கு போயிடாதீங்க
+new_address|none|none|konja maasam thangachi veedu dhan, anga thirupi vida mudiyuma
+new_address|none|none|அந்த ஏரியால இருந்து ஜூட் விட்டு ரொம்ப நாள் ஆச்சு ப்ரோ
+new_address|none|none|kadaiku kondaanga, veetla naai iruku 😅
+new_address|none|none|நான் இப்ப சொந்த ஊர்ல செட்டில் ஆயிட்டேன், இங்க வருமா
+new_address|none|none|adhu periya box la, kadai romba chinnadhu ulla pogadhu, neraa godown ku anupidunga
+new_address|none|none|வீட்டு ஓனர் காலி பண்ண சொல்லிட்டாரு, இப்ப வேற இடம்
+new_address|today|afternoon|மூணு மணிக்கு கடைல இருப்பேன் இன்னைக்கு, வீட்டுக்கு பதிலா அங்க வாங்க
+new_address|none|none|drop location maathanum bro
+new_address|none|none|map la vera edam kaatudhu, correct spot naan anupava
+new_address|later|none|அடுத்த வாரம் புது வீட்டுக்கு போறோம், அங்கயே வந்து குடுங்க
+new_address|none|none|en friend kadai ku anupa mudiyuma, anga dhan eppavum irupen
+new_address|none|none|நான் இப்ப கோவைல, பார்சல் சென்னைல, இங்க திருப்பி விடுங்க
+new_address|none|none|நான் முக்கால்வாசி நேரம் ஸ்டுடியோலயே தான் கிடப்பேன், வீட்டுக்கு பதிலா அங்க வந்தா கண்டிப்பா கிடைப்பேன்
+new_address|none|none|லாட்ஜ்ல தங்கியிருக்கேன் ஒரு மாசத்துக்கு, இங்க தர முடியுமா
+person|none|none|டப்பா பிரிச்சு இருந்துச்சு, உள்ள இருந்தத காணோம்
+person|none|none|உங்க ஆள் ரொம்ப மரியாதை இல்லாம பேசுறாரு
+person|none|none|customer care number kudunga
+person|none|none|பக்கத்து வீட்ல குடுத்துட்டு போக சொல்லுங்க
+person|none|none|நானே வந்து எடுத்துக்கிறேன், உங்க ஆபீஸ் எங்க இருக்கு
+person|none|none|delivered nu message vandhuchu aana parcel varave illa
+person|none|none|செக்யூரிட்டி கிட்ட குடுத்தா போதும்
+person|none|none|யாராவது கூப்பிட்டு பேசுங்க, இங்க டைப் பண்ண எனக்கு தெரியாது
+person|none|none|பாக்ஸ் ஈரமா நசுங்கி இருக்கு, நான் எப்படி வாங்கறது
+person|none|none|damage aagi vandhuruku, enna panradhu
+person|none|none|கூரியர்காரர் எக்ஸ்ட்ரா 50 ரூபா கேக்குறாரு, இது என்ன நியாயம்
+person|none|none|மேனேஜர் கிட்ட பேசணும்
+person|none|none|யார்கிட்டயாவது பேசணும், கால் பண்ணுங்க
+person|none|none|parcel ah thirandhu paathurukanga, seal illa
+person|none|none|மெசேஜ்ல டெலிவர்டுன்னு காட்டுது, ஆனா எங்க வீட்டுக்கு யாரும் வரவே இல்ல. யார்கிட்ட குடுத்தீங்க?
+person|none|none|அந்த பையன் வாசல்ல நின்னு கத்திட்டு பார்சல தூக்கி போட்டுட்டு போறான், அம்மா பயந்துட்டாங்க
+person|none|none|naan neraa office vandhu collect pannikalama
+person|none|none|கீழ வாட்ச்மேன் இருப்பாரு அவர்கிட்ட வச்சுட்டு போங்க
+person|none|none|கண்ணாடி உடைஞ்சு வந்திருக்கு
+person|none|none|எதிர் வீட்டு அக்காகிட்ட குடுத்துடுங்க, நான் வந்து வாங்கிக்கிறேன்
+person|none|none|call me urgent
+person|none|none|உங்க சூப்பர்வைசர் நம்பர் குடுங்க, இத இப்படியே விட முடியாது
+person|none|none|வேற யாரோ கையெழுத்து போட்டு வாங்கிட்டு போயிட்டாங்க என் பார்சல
+person|none|none|box la vera porul iruku, naan order pannadhu idhu illa
+person|none|none|ஹெல்ப்லைன் நம்பர் இருக்கா
+person|none|none|courier boy kudichitu vandhu sanda podraan, complaint pannanum
+person|none|none|பார்சல் பாதி கிழிஞ்சு இருக்கு, வாங்கவா வேணாமா சொல்லுங்க யாராவது
+person|none|none|மாடி வீட்டுக்காரங்க இருப்பாங்க, அவங்ககிட்ட குடுத்தா நான் வாங்கிப்பேன்
+person|none|none|naane hub ku varen, parcel ah anga vaingana
+person|none|none|டெலிவரி ஆயிடுச்சுன்னு மெசேஜ், ஆனா கைக்கு எதுவும் வரல. சிசிடிவில கூட யாரும் வரல
+person|none|none|மெஷின் கிட்ட பேச புடிக்கல, மனுஷங்க கிட்ட பேசணும்
+person|none|none|gate la security anna kitta kuduthrunga pls
+person|none|none|பக்கத்து கடைல வச்சுட்டு போங்க, நான் எடுத்துக்கறேன்
+person|none|none|மொபைல் ஆர்டர் பண்ணேன், பாக்ஸ்ல சோப்பு இருக்கு 😭 உடனே யாராச்சும் பேசுங்க
+person|none|none|enaku oru complaint kudukanum
+person|none|none|உங்க ஆபீஸ்ல எத்தன மணி வரை இருப்பீங்க, நான் நேர்ல வந்து வாங்கிக்கறேன்
+person|none|none|டெலிவரி பையன் மேல புகார் குடுக்கணும்
+person|none|none|parcel open panni irundhuchu, naan sign pannala
+person|none|none|வீட்ல யாரும் இல்லன்னா பக்கத்துல இருக்க டீக்கடை அண்ணன்கிட்ட குடுங்க
+person|none|none|டெலிவரி ஆனதா பொய் சொல்றாங்க, நான் நாள் பூரா வீட்ல தான் இருந்தேன். எதுவும் வரல
+person|none|none|naan type pannadhu edhuvum ungaluku puriyala, oru aal kitta line kudunga
+person|none|none|மூட்டை மாதிரி கட்டி இருக்கு, உள்ள பொருள் உடைஞ்சு சத்தம் கேக்குது
+person|none|none|டிப்போ எங்க இருக்குனு சொல்லுங்க, நானே வண்டில வந்து தூக்கிட்டு போறேன்
+person|none|none|courier aalu phone la asingama thitraaru
+person|none|none|போன்ல பேசலாமா
+person|none|none|ஹவுஸ் ஓனர் அம்மா கீழ தான் இருப்பாங்க, அவங்க வாங்கி வச்சுப்பாங்க
+person|none|none|parcel ah veliya potutu poitaru, naai kadichu kizhichu vachuruku
+person|none|none|ஒரு செட்ல ரெண்டு இருக்கணும், ஒன்னு தான் வந்திருக்கு
+person|none|none|ஒரு ஆள் கிட்ட கனெக்ட் பண்ணுங்க
+person|none|none|parcel vangiten aana ulla empty box dhan iruku
+person|none|none|மாத்திரை பாட்டில் உடைஞ்சு எல்லாம் ஒழுகிடுச்சு, என்ன பண்றது இப்போ
+person|none|none|நாங்க குடுக்கல வாங்கலன்னு எழுதிட்டு போயிட்டான் அந்த ஆளு, வரவே இல்ல பொய் சொல்றான். உங்க மேலதிகாரி யாரு
+person|none|none|apartment lobby la parcel rack iruku, anga vachudunga
+person|none|none|என் சார்பா பக்கத்து வீட்டு தாத்தா வாங்கிப்பாரு, அவர்கிட்ட குடுங்க
+person|none|none|டெலிவர் ஆயிடுச்சுன்னு வருது, யாருக்கு ஆச்சு? எனக்கு இல்ல!
+person|none|none|naan ah vandhu vangikiren, branch open ah irukuma
+person|none|none|சார் ஒரு கால் பண்ணுங்க விவரமா சொல்றேன்
+person|none|none|கூரியர் அண்ணா அம்மாவ வாடி போடின்னு பேசிட்டாரு, அதுக்கு யாரு பதில் சொல்லுவீங்க
+person|none|none|courier extra money kettaan kudukalana parcel kuduka matanam
+person|none|none|டேப் ஒட்டினது மறுபடி ஒட்டின மாதிரி இருக்கு, யாரோ திறந்திருக்காங்க
+person|none|none|box-அ தொறந்து பாத்த மாதிரி இருக்கு, tape எல்லாம் கிழிஞ்சிருக்கு
+person|none|none|watchman anna kitta kuduthuta podhum
+person|none|none|app-ல delivered னு காட்டுது, ஆனா என் கைக்கு வரவே இல்ல
+person|none|none|லிஃப்ட் இல்லன்னு உங்க ஆளு போன்ல கண்டபடி கத்துறாரு, ஒரு கஸ்டமர்கிட்ட இப்படியா பேசுவாங்க
+person|none|none|naane hub ku vandhu eduthukkava
+person|none|none|யார்கிட்டயாவது பேசணும், நம்பர் குடுங்க
+person|none|none|phone vandhuchu bro, unbox panni paatha screen la perusa crack, on kooda aagala, idhuku enna vazhi
+person|none|none|நான் வர லேட் ஆகும், பக்கத்து ரூம் பையன் எப்பவும் இருப்பான், அவன்கிட்ட குடுத்துட்டு போங்க
+person|none|none|unga office enga iruku, naan bike la vandhu vaangikiren
+person|none|none|உள்ள earphone இல்ல, வெறும் டப்பா தான் இருந்துச்சு
+person|none|none|courier anna extra 50 ketaru, kudukala nu thirumba eduthutu poitaru
+person|none|none|hostel office-ல வச்சுட்டு போக சொல்லுங்க
+person|none|none|இந்த chat-ல சொல்லி புரிய வைக்க முடியாது, கால் பண்ணுங்க
+person|none|none|பார்சல் நனைஞ்சு போச்சு, book எல்லாம் கிழிஞ்சிருக்கு
+person|none|none|வேற யாரோ என் பார்சல sign பண்ணி வாங்கிட்டாங்க போல
+person|none|none|gate-ல security கிட்ட விட்டுடுங்க, நான் வந்து எடுத்துக்கிறேன்
+person|none|none|manager irundha pesa sollunga
+person|none|none|naan keezha vara 2 min late aachu nu anna romba asingama thittitaru, idha summa vida mudiyadhu, complaint kudukanum
+person|none|none|நான் black கேட்டேன், வந்தது pink, இத யார்கிட்ட சொல்றது
+person|none|none|உர மூட்டை சாக்கு கிழிஞ்சு பாதி வழிலயே கொட்டிப்போச்சு தம்பி, வந்து பாத்தா தான் உங்களுக்கு புரியும்
+person|none|none|பக்கது வீட்டு அக்கா கிட்ட குடுதுட்டு போங்க
+person|none|none|எனக்கு எழுத படிக்க வராது, யாராச்சும் போன் பண்ணி சொல்லுங்கய்யா
+person|none|none|என் வயசு எழுபது, அந்த பையன் வாடா போடான்னு பேசுறான், இத யாருகிட்டயாவது சொல்லணும்ல
+person|none|none|டீ கடைல குடுத்து வச்சா நான் வந்து எடுத்துக்குவேன்
+person|none|none|கொண்டாந்து குடுத்துட்டதா சொல்றாங்க, எங்க வீட்டுக்கு யாருமே வரலயே
+person|none|none|vaaram oru thadava town varuven, appo neraa unga edathuku vandhu naane vaangikalama
+person|none|none|மிக்ஸி ஜார் உடஞ்சு வந்திருக்கு, இதுக்கு யாரு பொறுப்பு
+person|none|none|உங்க பெரிய அதிகாரி யாருங்க, அவர்கிட்ட பேசணும்
+person|none|none|10 piece order, 7 dhan iruku box la
+person|none|none|வீட்டு வாசல்ல தூக்கி போட்டுட்டு போயிட்டாரு, டப்பா நசுங்கிடுச்சு
+person|none|none|போஸ்ட் ஆபீஸ்ல குடுத்து வைங்க, நான் போய் வாங்கிக்கறேன்
+person|none|none|oru thadava call panni pesunga, type adika varadhu
+person|none|none|பொருள் பழசு மாதிரி இருக்கு, யாரோ உபயோகிச்சது போல
+person|none|none|வந்த பையன் குடிச்சிருந்தாரு போல, ரொம்ப தப்பா நடந்துகிட்டாரு
+person|none|none|pakkathu kadai aalkitta vechutu ponga, naan vaangikiren
+person|none|none|விதை பாக்கெட் பிரிச்சு ஒட்டின மாதிரி இருக்கு, இத எப்படி நம்பி விதைக்கிறது
+person|none|none|உங்க ஆபீசுக்கு நான் வண்டி எடுத்துட்டு வந்தா குடுப்பீங்களா
+person|none|none|kai ezhuthu yaarodadhu, naan vaangave illa, delivered nu poturukeenga
+person|none|none|வார்டு பாய் கிட்ட குடுத்துடுங்க, நான் வாங்கிக்கறேன்
+person|none|none|security room la vechutu ponga
+person|none|none|சீல் உடஞ்சிருக்கு, மருந்து பாட்டில் ஒண்ணு காலி
+person|none|none|நானே டிரைவர் தான், போற வழில உங்க குடோன்ல எடுத்துக்கலாமா
+person|none|none|உங்க பையன் ரோட்ல வச்சு என்கிட்ட சண்டைக்கு வந்தாரு, உங்க முதலாளிகிட்ட நேரா பேசணும் நான்
+person|none|none|டெலிவர்ட்னு SMS வந்துச்சு, வீட்ல யாரும் வாங்கல, CCTV-ல கூட யாரும் வரல
+person|none|none|பிரஷர் மிஷினுக்கு பேட்டரி எல்லாம் மாத்தி பாத்துட்டேன் ஆன் ஆகவே மாட்டேங்குது, யார பாக்கணும்
+person|none|none|ivlo neram type pannitu iruken oru theervum illa, enaku oru manushan kitta neraa pesanum
+person|none|none|இந்த விஷயம் கொஞ்சம் சிக்கல், நேர்ல பேசுற மாதிரி யாராச்சும் இருக்காங்களா
+person|none|none|house owner kitta kudutha podhum, avanga maadila irupaanga
+person|none|none|ஹெல்மெட் பிரிச்சு பாத்தா கண்ணாடி உடஞ்சு கிடக்கு, பக்கமெல்லாம் கீறல், இத போட்டுட்டு எப்படி வண்டி ஓட்டுறது
+person|none|none|கூரியர் பையன் ரெண்டு நாளா வர்றேன் வர்றேன்னு ஏமாத்துறான், அவர் மேல புகார் குடுக்கணும்
+person|none|none|டாக்குமெண்ட் பார்சல் அது, கவர் கிழிஞ்சு ஒரு பேப்பர் காணோம்
+person|none|none|naan office close panradhuku munnadi vandhu collect pannikalama
+person|none|none|லேடீஸ் மட்டும் இருக்குற வீடு, உங்க ஆளு நடு ராத்திரி வந்து கதவ தட்டுறாரு
+person|none|none|en parcel vera oorla suthitu iruku nu kaatudhu, yaaravadhu paarunga
+person|none|none|ரெண்டுமே இடது கால் ஷூ வந்திருக்கு 😑
+person|none|none|call center number irundha kudunga sir
+person|none|none|பக்கத்து பெட்ரோல் பங்க்ல குடுத்து வைக்க சொல்லுங்க, ராத்திரி எடுத்துக்குவேன்
+person|none|none|பால் பவுடர் டின் நசுங்கி வந்திருக்கு, குழந்தைக்கு எப்படி குடுக்கறது
+person|none|none|பாப்பாவ ஊசி போட கூட்டிட்டு போறேன், எதிர் வீட்டு ஆன்ட்டி கிட்ட குடுத்துட்டா நான் வாங்கிக்குவேன்
+person|none|none|சேலைய பிரிச்சா மடிப்பெல்லாம் கலஞ்சு மஞ்சள் கறை இருக்கு, யாரோ ஒரு தடவ கட்டிட்டு மடிச்சு வச்ச மாதிரி தெரியுது
+person|none|none|வீட்ல தனியா இருக்கேன், உங்க ஆளு உள்ள வர பாத்தாரு, இத யார்கிட்ட சொல்றது
+person|none|none|naan return varumbodhu unga godown la vaangikalama
+person|none|none|டெலிவரி ஆயிடுச்சுன்னு வருது, அபார்ட்மெண்ட் பூரா தேடிட்டேன் எங்கயும் இல்ல
+person|none|none|paiyan courier anna kitta otp sollitan, parcel tharala
+person|none|none|கொஞ்சம் லைன்ல வர்றீங்களா, எனக்கு விளக்கமா பேசணும்
+person|none|none|apartment lobby la oru shelf iruku, anga vechudunga
+person|none|none|பொம்மைல கை உடஞ்சிருக்கு, குழந்தை ஒரே அழுகை
+person|none|none|செட்ல நாலு டப்பா இருக்கணும், மூணு தான் இருக்கு
+person|none|none|courier person phone la cut panni vidraru, romba mosama pesraru
+person|none|none|கீழ் வீட்ல சாவி இருக்கு, அவங்ககிட்ட குடுத்தா போதும்
+person|none|none|konjam sangadamana vishayam, courier aal pathi dhan, yaaravadhu lady staff irundha pesanum
+person|none|none|நான் அந்த பக்கம் தான் வர்றேன் ஸ்கூல் முடிஞ்சு, நானே எடுத்துக்கட்டுமா
+person|none|none|vera order enga veetuku vandhuruku, en order yaaruko poiruku
+person|none|none|கேக் மோல்ட் வளஞ்சு போயிருக்கு, பேக்கிங்கே சரியில்ல
+person|none|none|யாரோ ஒரு ஆயா கிட்ட குடுத்துட்டு delivered-னு போட்டுட்டாங்க, எனக்கு அவங்க யாருன்னே தெரியல
+person|none|none|கஸ்டமர் கேர் அக்கா யாராச்சும் கால் பண்ணுவீங்களா
+person|none|none|பார்சல்ல செங்கல்லு இருக்கு 😡 என்ன விளையாடுறீங்களா
+person|none|none|unga aalu varave illa, summa not available nu pottutu poran
+person|none|none|கடைப்பையன் இருப்பான் பக்கத்துல, அவன்கிட்ட குடுங்க
+person|none|none|yow yaaravadhu manushan irundha line ku vaanga
+person|none|none|பாதி தின்ன சாக்லேட் பாக்ஸ் வந்திருக்கு, யாரு தின்னது
+person|none|none|naan inga pakkathula dhan iruken, branch ku vandhu eduthukkattuma
+person|none|none|டெலிவரி போட்டோல இருக்குற கதவு எங்க வீட்டு கதவே இல்ல
+person|none|none|anna en mela kai vaika vandhutaru, idha summa vida maaten
+person|none|none|எலி கடிச்ச மாதிரி ஓட்டை போட்டிருக்கு கவர்ல
+person|none|none|maadila irukura thatha vaangipaaru, avarkitta vidunga
+person|none|none|ஃபோன்ல பேசுனா ரெண்டு நிமிஷத்துல முடியும், கூப்பிடுங்க
+person|none|none|item missing, bill mattum dhan ulla iruku
+person|none|none|ஓடிபி கேட்டு வாங்கிட்டு பொருள் தரல உங்க ஆளு
+person|none|none|சலூன்ல குடுத்துடுங்க, ஓனர் எனக்கு தெரிஞ்சவர்
+person|none|none|டிவி ஸ்க்ரீன்ல கோடு விழுந்திருக்கு, நேர்ல வந்து பாருங்க
+person|none|none|supervisor number venum
+person|none|none|கெட்ட வார்த்தை பேசுறாரு உங்க டெலிவரி பையன், ரெக்கார்டிங் இருக்கு என்கிட்ட
+person|none|none|locker la vechutu code anupa sollunga
+person|none|none|பொருள் வந்து ரெண்டே நாள்ல கழண்டு விழுந்துடுச்சு, யாரு பதில் சொல்லுவா
+already_paid|none|none|நான் ஏற்கனவே காசு கட்டிட்டேன்
+already_paid|none|none|order podumbodhe gpay la pay panniten
+already_paid|none|none|அக்கவுண்ட்ல இருந்து பணம் போயிடுச்சே, திரும்ப எதுக்கு கேக்குறீங்க
+already_paid|none|none|prepaid order sir idhu
+already_paid|none|none|புக் பண்ணும்போதே கார்டுல கட்டியாச்சு, கேஷ் ஆன் டெலிவரி இல்ல இது
+already_paid|none|none|panam already kuduthachu
+already_paid|none|none|பணம் கட்டின ரசீது என்கிட்ட இருக்கு
+already_paid|none|none|2 days munnadiye amount debit aagiduchu
+already_paid|none|none|திரும்ப ஒரு தடவ காசு குடுக்கணுமா? போன வாரமே யூபிஐல போட்டுட்டேனே
+already_paid|none|none|already paid
+already_paid|none|none|வெப்சைட்லயே கட்டிட்டேன் சார், ஸ்க்ரீன்ஷாட் வேணா அனுப்பறேன்
+already_paid|none|none|en anna panam kuduthutaaru, meedhi onnum illa
+already_paid|none|none|இதுக்கு பேமெண்ட் முடிஞ்சு போச்சு
+already_paid|none|none|online la kattiten sir marubadiyum yen cash
+already_paid|none|none|நேத்து வந்தவர்கிட்ட காசு குடுத்துட்டேனே, அவர் சொல்லலையா
+already_paid|none|none|என் பொண்ணு ஃபோன்ல இருந்து பணம் அனுப்பிட்டா, மெசேஜும் வந்துச்சு
+already_paid|none|none|payment done
+already_paid|none|none|போன்பேல சக்சஸ்னு காட்டுது, பணம் கட் ஆயிடுச்சு எனக்கு
+already_paid|none|none|காசு கட்டி ஒரு வாரம் ஆகுது
+already_paid|none|none|amount ellam en paiyan clear pannitan
+already_paid|none|none|இது கேஷ் ஆர்டர் இல்லையே, நான் முன்பணமாவே முழுசா குடுத்துட்டேன்
+already_paid|none|none|பேங்க்ல இருந்து டெபிட் மெசேஜ் வந்துச்சு, அப்புறம் என்ன பாக்கி
+already_paid|none|none|pay panniyachu check pannunga
+already_paid|none|none|ரெண்டு தடவ வாங்க பாக்குறீங்களா காச, அதான் கட்டிட்டேன்ல
+already_paid|none|none|முழு பணமும் செலுத்தியாகிவிட்டது
+already_paid|none|none|adhan paytm la potachu la
+already_paid|none|none|என் மகன் ஆர்டர் போடும்போதே பணம் அனுப்பிட்டேன்னு சொன்னான், நீங்க திரும்ப கேக்குறீங்க
+already_paid|none|none|போன தடவ கூரியர் வந்தப்பவே காச வாங்கிட்டு பொருள் அப்புறம் தரேன்னு போயிட்டாரு
+already_paid|none|none|transaction success, amount cut aachu, bill iruku
+already_paid|none|none|பணம் கட்டியாச்சு கட்டியாச்சு கட்டியாச்சு!!
+already_paid|none|none|order போடும்போதே காசு கட்டியாச்சே
+already_paid|none|none|gpay la anupiten bro, screenshot iruku
+already_paid|none|none|என் account-ல இருந்து amount போயிடுச்சு, மறுபடி எதுக்கு cash
+already_paid|none|none|prepaid order bro idhu
+already_paid|none|none|அப்பா card-ல போட்டாரு, debit message கூட வந்துச்சு
+already_paid|none|none|money deducted already, check pannunga
+already_paid|none|none|cash on delivery இல்லயே, நான் முன்னாடியே settle பண்ணிட்டேன்
+already_paid|none|none|nethu dhan courier anna kitta 499 kuduthen
+already_paid|none|none|எங்க பையன் போன வாரமே பணம் கட்டிட்டான்
+already_paid|none|none|போன தடவ வந்த பையன் கைலயே எண்ணி குடுத்தேனே தம்பி காச, அவர் உங்ககிட்ட சொல்லலையா
+already_paid|none|none|பேங்க் பாஸ்புக் என்ட்ரி போட்டு பாத்தேன், ஆர்டர் போட்ட அன்னைக்கே உங்களுக்கு காசு போயிருக்கு
+already_paid|none|none|ரசீது இருக்கு என்கிட்ட, எல்லாம் குடுத்தாச்சு
+already_paid|none|none|kadai account la irundhu potachu, statement paarunga
+already_paid|none|none|ரெண்டு தடவ காசு கேக்குறீங்களே, நியாயமா
+already_paid|none|none|முழுசா செட்டில் பண்ணியாச்சுங்க
+already_paid|none|none|magal dubai la irundhu kattitaa, cash edhukku kekureenga
+already_paid|none|none|sir amount clear aagi 3 naal aachu
+already_paid|none|none|உங்க டிரைவர் கைல தான் காசு குடுத்தேன், பார்சல் அப்புறம் தர்றேன்னு போனாரு
+already_paid|none|none|EMI கார்டுல கழிச்சாச்சு, இதுக்கு தனியா காசு கிடையாது
+already_paid|none|none|transaction success nu vandhuchu, apram enna cash
+already_paid|none|none|பேமெண்ட் எல்லாம் முடிஞ்சுது அண்ணா
+already_paid|none|none|wife phonepe la pottu 2 naal aachu, paarunga
+already_paid|none|none|என் சம்பளத்துல பிடிச்சுட்டாங்க, கம்பெனி மூலமா போட்ட ஆர்டர் இது
+already_paid|none|none|advance full ah kuduthutu dhan order pottom
+already_paid|none|none|அவரு அப்பவே கட்டிடாரே மா
+already_paid|none|none|card la charge aayiduchu ma last week
+already_paid|none|none|பணம் குடுக்காம ஆர்டரே ஏத்துக்கல உங்க ஆப், அப்ப இது என்ன
+already_paid|none|none|கூரியர்காரர் கிட்ட மாமியார் நேத்தே 650 குடுத்தாங்களாம்
+already_paid|none|none|kaasu potuten, PhonePe history la kaatudhu
+already_paid|none|none|gift-ஆ வந்தது இது, அனுப்புனவங்க காசு குடுத்துட்டாங்க
+already_paid|none|none|paid ma paid
+already_paid|none|none|பேங்க் மெசேஜ் இருக்கு, உங்க கம்பெனிக்கு போயிடுச்சு 899
+already_paid|none|none|எத்தன வாட்டி கட்டுறது, அதான் அப்பவே போட்டேனே
+already_paid|none|none|utr number iruku venuma, panam poiduchu
+already_paid|none|none|கடன் ஒண்ணும் பாக்கி இல்ல ப்ரோ, க்ளியர்
+already_paid|none|none|money anupi confirmation um vandhuruchu boss
+already_paid|none|none|உங்க ஆப்ல wallet-ல இருந்து எடுத்துட்டீங்களே
+already_paid|none|none|nan cod podave illa, card la mudichiten
+already_paid|none|none|பில்லு செட்டில் ஆயிடுச்சு, பொருள மட்டும் குடுங்க
+already_paid|none|none|shop counter la ye kaasu kuduthachu
+wrong_number|none|none|ராங் நம்பர்
+wrong_number|none|none|இது யாரோட நம்பர்னு நினைச்சு மெசேஜ் பண்றீங்க? நான் அவர் இல்ல
+wrong_number|none|none|wrong number bro
+wrong_number|none|none|நீங்க சொல்ற ஆள் இங்க யாரும் இல்ல
+wrong_number|none|none|இந்த சிம் நான் போன மாசம் தான் வாங்கினேன், பழைய ஆளோடதா இருக்கும்
+wrong_number|none|none|thappana number ku msg panringa
+wrong_number|none|none|அந்த பேர்ல எனக்கு யாரையும் தெரியாதுங்க
+wrong_number|none|none|நான் அவங்க இல்லைங்க
+wrong_number|none|none|தப்பான ஆளுக்கு அனுப்புறீங்க
+wrong_number|none|none|enaku yaru nu theriyadhu, idhu en number
+wrong_number|none|none|நம்பர் மாறி வந்திருக்கு போல, சரியா செக் பண்ணுங்க
+wrong_number|none|none|அந்த பொண்ணோட நம்பர் இது இல்ல சார், இது என்னோட ஆட்டோ நம்பர்
+wrong_number|none|none|neenga thedra aalu naan illa pa
+wrong_number|none|none|ஏங்க இது பஞ்சாயத்து ஆபீஸ் நம்பருங்க, இங்க அப்படி யாரும் இல்ல
+wrong_number|none|none|யாருக்கு அனுப்புறீங்க? நான் அது இல்ல
+wrong_number|none|none|sir idhu enga appa number, avar edhuvum vaangala, vera yaaro number potrukanga
+wrong_number|none|none|அப்படி ஒரு ஆளே இங்க கிடையாது
+wrong_number|none|none|நீங்க தேடுறவங்க நம்பர் இது இல்லங்க
+wrong_number|none|none|person maathi msg panitinga
+wrong_number|none|none|அடிக்கடி இந்த ஆளுக்கு வர்ற மெசேஜ் எனக்கு வருது, நம்பர் கடைசில ஒரு இலக்கம் தப்பா இருக்கும்
+wrong_number|none|none|நம்பர் தப்புங்க
+wrong_number|none|none|இது என் நம்பர், நீங்க சொல்றவங்க யாருன்னே தெரியாது
+wrong_number|none|none|naan andha customer illa
+wrong_number|none|none|நான் கேரளால இருக்கேன், தமிழ்நாட்ல எனக்கு வீடே இல்ல. வேற யாருக்கோ அனுப்ப வேண்டியது
+wrong_number|none|none|தவறான எண்
+wrong_number|none|none|avanga number maathitanga, ipo idhu ennoda number
+wrong_number|none|none|அவரு என் பழைய ரூம்மேட், இப்ப எங்க இருக்கார்னு தெரியாது. என் நம்பர ஏன் குடுத்தான்னும் தெரியல
+wrong_number|none|none|யாருப்பா அது, இங்க அந்த மாதிரி பேர்ல ஆள் இல்ல
+wrong_number|none|none|ஐயா இது வேற ஆள் நம்பர்
+wrong_number|none|none|naan oru school teacher, unga customer illa. number correct ah paarunga
+wrong_number|none|none|நீங்க கேக்குற ஆள் நான் இல்ல தம்பி
+wrong_number|none|none|இந்த நம்பர் இப்போ என்கிட்ட இருக்கு, முன்னாடி யார் வச்சிருந்தாங்கன்னு தெரியாது
+wrong_number|none|none|apdi yarum illa inga
+wrong_number|none|none|பேர் வேற, ஊர் வேற, எதுவும் எனக்கு சம்பந்தம் இல்ல. நம்பர் மாத்தி போட்டுட்டீங்க
+wrong_number|none|none|வேற யாருக்கோ போக வேண்டிய மெசேஜ் இது
+wrong_number|none|none|யாரு நீங்க தேடுறது? அந்த பேர்ல இங்க யாரும் இல்ல
+wrong_number|none|none|bro naan avan illa
+wrong_number|none|none|இந்த sim நான் போன வாரம் தான் வாங்குனேன், பழைய ஆளோட order-ஆ இருக்கும்
+wrong_number|none|none|number maari vandhuruku pola
+wrong_number|none|none|நான் சென்னைலயே இல்ல, இது வேற யாருக்கோ வந்திருக்கு
+wrong_number|none|none|நீங்க சொல்ற ஆள் யாருன்னே எனக்கு தெரியல, ஒரு வாரமா அவருக்கு வர்ற ஃபோன் எல்லாம் என்கிட்ட தான் வருது
+wrong_number|none|none|en per adhu illaye
+wrong_number|none|none|ஆள் மாறி message பண்றீங்க
+wrong_number|none|none|இது யாரோட parcel-னு தெரியல, என் நம்பர யாரோ தப்பா குடுத்திருக்காங்க
+wrong_number|none|none|நான் அவர் இல்லீங்க, நீங்க யாருக்கோ பேசுறீங்க
+wrong_number|none|none|thambi idhu vera aalu
+wrong_number|none|none|இந்த ஊருல நாப்பது வருசமா இருக்கேன், நீங்க சொல்ற பேருல ஒரு ஆள் கூட கிடையாது
+wrong_number|none|none|இது மளிகை கடை நம்பருங்க, நீங்க கேக்குறவர் இங்க இல்ல
+wrong_number|none|none|neenga thedura aal naan illa kannu
+wrong_number|none|none|நம்பர் ஒரு எண்ணு மாறிப்போச்சு போல, பாத்து போடுங்க
+wrong_number|none|none|எனக்கும் அந்த ஆளுக்கும் சம்பந்தமே இல்ல சாமி
+wrong_number|none|none|en per um ooru um vera, neenga solradhu vera yaaro
+wrong_number|none|none|முன்னாடி இந்த நம்பர் வச்சிருந்தவர நாங்க பாத்ததே இல்ல, அவருக்கு வந்ததா இருக்கும்
+wrong_number|none|none|நான் ஒரு நர்ஸ், நீங்க சொல்ற ஆள் யாருன்னே தெரியாது
+wrong_number|none|none|idhu ambulance control room number sir, neenga solra aal inga yaarum illa, line ah free ah vidunga
+wrong_number|none|none|சார் இது டாக்ஸி ஸ்டாண்ட், அந்த பேர்ல டிரைவர் யாரும் இல்ல
+wrong_number|none|none|avaru velaiya vittu poitaru, idhu ippo en number
+wrong_number|none|none|வேற ஒருத்தர் மெசேஜ் எனக்கு வந்துட்டு இருக்கு
+wrong_number|none|none|per um match aagala oorum match aagala, naan illa adhu
+wrong_number|none|none|நான் ஆம்பள, நீங்க மேடம்னு போட்டிருக்கீங்க, வேற ஆளுக்கு போக வேண்டியது
+wrong_number|none|none|thappana aalkitta pesitu irukeenga
+wrong_number|none|none|கம்பெனி போன் இது, அந்த ஆளு இங்க வேலையே பாக்கல
+wrong_number|none|none|நான் ஒரு டீச்சர், நீங்க சொல்றவங்க எங்க ஸ்கூல்ல கூட இல்ல
+wrong_number|none|none|ma neenga yaaro vera oruthavangaluku anupureenga
+wrong_number|none|none|அந்த பொண்ணு எனக்கு யாருன்னே தெரியாது பா
+wrong_number|none|none|நாங்க வீட்ல மொத்தமே மூணு பேர் தான், நீங்க சொல்ற பேர்ல யாரும் கிடையாது மா
+wrong_number|none|none|en number epdi andha order la vandhuchu, avangala yaarune theriyadhu
+wrong_number|none|none|ராங் நம்பர் மா
+wrong_number|none|none|idhu pudhu number, 2 naal dhan aachu, munnadi vera yaaro use pannirukaanga
+wrong_number|none|none|பாத்து அனுப்புங்க மா, நான் நீங்க நினைக்கிற ஆள் இல்ல
+wrong_number|none|none|நீங்க சொன்ன ஊர்ல எனக்கு யாரும் இல்ல, வேற யாருக்கோ போகணும் இது
+wrong_number|none|none|அய்யா நான் அவன் இல்லை 😂
+wrong_number|none|none|yaaruko anupuradhu enaku varudhu, paathu anupunga
+wrong_number|none|none|ஹலோ இது சலூன், நீங்க தேடுறவர் இங்க முடி வெட்டிக்க கூட வந்ததில்ல
+wrong_number|none|none|bro vera yaaro na, number check pannu
+wrong_number|none|none|பேரு தப்பு, ஊரு தப்பு, எல்லாமே தப்பு, நான் இல்ல
+wrong_number|none|none|naan vera state la iruken, andha aal naan illa
+wrong_number|none|none|எனக்கும் இந்த மெசேஜுக்கும் சம்பந்தம் இல்ல, வேற ஆள பாருங்க
+wrong_number|none|none|indha peru ketu oru 10 per msg pannitaanga, adhu naan illa nga
+wrong_number|none|none|சிம் கம்பெனிக்காரன் யாரோ பழைய நம்பர எனக்கு குடுத்துட்டான், அவருக்கு வந்த மெசேஜ் இது
+which_order|none|none|என்ன பார்சல்?
+which_order|none|none|யாருங்க நீங்க
+which_order|none|none|evlo kattanum?
+which_order|none|none|நிறைய ஆர்டர் போட்டிருக்கேன், இது எதுன்னு தெரியல
+which_order|none|none|எப்ப வரும்?
+which_order|none|none|entha company la irundhu
+which_order|none|none|மொத்தம் எவ்ளோ ரூபா ரெடி பண்ணி வைக்கணும்
+which_order|none|none|உள்ள என்ன பொருள் இருக்குன்னு சொல்லுங்க, எனக்கு ஞாபகம் இல்ல
+which_order|none|none|en parcel ipo enga iruku
+which_order|none|none|யாரு அனுப்பினாங்க இத
+which_order|none|none|இது எந்த ஆர்டர்
+which_order|none|none|neenga yaru
+which_order|none|none|ரூபா எவ்வளவு
+which_order|none|none|போன வாரம் புக் பண்ண குக்கரா இல்ல சேலையா இது
+which_order|none|none|delivery eppo aagum sir
+which_order|none|none|என் பேர்ல வந்திருக்கா? அனுப்புனது யாருன்னு பார்சல் மேல இருக்குமே
+which_order|none|none|பொருளோட போட்டோ இருந்தா அனுப்புங்க, எதுன்னு பாக்கறேன்
+which_order|none|none|total amount sollunga
+which_order|none|none|இன்னும் எத்தன நாள் ஆகும் வர்றதுக்கு
+which_order|none|none|நீங்க எந்த கூரியர்ல இருந்து பேசறீங்க
+which_order|none|none|பார்சல்ல என்ன இருக்கு
+which_order|none|none|naan 4 item order pannen, adhula edhu idhu
+which_order|none|none|எங்கேர்ந்து வருது இது
+which_order|none|none|எவ்ளோ பணம் எடுத்து வைக்கணும்னு சொன்னா நல்லா இருக்கும்
+which_order|none|none|order id kudunga check panren
+which_order|none|none|இன்னும் வரல, எப்போ தான் வரும்
+which_order|none|none|மன்னிக்கணும் யார்னு தெரியலையே, நம்பர் சேவ் ஆகல
+which_order|none|none|என் வீட்டுக்காரர் ஏதோ போட்டிருப்பாரு, என்ன பொருள்னு தெரியுமா
+which_order|none|none|parcel status enna
+which_order|none|none|விலை என்ன போட்டிருக்கு அதுல
+which_order|none|none|என்ன ஆர்டர்னு கொஞ்சம் சொல்றீங்களா
+which_order|none|none|yaar neenga enna venum
+which_order|none|none|மீசோல போட்டதா இல்ல அமேசானா
+which_order|none|none|rate evlo
+which_order|none|none|பார்சல் எங்க வரைக்கும் வந்திருக்கு
+which_order|none|none|இன்னைக்கு வருமா வராதா
+which_order|none|none|chinna box ah periya box ah, enna item nu terila
+which_order|none|none|கேஷ் எவ்ளோ குடுக்கணும் சரியா சொல்லுங்க, சில்லறை மாத்தி வைக்கணும்
+which_order|none|none|இது எந்த கடையோட மெசேஜ்
+which_order|none|none|என் ஆர்டர் நம்பர் என்ன
+which_order|none|none|பார்சலா? எனக்கா? என்னது அது
+which_order|none|none|yaru pa idhu
+which_order|none|none|நான் பாக்கி எவ்ளோ தரணும்
+which_order|none|none|போன மாசம் போட்ட புடவை ஆர்டரா இது
+which_order|none|none|epo dhan varum andha parcel, romba naal aachu
+which_order|none|none|எந்த வெப்சைட்ல இருந்து வந்த பொருள்
+which_order|none|none|cod amount?
+which_order|none|none|யார் பேருக்கு வந்திருக்கு, என்ன எடை, எதாவது விவரம் சொல்லுங்க
+which_order|none|none|கூரியர் கிளம்பிட்டாரா, எங்க வந்துட்டு இருக்காரு
+which_order|none|none|onnum puriyala enna parcel edhuku msg
+which_order|none|none|எந்த parcel? நான் மூணு order போட்டிருக்கேன்
+which_order|none|none|yaaru bro neenga
+which_order|none|none|எவ்ளோ காசு ரெடியா வைக்கணும்
+which_order|none|none|idhu headphone ah illa charger ah
+which_order|none|none|எப்போ வரும்னு சொலுங்க
+which_order|none|none|enna item nu sollunga, marandhu poiten
+which_order|none|none|மொத்தம் எவ்ளோ வருது delivery charge சேத்து
+which_order|none|none|amazon ah flipkart ah
+which_order|none|none|பாசல்ல என்ன இருக்கு
+which_order|none|none|inum evlo nal agum en parsal vara
+which_order|none|none|நீங்க எந்த கம்பெனி bro, logo-வ வச்சு கண்டுபிடிக்க முடியல
+which_order|none|none|order id anupunga paakuren
+which_order|none|none|அந்த book set-ஆ, இல்ல t-shirt-ஆ
+which_order|none|none|rate evlo potruku
+which_order|none|none|ரெண்டு நாள் முன்னாடி போட்டதா, இல்ல போன மாசம் போட்டதா
+which_order|none|none|யாரு தம்பி பேசுறது
+which_order|none|none|என்ன பொருள்னு சொல்லுங்கய்யா
+which_order|none|none|evlo kasu thmbi
+which_order|none|none|வெத பாக்கெட்டா, இல்ல மருந்தா
+which_order|none|none|எத்தன ரூவா குடுகணும்
+which_order|none|none|enga irundhu pesureenga
+which_order|none|none|பையன் ஏதோ வரும்னு சொன்னான், அதுவா இது
+which_order|none|none|பயிரு காயுது தம்பி, அந்த பம்பு எப்பதான் வந்து சேரும்னு ஒரு வார்த்தை சொல்லுங்க
+which_order|none|none|enga kadaiku dhinam 5 parcel varum, idhu edhu
+which_order|none|none|யாரு அனுப்பினது இது
+which_order|none|none|neenga courier ah illa kadaikaarara
+which_order|none|none|சேலையா அது? பொண்ணு அனுப்புறேன்னு சொன்னா
+which_order|none|none|பில்லு எவ்வளவுக்கு போட்டிருக்கு
+which_order|none|none|ஒரு மாசமா வழி பாத்துட்டு இருக்கேன் தம்பி, அது என்னைக்கு தான் என் கைக்கு வந்து சேரும்
+which_order|none|none|எந்த ஊருல இருந்து வந்திருக்கு பார்சல்
+which_order|none|none|சார் நீஙக யாரு எங்கிருந்து
+which_order|none|none|அது BP மிஷினா
+which_order|none|none|amount sollunga, wife kitta solli vechuduren
+which_order|none|none|எவ்வளவு நாளா பெண்டிங்ல இருக்கு இது, எந்த ஆர்டர்
+which_order|none|none|idhu en wife order ah, en order ah
+which_order|none|none|இன்னிக்கு வருமா வராத
+which_order|none|none|kaasu evlo ready pannanum anna
+which_order|none|none|யார் பேர்ல இருக்கு பார்சல்
+which_order|none|none|இன்னும் எத்தன நாள் ஆகும்
+which_order|none|none|ena compny nu sollave ila
+which_order|none|none|ரெயின் கோட்டா? அது வந்துடுச்சே, வேற எதுவா
+which_order|none|none|which item sir
+which_order|none|none|COD எவ்ளோ அண்ணா
+which_order|none|none|edhu pathi pesureenga
+which_order|none|none|டிராக்கிங் நம்பர் அனுப்புங்க எங்க இருக்குன்னு பாக்கணும்
+which_order|none|none|டயப்பரா, துணியா, எது மா இது
+which_order|none|none|evlo ma total
+which_order|none|none|யாரு மா நீங்க, எனக்கு புரியல
+which_order|none|none|அந்த சேலை தானே? ப்ளவுஸ் பிட் இருக்குமா
+which_order|none|none|எப்ப கைக்கு கிடைக்கும், விசேஷம் நெருங்குது
+which_order|none|none|பாப்பாவுக்கு ஃப்ராக் ஒண்ணும் எனக்கு நைட்டி ஒண்ணும் போட்டேன், இப்ப வர்றது அதுல எது மா
+which_order|none|none|நான் நிறைய போட்டிருக்கேன் மா, பொருளோட பேர் சொல்லுங்க
+which_order|none|none|meesho la irundha ma
+which_order|none|none|காசு எவ்ளோ எடுத்து வைக்கட்டும், மாமியார் கேக்குறாங்க
+which_order|none|none|innum dispatch aagalaya
+which_order|none|none|இது ஹஸ்பண்ட் போட்டதா இருக்கும், என்னனு சொல்ல முடியுமா
+which_order|none|none|enna order idhu, photo iruka
+which_order|none|none|எங்க வந்துட்டு இருக்கு இப்ப பார்சல்
+which_order|none|none|unga company per enna ma
+which_order|none|none|விலை 799-ஆ 899-ஆ, சரியா சொல்லுங்க
+which_order|none|none|யாருய்யா நீங்க
+which_order|none|none|enna parcel, enaku nyabagam illa
+which_order|none|none|எத்தன ரூபா ப்ரோ ஒரேயடியா சொல்லு
+which_order|none|none|sarakku edhu, shirt ah pant ah
+which_order|none|none|உள்ள என்னதான் இருக்கு, பாம் இல்லயே 😂
+which_order|none|none|kadasila epo than varum
+which_order|none|none|நீங்க ஸ்விக்கியா
+which_order|none|none|bill amount with gst evlo
+which_order|none|none|எங்க இருந்து வர்றீங்க, என்ன கம்பெனி
+which_order|none|none|naan dhinam edhavadhu poduven, idhu edhu
+which_order|none|none|வர்றதுக்கு லேட் ஆகுமா இன்னும்
+which_order|none|none|parcel yaar anuppuna, per iruka
+which_order|none|none|எவ்வளவு பெரிய பாக்ஸ் அது, உள்ள என்ன
+which_order|none|none|அந்த ஸ்பேர் பார்ட்ஸ் ஆர்டரா, இல்ல ஆயில் கேனா
+discount|none|none|கொஞ்சம் குறைச்சுக்க கூடாதா
+discount|none|none|delivery charge illama kudutha vangikren
+discount|none|none|வெளிய கடைல இத விட கம்மியா குடுக்கறாங்க, ரேட் பாத்து சொல்லுங்க
+discount|none|none|எனக்கு பணத்த திருப்பி குடுங்க
+discount|none|none|discount iruka?
+discount|none|none|இவ்ளோ லேட் பண்ணீங்க, அதுக்காகவாவது ஒரு நூறு ரூபா கம்மி பண்ணுங்க
+discount|none|none|500 னா ஓகே, அதுக்கு மேல தர முடியாது
+discount|none|none|ரேட் ஜாஸ்தியா இருக்கே, கம்மி பண்ணுங்க
+discount|none|none|refund kidaikuma
+discount|none|none|டெலிவரி சார்ஜ் எதுக்கு தனியா, அத எடுத்துடுங்க
+discount|none|none|வெப்சைட்ல இப்போ 200 ரூபா கம்மியா காட்டுது, அந்த ரேட்டுக்கே தருவீங்களா
+discount|none|none|konjam kammi panna vangikaren anna
+discount|none|none|ஏழை பாழைக்கு கொஞ்சம் பாத்து பண்ணுங்க சாமி
+discount|none|none|கூப்பன் எதாவது இருக்கா
+discount|none|none|இவ்ளோ விலையா! கொஞ்சம் குறைச்சு குடுங்க பிரதர்
+discount|none|none|panatha return podunga en account ku
+discount|none|none|ஸ்டூடண்ட் சார் நான், எதாவது ஆஃபர் போட்டு தாங்க
+discount|none|none|டெலிவரி ஃப்ரீனு சொல்லி தானே ஆர்டர் எடுத்தீங்க, இப்ப 60 ரூபா எதுக்கு
+discount|none|none|last price sollunga
+discount|none|none|பாதி விலைக்கு குடுத்தா எடுத்துக்கறேன்
+discount|none|none|ரவுண்டா ஆயிரம் வச்சுக்கோங்க, மிச்சத்த விட்டுடுங்க
+discount|none|none|தீபாவளி ஆஃபர் ரேட்டுக்கு கிடைக்குமா
+discount|none|none|shipping free ah pannunga sir
+discount|none|none|நல்ல கஸ்டமர் சார் நான், எப்பவும் வாங்குறேன். கொஞ்சம் சலுகை குடுங்க
+discount|none|none|amount jasthi, 100 kuraichika mudiyuma
+discount|none|none|காசு வாபஸ் எப்ப வரும் எனக்கு
+discount|none|none|அடுத்த கடைல இதே பேன் முன்னூறு ரூபா கம்மி, நீங்களும் குறைங்க வாங்கிக்கறேன்
+discount|none|none|வண்டி சத்தம் எல்லாம் குடுக்க முடியாது, பொருள் காசு மட்டும் தான்
+discount|none|none|ரேட்ல எதாவது பாத்து குறைங்களேன்
+discount|none|none|cash back edhavadhu kidaikuma
+discount|none|none|எம்ஆர்பி விட ஜாஸ்தி போட்டிருக்கீங்களே, குறைச்சு தாங்க
+discount|none|none|டெலிவரி காசு உங்க பொறுப்பு, நான் குடுக்க மாட்டேன்
+discount|none|none|romba costly pa, 20% off kudutha eduthukren
+discount|none|none|முன்னாடி கேன்சல் பண்ண ஆர்டர் காசு இன்னும் வரல, அத முதல்ல குடுங்க
+discount|none|none|பேரம் பேசலாமா 😁 ஒரு 50 ரூபா
+discount|none|none|naan student bro, mess bill kattave kaasu pathala, konjam korachu kudutha vaangikuven
+discount|none|none|பத்து நாள் late, நானும் பொறுமையா இருந்தேன், அதுக்காகவாச்சும் பில்லுல ஏதாச்சும் கம்மி பண்ணுங்க
+discount|none|none|delivery charge eduthudunga, appo vaangikiren
+discount|none|none|உங்க site-லயே இப்போ 300 கம்மியா காட்டுது, அதே விலைக்கு தாங்க
+discount|none|none|pona maasam thirupi kudutha bag ku innum kaasu varala, eppo dhan en account ku varum
+discount|none|none|coupon போட மறந்துட்டேன், இப்போ apply பண்ண முடியுமா
+discount|none|none|399 na ok bro
+discount|none|none|மாச கடைசி, விலைய பாத்து போட்டுக் குடுங்க
+discount|none|none|offer edhavadhu iruka
+discount|none|none|பெரியவங்களுக்கு பாத்து கொறச்சு குடுங்கப்பா
+discount|none|none|கொண்டு வர்ற கூலி தனியா வேறயா, அத விட்டுடுங்க
+discount|none|none|500 rubaiku mudichikalam
+discount|none|none|வெள்ளாமை இல்லாத நேரம், ஏதாச்சும் அனுசரிச்சு போடுங்க
+discount|none|none|மாசா மாசம் உங்ககிட்ட தான் வாங்குறேன், பழைய கஸ்டமருக்கு ஒரு மரியாதையா விலைய இறக்கி குடுங்க
+discount|none|none|பாதி விலைக்கு தந்தா வாங்கிக்கிறேன்
+discount|none|none|மொத்தமா பத்து எடுத்தேன், ஒண்ணு மேல அம்பது ரூவா கம்மி பண்ண மாட்டீங்களா
+discount|none|none|இந்த விலைக்கு வாங்கி வித்தா எனக்கு ஒண்ணுமே நிக்காது, கொஞ்சம் இறங்கி வாங்க
+discount|none|none|பொருள் சரியில்லன்னா என் காசு திரும்ப வருமா
+discount|none|none|நாலு தடவ அலைய விட்டுட்டீங்க, ஒரு நூறு ரூபா கம்மி பண்ணுங்க
+discount|none|none|auto otti polaikuren anna, paathu korachu kudunga
+discount|none|none|டெலிவரி ஃப்ரீனு தானே போட்டிருந்தீங்க, இப்ப எதுக்கு 60 ரூபா
+discount|none|none|MRP vida jaasthi iruku, koraikanum
+discount|none|none|staff discount maadhiri ethum iruka nurse ku
+discount|none|none|அவ்வளவு ரூபா இப்ப கைல இல்ல, 800-க்கு முடிச்சுக்கலாமா
+discount|none|none|pona order la oru item kammi, adhuku ennoda 250 rupees thirumba varanum, adha mudhalla paarunga
+discount|none|none|மெடிக்கல் ஷாப்ல இதே பொருள் கம்மி, அந்த ரேட்டுக்கு தர முடியுமா
+discount|none|none|கொஞ்சம் அட்ஜஸ்ட் பண்ணுங்க சார் ரேட்ல
+discount|none|none|அம்மா கிட்ட 500 தான் இருக்கு, மீதிய விட்டுடுங்களேன்
+discount|none|none|late delivery ku compensation kudupeengala
+discount|none|none|ரெண்டு செட் எடுத்தேன்ல, ஒரு செட்டுக்காச்சும் கம்மி பண்ணுங்க மா
+discount|none|none|porul 200 dhan, adha kondu vara 80 ah, shipping free pannunga ma please
+discount|none|none|போன தடவ குடுத்த அதே ஆஃபர் இதுக்கும் உண்டா
+discount|none|none|deepavali offer la 20% nu potturundhadhe, adhu kidaikuma
+discount|none|none|திருப்பி அனுப்பின சேலைக்கு பணம் இன்னும் வரலயே
+discount|none|none|konjam rate paathu sollunga akka
+discount|none|none|கடைல பேரம் பேசுற மாதிரி இங்க பேச முடியாதா 😄 கொஞ்சம் குறைங்க
+discount|none|none|சும்மா குடுத்தா வாங்கிக்கிறேன் 😜
+discount|none|none|round ah 1000 pannikalam boss
+discount|none|none|ஒரு வாரம் தாமதம், அதுக்கு ரேட்ல ஏதாவது பாத்து செய்யுங்க
+discount|none|none|GST illama bill podunga, kammi aagumla
+discount|none|none|வண்டி வாடகைய நீங்க ஏத்துக்கோங்க, பொருளுக்கு மட்டும் காசு தர்றேன்
+discount|none|none|cashback varuma idhuku
+discount|none|none|இந்த விலைக்கு இது ரொம்ப ஓவர், ஒரு 200 குறைங்க
+discount|none|none|en panatha thirupi kudunga mudhalla
+discount|none|none|தம்பி ரேட் ஜாஸ்தி, கடைசி விலை என்ன
+stop_messages|none|none|மெசேஜ் அனுப்பாதீங்க
+stop_messages|none|none|stop
+stop_messages|none|none|எத்தன தடவ தான் மெசேஜ் பண்ணுவீங்க, போதும்
+stop_messages|none|none|msg pannadhinga pls
+stop_messages|none|none|காலைல இருந்து நொய் நொய்னு மெசேஜ், நிறுத்துங்க ப்ளீஸ்
+stop_messages|none|none|இந்த நம்பர லிஸ்ட்ல இருந்து எடுத்துடுங்க
+stop_messages|none|none|இனிமே எனக்கு மெசேஜ் வர கூடாது
+stop_messages|none|none|daily 10 msg varudhu ungaluku vera velai illaya, niruthunga
+stop_messages|none|none|தொந்தரவு பண்ணாதீங்க
+stop_messages|none|none|தூங்கற நேரத்துல எல்லாம் டிங் டிங்னு வருது, போதும் சாமி விடுங்க
+stop_messages|none|none|unsubscribe
+stop_messages|none|none|ஒரே மெசேஜ திரும்ப திரும்ப அனுப்பி உயிர எடுக்காதீங்க
+stop_messages|none|none|போதும் நிறுத்துங்க
+stop_messages|none|none|whatsapp la thollai panadheenga, block panniduven
+stop_messages|none|none|எதுக்கு சும்மா சும்மா மெசேஜ் போட்டுட்டே இருக்கீங்க
+stop_messages|none|none|இதுக்கு மேல ஒரு மெசேஜ் வந்துச்சுன்னா ரிப்போர்ட் அடிச்சிடுவேன்
+stop_messages|none|none|don't text me again
+stop_messages|none|none|என்னை விட்டுடுங்கப்பா, மெசேஜ் வேணாம்
+stop_messages|none|none|எனக்கு எந்த தகவலும் அனுப்ப வேண்டாம்
+stop_messages|none|none|ethana murai solradhu msg podadhinga nu
+stop_messages|none|none|ஆபீஸ்ல இருக்கேன், சும்மா போன் அடிச்சுட்டே இருக்கு உங்க மெசேஜால. நிறுத்துறீங்களா
+stop_messages|none|none|no more messages
+stop_messages|none|none|டார்ச்சர் பண்ணாதீங்க விடுங்க
+stop_messages|none|none|இந்த வாட்ஸ்அப் மெசேஜ் எல்லாம் வராம பண்ண முடியுமா
+stop_messages|none|none|தயவுசெய்து இந்த எண்ணுக்கு செய்தி அனுப்ப வேண்டாம்
+stop_messages|none|none|sollitten la, apram yen thirumba msg pannitu irukinga
+stop_messages|none|none|ராத்திரி 11 மணிக்கு எல்லாம் மெசேஜ் போடுறீங்களே மனுஷன் தூங்க வேணாமா, இனி அனுப்பாதீங்க
+stop_messages|none|none|enna block panna vaikadheenga, stop texting
+stop_messages|none|none|நம்பர டெலிட் பண்ணுங்க, இனி எதுவும் வரக்கூடாது எனக்கு
+stop_messages|none|none|ஸ்டாப்
+stop_messages|none|none|class-ல phone அடிச்சுட்டே இருக்கு, இனிமே அனுப்பாதீங்க
+stop_messages|none|none|evlo msg bro, vidunga
+stop_messages|none|none|காலைல இருந்து பத்து தடவ கேட்டுட்டீங்க, போதும்
+stop_messages|none|none|எதுக்கு இவ்ளோ notification, தலை வலிக்குது
+stop_messages|none|none|block panna vechuradheenga
+stop_messages|none|none|naan already badhil solliten, thirumba thirumba ketkadheenga
+stop_messages|none|none|இந்த நம்பருக்கு மெசேஜ் போடறத நிறுத்துங்க
+stop_messages|none|none|exam time, summa ping pannitu irukadheenga
+stop_messages|none|none|ராத்திரி 11 மணிக்கு கூடவா message பண்ணுவீங்க
+stop_messages|none|none|நைட்டு தூக்கமே போச்சு உங்க மெசேஜால, விட்டுடுங்கப்பா
+stop_messages|none|none|பூஜை நேரத்துல கூட போன் டிங் டிங்னு அடிக்குது, போதும் சாமி இனி விட்டுருங்க
+stop_messages|none|none|கடைல கூட்டம் நிக்குது, வியாபார நேரத்துல சும்மா சும்மா எழுதி தொந்தரவு பண்ணாதீங்க
+stop_messages|none|none|எத்தன தடவ தான் சொல்றது, இனிமே எழுதாதீங்க
+stop_messages|none|none|டொய்ங் டொய்ங்னு அடிச்சுட்டே இருக்கு, நிப்பாட்டுங்க
+stop_messages|none|none|indha number ku ini anupadheenga thambi
+stop_messages|none|none|வயசானவங்கள இப்படி படுத்தாதீங்கப்பா மெசேஜ் போட்டு
+stop_messages|none|none|oru naalaiku ethana msg, kadai velai paakanum
+stop_messages|none|none|என் நம்பர உங்க லிஸ்ட்ல இருந்து எடுத்துடுங்க
+stop_messages|none|none|டியூட்டி நேரத்துல இப்படி அனுப்பிட்டே இருந்தா வேலை போயிடும் எனக்கு
+stop_messages|none|none|naan thoonganum, night duty, message podadheenga
+stop_messages|none|none|வண்டி ஓட்டும்போது போன் அடிச்சுட்டே இருக்கு உங்களால, போதும்ங்க
+stop_messages|none|none|leave me alone pa
+stop_messages|none|none|ஒரே மெசேஜ் அஞ்சு தடவ வருது
+stop_messages|none|none|no more msgs sir please
+stop_messages|none|none|OT-ல இருக்கும்போது கூட விடல நீங்க, இனி வேண்டாம் இந்த மெசேஜ்
+stop_messages|none|none|daily idhe thollai ah poche
+stop_messages|none|none|என்னய விட்டுருங்க சாமி, தினமும் உங்க மெசேஜ் தான்
+stop_messages|none|none|குழந்தை இப்ப தான் தூங்குச்சு, உங்க மெசேஜ் சத்தத்துல எழுந்துடுச்சு, இனி அனுப்பாதீங்க
+stop_messages|none|none|ippadi thodarndhu msg panna epdi ma
+stop_messages|none|none|கல்யாண வீட்ல இருக்கேன், மெசேஜ் போடாம நிம்மதியா இருக்க விடுங்க
+stop_messages|none|none|same question ah ethana vaati kepeenga
+stop_messages|none|none|ஸ்டாஃப் மீட்டிங்ல போன் கத்திட்டே இருந்துச்சு உங்களால, தயவுசெஞ்சு இதோட நிறுத்திக்கோங்க
+stop_messages|none|none|unsubscribe epdi panradhu
+stop_messages|none|none|தினமும் குட் மார்னிங் மாதிரி உங்க மெசேஜ், போதும்பா
+stop_messages|none|none|enna ma idhu oru naalaiku 6 msg, badhil sonnalum vidama thirumba thirumba varudhu
+stop_messages|none|none|எனக்கு இந்த மாதிரி மெசேஜ் வரக்கூடாது இனிமே
+stop_messages|none|none|dei vidungada saami, ethana msg
+stop_messages|none|none|போதும் நிறுத்து
+stop_messages|none|none|நான் என்ன உங்க சொந்தக்காரனா, நாளைக்கு நாலு வாட்டி விசாரிக்க
+stop_messages|none|none|phone full ah unga msg dhan, please venam
+stop_messages|none|none|இன்னொரு மெசேஜ் வந்துச்சு, நேரா போலீஸ் தான்
+stop_messages|none|none|stop it ya
+stop_messages|none|none|தூங்கும்போது கூட டிங் டிங்னு, கொல்றீங்க
+stop_messages|none|none|reply panra varaikum vida maateengala, azhudhuduven
+stop_messages|none|none|ஸ்பேம் மாதிரி அனுப்பிட்டே இருக்கீங்க, இதோட முடிச்சுக்கோங்க
+angry|none|none|லூசா நீங்க
+angry|none|none|உருப்படாத கம்பெனி
+angry|none|none|waste service da dei
+angry|none|none|இவனுங்களுக்கு வேற வேலையே இல்ல
+angry|none|none|ச்சீ வெக்கமா இல்ல உங்களுக்கு
+angry|none|none|போய்யா
+angry|none|none|kevalamana service
+angry|none|none|திருட்டு பசங்க
+angry|none|none|மூளைனு ஒன்னு இருக்கா உங்களுக்கெல்லாம்
+angry|none|none|worst worst worst 😡
+angry|none|none|எரிச்சலா வருது உங்கள பாத்தா
+angry|none|none|dubakoor company
+angry|none|none|அறிவு கெட்டவங்க
+angry|none|none|நீங்கலாம் எதுக்கு கம்பெனி நடத்துறீங்க, போய் மாடு மேய்ங்க
+angry|none|none|poda loosu
+angry|none|none|பொறுப்பே இல்லாத ஜென்மங்க
+angry|none|none|thoo
+angry|none|none|மொக்க சர்வீஸ், மொக்க கம்பெனி
+angry|none|none|dei comedy piece ungalala oru velaiyum olunga seiya theriyadha
+angry|none|none|கழுதைங்களா
+angry|none|none|நாசமா போங்க
+angry|none|none|useless fellows
+angry|none|none|உங்கள மாதிரி சோம்பேறி கும்பல நான் பாத்ததே இல்ல
+angry|none|none|ungalukku ellam yaaru velai kuduthadhu, kirukku pasanga
+angry|none|none|த்தூ இதெல்லாம் ஒரு பொழப்பு
+angry|none|none|சரியான மொக்க கம்பெனி
+angry|none|none|waste fellows
+angry|none|none|உங்கள நம்பினா உருப்பட்ட மாதிரி தான்
+angry|none|none|loosu pasanga service
+angry|none|none|த்தூ இதெல்லாம் ஒரு கம்பெனி
+angry|none|none|worst da neenga ellam
+angry|none|none|காமெடி பீஸுங்க 😡
+angry|none|none|வெவஸ்தை கெட்ட பயலுக
+angry|none|none|poda poi vera vela paaru
+angry|none|none|நாசமா போக உங்க வியாபாரம்
+angry|none|none|thandam, ellame thandam
+angry|none|none|பித்தலாட்டக்காரனுங்க
+angry|none|none|கூறுகெட்டவனுங்களா
+angry|none|none|சம்பளம் மட்டும் கரெக்ட்டா வாங்குவீங்க, வேலை ஒண்ணும் உருப்படியா செய்ய மாட்டீங்க, பொறுப்பில்லாத ஜென்மங்க
+angry|none|none|unga service ku oru kumbidu 🙏😡
+angry|none|none|மனசாட்சியே இல்லாதவங்க
+angry|none|none|muttal pasanga
+angry|none|none|அறிவு இருக்கா உங்களுக்கெல்லாம்
+angry|none|none|unga company ku oru award kudukanum, ooru la irukura ella somberi um anga dhan irukaanga pola
+angry|none|none|கேவலமான சர்வீஸ், வெக்கமா இல்ல
+angry|none|none|ச்சே என்ன ஜென்மங்களோ
+angry|none|none|romba kevalam unga company
+angry|none|none|வாய தொறந்தா பொய், ஒரு நாளாச்சும் உண்மை பேசியிருக்கீங்களா, ஏமாத்து பேர்வழிங்க
+angry|none|none|chi, mosamaana aalunga
+angry|none|none|உங்களுக்கு வெக்கம் மானம் எதுவும் கிடையாதா
+angry|none|none|irresponsible idiots
+angry|none|none|இத்தன வருசத்துல இவ்வளவு மட்டமான, ஒண்ணுக்கும் லாயக்கில்லாத ஒரு கூட்டத்த நான் பாத்ததே இல்ல
+angry|none|none|டுபாக்கூர் கம்பெனி
+angry|none|none|poi thola
+angry|none|none|உங்களுக்கெல்லாம் யாருய்யா வேலை குடுத்தது
+angry|none|none|onnuthukum udhavadha company
+angry|none|none|அட லூசுங்களா
+angry|none|none|kiruku pasanga
+angry|none|none|படு மட்டம், படு கேவலம்
+refuses|none|none|இல்ல
+refuses|none|none|முடியாது
+refuses|none|none|illa sir
+refuses|none|none|அதெல்லாம் வேணாங்க
+refuses|none|none|no
+refuses|none|none|இல்லைங்க
+refuses|none|none|mudiyathu pa
+refuses|none|none|வேணாம்
+refuses|none|none|ம்ஹூம் ஒத்து வராது
+refuses|none|none|nope
+refuses|none|none|இல்ல இல்ல
+refuses|none|none|கண்டிப்பா முடியாது
+refuses|none|none|illainga adhu vendam
+refuses|none|none|எனக்கு அதுல சம்மதம் இல்ல
+refuses|none|none|👎
+refuses|none|none|அது சரி வராது சார்
+refuses|none|none|no sir
+refuses|none|none|ஊஹூம்
+refuses|none|none|mudiyave mudiyadhu
+refuses|none|none|அப்படி எல்லாம் பண்ண வேணாம்
+refuses|none|none|வேண்டாங்க அது
+refuses|none|none|nah
+refuses|none|none|நான் ஒத்துக்க மாட்டேன்
+refuses|none|none|adhu velaiku aagadhu
+refuses|none|none|இல்லப்பா இல்ல
+refuses|none|none|இல்ல bro
+refuses|none|none|no bro
+refuses|none|none|ம்ஹூம்
+refuses|none|none|chance e illa
+refuses|none|none|இல்ல இல்ல அப்படி இல்ல
+refuses|none|none|அதெல்லாம் முடியாது bro
+refuses|none|none|இல்ல தம்பி
+refuses|none|none|அது ஆவாதுங்க
+refuses|none|none|illinga
+refuses|none|none|மாட்டேன்பா
+refuses|none|none|அப்படியெல்லாம் இல்லீங்க
+refuses|none|none|mudiyadhunga
+refuses|none|none|நீங்க சொல்றதுக்கு என்னால ஒத்துக்க முடியாதுங்க, அவ்வளவு தான் சொல்லுவேன்
+refuses|none|none|கண்டிப்பா முடியாது சார்
+refuses|none|none|illa anna
+refuses|none|none|அப்படி பண்ண முடியாது
+refuses|none|none|ஊஹும் இல்ல
+refuses|none|none|adhu correct illa
+refuses|none|none|சத்தியமா இல்ல
+refuses|none|none|இல்ல மா
+refuses|none|none|அது சரிப்பட்டு வராது மா
+refuses|none|none|illa pa mudiyadhu
+refuses|none|none|ஐயோ இல்ல
+refuses|none|none|no no
+refuses|none|none|இல்லங்க, நீங்க எழுதினதுல எனக்கு சம்மதம் இல்ல
+refuses|none|none|vaaipilla ma
+refuses|none|none|மாட்டேன்
+refuses|none|none|illa boss
+refuses|none|none|நோ வே
+refuses|none|none|அதெல்லாம் கிடையாது
+refuses|none|none|ப்ச் இல்ல
+refuses|none|none|othu varadhu bro
+refuses|none|none|இல்லவே இல்ல
+unclear|none|none|ஒரு நிமிஷம்
+unclear|none|none|சாப்டீங்களா
+unclear|none|none|hi
+unclear|none|none|யோசிச்சு சொல்றேன்
+unclear|none|none|நான் அப்புறம்
+unclear|none|none|😂😂
+unclear|none|none|அண்ணே ரெண்டு பிரியாணி ஒரு சிக்கன் 65 பார்சல்
+unclear|none|none|iru da call la iruken
+unclear|none|none|வீட்ல கேட்டு சொல்றேங்க
+unclear|none|none|gas booking ithula panlama
+unclear|none|none|ம்ம்ம் பாக்கலாம்
+unclear|none|none|இல்ல அது வந்து
+unclear|none|none|குட் மார்னிங் 🌹
+unclear|none|none|வேணும் ஆனா வேணாம் மாதிரியும் இருக்கு 😅
+unclear|none|none|மழை எப்ப நிக்கும்னு தெரியல
+unclear|none|none|enna solringa puriyala
+unclear|none|none|அக்கா பிளவுஸ் தச்சு முடிச்சிட்டீங்களா
+unclear|none|none|சரி... ஆனா
+unclear|none|none|sorry vera oruthar ku anupa vendiya msg
+unclear|none|none|???
+unclear|none|none|நேத்து மேட்ச் பாத்தீங்களா செம
+unclear|none|none|இருங்க வரேன்
+unclear|none|none|enna da pandra
+unclear|none|none|வணக்கம்
+unclear|none|none|டிவி ரிமோட் எங்க வச்சீங்க
+unclear|none|none|ippo pesa mudiyadhu
+unclear|none|none|அது சரி ஆனா எனக்கு என்னன்னா
+unclear|none|none|வண்டி சர்வீஸ் முடிஞ்சுதா, எப்ப வந்து எடுக்கலாம்
+unclear|none|none|haha super
+unclear|none|none|தெரியல பாப்போம்
+unclear|none|none|அம்மா கிட்ட கேக்கணும்
+unclear|none|none|வேணும்னா சொல்றேன், வேணாம்னாலும் சொல்றேன்
+unclear|none|none|k k apram
+unclear|none|none|தண்ணி கேன் ரெண்டு போடுங்க அண்ணா
+unclear|none|none|happy birthday machan 🎂
+unclear|none|none|ஹலோ ஹலோ கேக்குதா
+unclear|none|none|பார்சல் வந்து
+unclear|none|none|இப்ப வண்டி ஓட்டிட்டு இருக்கேன்
+unclear|none|none|result vandhuduchu da first class 🎉
+unclear|none|none|என்ன கொடுமை சார் இது 🤣
+unclear|none|none|எனக்கு தமிழ் டைப்பிங் வராது ரெண்டு
+unclear|none|none|EB bill katta last date eppo
+unclear|none|none|ஒரு அஞ்சு நிமிஷம் குடுங்க
+unclear|none|none|2 mins
+unclear|none|none|எங்க இருக்க நீ, வந்துட்டியா
+unclear|none|none|வேலை இருக்கா உங்க கம்பெனில, நான் டிரைவர்
+unclear|none|none|enna pannalam neenga sollunga
+unclear|none|none|ஆங்?
+unclear|none|none|மாவு அரைச்சு முடிச்சாச்சா அக்கா
+unclear|none|none|பாப்பா போன எடுத்து விளையாடிட்டு இருந்தா, அதுல போயிடுச்சு
+unclear|none|none|gud nite sweet dreams
+unclear|none|none|நான் அத வந்து நாளைக்கு
+unclear|none|none|சிக்னல் இல்ல
+unclear|none|none|யாருக்கும் சொல்லாதீங்க நான் தான் பேட்மேன் 🦇
+unclear|none|none|enna panradhunu theriyala vangalama vendama
+unclear|none|none|அப்ப சரி... இல்ல வேணாம்... இருங்க யோசிக்கிறேன்
+unclear|none|none|hello
+unclear|none|none|ஆமா இல்ல
+unclear|none|none|டிக்கெட் கன்ஃபார்ம் ஆயிடுச்சா
+unclear|none|none|seri seri paakalam
+unclear|none|none|உங்களுக்கும் வாழ்த்துக்கள் 🙏
+unclear|none|none|மெசேஜ் பாத்தேன்
+unclear|none|none|recharge offer edhavadhu iruka 1.5gb la
+unclear|none|none|அப்புறம் பேசறேன்
+unclear|none|none|wait pannunga
+unclear|none|none|உங்க வீட்ல எல்லாரும் சௌக்கியமா
+unclear|none|none|போட்டோ வந்துச்சா மாப்ள
+unclear|none|none|idhu enna pudhu app ah
+unclear|none|none|ரெண்டு கிலோ தக்காளி, ஒரு கட்டு கொத்தமல்லி, அரை கிலோ வெங்காயம்
+unclear|none|none|என்னமோ சொல்றீங்க ஒன்னும் புரியல
+unclear|none|none|oru velai
+unclear|none|none|ஹி ஹி
+unclear|none|none|பாட்டிக்கு கண்ணு தெரியாது, பேரன் வந்து படிச்சு சொல்லுவான்
+unclear|none|none|இருந்தாலும் பரவால்ல விடுங்க
+unclear|none|none|theriyala theriyala
+unclear|none|none|மீன் வாங்கிட்டு வரவா இல்ல சிக்கனா
+unclear|none|none|charge illa phone la 2%
+unclear|none|none|என்னது
+unclear|none|none|வேணும்னு நினைச்சேன் ஆனா இப்ப
+unclear|none|none|தப்பா அனுப்பிட்டேன் அத கண்டுக்காதீங்க
+unclear|none|none|loan venuma nu call panringa la adhu neengala
+unclear|none|none|😴
+unclear|none|none|கவிதை கவிதை
+unclear|none|none|padichu paathutu reply panren
+unclear|none|none|கொஞ்சம் பொறுங்க
+unclear|none|none|yosikanum
+unclear|none|none|டேய் கிரிக்கெட் ஆட வரியா
+unclear|none|none|ஆட்டோ வருமா அண்ணா, ஸ்டேஷன் வரைக்கும்
+unclear|none|none|avaru kitta kettu
+unclear|none|none|என் போன் இல்ல இது, அக்கா போன். அவ வந்ததும் சொல்றேன்
+unclear|none|none|ஏதோ ஒன்னு
+unclear|none|none|sari illa
+unclear|none|none|இன்னைக்கு என்ன குழம்பு
+unclear|none|none|பேட்டரி போக போகுது அப்ப
+unclear|none|none|lol 🤣🤣
+unclear|none|none|பரவால்ல
+unclear|none|none|epdi irukinga romba naal aachu
+unclear|none|none|முடி வெட்ட எவ்ளோ, இன்னைக்கு கடை தொறந்திருக்கா
+unclear|none|none|வாங்கலாமா வேணாமான்னு வீட்ல ஒரே சண்டை, முடிவு ஆகட்டும்
+unclear|none|none|adhu dhaan
+unclear|none|none|நீங்க சொல்றதும் சரி தான் ஆனா நான் சொல்றதும் சரி தான்
+unclear|none|none|மிஸ்டு கால் பாத்தேன், யாரு கூப்பிட்டா
+unclear|none|none|asdfgh
+unclear|none|none|ஆமான்னா ஆமா இல்லன்னா இல்ல
+unclear|none|none|இப்ப சொல்ல முடியாது, நிலைமை அப்படி
+unclear|none|none|ஒரு நிமிஷம் bro
+unclear|none|none|saptiya
+unclear|none|none|hmm
+unclear|none|none|lecturer வர்றாரு அப்புறம் பேசலாம்
+unclear|none|none|dei naalaiku assignment submit pannanuma
+unclear|none|none|லோல் 😂😂
+unclear|none|none|நான் என்ன சொல்ல வந்தேன்னா
+unclear|none|none|யோசிச்சு சொல்ரேன்
+unclear|none|none|bro unga company la part time job iruka
+unclear|none|none|அது வந்து
+unclear|none|none|macha 5 mani ku turf ku vandhuru, shoes eduthutu vaa, team la oru aal korayudhu
+unclear|none|none|??
+unclear|none|none|charge இல்ல phone off ஆக போகுது
+unclear|none|none|room-ல கேட்டுட்டு சொல்றேன்
+unclear|none|none|wifi password enna da
+unclear|none|none|மெஸ்ல இன்னிக்கு என்ன சாபாடு
+unclear|none|none|ok but
+unclear|none|none|ஓ அப்படியா
+unclear|none|none|voice note kekka mudiyala ippo
+unclear|none|none|notes அனுப்பு மச்சி, நாளைக்கு test
+unclear|none|none|paakalam
+unclear|none|none|லெட் மீ திங்க்
+unclear|none|none|CSK jeikkuma innaiku 😄
+unclear|none|none|வேணுமா வேணாமான்னு எனக்கே தெரியல
+unclear|none|none|கண்ணாடி எடுத்துட்டு வர்றேன் இரு
+unclear|none|none|சோறு சாப்ட்டியாப்பா
+unclear|none|none|தக்காளி கிலோ என்ன விலை இன்னைக்கு
+unclear|none|none|mazhai varuma thambi
+unclear|none|none|நல்லா இருக்கியா கண்ணு, அம்மா எப்படி இருக்காங்க
+unclear|none|none|கடைக்கு ஆள் வந்திருக்கு அப்புறம்
+unclear|none|none|பத்து பாக்ஸ் பிஸ்கட், ரெண்டு மூட்டை சர்க்கரை கடைக்கு போட்டு விடுங்க, பில்லு அடுத்த வாரம் பாத்துக்கலாம்
+unclear|none|none|பையன் வந்ததும் கேட்டு சொல்றேன்
+unclear|none|none|சரி சரி... ஆனா
+unclear|none|none|அறுபது மூட்டை நெல்லு ரோட்டோரமா கிடக்கு, மழை வர்றதுக்குள்ள எடுக்க லாரி எப்ப அனுப்புவீங்க
+unclear|none|none|vanakkam 🙏
+unclear|none|none|வாழ்க வளமுடன் காலை வணக்கம் 🌹
+unclear|none|none|அந்த
+unclear|none|none|nalaiku milk 2 litre extra podunga
+unclear|none|none|என்னமோ போங்க
+unclear|none|none|ஆஹா ஆஹா
+unclear|none|none|எம் மருமக கிட்ட தான் கேக்கணும்
+unclear|none|none|hello hello kekkudha
+unclear|none|none|சீட்டு பணம் இந்த மாசம் யாருக்கு விழுந்துச்சு
+unclear|none|none|kadai la irukkiya, oru vishayam pesanum
+unclear|none|none|தெரியல தம்பி
+unclear|none|none|பஞ்சாயத்து ஆபீஸ்ல இன்னைக்கு ஆள் இருக்காங்களா
+unclear|none|none|இருங்க மாடு அவுத்துகிட்டு போகுது 😅
+unclear|none|none|onnum puriyala enna eludhirukeenga
+unclear|none|none|பேஷண்ட் வந்திருக்காங்க, இருங்க
+unclear|none|none|signal la iruken
+unclear|none|none|அண்ணா ஆட்டோ வருமா, அம்மாவ கூட்டிட்டு பஸ் ஸ்டாண்ட் போகணும், ஆறு மணி பஸ் விட்டுடுவோம்
+unclear|none|none|duty doctor yaaru innaiku
+unclear|none|none|அண்ணா ரெண்டு டீ ஒரு வடை
+unclear|none|none|5 min
+unclear|none|none|ஹலோ யாராவது இருக்கீங்களா
+unclear|none|none|கேட்ல ரெண்டு மணி நேரமா லாரியோட நிக்குறேன், லோடு எப்ப எறக்குவீங்கன்னு சூப்பர்வைசர்கிட்ட கேளுங்க
+unclear|none|none|பாத்துட்டு சொல்றேன் சார்
+unclear|none|none|பன்னண்டாம் நம்பர் பேஷண்டுக்கு ஊசி போட்டாச்சா
+unclear|none|none|oh
+unclear|none|none|ஒண்ணு கேக்கலாமா
+unclear|none|none|shift maathikiriya nalaiku, enaku oru function
+unclear|none|none|அடடா
+unclear|none|none|seri aana oru vishayam
+unclear|none|none|கைல கிரீஸ், அப்புறம் டைப் பண்றேன்
+unclear|none|none|bypass pakkam tyre puncture aayi nikkuren da, spanner um stepney um eduthutu seekiram vaa
+unclear|none|none|நீங்க சொல்றது சரி தான், ஆனா அது எப்படின்னா
+unclear|none|none|good night
+unclear|none|none|முதலாளி கிட்ட கேட்டு தான் சொல்லணும்
+unclear|none|none|🤔
+unclear|none|none|bike insurance renew panna evlo aagum
+unclear|none|none|அது ஓகே, இது ஓகேவா தெரியல
+unclear|none|none|குழந்தை அழுகுது, ஒரு நிமிஷம்
+unclear|none|none|saapadu vechutu varen iru
+unclear|none|none|ஹேப்பி பர்த்டே டியர் 🎂
+unclear|none|none|akka blouse thechacha
+unclear|none|none|நாளைக்கு ஸ்கூல் லீவா மேடம்
+unclear|none|none|நல்லது மா... ஆனா ஒண்ணு
+unclear|none|none|மண்டபத்துக்கு பூ அலங்காரம் பண்ண எவ்வளவு ஆகும், மணமேடைக்கு மட்டும் தனியா ரேட் சொல்லுங்க
+unclear|none|none|அப்பா கிட்ட கேட்டு சொல்றேன்
+unclear|none|none|ok va illaya nu theriyala ma
+unclear|none|none|என் பொண்ணு எட்டாவது படிக்கிறா, கணக்கும் சயின்ஸும் சேத்து டியூஷன் ஃபீஸ் எவ்வளவு மேம்
+unclear|none|none|photo semma da 😍
+unclear|none|none|அது எப்படின்னா பாத்தீங்கன்னா
+unclear|none|none|avar kitta oru vaarthai ketukaren
+unclear|none|none|இட்லி மாவு ரெண்டு கிலோ அனுப்புங்க அக்கா
+unclear|none|none|ஆமாவா இல்லயா தெரியல இருங்க
+unclear|none|none|ஹா ஹா நல்ல காமெடி
+unclear|none|none|akka next month en thangachi kalyanam, nalla mehandi artist number iruka unga kitta
+unclear|none|none|சாம்பார் பொங்குது இதோ வர்றேன்
+unclear|none|none|ippo dhan ezhundhen
+unclear|none|none|என்ன சொல்றதுன்னே தெரியல மா
+unclear|none|none|பொண்ணு கேட்ல நின்னுட்டு இருக்கா, ஸ்கூல் வேன் இன்னும் வரல, டிரைவருக்கு கொஞ்சம் போன் போடுங்க
+unclear|none|none|வாழ்த்துக்கள் 💐 நூறாண்டு வாழணும்
+unclear|none|none|seri nu dhan nenaikren, illa vendam, theriyala
+unclear|none|none|எதுக்கு, ஏன், எப்படி 😂
+unclear|none|none|machan enga iruka
+unclear|none|none|கொஞ்சம் இரு வண்டி ஓட்டறேன்
+unclear|none|none|loan venuma nu kekureengala
+unclear|none|none|அப்படியும் வச்சுக்கலாம், இப்படியும் வச்சுக்கலாம்
+unclear|none|none|kadan iruku bro kadal madhiri
+unclear|none|none|அம்பது பேருக்கு பிரியாணி வேணும் பாஸ், தாளிச்சாவும் வெங்காயமும் சேத்து ஆர்டர் எடுப்பீங்களா
+unclear|none|none|asdfgh sorry pocket la irundhuchu
+unclear|none|none|பாப்பா அனுப்பிட்டா அந்த மெசேஜ், கண்டுக்காதீங்க
+unclear|none|none|அது என்ன ஆச்சுன்னா நேத்து
+unclear|none|none|2 plate parotta parcel
+unclear|none|none|தலைவர் படம் பாத்தியா மச்சி, இன்டர்வல் சீன் சும்மா தெறி, இன்னொரு தடவ போலாமா
+unclear|none|none|illa aama illa aama 🤪
+unclear|none|none|வெயிட் வெயிட்
+unclear|none|none|naan solradha mudhalla
+unclear|none|none|அட போங்க சார் நீங்க வேற
+unclear|none|none|ok va
+unclear|none|none|அண்ணா ஒரு சின்ன ரூம் வாடகைக்கு இருக்கா, நான் மட்டும் தான், அட்வான்ஸ் எவ்வளவு கேப்பாங்க
+unclear|none|none|meeting
+unclear|none|none|உங்களுக்கு கல்யாணம் ஆயிடுச்சா 😄
+unclear|none|none|enna vaazhkai da idhu
+unclear|none|none|அப்புறம் வேற என்ன விசேஷம்
+unclear|none|none|yaarukku theriyum
+unclear|none|none|சொல்லுங்க கேட்டுட்டு தான் இருக்கேன்

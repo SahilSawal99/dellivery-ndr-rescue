@@ -1,0 +1,237 @@
+robot|are you a bot
+robot|Is this a computer or a real person typing?
+robot|r u human
+robot|you reply so fast, must be machine only no?
+robot|AI or what 😄
+robot|Am I speaking to a gentleman or to some automatic system?
+robot|is somebody actually reading what i write here
+robot|auto reply is it?
+robot|My grandson says these days robots only answer on WhatsApp. Are you one of them?
+robot|real or robo
+robot|Beta are you a person or a recorded message
+robot|u sound like chatgpt lol
+robot|just curious, there is a man behind this chat or software?
+robot|do you have a name or you are a program
+robot|Are you a bot or what
+robot|Is someone actually typing this?
+robot|am i chatting wid a computer
+robot|Beta, are you a real person?
+robot|u reply so fast, r u even human 😂
+robot|Is this one of those automatic messages?
+robot|are you machine sir
+robot|Do you have a name or are you just software
+robot|is dis AI
+robot|Kindly clarify whether I am conversing with a person or a programme.
+robot|you man or robot
+robot|feels like I'm talking to ChatGPT, am I?
+robot|Who is behind this, a human being or a system?
+robot|r u real??
+robot|Your answers sound copy pasted. Computer?
+robot|is it auto reply or some one there
+robot|Tell me honestly, are you a live person
+robot|my son says this is a robot, is he right?
+robot|Do you eat lunch? Just checking if you're human lol
+robot|its a program na, not a girl typing
+genuine|is this real or fake
+genuine|How do I know you are not a fraud?
+genuine|my friend lost 20000 in one such courier message. why should i trust you
+genuine|scam?
+genuine|what proof you have that you are from the courier company
+genuine|Kindly show some proof of identity, as nowadays many cheating cases are reported in the newspaper.
+genuine|is it safe to reply here
+genuine|this looks like spam msg to me, is it genuine
+genuine|you wont ask me OTP na? i heard about otp frauds
+genuine|how can i belive this no. is official
+genuine|Are you really from the delivery people or someone is fooling me
+genuine|if i click the link will my bank account get empty 😟
+genuine|any website where i can check that you are legit
+genuine|no blue tick on ur account, seems doubtful
+genuine|How do I know this isn't a scam
+genuine|is it real or fraud
+genuine|My neighbour lost 20000 to a message like this. Why should I trust you?
+genuine|any proof u r from the courier company?
+genuine|Kindly furnish some proof of your identity.
+genuine|fake na?
+genuine|this looks fishy, no blue tick also
+genuine|Bank people told us not to reply to unknown numbers. Are you safe?
+genuine|sir you will not cut money from my account no?
+genuine|You won't ask for my OTP right?
+genuine|is this legit
+genuine|So many cyber frauds are in the newspaper these days. How can I be sure about you?
+genuine|if i click will my phone get hacked
+genuine|Is this number official? It's not the one on the website
+genuine|how to verify u
+genuine|My husband thinks you people are cheats, can you show something to convince him
+genuine|really from the company or some chor
+genuine|What guarantee is there that this is not a trick?
+genuine|last time same type of msg came and it was a scammer, how r u different
+genuine|sir this true message or false message
+sunday|sunday delivery is there?
+sunday|Do you people work on holidays also
+sunday|can he come on sunday, only that day i am home
+sunday|is diwali day working for you
+sunday|Kindly confirm whether deliveries are made on Sundays.
+sunday|sat sun possible or only weekdays
+sunday|tmrw is govt holiday, still courier will come?
+sunday|sunday open?
+sunday|I get only one weekly off and that is Sunday, will your boy be on duty then?
+sunday|on christmas u deliver or closed
+sunday|weekend pe delivery hoti hai? weekend delivery?
+sunday|Will the courier service be functioning on Republic Day?
+sunday|do u take leave on sundays
+sunday|if its bank holiday your office is also closed or what
+sunday|do u deliver on sundays
+sunday|Is your office working on Sunday also?
+sunday|sunday possible sir?
+sunday|only day I'm home is Sunday, does your guy work then?
+sunday|Will delivery be there on a public holiday?
+sunday|Diwali day your people come or not
+sunday|Tomorrow is a bank holiday, will he still come round?
+sunday|can he come on sunday or its off
+sunday|Kindly inform whether deliveries are made on Sundays and gazetted holidays.
+sunday|hey what abt sundays?
+sunday|are u guys closed on republic day
+sunday|Boys take rest on Sunday I think? Or they come?
+sunday|sun chalega? i mean sunday
+sunday|holi pe delivery hoti hai? on holi day you come?
+sunday|Do weekends count, Sunday especially?
+sunday|Is Christmas a working day for your courier?
+sunday|my factory gives leave only sunday, that day you give parcel?
+sunday|During the festival holidays, is your service running?
+sunday|any chance of sunday drop
+sunday|national holiday hai, delivery open?
+exact_time|what time exactly
+exact_time|Can he call me before coming
+exact_time|how many hours it will take to reach from there
+exact_time|evening means 5 or 8? tell correct time
+exact_time|pls ask him to give a ring 15 mins before, i have to come down 4 floors
+exact_time|Kindly intimate the precise hour of arrival so that I may remain present.
+exact_time|at wat time boy will come
+exact_time|will he phone me first or directly come
+exact_time|I cant sit whole day waiting, can you give me one fixed time?
+exact_time|how long does the courier take normally
+exact_time|exact timing pls
+exact_time|he will come at 10 or 11 or when
+exact_time|is there live location of the delivery guy so i know when he is near
+exact_time|before reaching he will msg or not?
+exact_time|exact time?
+exact_time|At what hour precisely will he come? I am a heart patient and cannot keep waiting at the door.
+exact_time|can he give me a ring before coming
+exact_time|evening means what, 5 or 9?
+exact_time|how long does he take to reach
+exact_time|will the boy call 10 min b4?
+exact_time|I have to plan my nap around the baby's. What time to the hour?
+exact_time|sir which time come tell correct time
+exact_time|Morning is a big window, can you narrow it down
+exact_time|wat time xactly
+exact_time|Could he phone me half an hour in advance so I can come down from my office?
+exact_time|once he starts from ur hub how many mins to my place
+exact_time|between what and what time
+exact_time|Kindly instruct the courier to telephone before arrival. Is it possible?
+exact_time|is it 4 sharp or indian 4 😄
+exact_time|Can I get a call when he's nearby, my gate is locked
+exact_time|he will come first half or at the end of the slot?
+exact_time|how much time he need, i must go back to duty
+exact_time|do i get live tracking so i know the minute
+exact_time|Tell me the hour, I can't sit at home the whole day
+change_later|can i change the day later
+change_later|If something comes up, is it possible to alter the date afterwards?
+change_later|what if i am not free that day, can i tell you then
+change_later|suppose my plan changes, i can msg here?
+change_later|later on can we shift it
+change_later|is this final or i can still change it
+change_later|My duty roster comes only at night. Can I modify the timing after that?
+change_later|once fixed cant change?
+change_later|till when can i change the date
+change_later|I may have to go to hospital suddenly, in that case will you allow to postpone?
+change_later|chnge possible afterwards?
+change_later|if i say one day now and tomorrow i say another day, any problem?
+change_later|Shall I be permitted to revise the appointment subsequently, if required?
+change_later|ok but if boss doesnt give me leave can we move it
+change_later|what if something comes up, can I shift the day afterwards
+change_later|can i change it later on
+change_later|If my duty roster changes, may I tell you a new day?
+change_later|is it final or can be moved
+change_later|suppose i get stuck, can we push it?
+change_later|Is it permissible to alter the date subsequently?
+change_later|and if plan changes?
+change_later|until when can I still switch the time
+change_later|sir after fixing, again change possible?
+change_later|My labour can start any day, can I postpone in the last minute?
+change_later|can i msg u again 2 reschedule if needed
+change_later|locked once i say yes or flexible?
+change_later|Suppose my train is late, will you let me pick another day
+change_later|How many times am I allowed to move the delivery?
+change_later|day change after ok no?
+change_later|if I'm not able to make it can I inform you on the same morning
+change_later|Will there be a charge if I later choose a different day?
+change_later|wat if i need to edit the timing 2mrw
+change_later|I'll say yes for now, but can it be altered if my daughter comes?
+change_later|can we keep it open to change
+privacy|where did u get my number
+privacy|who gave you my contact
+privacy|do you share my address with others
+privacy|What will you do with my phone number after the delivery is over?
+privacy|is my data safe with u
+privacy|how come you know my house address??
+privacy|will i start getting loan calls now because you have my number
+privacy|I am a lady living alone. Who all can see my address?
+privacy|pls tell will you delete my details after this
+privacy|I would like to know how my personal information is being stored.
+privacy|this chat is saved somewhere?
+privacy|u selling our numbers to ad companies or what
+privacy|courier boy will have my number forever? i dont like that
+privacy|my number is private, from where it came to you
+privacy|how did u get my number
+privacy|Who gave you my contact details?
+privacy|what do u do with my address after this
+privacy|Will my mobile number be passed on to marketing people?
+privacy|r u selling my data
+privacy|I am a woman living alone. Who all can see my address?
+privacy|sir my number safe with you?
+privacy|Do you store these chats?
+privacy|Kindly explain how my personal information is being used.
+privacy|from where my number came to you
+privacy|does the delivery guy get to keep my phone no. after?
+privacy|can u delete my info once its done
+privacy|Is my location being tracked through this?
+privacy|who reads what i write here
+privacy|I never shared my WhatsApp with anyone, so how do you have it?
+privacy|will i start getting loan calls bcoz of u
+privacy|you people know my house, my name, everything. Where is it all kept?
+privacy|is my data with some foreign company
+privacy|My number is private, only family has it. Explain.
+privacy|how long u keep my details
+why|why it was not delivered
+why|what happened, why he didnt come
+why|I was home the whole day. Then why was it not given to me?
+why|reason?
+why|y delivery failed
+why|May I know the reason for non-delivery of my parcel?
+why|he didnt even call, so how it is failed
+why|what was the problem last time
+why|app is showing attempted, but what went wrong actually
+why|why did he go back without giving
+why|my neighbour got hers from same courier, why not mine
+why|They delivered next door but skipped us. How come?
+why|did he not find the house or what
+why|Everything was correct from my side, for what reason was it sent back to the office?
+why|why it didnt come
+why|What was the reason for non-delivery?
+why|I was home the whole day, so what happened?
+why|y was it not given 2 me
+why|He says he tried but nobody rang my bell. How come?
+why|what went wrong last time
+why|sir why boy not come
+why|Kindly explain why the parcel was not handed over on the promised day.
+why|all my neighbours got theirs, why not me
+why|how come he went back without calling
+why|wat was the problem
+why|Why did it fail? My address is crystal clear and there's a guard also
+why|my phone was on, no missed call, then why does it say not reachable
+why|it was out for delivery and then nothing, what happened yaar
+why|for what reason he took it back
+why|Did he even come? Why wasn't it delivered?
+why|He was just at the next building, why skip ours?
+why|why my parcel go back to office sir
+why|Can you tell me why nobody turned up

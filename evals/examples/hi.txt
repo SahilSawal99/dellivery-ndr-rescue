@@ -1,0 +1,1703 @@
+deliver|tomorrow|morning|कल सुबे ले आना भैया
+deliver|none|none|हा भेज दो
+deliver|today|evening|आज साम 6 बजे के बाद घर पे ही मिलूंगा आ जाओ
+deliver|none|none|ठीक है जी
+deliver|tomorrow|none|आज तो अस्पताल में थे सब लोग, कल कोई न कोई घर पर रहेगा दे जाना
+deliver|in_2_days|none|परसो भिजवा दीजिए
+deliver|none|none|पोती रोज पूछती है दादी मेरी गुड़िया नहीं आई, उसको जल्दी पहुंचा दो बेटा
+deliver|later|none|पेंसन आने दो अगले हफ्ते तब लेके आना पैसा तैयार रखूंगा
+deliver|none|morning|सुबह 10 बजे तक आ जाए तो अच्छा है उसके बाद दुकान खोलनी रहती है
+deliver|none|none|जी बिल्कुल चाहिए, मना थोड़ी किया है मैंने
+deliver|tomorrow|afternoon|कल दोपहर 1 बजे लंच में घर आता हूं तभी ले आओ
+deliver|none|none|हओ
+deliver|today|none|अभी घर पर ही हूं भेज दो लड़के को
+deliver|none|none|हां पता वही है सही लिखा है
+deliver|none|none|फोन साइलेंट पर था बेटा सुनाई नही दिया, दुबारा भेज दो
+deliver|in_3_days|none|तीन दिन बाद आइए हम लोग तब तक आ जाएंगे वापस
+deliver|none|evening|रात को 8 बजे के आस पास मिलेंगे ड्यूटी से आके
+deliver|none|none|पैसे अब रख लिए हैं छुट्टे भी करा लिए आ जाओ
+deliver|today|afternoon|2 बजे तक आ जाओ आज, फिर निकलना है मुझे
+deliver|none|none|ओके डन 👍
+deliver|tomorrow|evening|कल साम 5 बजे पक्का रहूंगा
+deliver|none|none|आ जाइए
+deliver|later|none|हम लोग तीर्थ पर निकले हैं, लौटने के बाद पहुंचा देना
+deliver|none|none|हां चाहिए ना, ठंड आ गई है और कंबल उसी में है
+deliver|today|none|आज ही दे जाओ
+deliver|none|afternoon|दोपहर के बाद 3 बजे ठीक रहेगा
+deliver|none|none|बिलकुल सही पता है पानी की टंकी के पास वाला
+deliver|none|none|चलिए मंजूर है
+deliver|in_2_days|evening|परसों रात में आइए, हम ड्यूटी से 7 बजे छूटते हैं
+deliver|none|none|डिलीवरी वाला आया ही नहीं था हम तो दिन भर दरवाजे पे बैठे रहे, फिर से भेजिए उसको
+deliver|tomorrow|none|आज बारिश बहुत है लड़का भीग जाएगा, कल भेजना आराम से
+deliver|none|none|यस
+deliver|none|none|दवाई है उसमे बेटा, बिना उसके घुटना चलता नहीं है मेरा
+deliver|later|none|चार पांच दिन बाद भेजो अभी हाथ मे पैसा नहीं है
+deliver|none|none|भेज दीं बाबू, हम घरे बानी
+deliver|today|morning|अभी 11 बजे तक आ सकते हो तो आ जाओ आज
+deliver|none|none|लेके आओ यार कब से वेट कर रहा हूं
+deliver|in_3_days|evening|नरसों शाम को रख लो
+deliver|none|none|उस दिन गेट की घंटी खराब थी, अब ठीक करा ली है
+deliver|none|none|जैसा आप ठीक समझें वही कर दीजिए
+deliver|none|none|हां जी भिजवाइये
+deliver|tomorrow|morning|कल सवेरे 9 बजे से पहले, फिर बच्चों को स्कूल छोड़ने जाना होता है
+deliver|none|none|बहू से गलती से मना हो गया, सामान हमको लेना है
+deliver|today|evening|आज रात तक दे दो
+deliver|later|none|तनखा मिलते ही ले लूंगा तब आ जाना
+deliver|none|none|पक्का
+deliver|none|none|कैश का इंतजाम हो गया है अब कोई दिक्कत नहीं
+deliver|in_2_days|morning|परसो सुबह 8 बजे के करीब आ जाओ हम जल्दी उठ जाते हैं
+deliver|none|evening|शाम वाला टाइम सही है
+deliver|tomorrow|none|कल को दे दियो भाई
+deliver|none|none|मैं नहाने गया था तब तक लड़का चला गया, जरा वापस भेजो उसको
+deliver|none|none|ठीक बा भेज दीजिए
+deliver|later|none|अगले महीने घर आऊंगा छुट्टी पर तब देना
+deliver|none|none|कभी भी आ जाओ मै तो रिटायर आदमी हूं सारा दिन घर में रहता हूं
+deliver|today|afternoon|खाना खाके बैठे हैं अभी 1 बजा है, 3 बजे तक भेज दो आज ही
+deliver|none|none|हां वही पता है मंदिर के सामने, गली में घुसते ही
+deliver|none|none|बर्थडे गिफ्ट है जल्दी करो प्लीज 🙏
+deliver|in_3_days|none|तीन दिन का टाइम दे दो बेटा, चौका बर्तन वाली भी नहीं आ रही, उसके बाद ले आना
+deliver|none|morning|दस साढ़े दस बजे आया करो उस टाइम सब रहते हैं
+deliver|none|none|ओ के
+deliver|none|none|भिजवाओ भिजवाओ
+deliver|tomorrow|afternoon|कल दुपहर को बच्चे स्कूल से आ जाते हैं 2 बजे, उसी समय दे दो उनका ही सामान है
+deliver|none|none|चूल्हा जलाने का लाइटर है उसमें, रोज माचिस ढूंढनी पड़ती है, अब तो ले आओ
+deliver|today|evening|आज 7 बजे साम को आइयेगा
+deliver|none|none|जी सही है
+deliver|later|none|फसल बिक जाए तब पैसे आएंगे, पंद्रह दिन बाद ले आना
+deliver|none|none|मै तो घर पर ही था किसी ने फोन ही नही किया, दोबारा आओ
+deliver|tomorrow|evening|कल ऑफिस से आके रात 9 बजे मिल पाऊंगा
+deliver|none|none|हाँ बुक कर दो
+deliver|none|morning|सुबह का टाइम रखिए मै तब घर संभालती हूं
+deliver|in_2_days|none|आज कल तो बाहर हूं परसों से घर ही रहूंगा तब दे देना
+deliver|none|none|लेंगे भाई लेंगे काहे नहीं लेंगे
+deliver|today|none|मैं छत पर थी सुना नही, लड़का पास में ही हो तो अभी वापस भेज दो
+deliver|none|none|इस बार पैसे गिन के लिफाफे में रख दिए हैं बेटा, बस आ जाओ
+deliver|in_3_days|morning|तीन दिन बाद सुबह 9 बजे आओ, तब तक मैं मायके से लौट आऊंगी
+deliver|none|none|परफेक्ट
+deliver|none|none|हमको तो सामान से मतलब है, जब मर्जी लाओ पर लाओ
+deliver|tomorrow|none|आज की बजाय कल कर दो
+deliver|later|evening|हफ्ते भर बाद शाम के टाइम आ जाना, अभी मजदूरी मिली नहीं है
+deliver|none|none|जी हुजूर ले आइए 😊
+deliver|none|none|हम तैयार हैं आप लाइए
+deliver|today|evening|आज सूरज ढलने के बाद आ जाओ, अभी धूप में बुलाना ठीक नहीं
+deliver|none|none|सब सही है आगे बढ़ो
+deliver|tomorrow|morning|कल सबेरे पूजा के बाद मतलब 11 बजे तक आ जाव
+deliver|later|none|अभी तो मुंबई में हूं काम पे, जब गांव लौटूंगा तभी ले पाऊंगा
+deliver|none|none|मेरी तो यूनिफॉर्म है उसमे, बिना उसके स्कूल वाले अंदर नही जाने देते
+deliver|none|none|हाजी भेजदो
+deliver|none|afternoon|लंच टाइम में 1 से 2 के बीच मिल सकती हूं
+deliver|tomorrow|none|कल घर पर ताऊ जी रहेंगे पैसे उनको दे के जाऊंगा, आ जाना
+deliver|none|none|अरे वो तो जरूरी सामान है लौटाना मत
+deliver|in_2_days|afternoon|परसों 12 बजे के बाद कभी भी
+deliver|none|none|उस टाइम गेट पर कुत्ता बंधा था शायद डर गया लड़का, अब अंदर कर दिया है आने दो
+deliver|today|none|हां आज ठीक है
+deliver|none|evening|अंधेरा होने से पहले पांच साढ़े पांच तक आ जाया करो
+deliver|none|none|ओके सर
+deliver|none|none|मम्मी जी ने कहा है ले लेंगे
+deliver|in_3_days|none|3 दिन के बाद भेजो
+deliver|later|none|दिवाली बीत जाए उसके बाद दे जाना अभी सफाई चल रही
+deliver|none|none|पैसा पड़ोसन के पास नहीं मेरे पास ही है अब, ले आओ जी
+deliver|none|none|बढ़िया है यही रखो
+deliver|tomorrow|morning|कल सवेरे खेत जाने से पहिले दे जाओ
+deliver|today|evening|आज दिया बत्ती के टाइम आ जाना भैया
+deliver|none|none|हां बेटा भेज दो
+deliver|later|none|गेहूं कट जाए तब लाना, अभी सब खेत में लगे हैं आठ दस दिन तो लगेंगे
+deliver|none|none|ठीक है जी हम घर पर ही मिलेंगे
+deliver|none|none|अरे हम तो रोज बाट देख रहे हैं
+deliver|in_2_days|afternoon|परसो दुपहर को आओ, तब बहू भी घर पर रहेगी
+deliver|later|none|पिंसन आने में अभी टाइम है, आ जाए तो पैसा देके ले लेंगे
+deliver|tomorrow|morning|कल दुकान 10 बजे खुलती है उसी समय लेते आना
+deliver|today|none|आज ही दे दो भाई मेरा ग्राहक दो दिन से चक्कर काट रहा है इसी के लिए
+deliver|none|none|हम त घर पे ही बैठे थे किसी ने आवाज भी नही दी, फिर से भेजिये
+deliver|none|none|फोन चारजिंग पे लगा था इसलिए नही उठा, दुबारा आ जाओ
+deliver|none|none|जी हुजूर
+deliver|in_3_days|none|तीन दिन बाद मंडी से लौटूंगा उस दिन पक्का ले लूंगा
+deliver|none|none|पैसे गिन के डिब्बे में रख दिये हैं अब आ जाओ
+deliver|tomorrow|afternoon|कल खाना खाके 2 बजे करीब फुरसत रहती है तब आ जाना
+deliver|later|none|मोतियाबिंद का आपरेशन हुआ है, पट्टी खुल जाए दस दिन में फिर लाना बेटा
+deliver|none|none|हओ भैया पठै दो
+deliver|none|none|सही है, वही समय रखो
+deliver|today|evening|आज शाम पूजा के बाद कभी भी, हम लोग घर ही रहेंगे
+deliver|today|none|अभी घर पर ही हूं लेते आओ
+deliver|none|none|पानी का मोटर है ना उसमे, सिचाई रुकी पड़ी है फसल सूख रही, जल्दी भिजवाओ
+deliver|tomorrow|evening|कल रात 8 के बाद आना दिन भर तो खेत में रहते हैं
+deliver|none|none|मंजूर है
+deliver|in_2_days|morning|परसों सुबह नाती आ रहा है वो पैसे दे देगा, तब आना
+deliver|none|none|लडके ने बोला था आयेगा, मैं तो 5 घंटे चौखट पे बैठी रही। अब भेज दो
+deliver|none|none|आ जाओ भैया रस्ता देख रहे
+deliver|none|none|आप जो टाइम लिखे हो उसमें हमको कोई दिक्कत नहीं
+deliver|later|none|गन्ने का पैसा मिल से मिल जाए, तब लेते आना
+deliver|today|morning|आज 11 बजे से पहले आ सको तो आ जाओ, फिर तहसील जाना है
+deliver|tomorrow|evening|कल कोचिंग से 5 बजे लौटते हैं, उसके बाद दे दीजिएगा
+deliver|none|none|ठीक बा भेज दीं
+deliver|today|afternoon|बच्चा 1 बजे सो जाता है आज उसी टाइम आइए आराम से ले लेंगे
+deliver|later|none|छठ के बाद आइए, तब हम गांव से लौट आएंगे
+deliver|tomorrow|morning|नाइट ड्यूटी है, कल सुबह 9 बजे घर पहुंचेंगे तभी दे दीजिए
+deliver|none|none|हम डेरा पर ही हैं आने दीजिए
+deliver|in_2_days|none|एग्जाम कल खतम है, उसके अगले दिन ले लेंगे
+deliver|none|none|हां हां लेंगे काहे नहीं लेंगे
+deliver|today|evening|आज सात साढ़े सात बजे लाइब्रेरी से आ जाएंगे तब भेजिए ना
+deliver|none|none|बेबी का दूध वाला बोतल है उसमें, बहुत परेशानी हो रहा है, जल्दी करवाइए
+deliver|later|none|तनखा मिलते ही ले लेंगे, थोड़ा दिन संभाल के रखिए
+deliver|tomorrow|afternoon|कल डेढ़ बजे आइए, स्कूल में हाफ छुट्टी है तो घर पर रहेंगे
+deliver|none|none|जी सर ओके
+deliver|in_3_days|evening|तीन दिन बाद शाम को मेरा परीक्षा खत्म हो रहा है तब आ जाइए
+deliver|none|none|उस दिन बाथरूम में थे तो घंटी सुनाई नहीं दिया, एक बार और कोशिश कीजिए प्लीज
+deliver|tomorrow|none|कल मम्मी घर पर रहेगी पैसा देकर ले लेगी
+deliver|none|none|इसी किताब के आस में पढ़ाई रुका हुआ है भैया
+deliver|today|none|आज छुट्टी है मेरा, दिन भर रूम पर हूं
+deliver|none|none|हो जाएगा सर
+deliver|in_2_days|evening|परसों 6 बजे तक ड्यूटी से आ जाऊंगी फिर भेज देना
+deliver|none|none|एकदम सही टाइम बोले हैं आप
+deliver|later|none|हम अभी ननिहाल में हैं, अगला हफ्ता लौटेंगे तो दे दीजिएगा
+deliver|today|morning|आज 10 बजे के पहले हो सकता है? उसके बाद कॉलेज निकलना है
+deliver|none|none|चलेगा
+deliver|none|none|पैसा का जुगाड़ हो गया है, लेके आइए
+deliver|tomorrow|morning|कल भोरे भोरे दे दीजिए 7 बजे भी चलेगा
+deliver|none|none|अबकी बार फोन उठाएंगे पक्का 🙏
+deliver|in_3_days|none|आज से तीन दिन बाद पटना पहुंचेंगे उसी दिन दे दीजिए
+deliver|none|none|उ दिन मोबाइल साइलेंट पर था सर, गलती हमारा है, लेकिन सामान चाहिए हमको
+deliver|tomorrow|evening|कल अंधेरा होने के बाद आइएगा, दिन में सोए रहते हैं
+deliver|none|none|हां सा भिजवा दो
+deliver|tomorrow|morning|काल सुबे आज्यो, म्हैं घरां ई मिलूंला
+deliver|later|none|गाड़ी लेके सूरत निकला हूं, लौटूंगा तब दे देना
+deliver|none|none|हुकम पधारो, इंतजार है
+deliver|later|none|ब्याव निपट जावै पछै दे दीज्यो, पांच सात दिन लागसी
+deliver|today|afternoon|आज खाना खाने घर आऊंगा 1 से 2 के बीच, उसी में पकड़ा दो
+deliver|today|evening|आज रात 8 बजे दुकान मंगल करूंगा उससे थोड़ा पहले आ जाओ
+deliver|none|none|कूलर है भाई, गर्मी में जान निकल रही है, लेके आओ
+deliver|tomorrow|none|फौज से छुट्टी पर घर आया हूं परसों निकल जाऊंगा, कल ही दे दो
+deliver|in_2_days|morning|परसों सवेरे ट्रक खाली करके पहुंचूंगा, उसी वक्त ठीक रहेगा
+deliver|none|none|मने मंजूर है
+deliver|none|none|बिल्कुल लूंगा भाई, उस दिन तो कोरियर वाला गली के मोड़ से ही लौट गया
+deliver|in_2_days|none|बारात कल लौटेगी, परसों से घर पे सब मिलेंगे
+deliver|none|none|कोई बात नहीं फिर आ जाओ
+deliver|in_3_days|afternoon|तीन दिन बाद बस से जोधपुर उतरूंगा, दोपहर 2 बजे तक घर, तब लाना
+deliver|today|none|अभी घर पर ही हूं, आने दो
+deliver|today|none|शेरवानी है भाई फेरे कल हैं, आज किसी भी हाल में चाहिए
+deliver|none|none|रोकड़ा तैयार है
+deliver|none|none|जैसा आप बोलो सा
+deliver|tomorrow|evening|कल आरती के बाद मंदिर से 7 बजे आ जाऊंगी फिर दे देना
+deliver|none|none|सही टैम है
+deliver|none|none|हम तो लेने के लिए तैयार बैठे हैं, आप ही नहीं आते
+deliver|later|none|पगार मिलने दो, फिर मंगा लूंगा उसी हफ्ते
+deliver|none|none|दुबारा भेज दो, इस बार घरवाली को बोल के जाऊंगा
+deliver|tomorrow|afternoon|कल 1 बजे दुकान पे सन्नाटा रहता है, तब दे जाना
+deliver|today|evening|आज 5 बजे गाड़ी खड़ी करके घर आ जाऊंगा
+deliver|none|none|ढाणी में नेटवर्क कम है इसलिए फोन नहीं लगता, पर सामान चाहिए मुझे
+deliver|none|none|हां यार ले लूंगा टेंशन मत ले
+deliver|later|none|मेहमान चले जाएं चार पांच दिन में, फिर ले आना
+deliver|none|none|आण दो
+deliver|today|none|भाई आज वर्क फ्रॉम होम है, सारा दिन घर पे ही हूं
+deliver|tomorrow|evening|कल 7 बजे के बाद, मेट्रो से आते आते इतना हो जाता है
+deliver|none|none|हांजी भेज दीजिए
+deliver|none|none|गेट पे मेरा फ्लैट बता देना, एंट्री करवा रखी है
+deliver|tomorrow|morning|कल सुबह 11 से पहले आ सकते हो तो बढ़िया, फिर क्लिनिक जाना है
+deliver|none|none|डन
+deliver|in_3_days|none|ऑफिस टूर से परसों रात लौट रही हूं, उसके अगले दिन दे देना
+deliver|none|none|मुझे चाहिए भाई, मत लौटाना प्लीज
+deliver|none|none|बेटी की स्कूल ड्रेस है, उसकी मैडम रोज टोक रही है, जितना जल्दी हो सके ले आओ
+deliver|tomorrow|afternoon|दोपहर में मैं फ्री रहती हूं, कल 2 बजे ठीक है
+deliver|none|none|घंटी खराब है, दरवाजा जोर से खटखटाना, मैं अंदर ही रहती हूं
+deliver|later|none|सैलरी का मैसेज आ जाए बस, फिर ले लूंगा
+deliver|none|none|ओके जी
+deliver|today|afternoon|आज तो पॉसिबल है, 3 बजे करीब
+deliver|none|none|हां वही ठीक है
+deliver|later|none|शिमला घूमने आए हैं, अगले हफ्ते से घर पर मिलेंगे
+deliver|in_2_days|afternoon|परसों बच्चों को स्कूल से लाकर डेढ़ बजे से घर रहूंगी, तब कर दो
+deliver|none|none|मैं तो बालकनी से देख रही थी, किसी ने घंटी ही नहीं बजाई। फिर से भेजो
+deliver|none|none|पर्फेक्ट 👌
+deliver|tomorrow|none|कल सब घर पर हैं, छुट्टी है
+deliver|today|evening|आज रात 9 बजे तक भी आ जाओगे तो जागे मिलेंगे
+deliver|none|none|पक्का ले लूंगी इस बार, सॉरी पिछली बार मीटिंग में थी
+deliver|none|none|चलो ठीक है भाई साब
+deliver|none|none|रिटायर आदमी हूं कहीं जाना नहीं, जब मर्जी आओ
+deliver|tomorrow|morning|कल सुबह की शिफ्ट ऑफ है, 10 बजे मिल जाऊंगी
+deliver|none|none|ले आओ यार
+deliver|none|none|डॉक्टर ने बेड रेस्ट बोला है तो घर ही हूं मैं, भेज दीजिए
+deliver|in_2_days|none|परसों करदो
+deliver|in_3_days|morning|तीसरे दिन सुबह सुबह आ जाना, उससे पहले मेहमानों में फंसी हूं
+deliver|none|none|हां कैश निकाल लिया है एटीएम से
+deliver|tomorrow|afternoon|हां जी मैं घर पर रहूंगी आप कल दोपहर में भेज देना 12 के बाद कभी भी ठीक है
+deliver|tomorrow|evening|इंशाअल्लाह कल असर के बाद ले लूंगा 5 बजे
+deliver|later|none|ऑपरेशन के टांके अगले हफ्ते खुलेंगे, तब मंगाऊंगी
+deliver|none|none|हां हां हां
+deliver|today|afternoon|आज नमाज पढ़ के डेढ़ बजे घर आ जाऊंगा तब दे दो
+deliver|in_2_days|none|2 दिन बाद स्कूल की छुट्टी है उस दिन सारा दिन घर ही हूं
+deliver|none|none|जी बेहतर है
+deliver|none|none|टीवी आ रहा है ना? दादी रोज पूछती है कब सीरियल देखूंगी 😂 ले आओ
+deliver|tomorrow|morning|कल सुबह चाय पे आ जाओ, पार्सल भी लेते आना
+deliver|none|none|ऊपर वाली मंजिल पे रहती हूं सीढ़ी चढ़ के आवाज लगा देना
+deliver|none|none|मैं तो चाहता ही हूं कि मिल जाए
+deliver|today|evening|आज चार बजे ड्यूटी से छूटूंगा उसके बाद दे जाइए
+deliver|none|none|आ जाने दो भई, पैसे रखे हैं
+deliver|in_3_days|evening|शिविर में हूं, तीन दिन बाद घर पहुंचूंगी, उस रोज 7 बजे के बाद दे देना
+deliver|none|none|सब ठीक है, करवा दीजिए
+deliver|later|none|अम्मी को अस्पताल से घर ले आएं, चार छह दिन की बात है, फिर भेज दीजिएगा
+deliver|none|none|एक मौका और दो भैया, अब की बार सही में घर पर हूं
+deliver|in_2_days|evening|परसों रात को सब घर पर इकट्ठा होंगे तब ला सकते हो
+deliver|none|none|हां तो लाओ ना किसने रोका है
+deliver|today|none|आज क्यों नहीं, अभी भेजो
+deliver|later|none|आवास वाली किस्त आने वाली है हफ्ते दस दिन में, उसी से दे दूंगी तब लाना
+deliver|none|none|बीमार हूं कहीं नहीं जाती, जब चाहो आओ
+deliver|tomorrow|none|कल पापा की छुट्टी है वो ले लेंगे
+deliver|none|none|मुझे मेरा सामान चाहिए बस, बाकी आप जानो
+deliver|today|morning|आज सुबह 9 से 11 के बीच हूं घर
+deliver|none|none|हां घर का सब सही लिखा है, वहीं दे दो
+deliver|in_2_days|morning|परसों बच्चों को स्कूल भेज के 9 बजे फुर्सत हो जाएगी, तब ले लूंगी
+deliver|in_3_days|none|तीन रोज बाद लाइए जनाब
+deliver|none|none|बिल्कुल जी, बड़ी मेहरबानी
+another_time|none|none|अभी तो बाहर हैं
+another_time|none|none|कल नही हो पाएगा भाई
+another_time|none|none|घर मे शादी चल रही है अभी फुरसत नहीं है किसी को, थोड़ा आगे बढ़ा दो
+another_time|none|none|कोई और दिन रख लो
+another_time|none|none|इस टाइम पे तो मैं ऑफिस में रहता हूं, घर पे ताला रहता है
+another_time|none|none|उस दिन ससुराल जाना है हमको
+another_time|none|none|शाम को मत भेजो भैया शाम को कोई नहीं रहता
+another_time|none|none|टाइम चेंज कर दीजिए
+another_time|none|none|मम्मी का ऑपरेशन है अभी सब अस्पताल में लगे हैं बाद में देखते हैं इसको
+another_time|none|none|आज नहीं आज नहीं
+another_time|none|none|गाड़ी में बैठा हूं दिल्ली से निकल गया, कब लौटूंगा पता नही
+another_time|none|none|ये समय नहीं जमेगा दूसरा बताओ
+another_time|none|none|बाद मे भेजना
+another_time|none|none|अभी मत लाओ
+another_time|none|none|मै खेत पर रहूंगा उस टाइम, घर में कोई पैसा देने वाला नहीं
+another_time|none|none|कल बैंक जाना है कल न भेजें
+another_time|none|none|डेट आगे कर दो
+another_time|none|none|सुबह सुबह नहीं हो पाता पूजा पाठ में लगी रहती हूं
+another_time|none|none|परसो मुश्किल है
+another_time|none|none|ससुर जी गुजर गए हैं गांव में हैं हम सब, अभी इस सब का समय नहीं है
+another_time|none|none|थोड़े दिन रुक जाओ
+another_time|none|none|मैं बाहर शहर में काम से आया हूं वापसी का टिकट अभी हुआ नही
+another_time|none|none|इतनी जल्दी नहीं
+another_time|none|none|नाइट शिफ्ट है दिन में सोता हूं, ये वाला टाइम गलत है मेरे लिए
+another_time|none|none|दूसरा टाइम मिल सकता है?
+another_time|none|none|अभी नही फ्री होंगे तब बोलेंगे आपको
+another_time|none|none|अभी टाइम नही है
+another_time|none|none|भैया उस दिन व्रत है और मंदिर जाना है पूरा दिन, आगे का कोई दिन दे दो
+another_time|none|none|आज घर बंद है
+another_time|none|none|दोपहर में बिजली नहीं रहती घर पर ताला लगा के चले जाते हैं, दोपहर मत रखो
+another_time|none|none|और कोई टाइम नहीं है क्या आपके पास
+another_time|none|none|बेटी की विदाई है कल, घर में सौ मेहमान हैं कल नहीं बेटा
+another_time|none|none|फिलहाल रोक लो पार्सल को
+another_time|none|none|हम ट्रेन में हैं
+another_time|none|none|इ टाइम में त हम काम पर रहब, दोसर टाइम दीं
+another_time|none|none|परीक्षा चल रही है मेरी अभी कुछ दिन घर पर नहीं मिल पाऊंगा
+another_time|none|none|नहीं कल तो बिल्कुल नहीं, कोई और दिन
+another_time|none|none|वाइफ को बुखार है उसको दिखाने ले जा रहा हूं आज रहने दो
+another_time|none|none|जब खाली होउंगा बता दूंगा तब लाना
+another_time|none|none|अभी संभव नहीं है
+another_time|none|none|मैं तो हरिद्वार में हूं गंगा नहाने आया हूं बेटा
+another_time|none|none|थोड़ा लेट कर दो डिलीवरी को
+another_time|none|none|सुबह की पारी में काम करता हूं और बीवी भी काम पर जाती है सुबह मत आना
+another_time|none|none|आज पैसे नहीं हैं फिर कभी
+another_time|none|none|वो दिन नहीं चलेगा जी
+another_time|none|none|घर की पुताई हो रही है सब सामान बाहर पड़ा है, अभी नहीं ले सकते
+another_time|none|none|कुछ दिन बाद बताती हूं
+another_time|none|none|टाइम सूट नहीं कर रहा मुझे
+another_time|none|none|उस टाइम बच्चे को ट्यूशन से लेने जाना होता है, आगे पीछे कर लो
+another_time|none|none|किसी दूसरे दिन
+another_time|none|none|मम्मी पापा दोनों बाहर गए हैं मै छोटा हूं मुझे गेट खोलना मना है
+another_time|none|none|परसों हमारे यहां भंडारा है भीड़ रहेगी, उस दिन मत भेजो
+another_time|none|none|इस वक्त नहीं
+another_time|none|none|आज आंधी पानी है रास्ता बंद पड़ा है हमारी तरफ का, अभी आने का फायदा नहीं
+another_time|none|none|टाइम बदलो
+another_time|none|none|मै बाहर हूं घर पे सिर्फ दादी हैं उनसे उठा नहीं जाता
+another_time|none|none|कल मेरी छुट्टी नहीं है
+another_time|none|none|अभी काम में फंसा हूं यार, पोस्टपोन कर दो
+another_time|none|none|कोई और दिन हो सकता है क्या मैडम
+another_time|none|none|परसों तो अदालत में तारीख है हमारी, पूरा दिन वहीं निकलेगा
+another_time|none|none|रात को मत आना डर लगता है
+another_time|none|none|थोड़ा टाल दीजिए
+another_time|none|none|अस्पताल में भर्ती हूं, छुट्टी कब मिलेगी डॉक्टर बता नहीं रहा
+another_time|none|none|ये दिन तो हमरे खातिर ठीक नइखे
+another_time|none|none|जब तुम आते हो तब मै जिम में होता हूं, कोई दूसरा स्लाट दो
+another_time|none|none|उस बखत तो मैं खेत पर रहता हूं
+another_time|none|none|अभी घर में ताला लगा है सब बाहर गये हैं
+another_time|none|none|वो टाइम जमेगा नहीं कोई और देखो
+another_time|none|none|कल तो तेरहवीं है घर में, सौ आदमी आयेंगे, उस दिन मत आना
+another_time|none|none|शाम को नहीं हो पायेगा दूध दुहने का टाइम होता है
+another_time|none|none|इतनी जल्दी पैसे का इंतजाम नही होगा
+another_time|none|none|अभी थोड़ा रुक के भेजना, हाथ तंग है
+another_time|none|none|हम रिश्तेदारी में आये हुए हैं, कब लौटेंगे अभी कुछ पता नहीं
+another_time|none|none|मंडी में हूं भाई रात हो जायेगी
+another_time|none|none|उस दिन कचहरी में पेशी है मेरी
+another_time|none|none|दिन में तो कोई नही रहता घर पे
+another_time|none|none|टाइम बदल दो
+another_time|none|none|पानी लगाने की बारी है रात भर, सुबह सोऊंगा तो उस समय मत आओ
+another_time|none|none|दुकान पर भीड़ रहती है उस समय, गल्ला छोड़ के कैसे आऊं
+another_time|none|none|फिलहाल नहीं, बाद में
+another_time|none|none|बिटिया की बिदाई है भैया अभी किसी को होश नहीं
+another_time|none|none|थोडा आगे बढा दीजिये
+another_time|none|none|आज तो रहने दो, किसी और रोज
+another_time|none|none|हमरे यहां बाढ़ का पानी भरा है, नाव चल रही है, अभी कोई नहीं आ पायेगा
+another_time|none|none|कब आना है वो बता देंगे, अभी पक्का नहीं
+another_time|none|none|अभी क्लास में हैं
+another_time|none|none|उस समय तो बच्चा का टीका लगवाने जाना है
+another_time|none|none|रात भर जगे हैं, अभी नींद में हैं, बाद में
+another_time|none|none|कल एग्जाम है सेंटर दूर पड़ा है, कोई नहीं रहेगा रूम पर
+another_time|none|none|ट्रेन में हैं अभी भैया
+another_time|none|none|उस टाइम ओटी में रहेंगे फोन भी बाहर जमा रहता है
+another_time|none|none|दीदी को बच्चा होने वाला है सब लोग हॉस्पिटल में हैं, कल नहीं हो पाएगा
+another_time|none|none|महीना का आखिर है पॉकेट खाली है, कुछ दिन बाद
+another_time|none|none|शिफ्ट का कोई ठिकाना नहीं है इस हफ्ते
+another_time|none|none|इतना सुबह कौन जगता है भाई
+another_time|none|none|हम लेट आएंगे आज
+another_time|none|none|वो दिन छोड़ के कोई दिन
+another_time|none|none|दूसरा समय दीजिए
+another_time|none|none|उस दिन अरघ है सब घाट पर रहेंगे, मत भेजिएगा
+another_time|none|none|घर से पैसा आया नहीं है अभी, अभी दिक्कत है
+another_time|none|none|हॉस्टल में उस टाइम गेट बंद रहता है बाहर निकलने नहीं देता
+another_time|none|none|अस्पताल में भर्ती हैं, छुट्टी कब मिलेगा डॉक्टर बताया नहीं है
+another_time|none|none|अभी ना हो पाएगा
+another_time|none|none|बच्चे को नहला रही हूं, अभी मुश्किल है, बाद में आइए कभी
+another_time|none|none|मेरा ड्यूटी उसी टाइम पड़ता है, मेल नहीं खाएगा
+another_time|none|none|गाड़ी चला रहा हूं अभी
+another_time|none|none|हाईवे पर हूं, घर कब पहुंचूंगा खुद को पता नहीं
+another_time|none|none|उण दिन तो म्हारे घरे ब्याव है
+another_time|none|none|माल उतारने में रात हो जाएगी, नहीं मिल पाऊंगा
+another_time|none|none|थे कोई दूजो टैम बताओ
+another_time|none|none|अभी बॉर्डर पर ड्यूटी है छुट्टी मंजूर नहीं हुई
+another_time|none|none|हल्दी की रस्म चल रही होगी उस टाइम, पूरा घर बिजी
+another_time|none|none|फिर कभी रख लो
+another_time|none|none|रामदेवरा पैदल जा रहे हैं संघ में, घर में कोई कोनी
+another_time|none|none|टूरिस्ट लेके उदयपुर निकल रहा हूं, उस दिन नहीं
+another_time|none|none|उधारी अटकी हुई है चारों तरफ, अभी तो नहीं दे पाऊंगा पैसे
+another_time|none|none|दिन में सोता हूं रात को गाड़ी चलाता हूं, ये समय मेरे काम का नहीं
+another_time|none|none|अभी कोनी
+another_time|none|none|कल तो मैं सवेरे ही निकल जाऊंगा
+another_time|none|none|व्रत का उद्यापन है, 50 लोग खाने पर हैं उस दिन, मत भेजो
+another_time|none|none|उस वक्त तो ग्राहकी का टाइम है यार, एक मिनट की फुर्सत नहीं
+another_time|none|none|इतने बजे घर पर सिर्फ बच्चे होते हैं
+another_time|none|none|तारीख आगे सरका दो
+another_time|none|none|मावठ हो रही है रास्ता कीचड़ में बंद, अभी मत भेजना
+another_time|none|none|बाबूजी का अस्पताल का चक्कर चल रहा है, अभी हां नहीं बोल सकता किसी दिन की
+another_time|none|none|मीटिंग में हूं
+another_time|none|none|ऑफिस में हूं भाई घर पर कोई नहीं
+another_time|none|none|उस टाइम बच्चे को क्लास छोड़ने जाती हूं
+another_time|none|none|ट्रैफिक में फंसा पड़ा हूं, नहीं पहुंच पाऊंगा टाइम पे
+another_time|none|none|नहीं यार कल तो बच्चों के साथ चिड़ियाघर जाने का प्लान है
+another_time|none|none|किट्टी है मेरे यहां उस दिन, घर भरा रहेगा
+another_time|none|none|दिन में जॉब, शाम को जिम, बताओ कब मिलूं तुम्हें
+another_time|none|none|आज नहीं प्लीज
+another_time|none|none|शेड्यूल बदल सकते हो क्या
+another_time|none|none|पानी का टैंकर आता है उस टाइम, लाइन में लगी रहती हूं
+another_time|none|none|दिल्ली में नहीं हूं अभी
+another_time|none|none|डबल शिफ्ट लगी है, घर आना जाना ही तय नहीं
+another_time|none|none|दांत का डॉक्टर है उसी समय
+another_time|none|none|मेरा हो नहीं पाएगा उस दिन, रीशेड्यूल करना पड़ेगा
+another_time|none|none|सासू मां को लेकर एम्स जाना है, पूरा दिन लग जाता है वहां
+another_time|none|none|एटीएम जाने का टाइम नहीं मिला, थोड़ा आगे कर दो
+another_time|none|none|दोपहर को मैं सोती हूं, उस टाइम घंटी मत बजाना
+another_time|none|none|थोड़ा लेट करवा दो
+another_time|none|none|अभी घर पर सिर्फ काम वाली है, वो पैसे नहीं दे सकती
+another_time|none|none|बाहर हूं
+another_time|none|none|अभी आईसीयू के बाहर बैठा हूं भाई
+another_time|none|none|रोजा है, उस वक्त इफ्तार की तैयारी होती है
+another_time|none|none|उस पीरियड में क्लास लेती हूं बच्चों की
+another_time|none|none|बेटे का एक्सीडेंट हो गया है, अभी कुछ मत पूछो, बाद में देखेंगे
+another_time|none|none|कल नहीं
+another_time|none|none|कुछ दिन ठहर जाओ, पैसे की तंगी चल रही है
+another_time|none|none|हम लोग तीर्थ पे निकले हुए हैं
+another_time|none|none|ससुर जी गुजर गए हैं, घर में मातम है, अभी मत आइए
+another_time|none|none|सुबह नहीं, मैं देर से उठता हूं
+another_time|none|none|किसी और दिन की बात करो
+another_time|none|none|उस टाइम दादाजी अकेले होते हैं घर पे, उनसे सीढ़ी नहीं उतरी जाती
+another_time|none|none|जब बोला तब आते नहीं, अब जब मैं बाहर हूं तब आ रहे हो
+another_time|none|none|बोर्ड की कॉपियां चेक करने की ड्यूटी लगी है, उस समय सेंटर पर रहूंगी
+another_time|none|none|अभी जेब में बीस रुपये हैं भाई 😅 थोड़ा वक्त दो
+another_time|none|none|इस हफ्ते बहुत मुश्किल है
+another_time|none|none|आप जो बता रहे हो तब तो मैं अजमेर शरीफ में होऊंगा
+another_time|none|none|बच्चे को माता निकली है, अभी किसी को घर नहीं बुला सकते
+another_time|none|none|पैर में प्लास्टर है और दिन में अकेली रहती हूं, दरवाजे तक नहीं जा पाऊंगी उस टाइम
+another_time|none|none|उतने बजे तो नहीं
+another_time|none|none|मैच है मेरा उस दिन, ग्राउंड पर रहूंगा
+return|none|none|नही चाहिए अब
+return|none|none|वापस कर दो
+return|none|none|बाजार से ले लिया हमने इतने दिन कौन इंतजार करता
+return|none|none|मैने तो कुछ मंगाया ही नहीं बेटा ये किसने भेज दिया
+return|none|none|बच्चे ने खेल खेल में मोबाइल से दबा दिया था, हमको ये सामान नही लेना
+return|none|none|केंसल कर दीजिये आर्डर
+return|none|none|जिसके लिए मंगवाया था वो अब रहे नहीं, आप इसको ले जाइए
+return|none|none|शादी तो निकल गई अब साड़ी का क्या करेंगे हम
+return|none|none|रहने दो भैया अब जरूरत नही
+return|none|none|अम्मा ने मना कर दिया, बोली घर में पहले से दो रखे हैं
+return|none|none|वापिस भेज दो जहां से आया है
+return|none|none|हमार ऑर्डर नइखे ई, हम कुछ नइखी मंगवले
+return|none|none|पार्सल नहीं लूंगा कैंसिल समझो
+return|none|none|मन बदल गया
+return|none|none|ऑर्डर केन्सिल करो
+return|none|none|साइज छोटा मंगा लिया था गलती से, इसको लौटा दो हम दूसरा देखेंगे
+return|none|none|हमने नही मंगाया
+return|none|none|पड़ोसी बोला ये कंपनी का माल दो दिन में खराब हो जाता है, इसलिए हमें नहीं लेना
+return|none|none|काहे भेज रहे हो जब मंगाए ही नहीं हैं
+return|none|none|अब इसकी कोई जरूरत नहीं रह गई बेटा दूसरा लेके आ गया
+return|none|none|नही लेना नही लेना
+return|none|none|घर वाले गुस्सा कर रहे हैं इतना महंगा क्यों मंगाया, रद्द कर दीजिए
+return|none|none|मेरी तरफ से मना है पार्सल को रिटर्न डाल दो
+return|none|none|राखी के लिए मंगाया था राखी बीत गई
+return|none|none|उठा के वापस ले जाओ
+return|none|none|हम ऑनलाइन कुछ खरीदते ही नहीं, ये पार्सल हमारे मत्थे मत मढ़ो
+return|none|none|कैंसल
+return|none|none|हटाओ इसको नही लेना हमे
+return|none|none|बहुत लेट कर दिया आपने, अब हमारे किसी काम का नहीं
+return|none|none|किसी ने मेरे नाम से मजाक में आर्डर डाल दिया होगा, मुझे इस बारे में कुछ नहीं पता
+return|none|none|कृपया पार्सल वापस भिजवा दें
+return|none|none|फोटो में कुछ और दिखाते हैं भेजते कुछ और हैं, मेरी बहन के साथ हो चुका, मैं नहीं लूंगी
+return|none|none|हमको ना चाहीं
+return|none|none|पैसा नहीं है हमारे पास इतना, बेटे ने बिना पूछे मंगा दिया, लौटा दो इसको
+return|none|none|दो बार आर्डर हो गया था एक मिल गया दूसरा नहीं चाहिए
+return|none|none|लेने का मन नहीं है अब
+return|none|none|वो तो मैने उसी दिन कैंसिल कर दिया था एप से, फिर भी आ गया
+return|none|none|अस्वीकार करता हूं पार्सल को, वापस ले जाएं
+return|none|none|डॉक्टर ने वो तेल लगाने से मना कर दिया अब क्या करेंगे मंगा के
+return|none|none|डब्बा वापस ले जाओ
+return|none|none|पार्सल नही चाहिये
+return|none|none|हम समझे थे स्टील का है, पड़ोस में देखा तो प्लास्टिक का निकला, हमें ऐसा सामान नहीं रखना
+return|none|none|कब का आर्डर है मुझे तो याद भी नही मैने किया था, रहने ही दो
+return|none|none|वापसी कर दीजिए
+return|none|none|बहन ने वही चीज गिफ्ट कर दी, दो दो का क्या करूं
+return|none|none|ये आर्डर मेरा किया हुआ नहीं है
+return|none|none|ना भाई अब नही लेना मेने
+return|none|none|आप लोग बीस दिन लगा दिए, तब तक त्योहार भी निकल गया, अब अपने पास ही रखो
+return|none|none|रिटर्न
+return|none|none|पति नाराज हैं बोले फिजूल खर्च मत करो, इसलिए कैंसिल कर दीजिएगा भैया
+return|none|none|हमने मना किया था ना लड़के को दरवाजे पर ही, नहीं लेना है
+return|none|none|जो बच्चा पहनता वो इतने में बड़ा हो गया, अब फिट ही नहीं आएगा
+return|none|none|लौटा दीजिए
+return|none|none|कैंसिल कैंसिल
+return|none|none|बेकार की चीज है यूट्यूब पे देखा सब बुराई कर रहे हैं, नही लेना मुझे
+return|none|none|मेरे घर में किसी ने आर्डर नहीं किया सब से पूछ लिया
+return|none|none|जिस खाट के लिए गद्दा लिया था वो खाट ही टूट गई, अब गद्दा क्या करेंगे
+return|none|none|अब लेने का कोई फायदा नहीं, स्कूल का प्रोजेक्ट जमा हो चुका बच्चे का
+return|none|none|आप पार्सल अपने पास रखिए हमको जरूरत नहीं
+return|none|none|आर्डर निरस्त करें
+return|none|none|कलर दूसरा चाहिए था ये वाला मत लाओ वापस कर दो
+return|none|none|नही लूंगी
+return|none|none|हमार मेहरारू मना करत बाड़ी, रहे दीं
+return|none|none|पता नही कौन बिना पूछे सामान भेज देता है हमको, हम नहीं छुएंगे इसको
+return|none|none|सेठ जी ने बोल दिया अब नहीं लेना तो नहीं लेना, गाड़ी वापस मोड़ लो
+return|none|none|बाजार से ले लिया वही चीज आधे दाम में
+return|none|none|अब क्या करेंगे लेकर, शादी तो निकल गई
+return|none|none|जिसके लिए मंगाया था वो नहीं रहे
+return|none|none|पोते ने खेल खेल में बटन दबा दिया था, हमने कुछ नहीं मंगाया
+return|none|none|वापस ले जाओ
+return|none|none|रहने दीजिये अब मन नहीं है
+return|none|none|घर वाले नाराज हो रहे हैं, मत भेजो
+return|none|none|हमको कुछ लेना देना नहीं इस सामान से
+return|none|none|इतने दिन लगा दिये कि फसल ही निकल गयी, कीड़े की दवाई अब किस काम की
+return|none|none|जहां से आया है वहीं भेज दो
+return|none|none|हमने तो कोई आडर किया ही नहीं
+return|none|none|फोटो में कुछ और दिखाते हैं और निकलता घटिया है सब बता रहे, नहीं लेंगे
+return|none|none|दूसरा खरीद लिया भाई
+return|none|none|अपने पास ही रखो
+return|none|none|बहू ने बिना पूछे मंगा दिया था, हम नहीं छुड़ायेंगे
+return|none|none|केंसल समझो
+return|none|none|इस उमर में क्या करूंगी इसका, लडके ने जबरदस्ती कर दिया था। मत लाना
+return|none|none|माफ करना भैया अब नहीं चाहिए
+return|none|none|दोस्त मजाक में डाल दिया था, हम नहीं मंगवाए हैं
+return|none|none|बुक तो सीनियर से मिल गया
+return|none|none|पापा डांट रहे हैं, नहीं लेंगे
+return|none|none|कोर्स ही बदल गया अब ये किताब किस काम का
+return|none|none|बच्चा अब उस साइज में नहीं आएगा, बहुत देर कर दिए आप लोग
+return|none|none|लौटा दीजिए प्लीज
+return|none|none|अब मत लाइए, मन उठ गया
+return|none|none|गलती से दो बार दब गया था, एक मिल गया है दूसरा काहे लेंगे
+return|none|none|हम त कुछो नय मंगाए हैं
+return|none|none|रिव्यू देखे सब खराब बोल रहा है, छोड़ दीजिए
+return|none|none|जिसका जन्मदिन था वो तो निकल गया, अब गिफ्ट लेके क्या करेंगे
+return|none|none|लोकल मार्केट से ले लिए कल ही
+return|none|none|पढ़ाई छोड़ के गांव जा रहे हैं हमेशा के लिए, अब टेबल लैंप का क्या होगा
+return|none|none|पत्नी गुस्सा है इतना खर्चा पर, रहने दिया जाए
+return|none|none|ऑर्डर हटा दीजिए मेरा
+return|none|none|हम नहीं छुड़ाएंगे इसको
+return|none|none|डॉक्टर मना कर दिया ये वाला पाउडर बच्चे को देने से, मत भेजिए
+return|none|none|अब इसका कोई मतलब नहीं रहा
+return|none|none|कोनी चाइजे
+return|none|none|शादी में पहनना था, शादी हो गई, अब रख लो अपने पास
+return|none|none|इस कंपनी का माल दो दिन में टूट जाता है सुना है, मैं नहीं ले रहा
+return|none|none|छोरे ने बिना पूछे मंगा लिया, पाछो ले जाओ
+return|none|none|मैंने तो कुछ मंगवाया ही नहीं भाई, जबरदस्ती थोड़ी है
+return|none|none|ट्रक का पार्ट जयपुर से ही ले लिया, 10 दिन गाड़ी खड़ी थोड़ी रखता
+return|none|none|साफ बोल रहा हूं नहीं लूंगा
+return|none|none|अब जरूरत नहीं रही
+return|none|none|साले को गिफ्ट देना था, वो खुद ही ले आया
+return|none|none|अगली बार देखेंगे, ये वाला जाने दो
+return|none|none|मना कर दो कंपनी को
+return|none|none|भेजने वाले को वापस कर देना
+return|none|none|घर में वैसा ही एक और पड़ा है, दो का क्या अचार डालूंगा
+return|none|none|खर्चा बहुत हो गया ब्याह में, अब ये नहीं ले पाएंगे
+return|none|none|कलर पसंद नहीं घरवाली को, रहने दे भाई
+return|none|none|इस ऑर्डर की हमारी तरफ से ना समझो
+return|none|none|जूता दूसरा ले लिया
+return|none|none|किसी ने मेरे नाम से मंगा दिया होगा, मैं ये चीज इस्तेमाल ही नहीं करता
+return|none|none|इतना वेट कौन करेगा, पास के मॉल से उठा लिया
+return|none|none|नहीं लेना भाई अब
+return|none|none|पति ने भी वही चीज ऑर्डर कर दी थी, एक ही रखेंगे
+return|none|none|ऑफिस में कोई पहनता नहीं ऐसा, मूड चेंज हो गया
+return|none|none|मैडम मैंने ये मंगाया ही कब
+return|none|none|सेम प्रोडक्ट दूसरी साइट से आ गया कल
+return|none|none|बेबी हो गया, अब मैटरनिटी ड्रेस का क्या करूं
+return|none|none|मुझे इंटरेस्ट नहीं है अब
+return|none|none|घर में इतनी जगह ही नहीं है, नाप लिया आज, सोफा नहीं मंगाएंगे
+return|none|none|रिटर्न डाल दो
+return|none|none|सर्दी निकल गई, हीटर अब अगले साल लेंगे
+return|none|none|सॉरी बट मैं नहीं लूंगी
+return|none|none|स्कीम देख के मंगा लिया था, सोचा तो फालतू खर्चा लगा
+return|none|none|बच्चों ने टैबलेट से मंगा दिया होगा, हम नहीं रखेंगे
+return|none|none|उसका काम हो गया दूसरे से
+return|none|none|बस छोड़ो इसे, कैंसल ही कर दो
+return|none|none|गोवा का प्लान ही ठप हो गया, अब इतना बड़ा बैग लेके क्या करूंगी
+return|none|none|मेरा इससे कोई लेना देना नहीं, मैंने बुक नहीं किया
+return|none|none|बहुत शुक्रिया मगर अब इसकी दरकार नहीं
+return|none|none|भाईजान वो तो ईद के लिए मंगाया था, ईद तो हो गई
+return|none|none|दादी ने टीवी का विज्ञापन देख के फोन कर दिया था, उन्हें कुछ समझ नहीं, मत भेजना
+return|none|none|पड़ोसी ने भी यही लिया था दो दिन में खराब हो गया, भैया नहीं लेना
+return|none|none|ये सामान लौट जाए तो अच्छा
+return|none|none|मां का इंतकाल हो गया, उनकी दवाई थी ये
+return|none|none|मिल गया दूसरी जगह से, थैंक्यू
+return|none|none|शौक शौक में कर दिया था अब पछता रहा हूं, ले जाओ भाई
+return|none|none|मुझे ये चाहिए ही नहीं था, मैंने तो पंखा बोला था
+return|none|none|भूल जाओ इस ऑर्डर को
+return|none|none|मैं दरवाजा नहीं खोलूंगी, वापस ही भेजना पड़ेगा आपको
+return|none|none|बीवी बोली या तो ये सामान आएगा या मैं रहूंगी 😂 तो सामान को ही जाने दो
+return|none|none|अब लेके क्या फायदा
+return|none|none|पैसे दवाई में लग गए सारे, अब इसे नहीं ले सकते
+return|none|none|ना हमने बोला ना हम लेंगे
+return|none|none|बेटे ने मना कर दिया है, कहता है ऐसे सामान में ठगी होती है
+return|none|none|स्कूल ने यूनिफॉर्म का रंग बदल दिया, पुराना वाला किसे पहनाऊं
+return|none|none|दुकानदार हूं, होलसेल से आधे रेट में आ गया मेरे पास, ये मत लाओ
+pay_online|none|none|ऑनलाइन पेमेंट हो जाएगा क्या
+pay_online|none|none|फोन पे से दे दूं?
+pay_online|none|none|नगद नहीं है मेरे पास, गूगल पे नंबर भेज दो
+pay_online|tomorrow|none|कल ले आइए पर पैसे यूपीआई से करेंगे कैश नही है
+pay_online|none|none|कार्ड चलेगा क्या भैया
+pay_online|none|none|एटीएम यहां से 5 किलोमीटर है और खाली पड़ा रहता है, कोई लिंक भेज दो बेटा उसी से भर दे
+pay_online|none|none|क्यू आर कोड भेजिए
+pay_online|none|evening|शाम को आओ स्कैनर साथ लेके आना, कैश नहीं दे पाएंगे
+pay_online|none|none|मेरा बेटा बाहर नौकरी करता है वो वहीं से पैसा डाल देगा, कैसे करना है बताइये
+pay_online|none|none|पेटीएम करूंगा
+pay_online|none|none|यूपीआई है क्या
+pay_online|today|none|आज ही भेज दो भुगतान मोबाइल से कर देंगे
+pay_online|none|none|कैश का झंझट है, ऑनलाइन काट लो ना
+pay_online|none|none|नंबर दीजिए जिस पर पैसा डालना है
+pay_online|none|none|क्रेडिट कार्ड से पेमेंट ले लेते हो आप लोग?
+pay_online|none|none|हमारे पास तो हजार पांच सौ नकद रहता नहीं, सब बैंक में है, मोबाइल से भेजने का कोई तरीका हो तो बताओ
+pay_online|none|none|लिंक भेज दो
+pay_online|tomorrow|morning|कल सुबह आ जाना, जीपे कर दूंगा हाथ के हाथ
+pay_online|none|none|भीम एप से चल जाएगा का
+pay_online|none|none|पहले पैसे भर दूं मोबाइल से तो लड़का सिर्फ सामान पकड़ा के चला जाए, ऐसा हो सकता है क्या
+pay_online|none|none|मोबाइल से पैसा भेज दूं चलेगा
+pay_online|none|none|स्कैन करके दे देंगे
+pay_online|none|none|नोट गिनने का झंझट नहीं चाहिए, डिजिटल पेमेंट करवा लो
+pay_online|none|none|हां ऑनलाइन कर दो
+pay_online|in_2_days|none|परसों भेज दो, और हां नकद नहीं रहेगा, फोनपे ले लेना
+pay_online|none|none|डेबिट कार्ड वाली मशीन रहती है क्या लड़के के पास
+pay_online|none|none|जी पे करना है बताइए कहां करें
+pay_online|none|none|पोता सिखा गया है मोबाइल से पैसा भेजना, उसी से दे दूं तो ठीक है ना?
+pay_online|none|none|कैश निकालने बैंक कौन जाए इस घुटने से, कोई और रास्ता है पैसे देने का
+pay_online|today|evening|आज शाम घर हूं, यूपीआई करूंगा कैश मत मांगना
+pay_online|none|none|कैश नही ऑनलाइन
+pay_online|none|none|आजकल कौन कैश रखता है भाई, बारकोड लाओ
+pay_online|none|none|एप से पेमेंट कैसे करें
+pay_online|none|none|खुल्ले की दिक्कत रहती है हमेशा, फोन से कर दूं तो?
+pay_online|none|none|यूपीआई आईडी बताओ
+pay_online|tomorrow|evening|कल शाम 6 बजे भेजो, पेमेंट कार्ड से करूंगी
+pay_online|none|none|नेट बैंकिंग से हो सकता है क्या
+pay_online|none|none|बीवी के पास नगद नहीं छोड़ के जाता, मै यहां दुकान से बैठे बैठे भेज दूंगा पैसा, लिंक दो
+pay_online|none|none|हां लिंक दे दो भर देता हूं
+pay_online|none|none|पेमन्ट ऑनलाईन करना चाहते है हम
+pay_online|none|none|ऑनलाइन दे सकते हैं क्या पैसा
+pay_online|none|none|गूगल पे
+pay_online|none|none|सारे पैसे खाते में हैं, जेब में तो बीस रुपये पड़े हैं, मोबाइल वाला तरीका बताओ
+pay_online|none|none|स्वाइप मशीन लाओगे?
+pay_online|later|none|अगले हफ्ते तनख्वाह खाते में आएगी तब ले आना, फोन से ही पेमेंट करूंगा
+pay_online|none|none|व्हाट्सएप से पैसा भेज सकते हैं क्या
+pay_online|none|none|नगद की जगह कुछ और चलेगा क्या जैसे पेटीएम
+pay_online|none|none|मेरे को ऑनलाइन करवा दो पेमेंट कैश का हिसाब नही बैठ रहा
+pay_online|today|afternoon|आज 3 बजे लाओ तो सही है लेकिन पैसा फोनपे पर लेना पड़ेगा
+pay_online|none|none|पेमेंट वाला मैसेज भेजो मै करवा देती हूं भतीजे से
+pay_online|none|none|फोन पे चलेगा क्या
+pay_online|none|none|नकद तो नहीं है घर में, लडका बंबई से मोबाइल से भेज देगा
+pay_online|none|none|पैसा खाते में है, निकालने कौन जाये इतनी दूर
+pay_online|none|none|कोई स्कैनर वाला फोटो भेजो उसी पे डाल दूं
+pay_online|none|none|बैंक यहां से 12 किलोमीटर है, मोबाइल से नहीं हो सकता का
+pay_online|none|none|मेरी दुकान पे क्यू आर लगा है ग्राहक उसी से देते हैं, वैसा आप भी भेज दो
+pay_online|tomorrow|morning|कल सुबह आओ लेकिन नकद नहीं दूंगा, गूगल पे करूंगा
+pay_online|none|none|एटीएम में नोट ही नहीं हैं, लिंक दो
+pay_online|none|none|आनलाइन कर दूं?
+pay_online|none|none|बेटा कहता है वो वहीं से पेमेंट कर देगा, कैसे करे
+pay_online|none|none|छुट्टे का झंझट रहता है, सीधे खाते से काट लो
+pay_online|none|none|कारड से हो जायेगा भैया?
+pay_online|none|none|घर में सिर्फ मम्मी रहती है उनके पास पैसा नहीं रहता, हम यहां हॉस्टल से भेज सकते हैं?
+pay_online|none|none|पेटीएम चलता है?
+pay_online|none|none|बारकोड भेजिए ना
+pay_online|none|none|हॉस्टल में एटीएम नहीं है, फोन से ही पैसा देंगे
+pay_online|none|none|भैया को दुबई से पेमेंट करना है, कोई लिंक है
+pay_online|tomorrow|evening|कल शाम को लाइए, कार्ड वाला मशीन भी लेते आइएगा
+pay_online|none|none|पैसा अकाउंट में पड़ा है हाथ में एक रुपया नहीं
+pay_online|none|none|यूपीआई से ले लीजिए
+pay_online|none|none|हां अभी के अभी फोन से भेज देते हैं
+pay_online|none|none|स्कॉलरशिप खाते में आया है, उसी से काट लीजिए ना
+pay_online|none|none|खुदरा नहीं है, गूगल पे नंबर दीजिए
+pay_online|none|none|नेट बैंकिंग से होगा क्या सर
+pay_online|none|none|गाड़ी में हूं, यहीं से फोन पे मार दूं?
+pay_online|none|none|पेट्रोल पंप जैसी मशीन लाते हो क्या कार्ड वाली
+pay_online|none|none|रोकड़ा कोनी, मोबाइल सूं ले लो
+pay_online|none|none|घर पे मां है उसे पैसे का हिसाब नहीं आता, मैं ट्रक से ही भेज दूंगा लिंक दे दो
+pay_online|none|none|अपना क्यूआर भेजो
+pay_online|none|none|दुकान का सारा पैसा खाते में जाता है, गल्ले में कुछ नहीं बचता
+pay_online|tomorrow|afternoon|कल दोपहर को भेजो, पेमेंट मैं पहले ही ऑनलाइन कर दूंगा
+pay_online|none|none|भीम एप से चलेगा?
+pay_online|none|none|क्रेडिट कार्ड लेते हो
+pay_online|none|none|फौज की कैंटीन में सब कार्ड से होता है, आपके यहां नहीं होता?
+pay_online|none|none|नोट रखना ही छोड़ दिया मैंने तो, सब फोन से
+pay_online|none|none|शादी में सारा कैश उड़ गया, अकाउंट से ले लो
+pay_online|none|none|पेटीएम कर दूं भैया
+pay_online|none|none|कैश कौन रखता है आजकल
+pay_online|none|none|नीचे चाय वाले के पास भी स्कैनर लगा है, आपके पास है?
+pay_online|none|none|ऑफिस से ही पे कर देती हूं, मम्मी को बस पैकेट पकड़ना है
+pay_online|none|none|लिंक भेजो पेमेंट का
+pay_online|today|evening|आज शाम को भेज दो और डेबिट कार्ड चलेगा ना
+pay_online|none|none|पूरी कॉलोनी का एटीएम आउट ऑफ ऑर्डर है, कैश के अलावा कोई और तरीका
+pay_online|none|none|क्रेड से होगा?
+pay_online|none|none|जेब में सिर्फ मेट्रो कार्ड है भाई 😅 पैसे फोन में हैं
+pay_online|none|none|अमेजन पे बैलेंस से दे सकती हूं क्या
+pay_online|none|none|पांच सौ का छुट्टा कोई नहीं देता, सीधा ट्रांसफर कर देता हूं
+pay_online|in_2_days|morning|परसों सुबह लाओ, पर पेमेंट फोन से करूंगी
+pay_online|none|none|बेटी अमेरिका से भर देगी, उसे क्या करना होगा
+pay_online|none|none|नगद की जगह और कोई रास्ता है
+pay_online|none|none|यू पी आई आई डी बता दो
+pay_online|none|none|हॉस्पिटल में बैठा हूं, यहीं से पैसे भेज दूं तो घर पर दे दोगे?
+pay_online|none|none|फोन से पैसे लेते हो या नहीं
+pay_online|none|none|दादाजी के पास पेंशन वाला कार्ड है, उससे हो जाएगा
+pay_online|tomorrow|none|कल आ जाओ मगर स्कैन वाला सिस्टम हो तुम्हारे पास
+pay_online|none|none|हाथ में नोट नहीं, जो है सब बैंक में है
+pay_online|none|none|आनलाइन पेमंट का आप्शन किधर है
+pay_online|none|none|अभी ट्रांसफर मार दूं क्या
+pay_online|none|none|पिछली बार आपके लड़के ने अपने फोन पे लिए थे, इस बार भी वैसे ही कर लूं
+pay_online|none|none|सब्जी वाला भी फोन से ले लेता है, आप नहीं लेते?
+new_address|none|none|हम वहां से मकान बदल लिए हैं
+new_address|none|none|पता चेंज करना है
+new_address|tomorrow|none|कल मेरी दुकान पे भेज दो घर पर मत लाना
+new_address|none|none|वो पुराना वाला एड्रेस पड़ गया है गलती से, अब हम दूसरे मोहल्ले में रहते है
+new_address|none|none|गांव वाले घर पर भेज सकते हैं क्या
+new_address|none|none|बेटी के यहां पहुंचवा दीजिए, अब मैं वहीं रहती हूं
+new_address|none|afternoon|दोपहर में ऑफिस में मिलूंगा वही ले आओ घर नही
+new_address|none|none|पता गलत है
+new_address|none|none|किराये का कमरा था खाली कर दिया पिछले महीने
+new_address|none|none|अब मै नोएडा शिफ्ट हो गया हूं
+new_address|none|none|दुसरे पते पर मंगाना है
+new_address|none|none|यहां नहीं मायके में भेज दो, डिलीवरी के लिए आई हूं दो महीने यहीं रहूंगी
+new_address|in_2_days|none|परसों तक नए घर में पहुंच जाएंगे, वहीं पर देना
+new_address|none|none|मकान नंबर गलत छप गया है उसमें
+new_address|none|none|एड्रेस बदलवाना था कैसे होगा
+new_address|none|evening|शाम को बेटे के घर रहूंगा उधर भेज दो
+new_address|none|none|कॉलेज के हॉस्टल में मंगवाना है घर पे नहीं
+new_address|none|none|वहां कोई नहीं रहता अब, हम सब गांव आ गए
+new_address|none|none|अड्रेस चेंज कर दो प्लीज
+new_address|none|none|ट्रांसफर हो गया हमारा, सरकारी क्वार्टर छोड़ दिया
+new_address|none|none|घर नही फैक्ट्री पे मंगाना है
+new_address|later|none|अगले हफ्ते नई जगह शिफ्ट हो रहे हैं उसी नए पते पर भेजिएगा
+new_address|none|none|ये मेरा पुराना पता है
+new_address|none|none|पिनकोड गलत है ठीक करा दो
+new_address|none|none|क्या मेरे भाई के यहां भेज सकते हो वो पास में ही रहता है
+new_address|none|none|लखनऊ वाले मकान में नहीं हूं आजकल, बनारस में हूं वहीं भेजो
+new_address|tomorrow|afternoon|कल दोपहर 12 बजे के बाद कचहरी में मिलूंगा, सामान वहीं दे देना
+new_address|none|none|दूसरी जगह भेजना है
+new_address|none|none|उस मकान में अब कोई और रहता है, हम तो छह महीने पहले छोड़ चुके
+new_address|none|none|मेरी पोस्टिंग बदल गई है भाई
+new_address|none|morning|सुबह में मैं अपने क्लिनिक पर रहता हूं वहां दे दो, घर नहीं
+new_address|none|none|नया पता लिखवाना है
+new_address|none|none|लोकेशन गलत डाल दी थी मैने आर्डर करते समय
+new_address|none|none|हम त अब बेटा के साथे रहतानी शहर में, ओहिजे भेज दीं
+new_address|none|none|घर पर नहीं काम की जगह पर लाओ
+new_address|none|none|गली का नाम गलत है, सही वाला भेजूं क्या?
+new_address|none|none|इस पते पर मत भेजो, दूसरा दूंगा
+new_address|none|none|हम लोग शिफ्ट हो गए
+new_address|none|none|बीमार हूं इसलिए आजकल बड़ी बहन के यहां रह रही हूं, सामान इधर ही मंगवा दो ना
+new_address|tomorrow|none|कल से मैं नए फ्लैट में हूं उसी पर भेज देना कल
+new_address|none|none|घर का पता नही दुकान का पता डालो
+new_address|none|none|मेरा एड्रेस अपडेट कर दो
+new_address|none|none|लड़का गलत मोहल्ले में घूम रहा होगा, पते में गड़बड़ है ठीक करवा लो मेरे से
+new_address|none|none|मकान मालिक ने निकाल दिया भाई अब दूसरी तरफ कमरा लिया है
+new_address|none|none|क्या पार्सल दूसरे शहर भेज सकते हैं, मेरा बेटा वहां पढ़ता है उसी का है
+new_address|none|none|अब हम वहां नहीं रहते
+new_address|none|none|बेटे के पास लखनऊ आ गये हैं यहीं भेज दो
+new_address|tomorrow|morning|कल सुबह खाद वाली दुकान पर दे देना, घर पे मत जाना
+new_address|none|none|किराये का मकान छोड़ दिया भाई
+new_address|none|none|गलत गांव लिखा गया है उसमें, हमारा दूसरा है
+new_address|none|none|मायके में हूं अभी दो महीने यहीं रहूंगी, यहां आ सकता है क्या
+new_address|none|none|खेत पर ट्यूबवेल है वहां दे जाओ, हम तो वहीं पड़े रहते हैं
+new_address|none|none|पुराना पता है वो
+new_address|none|none|सामान दुकान पे पहुंचाओ, घर गली में है किसी को मिलता नहीं
+new_address|today|evening|आज शाम 5 बजे मंडी में आढ़त पर मिल जाऊंगा घर मत जाना
+new_address|none|none|लड़की के ससुराल भेजना था, अपना लिखवा दिये गलती से
+new_address|none|none|तबादला हो गया है मेरा दूसरे जिले में
+new_address|none|none|जगह बदलनी है, कैसे लिखूं
+new_address|none|none|रूम चेंज कर लिए हैं
+new_address|none|none|पटना से दिल्ली आ गए, अब यहां मंगवाना है
+new_address|tomorrow|evening|कल 4 बजे के बाद कोचिंग के गेट पर दे दीजिए, हॉस्टल में नहीं
+new_address|none|none|जिस अस्पताल में ड्यूटी करते हैं वहां दे सकते हैं?
+new_address|none|none|ससुराल आ गई हूं, उधर मत भेजिए इधर भेजिए
+new_address|none|none|पुराना डेरा खाली कर दिए पिछला महीना
+new_address|none|none|गलती से गांव का डाल दिए थे, हम तो यहां शहर में रहते हैं पढ़ाई के लिए
+new_address|in_2_days|afternoon|परसों दोपहर में कॉलेज में दे दीजिए, घर पर ताला है
+new_address|none|none|मकान मालिक निकाल दिया, अब दीदी के यहां हैं
+new_address|none|none|पिन कोड गलत पड़ गया है
+new_address|none|none|गांव वाले घर पर भेजवा दीजिए, मां वहीं है
+new_address|none|none|पति का ट्रांसफर हो गया, सारा सामान बांध के नया शहर आ गए हम लोग
+new_address|none|none|अब दुकान पर मंगवाना है घर पर नहीं
+new_address|none|none|अब जयपुर शिफ्ट हो गए हैं
+new_address|none|none|ब्याह के बाद पीहर नहीं रहती, ससुराल भेजो
+new_address|today|evening|आज शाम गाड़ी ढाबे पर खड़ी रहेगी, वहीं पकड़ा सकते हो?
+new_address|none|none|घर नहीं, दुकान पर भेजना
+new_address|none|none|पोस्टिंग बदल गई मेरी, यूनिट दूसरी जगह है अब
+new_address|none|none|वो मकान तो बेच दिया
+new_address|tomorrow|morning|कल सुबह शादी वाले गार्डन में दे दो, सारे लोग वहीं हैं घर पे कोई नहीं
+new_address|none|none|ढाणी में आ गए हम लोग, शहर वाला घर बंद है
+new_address|none|none|गली नंबर उल्टा लिख दिया मैंने
+new_address|none|none|ट्रांसपोर्ट वाले ऑफिस में दे सकते हो क्या, घर पर मैं मिलता ही नहीं
+new_address|none|none|होटल में काम करता हूं, वहीं मंगवाना है
+new_address|none|none|मामा के घर का लिखना है, अपने वाले का नहीं
+new_address|none|none|दूसरे शहर में नौकरी लग गई मेरी
+new_address|none|none|फ्लैट चेंज कर लिया है इसी महीने
+new_address|none|none|नोएडा आ गए हम तो
+new_address|none|none|ऑफिस में रिसीव कर लूंगा, घर पर मत लाओ
+new_address|none|none|पीजी छोड़ दिया मैंने
+new_address|tomorrow|afternoon|कल दोपहर क्लिनिक पर दे दो, मैं वहीं बैठती हूं
+new_address|none|none|टावर गलत लिखा हुआ है
+new_address|none|none|लोकेशन भेज दूं नई वाली?
+new_address|none|none|मम्मी के यहां आई हूं, सातवां महीना चल रहा है, अब यहीं रहना है तो पार्सल इधर ही मंगा दो
+new_address|none|none|ये तो पुराने फ्लैट का डाल रखा है ऐप ने अपने आप
+new_address|in_2_days|none|परसों से नए घर में मिलेंगे, वहीं लाना
+new_address|none|none|गुड़गांव में दे पाओगे क्या
+new_address|none|none|दुकान का बता देता हूं वहां आ जाना, घर पे दिन में ताला
+new_address|none|none|मैट्रो स्टेशन के बाहर ले लूं? घर तक मत आओ
+new_address|none|none|अम्मी के घर हूं, इधर ला सकते हैं?
+new_address|tomorrow|afternoon|कल 1 बजे स्कूल में दे दीजिए, मैं वहीं पढ़ाती हूं
+new_address|none|none|घर टूट के नया बन रहा है, तब तक किराए पे दूसरी जगह हैं
+new_address|none|none|बदल गया है ठिकाना अपना
+new_address|none|none|मां के साथ अस्पताल में ही हूं, यहीं वार्ड में दे दो
+new_address|none|none|वृद्धाश्रम में रहता हूं अब बेटा, वहां पुराने घर पर कोई नहीं मिलेगा
+new_address|none|none|वो वाला मोहल्ला छोड़े साल हो गया
+new_address|none|none|मैं जहां रहता हूं वो और जगह है, उसमें जो लिखा है वो और
+new_address|none|none|दिल्ली वाले नहीं लखनऊ वाले मकान पर भेजिए
+new_address|later|none|अगले हफ्ते नए क्वार्टर में चले जाएंगे, वहीं मंगवाना है
+new_address|none|none|हां लेकिन दूसरी जगह
+new_address|none|none|मकान नंबर में गड़बड़ है, ठीक करवाना है
+new_address|in_2_days|evening|बेटी के लिए है, वो हॉस्टल में रहती है, परसों शाम सीधा वहीं दे दो
+person|none|none|डब्बा फटा हुआ था मैने लिया नहीं
+person|none|none|किसी से बात कराओ
+person|none|none|लड़का बहुत बदतमीजी से बोल रहा था, बुजुर्ग से ऐसे बात करते हैं क्या
+person|none|none|बगल वाली भाभी को दे दो वो रख लेंगी
+person|none|none|मोबाइल पे आ रहा है डिलीवर हो गया पर हमको तो कुछ मिला ही नही
+person|none|none|मैं खुद आकर ले लूं क्या आफिस से
+person|none|none|गार्ड के पास छोड़ जाओ नीचे
+person|none|none|सील टूटी हुई थी और अंदर का सामान आधा गायब, इसका कौन जिम्मेदार है
+person|none|none|कस्टमर केयर का नंबर दो
+person|none|none|आपका आदमी पैसे ज्यादा मांग रहा था 50 रूपये ऊपर से, हमने मना किया तो पार्सल लेके चला गया
+person|none|none|मनेजर से बात करनी है मुझको
+person|none|none|शीशा टूटा निकला इसमे
+person|none|none|आदमी से बात करनी है मशीन से नही
+person|none|none|डिब्बा खुला हुआ आया था टेप भी दूसरी लगी थी
+person|none|none|सामने किराने की दुकान पर रखवा दो मैं उठा लूंगी
+person|none|none|आपके डिलीवरी बॉय ने गाली दी मेरी मां को, शिकायत लिखो
+person|none|none|मै गोदाम आ जाऊ लेने? कहां पड़ता है
+person|none|none|लिखा है रिसीव हो गया, किसने रिसीव किया? मेरे हाथ में तो आया नही
+person|none|none|फोन करो मुझे टाइप करना नही आता
+person|none|none|पूरा गीला हो गया है पार्सल, अंदर किताबें थी
+person|none|none|चौकीदार को पकड़ा देना
+person|none|none|मैं कंप्लेन करना चाहता हूं
+person|none|none|ऊपर वाले किरायेदार दिन भर रहते हैं उन्हीं को दे जाओ हम पैसा उनको दे के जाएंगे
+person|none|none|लड़का सीढ़ी चढ़ने को तैयार नहीं बोला नीचे आओ, मेरे घुटने में दर्द है कैसे आऊं और ऊपर से चिल्ला रहा था
+person|none|none|इंसान से बात करवाओ
+person|none|none|बगल की मेडिकल दुकान में रख दो वो जान पहचान वाले हैं
+person|none|none|बोतल फूट गई है सारा तेल बह रहा है डब्बे से
+person|none|none|कहते हैं पहुंचा दिया, अरे कहां पहुंचा दिया भाई? पूरे मोहल्ले में पूछ लिया किसी के पास नही
+person|none|none|आफिस का पता दो खुद ले जाऊंगा
+person|none|none|वो लड़का शराब पिए हुए था मुझे अच्छा नहीं लगा, अकेली औरत हूं घर में
+person|none|none|कोई अधिकारी है तो बात कराइए
+person|none|none|मै नहीं रहूंगा, सामने वाले अंकल को दे के चले जाना
+person|none|none|सामान किसी और का निकला डब्बे में
+person|none|none|पार्सल दबा हुआ है एक तरफ से, लेने से पहले खोल के देख सकता हूं या नहीं आप किसी से पूछो
+person|none|none|काल करिए मुझे
+person|none|none|आपका आदमी बोला तुम्हारी औकात नहीं है, ये कोई तरीका है ग्राहक से बोलने का? नाम चाहिए मुझे उसका
+person|none|none|शिकायत दर्ज करनी है
+person|none|none|किसी सीनियर को फोन दो
+person|none|none|डिलीवर दिखा रहा है और मेरे घर कोई आया तक नहीं, सीसीटीवी में भी चेक कर लिया
+person|none|none|पड़ोस में छोड़ देना
+person|none|none|डिलीवरी वाले ने पार्सल गेट के ऊपर से फेंक दिया, अंदर कप प्लेट थी सब चकनाचूर
+person|none|none|पास के सेंटर से उठा लूं क्या खुद ही
+person|none|none|मुझे बात करनी है लिख नहीं सकती उंगली में चोट है
+person|none|none|पैकिंग खुली थी और बैटरी गायब
+person|none|none|रिसेप्शन पर जमा करा देना
+person|none|none|मोटरसाइकिल वाला भैया मुझसे बहस करने लगा कि दस मिनट से खड़ा हूं, फिर हार्न बजा बजा के पूरी गली इकट्ठी कर ली
+person|none|none|मेरी समस्या अलग है फोन पर समझाऊंगा
+person|none|none|गलत सामान आया है साड़ी की जगह चादर
+person|none|none|किसी जिम्मेदार आदमी से बात कराइए
+person|none|none|आपका कोई स्टाफ फोन कर ले मुझे
+person|none|none|मैसेज आया कि सामान दे दिया गया है, झूठ है ये, यहां कोई नहीं आया
+person|none|none|डिलीवरी वाला मेरी बेटी को रोज फोन कर रहा है फालतू में, इसका कुछ करो
+person|none|none|सोसायटी के गेट पर सिक्योरिटी वाले को दे देना
+person|none|none|डब्बे में ईंट निकली 😳
+person|none|none|मै शहर की तरफ आ ही रहा हूं, आपकी दुकान से ले लेता हूं सामान
+person|none|none|बक्सा पिचका हुआ है
+person|none|none|हेल्पलाइन नंबर मिलेगा क्या
+person|none|none|मेरे साथ वाले क्वार्टर में दे दो वहां आंटी हमेशा रहती हैं
+person|none|none|चार दिन से वही चक्कर, कोई सुनता ही नहीं, अपने बड़े साहब से मेरी बात करा दो
+person|none|none|एक्सपायरी डेट निकली हुई है क्रीम की जो आपका लड़का दे गया
+person|none|none|डिब्बा तो पिचका हुआ था इसलिए नहीं लिया
+person|none|none|लडका गाली दे के गया है
+person|none|none|पड़ोस में किराने वाले को पकड़ा दो
+person|none|none|हम खुद आके ले जायेंगे, गोदाम किधर है
+person|none|none|फोन में दिखा रहा मिल गया, हमें तो कुछ मिला ही नहीं
+person|none|none|मेरी बात करवाओ किसी से
+person|none|none|सील टूटी थी, अंदर हाथ डाल के देखा है किसी ने
+person|none|none|परधान जी के यहां रख देना हम ले लेंगे
+person|none|none|लिखना पढ़ना हमको नहीं आता बेटा, फोन करो
+person|none|none|तेल सारा बह गया था पैकिट में से
+person|none|none|कोरियर वाला बोल रहा 100 रुपये अलग से दो तभी दूंगा, ये कौन सा कायदा है
+person|none|none|उस लडके ने मेरे पिताजी को धक्का दिया
+person|none|none|कोई मनई है वहां जिससे बात हो जाये
+person|none|none|चौकीदार को दे जाओ
+person|none|none|आधा सामान गायब है डिब्बे में से
+person|none|none|बस अड्डे के पास आपका दफ्तर है ना, वहीं से उठा लूंगा
+person|none|none|दो बार झूठ लिख दिया उसने कि घर बंद था जबकि हम आंगन में बैठे थे, शिकायत करनी है
+person|none|none|मोबाइल की जगह साबुन निकला है डिब्बे में
+person|none|none|बगल वाली भाभी ले लेगी उनको दे देना
+person|none|none|पैकेट पहले से खुला हुआ था, दो नंबर माल लग रहा
+person|none|none|रूम मेट को दे दीजिए हम बाहर हैं
+person|none|none|डिलीवरी बॉय बोला नीचे आओ नहीं तो फेंक दूंगा
+person|none|none|वार्डन के पास छोड़ दीजिए
+person|none|none|ऑफिस कहां है आपका, खुद आकर ले लेंगे
+person|none|none|स्टेटस में डिलीवर्ड लिखा है और यहां हम खाली हाथ बैठे हैं
+person|none|none|किताब फटा हुआ निकला, बीच का पेज भी गायब
+person|none|none|किसी मैडम या सर से बात हो सकता है?
+person|none|none|लड़का बदतमीजी से बात किया मेरी मम्मी से
+person|none|none|दूध पाउडर के डिब्बा का ढक्कन खुला हुआ था, बच्चे को कैसे पिलाएं
+person|none|none|नर्सिंग स्टेशन पर रखवा दीजिए हम ड्यूटी खतम करके उठा लेंगे
+person|none|none|हमारे नाम से कोई और साइन करके ले गया है
+person|none|none|ओटीपी मांग के चला गया, सामान दिया ही नहीं
+person|none|none|बहुत उलझा हुआ मामला है, लिखके नहीं समझा पाएंगे, कॉल करवाइए
+person|none|none|तीन जोड़ी थी, निकला दो ही
+person|none|none|शीशा चूर चूर हो गया है अंदर, हिलाने पर आवाज आ रहा
+person|none|none|मकान मालिक नीचे रहते हैं, उनके हाथ में दे दीजिए
+person|none|none|पानी में भीगा हुआ कार्टून लेकर आया था
+person|none|none|जो लड़का आया था दारू पिए हुए था, ऐसे आदमी को दुबारा मत भेजिएगा
+person|none|none|मटका फूटा हुआ निकला भाई
+person|none|none|ढाबे वाले को दे दो, मैं गाड़ी रोक के ले लूंगा
+person|none|none|आपका बंदा 2 किलोमीटर दूर से बोला आके ले जाओ, मैं बुजुर्ग आदमी हूं, ये क्या तरीका है
+person|none|none|म्हारी बात कराओ मैनेजर सूं
+person|none|none|डिपो से उठा लूं मैं अगर
+person|none|none|मैसेज आया डिलीवर हो गया, किसको दिया?
+person|none|none|साड़ी पर दाग लगा है और धागे निकले हुए हैं
+person|none|none|पास में मेडिकल वाला है उसे पकड़ा दे
+person|none|none|टेप दुबारा चिपकाया हुआ है, किसी ने खोला है इसको
+person|none|none|लिखने से बात नहीं बनेगी, कॉल करो
+person|none|none|कोरियर वाला मेरे बच्चे को डरा के गया
+person|none|none|घड़ी चल ही नहीं रही, डब्बे में कांच टूटा पड़ा था
+person|none|none|किसी और का सामान मुझे दे गया, मेरा किसी और को
+person|none|none|चौकी पर संतरी को दे देना, मैं ले लूंगा
+person|none|none|तुम्हारा आदमी बोला पार्सल खो गया है, अब बताओ
+person|none|none|मैं उधर से ट्रक लेके निकलूंगा, गोदाम का रास्ता बता दो खुद उठा लूंगा
+person|none|none|मिठाई का पैकेट चूहों ने कुतरा हुआ है
+person|none|none|पड़ोसन के यहां छोड़ दीजो सा
+person|none|none|आपकी गाड़ी वाले ने मेरी दुकान का शटर ठोक दिया और भाग गया, किससे शिकायत करूं
+person|none|none|गार्ड को दे दो यार
+person|none|none|रिसेप्शन पे छोड़ जाओ
+person|none|none|ऐप कह रहा है डिलीवर्ड, सीसीटीवी में कोई आया ही नहीं
+person|none|none|इंसान से बात करनी है मुझे
+person|none|none|डिलीवरी वाला मेरी वाइफ से ऊंची आवाज में बोला
+person|none|none|पैकेट में छेद था और आधा सामान बिखरा हुआ
+person|none|none|नीचे वाली आंटी ले लेंगी
+person|none|none|हब मेरे ऑफिस के पास में ही है, मैं कलेक्ट कर लूं?
+person|none|none|लैपटॉप की जगह टाइल निकली है भाई साब
+person|none|none|लड़का चौथी मंजिल पे चढ़ने को मना कर रहा और सोसाइटी वाले लिफ्ट नहीं दे रहे, बड़ा लफड़ा है
+person|none|none|मेन गेट पर पार्सल लॉकर है उसमें डाल दो
+person|none|none|गलत कलर, गलत साइज और ऊपर से इस्तेमाल किया हुआ लग रहा है
+person|none|none|तीन बार शिकायत कर चुकी हूं कोई सुनता नहीं, कोई सीनियर है?
+person|none|none|क्रीम की शीशी लीक हो गई पूरे बॉक्स में
+person|none|none|मेरे घर के बाहर फेंक के चला गया, बारिश में पड़ा रहा
+person|none|none|उसने मेरा नंबर लेकर रात को मैसेज किए, मुझे रिपोर्ट करना है
+person|none|none|ड्राइवर नीचे खड़ा है मेरा, उसे पकड़ा दो
+person|none|none|सामान बगल वाले फ्लैट में दे गए हो और वो दे नहीं रहा
+person|none|none|मेरी बेटी ने साइन नहीं किया और आप बोल रहे हैं उसने लिया
+person|none|none|मौलवी साहब के यहां रख दो मैं ले लूंगा
+person|none|none|गंदी गंदी बातें बोल के गया आपका लड़का
+person|none|none|खोल के देखा तो ईंट निकली 😡
+person|none|none|आपके सेंटर से उठा लूंगी, टाइम बताओ खुलने का
+person|none|none|दवाई की शीशी टूट गई थी, सारी दवा कपड़ों में
+person|none|none|पढ़ी लिखी नहीं हूं ज्यादा, कोई फोन पे समझा दो
+person|none|none|बात करनी है
+person|none|none|पार्सल वाला अंदर घुस आया था बिना पूछे
+person|none|none|मिला कुछ नहीं और फोन में आ गया धन्यवाद सामान प्राप्त करने के लिए
+person|none|none|स्टाफ रूम में किसी भी मैडम को दे देना, मैं क्लास में रहूंगी
+person|none|none|डिब्बा फटा है, मैंने फोटो खींच ली है, किसको भेजूं
+person|none|none|दर्जी की दुकान नीचे है, वहां छोड़ दो
+person|none|none|ये लिखा हुआ जवाब नहीं समझ आ रहा मुझे, किसी लड़की या लड़के को लाइन पे लाओ
+person|none|none|खाने का सामान था, बदबू आ रही है पैकेट से
+person|none|none|बोला 50 रुपये चाय पानी के दो, नहीं दिए तो सामान लेके चला गया
+person|none|none|हमारा सामान चौराहे वाले दुकानदार ने ले लिया और अब मुकर रहा है
+person|none|none|तुम मत आओ मैं स्कूटी से आके ले जाती हूं
+person|none|none|एक पैर का जूता ही नहीं है डिब्बे में
+already_paid|none|none|पैसा तो दे चुके हैं
+already_paid|none|none|मैने आर्डर करते टाइम ही फोन पे से कर दिया था पेमेंट, फिर दुबारा काहे मांग रहे हो
+already_paid|none|none|पेमेंट हो गया है जी
+already_paid|none|none|खाते से कट गए रुपये मैसेज भी आया है बैंक का
+already_paid|none|none|दामाद जी ने पहले ही भर दिया था सारा
+already_paid|none|none|प्रीपेड है भाई
+already_paid|none|none|पहले ही दे दिया पैसा
+already_paid|none|none|आपके लड़के को परसों नकद दिए थे 850, रसीद भी नही दी उसने
+already_paid|none|none|मेरे पास स्क्रीनशॉट है पेमेंट का भेजूं क्या
+already_paid|none|none|ऑनलाइन कट चुका है भैया कैश काहे का
+already_paid|none|none|दो बार पैसा थोड़ी देंगे
+already_paid|none|none|उसका तो भुगतान हो चुका
+already_paid|none|none|हमने तो एडवांस में दे दिया
+already_paid|none|none|पैसे कब के भर दिए
+already_paid|none|none|कैश ऑन डिलीवरी नहीं था मेरा, पहले ही पूरा पैसा काट लिया गया था
+already_paid|none|none|बेटे से पूछा वो बोला पापा मैने पे कर दिया है
+already_paid|none|none|पेमेंट डन है चेक करो
+already_paid|none|none|फिर से पैसे? एक बार ले तो लिए
+already_paid|none|none|पैसा जमा है पहले से
+already_paid|none|none|ये तो पेड ऑर्डर था
+already_paid|none|none|कार्ड से कट गया था उसी समय जब मंगाया था
+already_paid|none|none|कल जो आया था उसको दे दिए पैसे, और कितने बार दें
+already_paid|none|none|मैसेज आया था 640 रुपये डेबिट, अब काहे का पैसा
+already_paid|none|none|यूपीआई से भेज दिया मैंने, देख लो
+already_paid|none|none|पेमेंट तो कर दिया मैंने
+already_paid|none|none|पइसा त दे देले बानी पहिलहीं
+already_paid|none|none|मेरा कुछ बाकी नहीं है, आर्डर के साथ ही चुका दिया था
+already_paid|none|none|बैंक वाला एंट्री दिखा रहा है पासबुक में, कंपनी को चला गया पैसा
+already_paid|none|none|दिया हुआ है भाई
+already_paid|none|none|पत्नी ने क्यूआर स्कैन करके सुबह ही भर दिए थे पूरे पैसे
+already_paid|none|none|पैसे तो उसी दिन दे दिये थे
+already_paid|none|none|दो बार थोड़ी देंगे भैया
+already_paid|none|none|बेटे ने बंबई से ही भर दिया है पैसा
+already_paid|none|none|खाते से तो कट गया देखो
+already_paid|none|none|लड़के के हाथ में दिये थे पूरे पैसे, अब फिर काहे मांग रहे हो
+already_paid|none|none|पेमेंट हो चुका है
+already_paid|none|none|रसीद है मेरे पास, काहे का बकाया
+already_paid|none|none|मंगाते टाइम ही ग्यारह सौ काट लिये थे कंपनी ने, अब घर आके क्या मांगोगे
+already_paid|none|none|ऑर्डर करते समय ही कट गया था एसबीआई से
+already_paid|none|none|भैया पहले ही भेज दिए थे, चेक कीजिए अपना
+already_paid|none|none|ये सीओडी नहीं था, प्रीपेड था
+already_paid|none|none|दुबारा काहे दें
+already_paid|none|none|स्क्रीनशॉट है मेरे पास 649 कटने का
+already_paid|none|none|मां डिलीवरी वाले के हाथ में 500 500 का दो नोट दी थी, अब फिर मांग रहे हैं?
+already_paid|none|none|उसी दिन फोन पे से गया है, बैंक का मैसेज भी आया
+already_paid|none|none|हिसाब तो बराबर हो गया था भाई
+already_paid|none|none|पीसा तो म्हैं दे दिया
+already_paid|none|none|साले ने शादी से पहले ही चुका दिया था
+already_paid|none|none|पूरे 1250 गिन के दिए थे तुम्हारे लड़के को
+already_paid|none|none|बिल भरा हुआ है, अब कुछ बाकी नहीं
+already_paid|none|none|एक सामान का दो बार पैसा? वाह
+already_paid|none|none|कंपनी की साइट पर पेड लिखा आ रहा है
+already_paid|none|none|जब मंगाया उसी टाइम कार्ड से दे दिया था
+already_paid|none|none|ऑलरेडी पे कर चुकी हूं
+already_paid|none|none|अमाउंट डेबिट हो चुका है मेरे अकाउंट से
+already_paid|none|none|प्रीपेड ऑर्डर था जी कैश किस बात का
+already_paid|none|none|कल रात को ही लिंक से कर दिया था, देखो सिस्टम में
+already_paid|none|none|गार्ड ने दे दिए थे मेरी तरफ से, मैंने उसे लौटा भी दिए
+already_paid|none|none|मैंने बिल क्लियर कर रखा है
+already_paid|none|none|अब और एक पैसा नहीं दूंगा, एक बार ले चुके हो
+already_paid|none|none|गूगल पे की हिस्ट्री में दिख रहा है आपको गया हुआ
+already_paid|none|none|अल्लाह गवाह है पूरे पैसे दिए थे
+already_paid|none|none|दादी ने दे दिए थे उसी लड़के को, वो भूल गया होगा
+already_paid|none|none|चुकता है भाई
+already_paid|none|none|ये देखो बैंक का मैसेज, 899 गए हैं
+already_paid|none|none|एक बार में मन नहीं भरा क्या, दे तो दिए
+already_paid|none|none|मेरी तरफ कुछ नहीं बनता, पहले ही जमा करा दिया था
+already_paid|none|none|बेटी ने ऑर्डर के साथ ही पेमेंट कर दी थी
+already_paid|none|none|पैसा आपकी कंपनी को पहुंच चुका है, मुझसे क्यों मांगते हो
+wrong_number|none|none|रोंग नंबर
+wrong_number|none|none|आप किसको ढूंढ रहे हैं, यहां इस नाम का कोई नही
+wrong_number|none|none|गलत नंबर पे मैसेज आ रहा है आपका
+wrong_number|none|none|ये सिम मैने नया लिया है पहले किसी और का रहा होगा
+wrong_number|none|none|मैं वो नहीं हूं भाई साहब
+wrong_number|none|none|अरे हम तो बलिया में रहते हैं और आप लिख रहे हो दिल्ली का पार्सल, किसी और का होगा
+wrong_number|none|none|ई हमार नाम ना ह, गलत जगह लिख देले बानी
+wrong_number|none|none|आपने गलत आदमी को मैसेज कर दिया
+wrong_number|none|none|ये नंबर उनका नहीं है
+wrong_number|none|none|कौन मैडम? हम किसी मैडम को नही जानते
+wrong_number|none|none|मैं तो एक टीचर हूं मेरा इस पार्सल वाले से कोई लेना देना नहीं, नंबर दुबारा चेक करो
+wrong_number|none|none|गलत लग गया भाई
+wrong_number|none|none|दूसरे का मैसेज हमारे पास आ गया
+wrong_number|none|none|रॉन्ग नम्बर है जी आप सही नंबर पर लिखिए
+wrong_number|none|none|मेरा नहीं है ये मैसेज
+wrong_number|none|none|सॉरी गलत नंबर
+wrong_number|none|none|ये तो मेरी बेटी का फोन है और हम लोग पटना में हैं, आपका कस्टमर कोई और है
+wrong_number|none|none|यहां कोई मास्टर जी नही रहते
+wrong_number|none|none|किसी और का नंबर मिला दिए हैं आप
+wrong_number|none|none|बार बार दूसरे के नाम का मैसेज मुझे आ रहा है, मेरा नाम वो नही है
+wrong_number|none|none|हम तो हलवाई हैं भाई, जिससे काम है उसको लिखो
+wrong_number|none|none|नंबर गलत है आपका
+wrong_number|none|none|मुझे क्यूं भेज रहे हो ये, मै तो आपको जानता तक नही और नाम भी मेरा नही लिखा
+wrong_number|none|none|वो आदमी अब ये नंबर नहीं चलाता
+wrong_number|none|none|गलत व्यक्ति
+wrong_number|none|none|ये ऑफिस का नंबर है यहां कोई इस नाम की मैडम नहीं
+wrong_number|none|none|आप जिसको समझ रहे हैं हम वो नही हैं
+wrong_number|none|none|भाई ये स्कूल का फोन है, किसी और को करना था तुमने
+wrong_number|none|none|गलत नम्बर है
+wrong_number|none|none|कोई और होगा भाई हम नहीं हैं वो
+wrong_number|none|none|आप लोगों के पास जिसका नाम है वो मेरा पुराना किरायेदार था, मेरा नंबर दे गया होगा
+wrong_number|none|none|यहां पुलिस चौकी है भाई साहब, किसका पार्सल ढूंढ रहे हो
+wrong_number|none|none|नाम किसी और का लिखा है मैसेज में मेरा नही
+wrong_number|none|none|मैं उनको नहीं जानती प्लीज सही नंबर पर भेजें
+wrong_number|none|none|भटक गए हो भैया ये वो नंबर नही
+wrong_number|none|none|हम कोई वो नहीं हैं जिसे आप ढूंढ रहे
+wrong_number|none|none|भैया ये नंबर अब हमारे पास है, पहले किसी और का था
+wrong_number|none|none|कौन? यहां इस नाम का कोई नहीं
+wrong_number|none|none|गलत जगह लग गया
+wrong_number|none|none|हम तो कानपुर में हैं, यह किसी बिहार वाले का होगा
+wrong_number|none|none|आप किसी और को ढूंढ रहे हो, मै तो मंदिर का पुजारी हूं
+wrong_number|none|none|रांग लम्बर
+wrong_number|none|none|ये तो स्कूल का नंबर है
+wrong_number|none|none|इस नाम के आदमी हमारे गांव में ही नहीं हैं, किसी दूसरे को मिलाओ
+wrong_number|none|none|हम वो नहीं हैं
+wrong_number|none|none|सिम नया लिए हैं पिछला हफ्ता, पुराना मालिक का होगा
+wrong_number|none|none|इस नाम के किसी को हम नहीं जानते
+wrong_number|none|none|ये लड़की का नंबर है, यहां कोई भाई साहब नहीं है
+wrong_number|none|none|किसी दूसरे को भेजना था आपको, मेरे पास आ गया
+wrong_number|none|none|नाम ही मेरा नहीं है इसमें
+wrong_number|none|none|हम मुजफ्फरपुर में रहते हैं आप कोटा का बात कर रहे हैं, कोई और होगा
+wrong_number|none|none|यह अस्पताल का रिसेप्शन है, आप जिनको ढूंढ रहे वो यहां के नहीं
+wrong_number|none|none|गलत आदमी को पकड़ लिए हैं
+wrong_number|none|none|भाईसा थे गलत जगै मैसेज कर दियो
+wrong_number|none|none|ये नाम मेरा नहीं, मैं तो ट्रक ड्राइवर हूं किसी और को ढूंढो
+wrong_number|none|none|ये तो होटल का रिसेप्शन है सर
+wrong_number|none|none|म्हारो नाम ओ कोनी
+wrong_number|none|none|ये बंदा यहां नहीं रहता
+wrong_number|none|none|दो साल से ये सिम मेरे पास है और आज भी किसी पुराने बंदे के पार्सल का मैसेज आता है
+wrong_number|none|none|ये थाने का नंबर है भाई 😅
+wrong_number|none|none|किसी और का मैसेज मुझे आ गया लगता है
+wrong_number|none|none|ना मैं वो हूं ना उसे जानता हूं
+wrong_number|none|none|मैं वो मैडम नहीं हूं जिनका ऑर्डर है
+wrong_number|none|none|सॉरी आप किसी और को ढूंढ रहे हैं
+wrong_number|none|none|ये दफ्तर का व्हाट्सएप है, इस नाम का यहां कोई स्टाफ नहीं
+wrong_number|none|none|इस नाम की लड़की पहले यहां पीजी में रहती थी, मैं उसे जानती भी नहीं
+wrong_number|none|none|रॉन्ग पर्सन
+wrong_number|none|none|फिर उसी बंदे के लिए मैसेज, भाई मैं वो नहीं हूं
+wrong_number|none|none|ये क्लिनिक का नंबर है, अपॉइंटमेंट चाहिए तो बोलो
+wrong_number|none|none|आपने एक अंक गलत डाल दिया होगा
+wrong_number|none|none|मेरा नाम कुछ और है जी
+wrong_number|none|none|बेटा मैं तो रिटायर्ड मास्टर हूं, किसी और को मैसेज करना था क्या तुम्हें
+wrong_number|none|none|जनाब ये साहब यहां नहीं हैं, ना मैं उन्हें पहचानता हूं
+wrong_number|none|none|गलत नंबर
+wrong_number|none|none|आप जिनका नाम ले रहे हैं वो मैं नहीं
+wrong_number|none|none|मैं कोई और हूं भई, लिखने से पहले देख तो लो किसको भेज रहे
+wrong_number|none|none|आप जिस बहनजी को पूछ रहे हो उनका फोन नहीं है ये
+wrong_number|none|none|मेरे पास गलती से आ रहा है आपका मैसेज
+wrong_number|none|none|मुझे लगता है नंबर लिखने में चूक हुई है
+wrong_number|none|none|अरे मैं तो नाई की दुकान वाला हूं, ये पार्सल वाला ग्राहक कोई और है
+which_order|none|none|कौन सा पार्सल
+which_order|none|none|कौन बोल रहे हैं आप
+which_order|none|none|कितने पैसे देने हैं
+which_order|none|none|इसमें है क्या? घर में चार लोग मंगाते रहते हैं पता नही किसका है
+which_order|none|none|कब तक आ जाएगा सामान
+which_order|none|none|किस कंपनी से हो भाई
+which_order|none|none|कितना रुपया निकाल के रखूं बता दो
+which_order|none|none|मेरे तो दो आर्डर थे, चप्पल वाला है कि कुकर वाला
+which_order|none|none|क्या चीज का है ये
+which_order|none|none|दस दिन हो गये आर्डर किए, आखिर पहुंचेगा कब
+which_order|none|none|किसका पार्सल है ये
+which_order|none|none|पहले ये बताओ सामान क्या है
+which_order|none|none|आप कौन
+which_order|none|none|टोटल कितना बना
+which_order|none|none|कहां से आया है, हमने तीन जगह से मंगा रखा है सामान
+which_order|none|none|किस दिन पहुंचेगा
+which_order|none|none|मुझे याद नही आ रहा क्या मंगाया था
+which_order|none|none|अमेजन वाला है या मीशो वाला
+which_order|none|none|बिल कितने का है भाई साब
+which_order|none|none|कौन सी चीज का बात कर रहे हैं आप, हमरा तो घड़ी भी था आ जूता भी
+which_order|none|none|क्या है पार्सल में
+which_order|none|none|कहां से बोल रहे हो
+which_order|none|none|पैसे कितने लगेंगे
+which_order|none|none|कौन सी कंपनी का कूरियर है, नाम तो लिखा ही नही आपने
+which_order|none|none|मेरे पति ने मंगाया होगा, क्या लिखा है उसपे?
+which_order|none|none|कितने दिन लगेंगे अभी और
+which_order|none|none|परिचय दीजिए अपना पहले
+which_order|none|none|आर्डर नंबर क्या है इसका
+which_order|none|none|कौन सामान ह ई, बताईं त
+which_order|none|none|कितना कैश तैयार रखना है, 700 या 900? मैसेज में तो दिखा नही
+which_order|none|none|कौनसा आर्डर भाई
+which_order|none|none|आप लोग कौन हैं और क्या देना है मुझे
+which_order|none|none|कितने का है
+which_order|none|none|मेरा सामान अभी कहां पर है, कब मिलेगा
+which_order|none|none|समझ मे नही आया किस चीज का पार्सल है, फोटो हो तो भेजो
+which_order|none|none|किसने भेजा है
+which_order|none|none|टाइम कितना लगेगा आने में, दवा खत्म होने वाली है
+which_order|none|none|पैसा कितना हुआ जोड़ के बताओ
+which_order|none|none|कपड़े वाला है क्या ये
+which_order|none|none|आपका नाम और कंपनी बताइए तब आगे बात होगी
+which_order|none|none|आप किस पार्सल की बात कर रहे हैं
+which_order|none|none|कितना देना होगा कुल मिला के
+which_order|none|none|मेरा वाला कब पहुचेगा
+which_order|none|none|ये कहां का नंबर है और किस काम से मैसेज किया
+which_order|none|none|डिब्बा बड़ा है कि छोटा? तब समझ आएगा कौन सा वाला है
+which_order|none|none|पैसा पूरा देना है या आधा
+which_order|none|none|बेटी ने कुछ मंगाया था वही है क्या
+which_order|none|none|हां भाई बोल तो रहे हो पर हो कौन
+which_order|none|none|आर्डर की डिटेल भेजो
+which_order|none|none|आज आएगा कि कल आएगा कुछ तो बताओ
+which_order|none|none|कौन सा सामान भैया
+which_order|none|none|कितने पैसे तैयार रखें
+which_order|none|none|किसने भेजा है ये
+which_order|none|none|आप लोग कौन कंपनी से हो
+which_order|none|none|तीन चीज मंगाई थी, ये वाली कौन सी है
+which_order|none|none|इसमें है क्या
+which_order|none|none|कब तक पहुंचेगा
+which_order|none|none|हमको याद नहीं आ रहा का मंगाये थे
+which_order|none|none|बीज वाला है कि दवाई वाला
+which_order|none|none|दाम कितना लिखा है उसपे
+which_order|none|none|पार्सल? कहां से
+which_order|none|none|चश्मा नहीं है बेटा, बताओ किस चीज का है
+which_order|none|none|नाती ने मंगाया होगा, हमको तो बताया नहीं, क्या है डिब्बे में
+which_order|none|none|परिचय तो दीजिये अपना
+which_order|none|none|गांव में छुट्टा मुश्किल से मिलता है, सही सही रकम बता दो
+which_order|none|none|कौन चीज का पार्सल है
+which_order|none|none|कितना रुपया लगेगा टोटल
+which_order|none|none|हेल्लो आप कौन बोल रहे हैं
+which_order|none|none|किस ऐप से मंगवाया हुआ है
+which_order|none|none|किताब वाला है या जूता वाला
+which_order|none|none|फ्लिपकार्ट से है क्या
+which_order|none|none|कहां तक पहुंचा है अभी
+which_order|none|none|घर वाले पूछ रहे हैं क्या मंगाया, हमको खुद याद नहीं
+which_order|none|none|भेजने वाले का नाम क्या लिखा है
+which_order|none|none|कौन सा कंपनी है आपका, पहले कभी सुने नहीं
+which_order|none|none|मेरा 4 गो ऑर्डर चल रहा है, इसका नंबर बताइए
+which_order|none|none|पैसा कितना देना है, उतना ही निकाल के मम्मी को दे जाएंगे
+which_order|none|none|कै दिन में मिलेगा
+which_order|none|none|बच्चे का सामान है क्या वो
+which_order|none|none|सामान आएगा कब
+which_order|none|none|क्या चीज है इसमें सा
+which_order|none|none|कित्ता रुपिया देणा है
+which_order|none|none|थे कुण हो
+which_order|none|none|कहां से आया है ये
+which_order|none|none|शेरवानी वाला है या जूती वाला
+which_order|none|none|कद आसी सामान
+which_order|none|none|ट्रक का सामान है कि घर का
+which_order|none|none|बीवी ने मंगाया होगा, कुछ पता तो चले क्या है
+which_order|none|none|दिल्ली से आया है या सूरत से
+which_order|none|none|अमाउंट कितना है
+which_order|none|none|कौन सी कंपनी की तरफ से बोल रहे हो
+which_order|none|none|चार दिन से सुन रहे हैं आ रहा है आ रहा है, पहुंचेगा कब
+which_order|none|none|किसके नाम से है
+which_order|none|none|भाई मैंने दो महीने पहले भी कुछ मंगाया था, ये वो है क्या
+which_order|none|none|पूरा डिटेल बताओ किस बारे में बात कर रहे हो
+which_order|none|none|किस चीज की बात हो रही है
+which_order|none|none|टोटल कितना देना है
+which_order|none|none|मिंत्रा वाला है या अजियो वाला
+which_order|none|none|सॉरी आप कौन?
+which_order|none|none|मैंने तो पांच जगह से मंगा रखा है, कौन सा वाला
+which_order|none|none|ये किसने ऑर्डर किया, मेरे हसबैंड ने?
+which_order|none|none|आज आएगा या नहीं, कुछ तो बताओ
+which_order|none|none|ट्रैकिंग में कुछ दिख नहीं रहा, है कहां
+which_order|none|none|पैकेट बड़ा है या छोटा
+which_order|none|none|सेलर का नाम बताओ
+which_order|none|none|क्या मंगाया था मैंने 🤔
+which_order|none|none|सीओडी कितनी है भाई, चेंज रखूं
+which_order|none|none|हू इज दिस
+which_order|none|none|मेरे ऑफिस में भी एक आना था, ये वो है क्या
+which_order|none|none|बेटा क्या सामान है पढ़ के बताओ
+which_order|none|none|कितने नोट निकालूं
+which_order|none|none|ये भेजा किसने, मेरी बेटी ने?
+which_order|none|none|जी आप कौन साहब
+which_order|none|none|कोई आर्डर है क्या मेरा? याद नहीं
+which_order|none|none|दवाई है या कपड़ा
+which_order|none|none|कब मिलेगा हमको
+which_order|none|none|रकम कितनी है
+which_order|none|none|आप डाकखाने से हैं?
+which_order|none|none|कुल मिला के कितना हुआ
+which_order|none|none|ये वही है जो ईद से पहले मंगाया था?
+which_order|none|none|पार्सल में नाम क्या लिखा है और चीज क्या है
+which_order|none|none|अभी किस शहर में पड़ा है
+which_order|none|none|मुझे दो मैसेज आए हैं, दो सामान हैं या एक ही
+which_order|none|none|इसका बिल कितने का बना है
+discount|none|none|कुछ कम करो भाई
+discount|none|none|डिलीवरी चार्ज हटा दो तो ले लेंगे
+discount|none|none|यही चीज बाजार में 200 सस्ती मिल रही है, रेट ठीक लगाओ
+discount|none|none|पैसा वापस मिलेगा क्या
+discount|none|none|इतनी देर से ला रहे हो कुछ छूट तो बनती है
+discount|none|none|500 में दे दो
+discount|none|none|रिफंड कब आएगा मेरा
+discount|none|none|दाम ज्यादा है
+discount|none|none|कोई ऑफर चल रहा है तो लगा दो
+discount|none|none|फ्री डिलीवरी लिखा था फिर 80 रुपये किस बात के
+discount|none|none|बूढ़ा आदमी हूं पेंशन पर चलता हूं थोड़ा कम कर देते तो
+discount|none|none|मेरे पैसे लौटाओ
+discount|none|none|100 रुपये कम दूंगा चलेगा?
+discount|none|none|आधे दाम में दे दो 😄
+discount|none|none|थोड़ा डिस्काउंट मिल जाए तो
+discount|none|none|इतना महंगा, मेरे भतीजे को यही 350 में मिला है
+discount|none|none|डिलीवरी फ्री कर दो भाई गरीब आदमी हूं
+discount|none|none|रिफंड चाहिए
+discount|none|none|दो लूंगा तो कितना कम होगा
+discount|none|none|दुबारा लाने का अलग से पैसा तो नहीं लोगे? वो माफ करो तो अच्छा
+discount|none|none|रेट सही करो पहले
+discount|none|none|ज्यादा पैसे मांग रहे हो यार कुछ घटाओ
+discount|none|none|कूपन लगाना भूल गई थी अब लग सकता है क्या
+discount|none|none|आखिरी कितना लोगे
+discount|none|none|60 रुपया डिलीवरी का हम नही देंगे, सिर्फ सामान का पैसा देंगे
+discount|none|none|पुराना ग्राहक हूं कुछ तो लिहाज करो दाम में
+discount|none|none|जो पैसे कटे थे वो वापस कब डालोगे खाते में
+discount|none|none|सेल में तो सस्ता दिख रहा है अब, उसी रेट पर दो
+discount|none|none|कम से कम 50 तो छोड़ दो
+discount|none|none|सस्ता करो तो सोचेंगे
+discount|none|none|मेरा पैसा रिफंड करवा दीजिए प्लीज
+discount|none|none|भाड़ा माफ कर दो
+discount|none|none|भाई 1200 बहुत ज्यादा है इस चीज का, 900 तक करो तो अभी ले लेती हूं
+discount|none|none|देरी हुई है आपकी तरफ से तो पैसा भी पूरा नही मिलना चाहिए
+discount|none|none|कुछ रियायत
+discount|none|none|कुछ कम कर लो भैया गरीब आदमी हैं
+discount|none|none|800 में दे दो तो ले लूंगा
+discount|none|none|डिलेवरी का पैसा काहे जोड़ रहे हो, हटाओ
+discount|none|none|पड़ोसी को यही 300 में मिला है हमसे 450 काहे
+discount|none|none|बुजुर्गों के लिए कुछ रियायत है?
+discount|none|none|इतना देर किये हो तो कुछ तो घटाओ दाम
+discount|none|none|पिछला वाला खराब निकला था उसके पैसे लौटाओ
+discount|none|none|थोडा भाव ठीक लगाओ, रोज के ग्राहक हैं
+discount|none|none|किराया माफ करोगे तभी लेंगे
+discount|none|none|स्टूडेंट हैं सर कुछ कम कीजिए
+discount|none|none|पॉकेट मनी से ले रहे हैं, 50 रुपया छोड़ दीजिए
+discount|none|none|ऐप पर आज सस्ता दिखा रहा है, उसी रेट में दीजिए
+discount|none|none|डिलीवरी चार्ज काहे लगा रहे हैं, फ्री लिखा था
+discount|none|none|कोई कूपन लगेगा?
+discount|none|none|हजार बहुत ज्यादा है, सात सौ तक बात बनेगी?
+discount|none|none|पिछला बार गलत साइज भेजे थे, वो पैसा कब मिलेगा वापस
+discount|none|none|दो पीस लिए हैं कुछ तो बनता है
+discount|none|none|ऑफर चल रहा था तब मंगाए थे, अब फुल रेट काहे मांग रहे हैं
+discount|none|none|कुछ वाजिब लगाओ सा
+discount|none|none|थोड़ा मान रखो, पचास कम कर दो
+discount|none|none|बाजार में तो ढाई सौ का मिलता है ये
+discount|none|none|इतने महंगे में तो नहीं, कम करो तो सोचूं
+discount|none|none|शादी का सीजन है दस पीस ले लूंगा, रेट बताओ ढंग का
+discount|none|none|भाड़ा अलग से क्यों
+discount|none|none|राउंड फिगर कर लो, 1180 की जगह 1000 ले लो
+discount|none|none|पिछली बार आपने सौ रुपये छोड़े थे, इस बार भी छोड़ दो
+discount|none|none|जो टूटा निकला था उसका पैसा खाते में डालो पहले
+discount|none|none|थोड़ा डिस्काउंट मिल जाता तो
+discount|none|none|साइट पे 20 परसेंट ऑफ लिखा था, यहां पूरा मांग रहे हो
+discount|none|none|भैया एमआरपी पर कौन लेता है दिल्ली में
+discount|none|none|दो हफ्ते लेट हो, कुछ मुआवजा तो दो
+discount|none|none|599 की जगह 500 ले लो और खत्म करो
+discount|none|none|शिपिंग के पैसे हटाओगे?
+discount|none|none|लास्ट प्राइस क्या है
+discount|none|none|मेरा पैसा लौटाओ वो पुराने ऑर्डर वाला, दो महीने हो गए
+discount|none|none|फर्स्ट ऑर्डर पर कुछ छूट मिलती है ना
+discount|none|none|विधवा हूं बेटा, कुछ कम हो जाए तो दुआ दूंगी
+discount|none|none|हजार तो नहीं, नौ सौ दे दूंगी
+discount|none|none|भेजने का खर्चा आप उठाओ
+discount|none|none|रमजान में कुछ रियायत कर दो भाईजान
+discount|none|none|टीचर लोगों के लिए कोई छूट?
+discount|none|none|सौ पचास तो छोड़ ही दो यार
+discount|none|none|दाम सुन के चक्कर आ गया, ठीक करो रेट
+discount|none|none|पिछले महीने का सामान वापस किया था, पैसा आज तक नहीं आया
+discount|none|none|आधे में दोगे? 😜
+stop_messages|none|none|मैसेज मत करो
+stop_messages|none|none|दिन में दस बार मैसेज, सोने भी नही देते हो
+stop_messages|none|none|बार बार एक ही बात क्यों लिख रहे हो
+stop_messages|none|none|मेरा नंबर हटा दो अपनी लिस्ट से
+stop_messages|none|none|बंद करो ये सब भेजना
+stop_messages|none|none|फोन की घंटी बजती रहती है आपके मैसेज से, कृपया अब न भेजें
+stop_messages|none|none|परेशान मत करो
+stop_messages|none|none|अब और मैसेज नही चाहिए
+stop_messages|none|none|एक बार बता दिया ना फिर भी वही मैसेज, कितनी बार लिखोगे
+stop_messages|none|none|ब्लॉक कर दूंगा अगर फिर मैसेज आया
+stop_messages|none|none|स्टॉप
+stop_messages|none|none|रात के ग्यारह बजे भी मैसेज भेज रहे हो, हद है, बंद करो इसे
+stop_messages|none|none|भेजना बंद कीजिए
+stop_messages|none|none|कितने मैसेज करोगे यार
+stop_messages|none|none|आप लोग सुबह से पीछे ही पड़ गए हो, चैन से जीने दो
+stop_messages|none|none|मुझे इस नंबर पर कुछ मत लिखा करो
+stop_messages|none|none|अनसब्सक्राइब
+stop_messages|none|none|बस करो अब, फोन भर गया आपके मैसेज से
+stop_messages|none|none|मत भेजो यार कुछ भी
+stop_messages|none|none|दिमाग मत खाओ मैसेज कर कर के
+stop_messages|none|none|इतने मैसेज तो मेरे घर वाले भी नही करते
+stop_messages|none|none|आगे से कोई मैसेज नहीं आना चाहिए, नही तो रिपोर्ट कर दूंगा
+stop_messages|none|none|मुझे ये मैसेज आने बंद कैसे होंगे
+stop_messages|none|none|बख्श दो भाई रोज रोज का मैसेज
+stop_messages|none|none|कृपया मुझे संदेश न भेजें
+stop_messages|none|none|छोड़ दो पीछा
+stop_messages|none|none|टुन टुन टुन सारा दिन, बंद करो भाई ये मैसेज
+stop_messages|none|none|मेरे नंबर पर दुबारा लिखना मत
+stop_messages|none|none|हर घंटे पूछने की क्या जरूरत है एक ही चीज
+stop_messages|none|none|नंबर डिलीट करो मेरा, परेशान हो गई हूं इन मैसेजों से
+stop_messages|none|none|दिन में दस दस बार घंटी बज रही है फोन की, बंद करो
+stop_messages|none|none|कान पका दिये पूछ पूछ के
+stop_messages|none|none|बस करो भाई, अब और मत लिखना
+stop_messages|none|none|सोने नहीं देते हो टुन टुन टुन
+stop_messages|none|none|चौथी बार लिख रहे हो वही बात
+stop_messages|none|none|हमार नंबर हटा दो अपनी लिस्ट से
+stop_messages|none|none|एक बार बोल दिया ना, बार बार काहे पूछते हो
+stop_messages|none|none|ये मेसेज आना कैसे बंद होगा
+stop_messages|none|none|बूढ़े आदमी को तंग मत करो रोज रोज
+stop_messages|none|none|पढ़ने दीजिए, परीक्षा सिर पर है और हर घंटे मैसेज आ रहा है आपका
+stop_messages|none|none|बच्चा उठ जाता है हर बार टोन से
+stop_messages|none|none|कितना मैसेज भेजिएगा
+stop_messages|none|none|हद है, सुबह से छठा मैसेज है ये
+stop_messages|none|none|ब्लॉक कर दें क्या
+stop_messages|none|none|मेरे नंबर पर मत भेजिए कुछ
+stop_messages|none|none|नाइट ड्यूटी करके सोते हैं और आप लोग शुरू हो जाते हैं टिंग टिंग
+stop_messages|none|none|पीछे ही पड़ गए हैं
+stop_messages|none|none|ये मैसेज वैसेज बंद कीजिए
+stop_messages|none|none|गाड़ी चलाते टाइम बार बार मैसेज मत करो यार एक्सीडेंट करवाओगे
+stop_messages|none|none|नींद हराम कर रखी है
+stop_messages|none|none|फेर मैसेज? बस करो सा
+stop_messages|none|none|बाप रे कितनी बार
+stop_messages|none|none|पिंड छोड़ो मेरा
+stop_messages|none|none|शादी के घर में 100 काम हैं, ऊपर से आपका रोज रोज का मैसेज, मत भेजो
+stop_messages|none|none|तुम्हारे मैसेज से फोन भर गया
+stop_messages|none|none|एक दिन में पांच मैसेज, कोई काम नहीं है क्या तुम्हें
+stop_messages|none|none|मने मैसेज मत करो
+stop_messages|none|none|मीटिंग में फोन बज बज के इज्जत खराब कर दी, मत भेजा करो
+stop_messages|none|none|यार स्पैम मत करो
+stop_messages|none|none|हर दो घंटे में पूछोगे क्या
+stop_messages|none|none|बहुत हो गया, रिपोर्ट कर दूंगी ये नंबर
+stop_messages|none|none|मेरा नंबर डिलीट करो सिस्टम से
+stop_messages|none|none|इतने मैसेज तो मेरी मां नहीं करती
+stop_messages|none|none|फिर वही मैसेज, फिर वही सवाल, थकते नहीं हो
+stop_messages|none|none|डू नॉट डिस्टर्ब लगा रखा है फिर भी आ जाते हो रोज
+stop_messages|none|none|अम्मी परेशान हो जाती हैं, उनके फोन पे मत भेजा करो
+stop_messages|none|none|अस्पताल में हूं मरीज के पास, ये बार बार का टन टन बंद करो
+stop_messages|none|none|रहम करो यार, कितना लिखोगे
+stop_messages|none|none|दिन रात एक ही राग
+stop_messages|none|none|अब दोबारा मैसेज आया तो पुलिस में दूंगा
+stop_messages|none|none|मुझे ये मैसेज नहीं चाहिए आगे से
+stop_messages|none|none|खुदा के वास्ते पीछा छोड़ दो
+stop_messages|none|none|क्यों बार बार लिखते हो भई
+stop_messages|none|none|इबादत के टाइम भी चैन नहीं, रोज मैसेज रोज मैसेज
+angry|none|none|एकदम बेकार कंपनी है
+angry|none|none|निकम्मे लोग
+angry|none|none|शर्म आनी चाहिए तुम लोगों को 😡
+angry|none|none|चोर हो सब के सब
+angry|none|none|इतनी घटिया सर्विस जिंदगी में नहीं देखी
+angry|none|none|पागल हो क्या
+angry|none|none|बेवकूफ लोग भर रखे हैं
+angry|none|none|तुम लोगों से कुछ नहीं होगा कामचोर कहीं के
+angry|none|none|थू है ऐसी कंपनी पर
+angry|none|none|मजाक बना रखा है ग्राहक का
+angry|none|none|फालतू लोग
+angry|none|none|झूठे हो तुम सब
+angry|none|none|दिमाग खराब कर रखा है
+angry|none|none|भगवान देख रहा है तुम्हारी करतूत
+angry|none|none|नालायक कंपनी 😠😠
+angry|none|none|लुटेरे
+angry|none|none|थर्ड क्लास सर्विस
+angry|none|none|आप लोगो को काम करना ही नही आता
+angry|none|none|गधे हो पूरे
+angry|none|none|सत्यानाश हो तुम्हारी कंपनी का
+angry|none|none|धोखेबाज कहीं के
+angry|none|none|हद है लापरवाही की
+angry|none|none|तुमसे अच्छा तो डाकिया था, नाकारा लोग
+angry|none|none|भाड़ में जाओ
+angry|none|none|सड़ी हुई कंपनी है 👎
+angry|none|none|तुमसे ना हो पायेगा
+angry|none|none|बेवकूफ समझ रखा है क्या
+angry|none|none|सब के सब चोर बैठे हैं
+angry|none|none|शरम नाम की चीज नहीं है तुम लोगों में
+angry|none|none|ऐसी घटिया कंपनी जिंदगी में नहीं देखी
+angry|none|none|भगवान देख रहा है, बूढ़े आदमी को धूप में खड़ा रखा तुम लोग ने
+angry|none|none|फालतू कंपनी
+angry|none|none|दिमाग का दही कर दिया
+angry|none|none|एकदम बकवास सर्विस है
+angry|none|none|काम चोर सब
+angry|none|none|आप लोग से अच्छा तो डाकिया था
+angry|none|none|शर्म करो कुछ, छोटे बच्चे की मां को दौड़ा रहे हो
+angry|none|none|भक्क, बेकार लोग
+angry|none|none|नालायक कहीं के
+angry|none|none|तुम लोगों को सामान ढोना भी नहीं आता
+angry|none|none|लूट मचा रखी है
+angry|none|none|गधे हो सब
+angry|none|none|थांरे जिस्या निकम्मा कोनी देख्या
+angry|none|none|दो कौड़ी की सर्विस
+angry|none|none|ताला लगा दो अपनी कंपनी पे, ये धंधा तुम्हारे बस का नहीं
+angry|none|none|वाहियात
+angry|none|none|तमीज सीखो पहले
+angry|none|none|तुमसे तेज तो कछुआ है
+angry|none|none|घटिया लोग घटिया काम
+angry|none|none|क्या मजाक बना रखा है
+angry|none|none|जोकर कंपनी है पूरी 🤡
+angry|none|none|पागल कर दिया है तुम लोगों ने यार, एकदम थर्ड क्लास
+angry|none|none|लानत है
+angry|none|none|झूठे कहीं के
+angry|none|none|उल्लू बनाते हो लोगों को
+angry|none|none|आपसे ज्यादा अक्ल तो मेरी बकरी में है
+angry|none|none|तुम लोग किसी काम के नहीं
+angry|none|none|इतनी बड़ी कंपनी और अक्ल दो पैसे की नहीं
+angry|none|none|बेशर्म लोग हो, बीमार आदमी का भी लिहाज नहीं
+refuses|none|none|नही
+refuses|none|none|ना जी
+refuses|none|none|जी नहीं
+refuses|none|none|नहीं नहीं
+refuses|none|none|बिल्कुल नही
+refuses|none|none|नहीं भाई
+refuses|none|none|नो
+refuses|none|none|ना
+refuses|none|none|नही ये ठीक नहीं
+refuses|none|none|मुझे मंजूर नहीं
+refuses|none|none|नहीं जी ऐसा नहीं
+refuses|none|none|न
+refuses|none|none|नाही
+refuses|none|none|नहीं करना
+refuses|none|none|हम नहीं मानेंगे ये
+refuses|none|none|नही चलेगा
+refuses|none|none|मना है
+refuses|none|none|बिलकुल नहीं जी
+refuses|none|none|ऊंहू नहीं
+refuses|none|none|ना भैया ना
+refuses|none|none|नहीं चाहते
+refuses|none|none|जी नही शुक्रिया
+refuses|none|none|नहीं बेटा
+refuses|none|none|ना रे
+refuses|none|none|कतई नहीं
+refuses|none|none|ना भैया
+refuses|none|none|नाहीं
+refuses|none|none|ऐसा नहीं हो सकता
+refuses|none|none|ये हमको मंजूर नहीं
+refuses|none|none|ना बेटा ना
+refuses|none|none|उहूं
+refuses|none|none|नय
+refuses|none|none|नहीं सर
+refuses|none|none|ना ना ये नहीं
+refuses|none|none|नहीं चलेगा
+refuses|none|none|हम इसके लिए तैयार नहीं हैं
+refuses|none|none|नहीं जी ऐसा मत कीजिए
+refuses|none|none|ना सा
+refuses|none|none|कोनी
+refuses|none|none|ना भाई ये ना होसी
+refuses|none|none|बिल्कुल भी नहीं
+refuses|none|none|मैं सहमत नहीं हूं
+refuses|none|none|नहीं यार ऐसे नहीं
+refuses|none|none|ये तो नहीं होगा जी
+refuses|none|none|नोप
+refuses|none|none|ये वाला नहीं
+refuses|none|none|नहीं मैं ऐसा नहीं चाहती
+refuses|none|none|सॉरी नहीं
+refuses|none|none|❌
+refuses|none|none|जी ना
+refuses|none|none|जी नहीं शुक्रिया
+refuses|none|none|हरगिज नहीं
+refuses|none|none|ना बाबा
+refuses|none|none|ऐसे तो नहीं
+refuses|none|none|मुझे नहीं जम रहा
+refuses|none|none|नेवर
+unclear|none|none|एक मिनट रुको
+unclear|none|none|राम राम जी 🙏
+unclear|none|none|हैलो
+unclear|none|none|अच्छा वो
+unclear|none|none|गैस सिलेंडर कब आएगा दो दिन से बुक किया है
+unclear|none|none|बेटा चश्मा नही मिल रहा पढ़ नही पा रही क्या लिखा है
+unclear|none|none|सुप्रभात 🌹 आपका दिन मंगलमय हो
+unclear|none|none|देखते हैं
+unclear|none|none|घर में पूछ के बताता हूं
+unclear|none|none|हम्म
+unclear|none|none|लोन चाहिए क्या आपको कम ब्याज पर
+unclear|none|none|अभी गाड़ी चला रहा हूं
+unclear|none|none|ये मैसेज कैसे डिलीट करते हैं
+unclear|none|none|हां नहीं मतलब
+unclear|none|none|आज बहुत गर्मी है भाई पंखा भी नही चल रहा
+unclear|none|none|क्या बोले समझ नही आया
+unclear|none|none|😂😂
+unclear|none|none|बिजली का बिल जमा हो गया क्या
+unclear|none|none|मैं जो कह रहा था कि
+unclear|none|none|पापा अभी सो रहे हैं उठेंगे तब पूछना
+unclear|none|none|चाय पी लो पहले
+unclear|none|none|रुकिए जरा
+unclear|none|none|जय श्री राम
+unclear|none|none|कौन मै?
+unclear|none|none|सोच के बताएंगे
+unclear|none|none|दूध वाला आया है अभी आती हूं
+unclear|none|none|ट्यूशन की फीस कितनी है आपके यहां
+unclear|none|none|ठीक है पर
+unclear|none|none|हां... पता नहीं
+unclear|none|none|नमस्ते जी कैसे हैं आप
+unclear|none|none|भाई मैच देखा कल क्या छक्का मारा
+unclear|none|none|नेटवर्क नही आ रहा यहां
+unclear|none|none|फोन बच्चे के हाथ में था
+unclear|none|none|?
+unclear|none|none|आपका मैसेज कट गया आधा ही आया
+unclear|none|none|मेरे को डॉक्टर का अपॉइंटमेंट लेना था
+unclear|none|none|जो भगवान की मर्जी
+unclear|none|none|पार्सल
+unclear|none|none|अभी मीटिंग में हूं थोड़ी देर में लिखता हूं
+unclear|none|none|मकान किराये पर देना है कोई हो तो बताना
+unclear|none|none|ये हिंदी में सही लिखा नही जा रहा मेरे से
+unclear|none|none|शायद
+unclear|none|none|होल्ड करो
+unclear|none|none|राधे राधे
+unclear|none|none|हम का बताई अब
+unclear|none|none|आपने खाना खाया
+unclear|none|none|मैंने आपसे कहा था न कि वो जो
+unclear|none|none|मोबाइल रिचार्ज कर दो 239 वाला
+unclear|none|none|एक गाना सुनाओ
+unclear|none|none|बाद में बात करता हूं
+unclear|none|none|दो
+unclear|none|none|फोटो नही खुल रही
+unclear|none|none|अच्छा ठीक है देखेंगे क्या होता है
+unclear|none|none|पंडित जी से पूछना पड़ेगा मुहूर्त
+unclear|none|none|अरे वाह
+unclear|none|none|मैं बोल रही हूं सुन रहे हो
+unclear|none|none|हां भी और ना भी 😅
+unclear|none|none|राशन कार्ड का फार्म कहां मिलता है
+unclear|none|none|भैंस ने आज दूध नहीं दिया सुबह से परेशान हैं
+unclear|none|none|ये किसका फोन है
+unclear|none|none|जी?
+unclear|none|none|मेरे से गलती से दब गया बटन
+unclear|none|none|आप को क्या लगता है
+unclear|none|none|दो मिनट
+unclear|none|none|अगर वो आ गया तो
+unclear|none|none|हां बोलो
+unclear|none|none|कल
+unclear|none|none|बेटे से पूछ लो वही सब देखता है
+unclear|none|none|ट्रेन का टिकट कन्फर्म हुआ क्या देख के बताओ
+unclear|none|none|छठ पूजा की हार्दिक शुभकामनाएं 🙏🌅
+unclear|none|none|क्या जवाब दूं इसका
+unclear|none|none|मेरी बीमा पालिसी का क्या हुआ
+unclear|none|none|लिया तो लिया नहीं लिया तो नहीं लिया
+unclear|none|none|अभी खाना बना रही हूं
+unclear|none|none|आवाज नहीं आ रही आपकी
+unclear|none|none|भाई तू शादीशुदा है क्या 😂
+unclear|none|none|गलती से भेज दिया वो आपके लिए नहीं था
+unclear|none|none|फ्रिज ठीक करने कब आओगे
+unclear|none|none|वही तो मै भी सोच रहा
+unclear|none|none|कुछ नहीं
+unclear|none|none|कोई बात नहीं
+unclear|none|none|मतलब
+unclear|none|none|बुआ जी का फोन आ रहा है रुको
+unclear|none|none|लड़का देखने आ रहे हैं घर वाले परेशान हैं क्या बनाऊं खाने में
+unclear|none|none|थोड़ा रुको बताता हूं
+unclear|none|none|प्रणाम
+unclear|none|none|भैया आटा चक्की खुली है क्या आज
+unclear|none|none|मेरे ख्याल से तो
+unclear|none|none|ओह अच्छा
+unclear|none|none|डब्बा
+unclear|none|none|नानी बीमार है दुआ करना
+unclear|none|none|स्पीकर पे डाला है बोलिए
+unclear|none|none|हो भी सकता है नही भी
+unclear|none|none|ये सब मेरे बस का नहीं, बच्चे स्कूल से आएंगे तो पढ़वाऊंगा
+unclear|none|none|नौकरी है क्या आपके यहां मेरे भाई को चाहिए
+unclear|none|none|👍👎
+unclear|none|none|आप बोल रहे थे ना वो
+unclear|none|none|टीवी का रिमोट कहां रख दिया
+unclear|none|none|अभी बस में हूं आवाज बहुत है
+unclear|none|none|चलो
+unclear|none|none|कितने बज गए
+unclear|none|none|हमारे यहां तो लाइट ही नहीं रहती
+unclear|none|none|एक चुटकुला सुनाऊं आपको
+unclear|none|none|जवाब बाद में दूंगी
+unclear|none|none|सब्जी में 2 किलो आलू और धनिया ले आना
+unclear|none|none|राम राम भैया
+unclear|none|none|एक मिनट रुको भैंस खुल गयी
+unclear|none|none|यूरिया का क्या रेट चल रहा है
+unclear|none|none|बेटे से पूछ के बताता हूं
+unclear|none|none|आपके यहां नौकरी मिलेगी क्या लडके को, बारहवीं पास है गाड़ी चला लेता है
+unclear|none|none|फोटो नहीं खुल रहा
+unclear|none|none|कौन गांव के हो बेटा
+unclear|none|none|हमको टाइप करना नहीं आता ठीक से
+unclear|none|none|पुराना ट्रैक्टर बेचना है किसी को लेना हो तो बताना
+unclear|none|none|वो जो कल वाला
+unclear|none|none|आज बहुत गर्मी है
+unclear|none|none|हैलो हैलो आवाज नहीं आ रही
+unclear|none|none|कल बात हुई थी ना
+unclear|none|none|बारिश हो जाती तो धान बच जाता, इस बार तो सब चौपट है
+unclear|none|none|पता नहीं
+unclear|none|none|लल्ला का रिजल्ट आ गया फस्ट आया है
+unclear|none|none|मोबाइल रिचार्ज कर दोगे 239 वाला
+unclear|none|none|अरे वो तो ठीक है पर
+unclear|none|none|आते समय बाजार से दही भी लेते आना और अम्मा की गोली मत भूलना
+unclear|none|none|का हाल बा
+unclear|none|none|रुकिए क्लास में सर आ गए
+unclear|none|none|आप बिहार से हैं क्या
+unclear|none|none|नोट्स का पीडीएफ भेज दो भाई
+unclear|none|none|हां मतलब वो
+unclear|none|none|मम्मी आएगी तो बताएंगे
+unclear|none|none|बीए पार्ट टू का रिजल्ट कब आएगा
+unclear|none|none|😴
+unclear|none|none|गलती से चला गया मैसेज
+unclear|none|none|लिट्टी चोखा भी पहुंचाते हो क्या 😄
+unclear|none|none|हेलो
+unclear|none|none|सोच रहे हैं
+unclear|none|none|इंटरव्यू अच्छा गया
+unclear|none|none|कोई रूम खाली हो तो बताइएगा, दो लड़का है
+unclear|none|none|बोतल वाला तो
+unclear|none|none|ठीक है पर एक बात
+unclear|none|none|अभी फोन चार्ज में लगा है फिर बात करते हैं
+unclear|none|none|गुड मॉर्निंग सर जी 🌹
+unclear|none|none|रोल नंबर भेजो अपना
+unclear|none|none|ये क्या भेजा है समझ नहीं आया
+unclear|none|none|बच्चा रो रहा है एक मिनट
+unclear|none|none|एलआईसी का पॉलिसी लेंगे क्या, बहुत अच्छा प्लान आया है बच्चों के लिए
+unclear|none|none|हो सकता है रहें, हो सकता है ना रहें
+unclear|none|none|ऑटो वाला है क्या? स्टेशन चलना है
+unclear|none|none|खम्मा घणी सा
+unclear|none|none|ऊंट की सवारी करनी है क्या
+unclear|none|none|रुक जा टोल आ गया
+unclear|none|none|जयपुर आओ कभी तो मिलना
+unclear|none|none|भाई गाड़ी भाड़े पर चाहिए क्या, 14 चक्का है, गुजरात लाइन पर चलती है
+unclear|none|none|हां ना में क्या बताऊं
+unclear|none|none|थोड़ा सोचने दो
+unclear|none|none|बारात कितने बजे निकलेगी
+unclear|none|none|👍😂
+unclear|none|none|पता नी यार
+unclear|none|none|दाल बाटी चूरमा 😋
+unclear|none|none|कुछ समझ में कोनी आयो
+unclear|none|none|नेटवर्क नहीं है यहां
+unclear|none|none|बजरी का भाव क्या है आजकल
+unclear|none|none|ये मैसेज पढ़ लिया
+unclear|none|none|अरे वो बात नहीं है
+unclear|none|none|भाई साहब आपकी आवाज कट रही है
+unclear|none|none|मैं बोल रहा था कि
+unclear|none|none|शादी का कार्ड मिला क्या आपको
+unclear|none|none|ओए होए
+unclear|none|none|फूफाजी रूठ गए हैं उनको मनाने में लगे हैं सब 😂
+unclear|none|none|अच्छा सुनो
+unclear|none|none|माल लोड हो गया, बिल्टी भेज दो
+unclear|none|none|एक सेकंड
+unclear|none|none|मैगी भी ले आना रास्ते से 😜
+unclear|none|none|ब्रेकअप हो गया यार
+unclear|none|none|आप सिंगल हो?
+unclear|none|none|वेट करो बॉस आ गया
+unclear|none|none|फ्लैट किराये पर चाहिए 2 बीएचके, मेट्रो के पास हो तो बताना
+unclear|none|none|ये मैसेज आपने डिलीट कर दिया था क्या
+unclear|none|none|हम्म्म देखती हूं
+unclear|none|none|अगर वो मान गए तो
+unclear|none|none|कल पार्टी है आ जाना
+unclear|none|none|क्या कर रहे हो
+unclear|none|none|आप तो बड़े लोग हो भाई
+unclear|none|none|टैक्सी बुक करनी थी एयरपोर्ट के लिए
+unclear|none|none|लाइट चली गई यार
+unclear|none|none|हाहाहा सही है
+unclear|none|none|हां या ना दोनों बोल सकता हूं
+unclear|none|none|आज मेट्रो में बहुत भीड़ थी पैर रखने की जगह नहीं
+unclear|none|none|उनसे पूछना पड़ेगा पहले
+unclear|none|none|अपॉइंटमेंट कल का है ना डॉक्टर साहब
+unclear|none|none|ट्यूशन पढ़ाते हो क्या मैथ का
+unclear|none|none|गलत चैट में डाल दिया सॉरी
+unclear|none|none|पांच मिनट में बताती हूं
+unclear|none|none|ओह
+unclear|none|none|अस्सलाम वालेकुम
+unclear|none|none|मैं सोच रही थी कि अगर
+unclear|none|none|बेटा कैसे हो खाना खाया
+unclear|none|none|अब्बा से पूछ लूं पहले
+unclear|none|none|यह मैसेज मेरे पोते ने लिखा है 😀
+unclear|none|none|ऑक्सीजन सिलेंडर मिल जाएगा क्या कहीं, मरीज सीरियस है
+unclear|none|none|होमवर्क कर लिया?
+unclear|none|none|टाइपिंग मिस्टेक
+unclear|none|none|मैं नहीं हूं तो क्या हुआ
+unclear|none|none|थोड़ी देर में जवाब देता हूं
+unclear|none|none|कल वाली बात का क्या हुआ
+unclear|none|none|चलो देखते हैं अल्लाह मालिक है
+unclear|none|none|अ आ इ ई 😂
+unclear|none|none|ब्लड ग्रुप बी पॉजिटिव किसी का हो तो बताओ अर्जेंट
+unclear|none|none|सब्जी में नमक कम था
+unclear|none|none|दादाजी फोन दबा रहे हैं
+unclear|none|none|एक मिनट दरवाजे पर कोई है
+unclear|none|none|ये वाला या वो वाला
+unclear|none|none|साइकिल का पंचर बनता है क्या यहां
+unclear|none|none|हैप्पी दिवाली आपको और परिवार को 🪔
+unclear|none|none|जो होगा देखा जाएगा
+unclear|none|none|भाई साहब किताब की दुकान से बोल रहे हो? दसवीं की गाइड मिलेगी
+unclear|none|none|ठीक भी है और नहीं भी
+unclear|none|none|बिजली का बिल कहां जमा होता है

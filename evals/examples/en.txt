@@ -1,0 +1,1687 @@
+deliver|none|none|yes
+deliver|none|none|ok send
+deliver|tomorrow|none|Tmrw pls
+deliver|none|none|I still need it, please don't send back
+deliver|today|evening|I will be home by 7 tonight, he can come after that
+deliver|none|none|Yes yes correct address only
+deliver|tomorrow|morning|tomorrow before 11 is best, after that i leave for shop
+deliver|none|evening|come in evening time only sir, daytime nobody is there
+deliver|later|none|We are in native place now. Coming back next week, then you can give it
+deliver|today|none|I am at home full day today, nobody came till now. Send him
+deliver|in_2_days|none|day after tomorrow ok for me
+deliver|none|none|That is fine with me.
+deliver|none|none|Sorry I was sleeping when he rang the bell, kindly try once more 🙏
+deliver|today|afternoon|my mother is there till 3 today she will take it and give money
+deliver|later|none|salary comes on first week of month, after that only i can pay the cash. pls bring it then
+deliver|none|none|dont cancel plsss my daughter is waiting for this from so many days
+deliver|none|none|Kindly arrange the redelivery at the earliest convenience. Thanking you.
+deliver|tomorrow|evening|2mrw evng aftr 6
+deliver|in_3_days|none|give me after 3 days
+deliver|none|none|cash is ready now
+deliver|none|none|okk
+deliver|none|none|haan yes send it
+deliver|none|none|Very much needed, it is my father's medicine belt
+deliver|tomorrow|afternoon|Tomorrow lunch time, around 1, I come home to eat
+deliver|today|none|now i am home
+deliver|none|none|That day I had gone to bank only for 10 minutes and he came in that time only. Please send him again.
+deliver|none|morning|mornings are good, before my duty starts at 12
+deliver|later|none|out of station till month end, bring after that
+deliver|tomorrow|none|tomo
+deliver|none|none|No issue, you may proceed as mentioned.
+deliver|none|none|who said i refused? i never refused, he is lying. i want my parcel
+deliver|today|evening|Tonight any time before 10
+deliver|in_2_days|evening|day after tmrw evening after office
+deliver|none|afternoon|2 to 4 somebody will be there
+deliver|none|none|perfect
+deliver|none|none|I kept the exact amount in an envelope with my wife, this time no problem will come
+deliver|tomorrow|none|today no, tomorrow yes
+deliver|later|none|Presently I am admitted in hospital. Please deliver once I get discharged.
+deliver|none|none|gate was closed due to dog, i will tie the dog this time dont worry
+deliver|in_3_days|morning|three days from now, morning time
+deliver|none|none|sure
+deliver|none|none|y
+deliver|none|none|Ya ok no problem
+deliver|today|afternoon|today only, between 1 and 3 i am free
+deliver|none|none|My phone was on silent, i saw missed calls later. Please ask him to come again na
+deliver|tomorrow|none|Kindly send your man tomorrow, I shall keep the amount ready.
+deliver|none|none|address is right, just the lift was not working so he went back i think
+deliver|later|none|after 10 days only we will be back from pilgrimage
+deliver|none|evening|I reach home by 8 at night, after that ok
+deliver|in_2_days|morning|not tomorrow, next day morning 9 o clock
+deliver|none|none|i m waiting since 1 week for this, when are you people actually giving
+deliver|today|none|send fast today itself, my function is there tonight and i have to wear it
+deliver|none|none|we want it 👍
+deliver|none|none|whichever day you like, grandmother is always at home
+deliver|tomorrow|morning|my maid comes tomorrow morning she will open the door and take
+deliver|none|none|Didnt refuse. I only told him to wait till i bring money from upstairs and he left
+deliver|later|none|Pension will be credited only in the beginning of next month. I request you to hold it till then.
+deliver|in_3_days|none|3 days later i am free, come then
+deliver|none|afternoon|afternoon ok
+deliver|none|none|good good, do that
+deliver|none|none|go ahead
+deliver|none|none|Correct
+deliver|none|none|i hv kept money, snd him
+deliver|tomorrow|afternoon|Tomorrow half day is there for me, reaching home by 2, that time he can come
+deliver|none|none|There was power cut so bell was not ringing. We were very much inside only.
+deliver|none|none|Yes, I am agreeable to the same. Thank you for your cooperation.
+deliver|today|evening|today 5pm
+deliver|later|none|once i am back from hyderabad i will tell the maid also, some 8-9 days it will take
+deliver|none|none|pls pls try one last time, i really want it
+deliver|in_2_days|afternoon|2 days later, noon time around 12.30
+deliver|none|morning|send him early, 8 or 9 am, before the school van comes
+deliver|tomorrow|none|today house is locked, from tomorrow we are there
+deliver|none|none|its ok with me bro
+deliver|none|evening|only after sunset, till then i am in the fields
+deliver|today|none|right now come, i am standing at the gate
+deliver|none|none|Who told not interested? Give my parcel na, i have been asking for it
+deliver|none|none|All details are correct, blue gate, he has to just ring the bell properly
+deliver|in_3_days|evening|in 3 days, evening around 6 or 7
+deliver|later|none|cash i will get on salary day, hold till then pls
+deliver|none|none|done 👍
+deliver|none|none|k
+deliver|none|none|yess please
+deliver|none|none|confirm
+deliver|today|none|tdy
+deliver|today|morning|within one hour if he comes i am there, it is 9 now and i leave at 11
+deliver|none|none|I was taking bath when he came. My luck is always like this. Tell him to come again please
+deliver|tomorrow|evening|Tomorrow by 7 in the evening my husband returns with the cash, that time will be right.
+deliver|none|none|i thought it was some sales person so i didnt open the door, sorry. send again
+deliver|later|none|Next month only. I am on ship duty now
+deliver|none|afternoon|after lunch any day
+deliver|in_2_days|none|tomorrow i will withdraw the money and day after you come
+deliver|none|none|Very good, please do the needful.
+deliver|none|none|dont return it!! i want it
+deliver|none|morning|morning
+deliver|in_3_days|none|not possible for next 2 days, on 3rd day you send
+deliver|tomorrow|none|ok for tomorow
+deliver|none|none|that works
+deliver|later|none|Exams are going on, nobody can disturb now. After two weeks bring it.
+deliver|none|evening|evening is better for us as my son returns from college by then
+deliver|none|none|it's a surprise for my wife so please somehow get it to me 🙈
+deliver|none|none|ya bro send it
+deliver|today|none|m in hostel only, tell him 2 come
+deliver|none|evening|class gets over by 4, aftr dat im free
+deliver|tomorrow|none|last paper is 2moro, den im in my room whole day
+deliver|none|none|pls dont send it back i waited 2 weeks 4 dis
+deliver|today|evening|il b back in pg by 7 2nite, he can ring me
+deliver|none|none|yup works 4 me
+deliver|in_2_days|none|practicals 2day n 2mrw, day aftr that im totally free
+deliver|none|none|i was in the shower when he rang 😭 i really want those shoes
+deliver|later|none|gone home for sem break, il be back in hostel nxt week, hand it over then
+deliver|none|none|phone was on silent in library sry, send him again na
+deliver|today|none|im standing at the gate rn where is he
+deliver|tomorrow|afternoon|lunch break 2mrw 1 to 2 i can run down n take it
+deliver|none|none|its my bday gift to myself, ofc i want it
+deliver|later|none|pocket money finished 🙈 papa sends next month only, keep it till then plz
+deliver|none|none|k fine
+deliver|today|afternoon|free till 3 2day aftr dat coaching
+deliver|none|none|cash is ready dis time i swear
+deliver|tomorrow|morning|2mrw early like 9ish b4 my lab
+deliver|none|none|arre that project kit is for my submission, i will fail without it
+deliver|in_3_days|none|college trip, back aftr 3 days, den send
+deliver|none|none|sahi hai go ahead
+deliver|none|evening|hostel gate opens for visitors only after 5
+deliver|today|none|just reached room, he can come nw
+deliver|none|none|sounds gud
+deliver|later|none|stipend not come yet. once it comes il take it for sure
+deliver|none|none|been checking the window all day for this headphone lol
+deliver|none|none|Kindly do the needful.
+deliver|none|none|Yes beta, you may send the boy.
+deliver|none|none|Respected Sir, I am very much in need of the said medicine box. Please arrange at the earliest.
+deliver|tomorrow|morning|I will be available at my residence tomorrow from 9 to 11 a.m.
+deliver|none|none|I am a retired person, I am at home all the time.
+deliver|none|none|It is acceptable to me.
+deliver|today|none|I am sitting in the verandah only. Let him come now.
+deliver|none|none|I could not hear the bell due to my hearing problem. Please be so good as to try once more.
+deliver|later|none|My pension will be credited next month. I shall take the parcel at that time with full amount.
+deliver|none|morning|In the morning hours only, as I take rest after lunch
+deliver|none|none|Money is kept ready in an envelope. My wife will hand over.
+deliver|in_2_days|none|Tomorrow I have eye checkup. The day after that I am fully at home, you may come.
+deliver|none|none|Permission granted 😊
+deliver|today|evening|today by 5 or 6 my son is coming home from duty he will take it
+deliver|later|none|Harvesting is going on. Ten days after I will be in house, then bring
+deliver|none|none|Very good. Thank you and God bless.
+deliver|tomorrow|none|Today there is a death ceremony in our lane. Tomorrow there is no difficulty.
+deliver|none|afternoon|I return from the fields when sun is on top, 1 o clock, that time I am in house
+deliver|none|none|My grandson is waiting daily for this toy, he asks me every hour. Please do not disappoint him.
+deliver|none|none|noted with thanks, please proceed
+deliver|in_3_days|none|We are on pilgrimage and reaching home in three days. Then he may come.
+deliver|none|none|I am old man, I walk slow. Tell the boy to wait two minutes at gate, I will come surely.
+deliver|later|none|After my operation is done and I am discharged, I will accept it
+deliver|today|afternoon|I shall be back from the bank by 2 today and will receive it myself.
+deliver|none|none|As you wish, I have no objection.
+deliver|tomorrow|evening|tomorrow after cattle feeding, evening time 6
+deliver|none|none|It was my fault, I had gone to the temple. Send him again please.
+deliver|none|none|The arrangement suggested by you is satisfactory.
+deliver|none|morning|I'm on night duty all this month so I reach home by 8, anytime till 11 I'm awake
+deliver|none|none|patient was critical so I couldn't pick up his call. Please try once more
+deliver|none|none|ok sir send
+deliver|none|none|shop is open from 10 to 10, he can walk in whenever
+deliver|later|none|salary not credited. After that surely I take
+deliver|later|none|i am on truck, bombay side. one week after i reach home, then give
+deliver|none|none|That'll do.
+deliver|none|none|was in a meeting and couldn't take the call, my mistake. pls resend him
+deliver|tomorrow|morning|tmrw before I open the shutter, say 8.30, come to house
+deliver|none|afternoon|lunch hour 1 to 2 I come out of factory gate
+deliver|in_2_days|none|Double shift today and tomorrow. After that I get rest day, he can come that day
+deliver|none|none|Go ahead with it
+deliver|none|none|i need that uniform for duty please dont send it away
+deliver|today|afternoon|come in 1 hour, its 1 now, I go for duty at 4
+deliver|none|none|Approved from my side
+deliver|in_3_days|none|I'm on a site visit, landing back home three days from now. That day works
+deliver|none|none|my helper boy is in shop all time he will give cash
+deliver|none|none|wife is at home she has the money, just ring the bell
+deliver|tomorrow|evening|Tomorrow I'm working from home, but calls till 4. After that perfect
+deliver|none|none|customers were too many that time so I told him come later, he never came back. I still want my mixer
+deliver|none|none|ha ok ok give
+deliver|later|none|on election duty now, relieved after 5-6 days, please hold it till then
+deliver|today|evening|leaving office in 10, reach by 8 max. tell him wait for me tonight
+deliver|none|none|absolutely, been looking forward to it
+deliver|none|none|Baby had just slept so I switched off the bell. So sorry! Please send him again
+deliver|none|afternoon|kids are in school till 3, so 1 to 3 is peaceful for me
+deliver|none|none|we need those diapers badly 😭
+deliver|later|none|My sister's wedding is going on, once all the functions finish next week pls bring it
+deliver|none|evening|after I pick up my daughter from dance class, so 5.30 onwards
+deliver|in_2_days|none|We're on the train now, reaching home day after tomorrow. Please keep it till then!
+deliver|none|none|My mother in law will take it, she doesn't step out
+deliver|none|none|perfect thank you so much 🙏
+deliver|today|evening|haldi is over by 4 today, after that someone will be at the door
+deliver|none|none|It's my son's birthday present, please please don't let it go back
+deliver|none|none|Okay dear
+deliver|later|none|in hospital with my father, doctor says 10 more days. We'll take it when we get home
+deliver|tomorrow|morning|tmrw morning my maid is there by 9 and I am also there
+deliver|in_3_days|none|coming back from goa in 3 days, right after that is great
+deliver|none|none|Was feeding the little one, couldn't come down four floors in time. Will be quick this time I promise
+deliver|today|afternoon|he can come between 2 and 3 today while my son naps, tell him knock softly
+deliver|none|none|sure, whenever you say
+deliver|none|none|dont worry this time i kept 1200 near the door
+deliver|tomorrow|evening|Tomorrow post 6 pm, we return from the reception lunch by then
+deliver|none|none|mehendi was on my hands how could I open the door 😂 send him again
+deliver|none|none|I had only a 2000 bill problem... now I got change from neighbour. Let him come
+deliver|later|none|We're in the hills, no network mostly. Back after a week, keep it safe for me
+deliver|none|none|That suits us well
+deliver|none|none|my girl has been asking for that school bag since days, kindly bring it
+deliver|none|none|finally!! bring it bring it
+deliver|none|none|ok ok but this time he should actually ring the bell
+deliver|none|none|hello yes i am house you give parcel
+deliver|today|none|I skipped going out only for this. Where is he, I'm waiting since breakfast
+deliver|none|none|If it doesn't reach me I'll come in your dreams 😄 send it soon
+deliver|none|none|fine, whatever, just get it here
+deliver|none|none|he told i am not there but i am there whole time standing like statue. tell him come again
+deliver|later|none|out of india now, landing back week after next. it can wait for me?
+deliver|none|none|why would I not want it I've already told all my friends
+deliver|none|none|yes that is my house only correct correct
+deliver|none|none|you can tell him the dog doesn't bite, he can come in 😂
+deliver|tomorrow|afternoon|to morrow two o clock i will be their in home
+deliver|none|none|Last chance I'm giving you. Don't mess it up.
+deliver|in_2_days|none|tomorrow no light no water in building, one day after that is good good
+deliver|none|none|thik hai done
+deliver|none|none|ya that timing is superb
+deliver|later|none|boss give salary on next week then i take ok sir
+deliver|today|afternoon|give me half an hour, it's noon now, I'll be downstairs by 12.30
+deliver|none|none|network was gone that day in full area. now ok. you can come
+deliver|in_3_days|morning|trek ends in 3 days, night bus drops me home early morning that day, come before noon
+deliver|none|none|send man send parcel i give money
+deliver|tomorrow|morning|crack of dawn tomorrow is ok also, I'm up at 5 for my run
+deliver|none|none|alright let's do this
+deliver|none|none|it is my only winter jacket sir and here very cold, please bring
+deliver|none|none|okay but tell him call loudly, i sleep like a buffalo
+deliver|none|none|bring na
+deliver|today|none|home now
+deliver|none|evening|after office
+deliver|none|none|I'm game
+deliver|none|none|still hoping for it
+deliver|tomorrow|none|2mrw im free
+deliver|none|none|Works.
+deliver|none|none|he may come
+deliver|today|evening|tonight is good
+deliver|none|none|door will be open
+deliver|later|none|once I'm out of hospital
+deliver|none|none|why not
+deliver|none|none|missed his call, sorry
+deliver|tomorrow|morning|tomorrow before breakfast
+deliver|none|none|very well, proceed
+deliver|none|none|note ready in hand
+deliver|in_2_days|none|day after 2mrw better
+deliver|none|none|ok chalo
+deliver|today|afternoon|after lunch today
+deliver|in_3_days|evening|three days from now, at night
+deliver|none|none|I'll wait for him
+deliver|later|none|when salary drops
+another_time|none|none|not at that time
+another_time|none|none|I have office then, some other day pls
+another_time|none|none|on that day not possible for me
+another_time|none|none|No one will be in the house at that hour. Kindly suggest an alternative.
+another_time|none|none|change the time
+another_time|none|none|tomorrow i am travelling so tomorrow don't come
+another_time|none|none|evening we go to temple daily, house will be locked
+another_time|none|none|any other slot is there?
+another_time|none|none|My son has his exam that day, we all will be at the centre from morning. Not that day please.
+another_time|none|none|bit early for me
+another_time|none|none|nt possible 2day
+another_time|none|none|That day is my cousins marriage, whole family will be out
+another_time|none|none|can we do some different day
+another_time|none|none|busy that time
+another_time|none|none|Not today
+another_time|none|none|i have night shift, i sleep in morning. morning dont send
+another_time|none|none|Can you postpone it please
+another_time|none|none|we have a function in the house that day, too much crowd, nobody will notice your boy
+another_time|none|none|some other time yaar
+another_time|none|none|I regret that I will not be available on the proposed date. Please give another option.
+another_time|none|none|tomorow is not good fr me
+another_time|none|none|at 2 i will be in college
+another_time|none|none|little late than that is possible?
+another_time|none|none|Doctor appointment is there at same time, what else you have
+another_time|none|none|I cant take leave from work for one parcel, find different timing
+another_time|none|none|hw abt othr day
+another_time|none|none|cant
+another_time|none|none|Will be at work
+another_time|none|none|Sorry yaar that time i pick up kids from school
+another_time|none|none|today im not well, sleeping whole day with fever, dont send today
+another_time|none|none|that slot doesnt work for us
+another_time|none|none|I go for dialysis on that day and nobody else lives with me. Some other day would be suitable.
+another_time|none|none|reschedule
+another_time|none|none|who will be awake so early
+another_time|none|none|anything other than evening?
+another_time|none|none|Tomorrow there is a strike in our area and roads will be closed, it is better you dont come tomorrow
+another_time|none|none|my shift got changed so that timing i am not free now
+another_time|none|none|pls tell other timings
+another_time|none|none|We are going to our village that day itself
+another_time|none|none|no that day we have pooja at home
+another_time|none|none|Then I am not there
+another_time|none|none|Could it be some other day, I have guests coming
+another_time|none|none|this week is very hectic for me, dont fix that day
+another_time|none|none|10 am?? i am in local train at that time
+another_time|none|none|tonight no
+another_time|none|none|I have to take my mother for eye operation that day so house will be empty.
+another_time|none|none|later pls, not then
+another_time|none|none|My tuition class will be going on, i cannot get up in middle. Give one more option
+another_time|none|none|plan changed, i wont be home as i said before
+another_time|none|none|is there some other day u can give
+another_time|none|none|Morning hours are not convenient to us owing to our prayers.
+another_time|none|none|shop is full of customers that time i cant leave
+another_time|none|none|no, some other day
+another_time|none|none|sry wont be home
+another_time|none|none|different time pls
+another_time|none|none|Water tanker comes at that time and full lane is blocked, he cannot enter
+another_time|none|none|I'm stuck in office today till late night so today is not happening
+another_time|none|none|Everyone in our house takes rest in the afternoon. Please avoid that time.
+another_time|none|none|tht day hv interview
+another_time|none|none|what other days are there with you
+another_time|none|none|I will be on flight at that time 😅
+another_time|none|none|Unfortunately the said timing clashes with my physiotherapy session.
+another_time|none|none|can u shift it
+another_time|none|none|we said yes yesterday but now some emergency came, cannot be there
+another_time|none|none|too late in night, we sleep by 9
+another_time|none|none|that time i hav class
+another_time|none|none|viva going on cant come out
+another_time|none|none|il be in train that time
+another_time|none|none|hostel is locked that day, everyone going home
+another_time|none|none|evening i go for tuition
+another_time|none|none|hmm i wont b in room then
+another_time|none|none|exam same time 😩 some other slot?
+another_time|none|none|too early yaar i dont even wake up by then
+another_time|none|none|cant make it then
+another_time|none|none|gym time dat is
+another_time|none|none|im busy wid placement interviews that whole day, adjust something else
+another_time|none|none|what other timings do u have
+another_time|none|none|il tell u which day, not sure of my timetable yet
+another_time|none|none|kindly shift it, my practical got preponed to that same day
+another_time|none|none|match hai us time, cant leave ground
+another_time|none|none|need a diff day, that one is packed
+another_time|none|none|At that hour I take my afternoon nap.
+another_time|none|none|That will not be convenient for us.
+another_time|none|none|We are out of station.
+another_time|none|none|On that day there is puja in our house, nobody can attend the door.
+another_time|none|none|Presently I am in my native village. I shall inform you.
+another_time|none|none|sir that time water comes for field, I must go
+another_time|none|none|It is too late for old people like us, we sleep by 8.
+another_time|none|none|Kindly give some other timing.
+another_time|none|none|market day that is, i go to sell vegetables
+another_time|none|none|We are visiting our daughter and I cannot say when we will return.
+another_time|none|none|I have dialysis at that time, so it cannot be done then
+another_time|none|none|Could it be postponed, if it is not too much trouble for you?
+another_time|none|none|My husband handles money matters and he is on tour. I will confirm after speaking to him when he can be there.
+another_time|none|none|not in house that time, gone for walking
+another_time|none|none|Sir, sowing season, whole family in field from morning to night these days
+another_time|none|none|That hour is not suiting me beta
+another_time|none|none|We will be attending a funeral then. Please understand.
+another_time|none|none|I'll be in OT at that hour
+another_time|none|none|i am driving bus that time
+another_time|none|none|Stuck in back to back meetings then
+another_time|none|none|sleeping that time, night shift
+another_time|none|none|Auditors are coming that day so I won't step out of the bank
+another_time|none|none|boss not giving leave for that day
+another_time|none|none|My roster keeps changing, I'll know only when the sister in charge puts it up
+another_time|none|none|sir i am on road with load, dont know when i reach
+another_time|none|none|Flight that evening, sorry
+another_time|none|none|Any other slot please?
+another_time|none|none|We have stock taking, godown will be full of people, dont come then
+another_time|none|none|I leave by 7 am, so he will find only a lock on the door
+another_time|none|none|duty changed again. will have to push it
+another_time|none|none|market closed that day, shutter down
+another_time|none|none|Bandobast duty. Not possible to be at quarters then.
+another_time|none|none|that's right in the middle of my client call
+another_time|none|none|I work in two houses at that time, madam will not leave me
+another_time|none|none|baby's vaccination is at that time
+another_time|none|none|PTM in school that day
+another_time|none|none|We'll be at the wedding hall from morning till midnight
+another_time|none|none|I'm due any day now, honestly can't promise I'll be home then
+another_time|none|none|that's bath and bed time for my twins, please not then
+another_time|none|none|still in hospital, dont know when they will leave us
+another_time|none|none|We are travelling
+another_time|none|none|in-laws are coming that day, house will be chaos
+another_time|none|none|picking up kids then
+another_time|none|none|Some time when my husband is around would be better, I'll find out his plans
+another_time|none|none|abroad right now
+another_time|none|none|I have physio at that hour
+another_time|none|none|can we reschedule?
+another_time|none|none|nobody home
+another_time|none|none|Annual day function at my daughter's school, she is dancing! can't miss it
+another_time|none|none|My mother has scan and blood test then, we'll be stuck in the lab
+another_time|none|none|pls shift it little, that day we have house warming
+another_time|none|none|I'm at my mother's place for delivery, won't be back for some time, will let you know
+another_time|none|none|yaar you people always choose the exact time I'm in the gym
+another_time|none|none|i no home that time
+another_time|none|none|On stage performing at that hour 🎸
+another_time|none|none|still on highway, car broke down, god knows when we reach
+another_time|none|none|Won't work, I'm getting my tooth pulled out then
+another_time|none|none|sorry sir that time i in masjid
+another_time|none|none|in church that time
+another_time|none|none|make it some other day, I'll get back to you on which
+another_time|none|none|Again you picked when I'm not here. Pick better.
+another_time|none|none|my shift and your timing never match 😅
+another_time|none|none|house is lock i am go to village brother marriage
+another_time|none|none|Court date for me that day
+another_time|none|none|hotel check in is then, i am on holiday
+another_time|none|none|kal nahi, some other day... not decided
+another_time|none|none|Late by then, no?
+another_time|none|none|i am outstation when come back i dont no
+another_time|none|none|That slot clashes with my son's cricket final
+another_time|none|none|fever and body pain, sleeping only, not that day please
+another_time|none|none|on tour
+another_time|none|none|house locked then
+another_time|none|none|not that time pls
+another_time|none|none|in the operation theatre then
+another_time|none|none|clash with my tuition batch
+another_time|none|none|nobody will open door
+another_time|none|none|too early for me
+another_time|none|none|Some other time beta
+another_time|none|none|im at work then
+another_time|none|none|gone fishing 🎣
+another_time|none|none|not free that day
+another_time|none|none|stuck at airport
+another_time|none|none|Fasting and prayers then, avoid it
+another_time|none|none|give me other options
+return|none|none|dont want
+return|none|none|cancel it
+return|none|none|I already purchased same thing from local market so no use now
+return|none|none|I never ordered anything, check properly
+return|none|none|pls send it back to seller
+return|none|none|My husband is saying not to take it. Leave it.
+return|none|none|too late now, the birthday is over. what will i do with the gift
+return|none|none|Not needed anymore
+return|none|none|i had cancelled this order on the app itself last week why it is still coming
+return|none|none|Kindly treat this order as cancelled. I am no longer in requirement of the item.
+return|none|none|some kid at home pressed order by mistake on my phone, we don't need this
+return|none|none|no intrest now
+return|none|none|let it go back
+return|none|none|No longer required
+return|none|none|u took so much time i lost interest, take it back
+return|none|none|what order? i did not place any order. not accepting
+return|none|none|Son has bought it for me from the mall. So this one you can send back.
+return|none|none|cncl pls
+return|none|none|not taking
+return|none|none|Reviews are saying it is duplicate quality. I will not accept it.
+return|none|none|I dont have money for this now, father lost his job. pls cancel
+return|none|none|reject it
+return|none|none|Please do not send the courier for this again, we have decided against buying
+return|none|none|size will not fit, i saw after ordering. return from there itself
+return|none|none|my friend was playing prank and ordered in my name, i dont want
+return|none|none|keep it with you only 😂 i dont need
+return|none|none|no need of it now
+return|none|none|send back
+return|none|none|Wrong colour was selected by me, so i will order again. This one don't bring.
+return|none|none|I wanted it for the festival, festival is finished. Now it is waste for me
+return|none|none|we didnt order, somebody is doing fraud in our name
+return|none|none|Please cancel, my wife is angry with me for ordering 😅
+return|none|none|dnt wnt it anymr
+return|none|none|give it to someone else, i am not buying
+return|none|none|i clicked on some ad in facebook and it got ordered automatically, i dont want this thing
+return|none|none|The doctor has changed the medicine, therefore this machine is of no use to us. Kindly take it back.
+return|none|none|cancel cancel
+return|none|none|Refuse the delivery from my side
+return|none|none|i got same one as wedding gift yesterday lol so no need
+return|none|none|Cancel my order
+return|none|none|not intrested
+return|none|none|let it be, i will not take
+return|none|none|I saw video of this product, it breaks in 2 days. No thank you, send it back
+return|none|none|i dont remember ordering any watch, never wear watch also. return
+return|none|none|my mummy scolded me, she said cancel it 😭
+return|none|none|Baby has already outgrown this size by the time you people came. Take it back.
+return|none|none|dont bring that thing to my house
+return|none|none|We have not booked any parcel, so question of receiving does not arise.
+return|none|none|got it cheaper elsewhere, you can close this one
+return|none|none|money problem is there this month, so drop the order
+return|none|none|RTO kar do, return it
+return|none|none|changed my mind
+return|none|none|I dont want this parcel
+return|none|none|cancelled already
+return|none|none|Take it back pls
+return|none|none|the person who ordered it has passed away. please do not bring it
+return|none|none|i asked for cancellation 3 times on the app, still u are sending
+return|none|none|no mood now, cancel
+return|none|none|My son is addicted to online shopping. He ordered without permission. I will not accept or pay for it.
+return|none|none|i bought new one yesterday from shop near my house
+return|none|none|not my order, i didnt buy any trimmer
+return|none|none|nt needed
+return|none|none|You can return it to the company, we are not willing to receive it.
+return|none|none|thought it was real leather but comments say plastic, i will skip this
+return|none|none|leave it, we managed without it
+return|none|none|leave it bro i got it from my friend
+return|none|none|mom found out, shes killing me, pls take it back 😭
+return|none|none|bought same thing frm shop yesterday
+return|none|none|changed my mind sry
+return|none|none|i was just trying the app, dint think it will actually come
+return|none|none|got the size wrong while ordering so no use of this one
+return|none|none|no longer interested
+return|none|none|my roommate ordered as a prank from my phone. i dont want that thing
+return|none|none|saw reviews after ordering... no way im taking it
+return|none|none|i didnt order any such thing
+return|none|none|cancel plz, exam book came from library
+return|none|none|college fest is finished, costume is useless to me now
+return|none|none|nah skip it, keep ur parcel
+return|none|none|I am no longer in need of the same.
+return|none|none|Kindly take back the parcel. My wife is not in favour of it.
+return|none|none|I have never placed any such order, I do not even know how to use these apps.
+return|none|none|The person for whom it was bought has expired. Please close the matter.
+return|none|none|crop is finished now, machine not required
+return|none|none|Please treat my order as withdrawn.
+return|none|none|What will I do with it at this age? Some child pressed the button.
+return|none|none|Sir rain spoiled everything, no money for these things now, let it go
+return|none|none|It is of no use to us now.
+return|none|none|My grandson was playing with the phone and ordered. We don't want.
+return|none|none|Doctor has changed the medicine, so this one is waste for me.
+return|none|none|I have decided against the purchase
+return|none|none|Send it back to the seller with my apologies.
+return|none|none|I had ordered for the festival and the festival is over since long.
+return|none|none|Not interested, thank you.
+return|none|none|My daughter in law says quality is not good, so we will not be accepting.
+return|none|none|office gave me one already so no point
+return|none|none|My customer who asked for it has backed out, so I also don't require it
+return|none|none|job is gone sir, cannot spend now
+return|none|none|Please drop this order, I'm not taking it.
+return|none|none|no need
+return|none|none|this month rent and fees finished everything, let it go back only
+return|none|none|My transfer order came, I'm packing my things, not adding more
+return|none|none|colour is not allowed in our hospital, so it's no good to me
+return|none|none|I don't remember buying anything from you people, must be someone else's order put on me
+return|none|none|Took so long that I managed without it. Give it to someone else.
+return|none|none|wife bought two by mistake, one has come already. this second one we wont keep
+return|none|none|leave it sir, not useful for me
+return|none|none|My mechanic says this part won't fit my auto
+return|none|none|season is gone, who will buy sweaters from my shop now. RTO it
+return|none|none|She has outgrown that size by now
+return|none|none|My toddler ordered it, I swear 😅 we don't want a drone
+return|none|none|Thank you but no longer required.
+return|none|none|husband says no
+return|none|none|please just take it back, hospital bills have eaten everything
+return|none|none|We lost the baby. Please don't bring it.
+return|none|none|it was a surprise for my husband and he bought it himself 🙈 so forget it
+return|none|none|Party is done, balloons not needed anymore
+return|none|none|He's allergic to it, we found out last night. Can't keep it.
+return|none|none|you can keep it
+return|none|none|my mother is a no. she said old one is working fine, why new one
+return|none|none|trip got called off so suitcase is of no use
+return|none|none|just burn it for all I care, I'm not taking it
+return|none|none|no want sir
+return|none|none|After all this drama I went to the shop and bought it like a normal person
+return|none|none|my wife will throw me out along with it, so no, take it away
+return|none|none|i no order this. some body do fraud with my name
+return|none|none|Three weeks! My plant died waiting for that pot. No use now.
+return|none|none|You can gift it to your boss
+return|none|none|mood is gone. don't bother bringing
+return|none|none|its ok dont come, i manage with old one
+return|none|none|Why would I order a hair dryer? I'm bald.
+return|none|none|not required any more, finish it
+return|none|none|money problem is there, so no take now, no take later
+return|none|none|i was drunk when i ordered that disco light bro... let it go
+return|none|none|Reject from my side
+return|none|none|that offer was fake it looks different in videos, dont bring it to me
+return|none|none|tell seller he can keep his chappals
+return|none|none|leaving india for good in few hours so forget about it
+return|none|none|dog is no more. the dog bed also not needed.
+return|none|none|lost interest
+return|none|none|got one already
+return|none|none|send it back
+return|none|none|not mine, didnt order
+return|none|none|keep it yourself
+return|none|none|too late, bought elsewhere
+return|none|none|forget it
+return|none|none|no use now
+return|none|none|wife said no to it
+return|none|none|We don't want this thing
+return|none|none|drop the order
+return|none|none|Wont be taking it
+return|none|none|exam over, book useless
+pay_online|none|none|gpay?
+pay_online|none|none|can i pay by upi
+pay_online|none|none|I dont keep cash at home these days, is there any link for payment
+pay_online|none|none|send QR
+pay_online|none|none|Sir ATM near my house is not working from 2 days. Can I transfer the amount from phone only
+pay_online|tomorrow|none|i will do phonepe now, you give the parcel tomorrow
+pay_online|none|none|card accepted?
+pay_online|none|none|Yes I will pay online
+pay_online|none|none|My son will make the payment from Bangalore through his mobile. Kindly send him the method.
+pay_online|today|evening|online payment pls and deliver today evening after 5
+pay_online|none|none|paytm chalega?
+pay_online|none|none|online
+pay_online|none|none|no cash with me but account has money, how to do
+pay_online|none|none|Please share the UPI ID or payment link so that I can clear the amount.
+pay_online|none|none|can boy bring the swipe machine
+pay_online|none|none|he was not having change for 500, so better i scan and pay
+pay_online|none|none|link bhejo i will pay
+pay_online|in_2_days|none|Will pay by card, please deliver day after tomorrow
+pay_online|none|none|I am in Dubai, my parents will receive it. I want to pay from here so they need not handle cash.
+pay_online|none|none|Is debit card possible at the door?
+pay_online|none|none|upi
+pay_online|none|none|Can i send money first and then you deliver
+pay_online|none|none|Prefer to pay online
+pay_online|tomorrow|morning|I'll pay thru card now, send tomorrow morning
+pay_online|none|none|Everytime i forget to withdraw cash. Just give me some link or number where i can send
+pay_online|none|none|does he carry a scanner
+pay_online|none|none|cash is a headache, digital payment is there?
+pay_online|none|none|My grandson will do the payment through Google Pay, I do not know how to operate.
+pay_online|none|none|chnge to prepaid pls
+pay_online|none|none|netbanking allowed or only cash
+pay_online|none|none|any qr code?
+pay_online|none|none|I want to do online payment
+pay_online|today|none|Paying by UPI is ok, but come today itself
+pay_online|none|none|My hands shake, counting notes is difficult for me. Is it possible to pay through the bank account?
+pay_online|none|none|phone pe no. pls
+pay_online|none|none|ok online then
+pay_online|none|none|i only have 2000 in wallet app no cash, how can i pay
+pay_online|none|none|whether credit card will be accepted for this
+pay_online|none|none|cant go to atm in this rain yaar, let me pay from mobile
+pay_online|later|none|will pay online now but bring it next week, i am in Goa 😎
+pay_online|none|none|online payment possible?
+pay_online|none|none|i pay with card
+pay_online|none|none|Cash not there, only gpay is there with me
+pay_online|none|none|give me ur upi i will send right now
+pay_online|none|none|I am a bit worried to keep cash with my old parents. Can I settle it from my side by phone?
+pay_online|none|evening|will pay by scanner when he comes in evening
+pay_online|none|none|Yes please, that is easier than cash
+pay_online|none|none|i can transfer
+pay_online|none|none|Notes are torn and he is not accepting, so let me do it through bhim app
+pay_online|none|none|How do I pay online? Kindly guide me step by step.
+pay_online|none|none|cn i gpay d guy?
+pay_online|none|none|no cash bro only phone
+pay_online|today|evening|il phonepe him when he comes 2nite, ok?
+pay_online|none|none|send link il do it frm phone
+pay_online|none|none|atm is 3 km from hostel. any way to do it from my mobile
+pay_online|tomorrow|none|2mrw is fine but il scan n pay, no change with me
+pay_online|none|none|dad says he will transfer from his bank app, where to send
+pay_online|none|none|debit card works?
+pay_online|none|none|hav only 40 rs in wallet rest all is in my account
+pay_online|none|none|My son will send the money from Bangalore through his mobile. Is it allowed?
+pay_online|none|none|I do not keep cash in the house for safety reasons. What is the alternative?
+pay_online|none|none|bank transfer possible sir?
+pay_online|tomorrow|morning|You may come tomorrow morning. I will do PhonePe, my grandson has taught me.
+pay_online|none|none|Kindly send me the account details so that I can remit the amount.
+pay_online|none|none|bank is far from village sir, phone pay will do?
+pay_online|none|none|I prefer to settle it digitally in advance
+pay_online|none|none|let my daughter do google pay from her side
+pay_online|none|none|I have difficulty going to the ATM because of my knees. Let it be done through the phone.
+pay_online|none|none|my shop has soundbox, but can your man take from my gpay?
+pay_online|none|none|all my cash went to the supplier today, only balance in bank
+pay_online|none|none|company card accepted?
+pay_online|none|none|Can I clear it now itself so that my mother need not handle cash
+pay_online|none|none|passengers pay me on phone so I have no notes with me. same way I give you?
+pay_online|today|none|come today no issue, but I'll scan
+pay_online|none|none|is there credit card option bcoz salary not come
+pay_online|none|none|bhim app ok?
+pay_online|none|none|you want cash, I have only phone. tell me what to do
+pay_online|none|none|we used all the cash for the shagun envelopes lol. gpay?
+pay_online|none|none|Can my brother pay from Dubai for me?
+pay_online|none|none|I can't go to the ATM with a newborn, tell me another way to pay
+pay_online|tomorrow|none|Tomorrow then, but have him bring the card machine
+pay_online|none|none|link bhej do, sorry, send me the link and I'll pay right away
+pay_online|none|none|will he accept phonepe at the door
+pay_online|none|none|My mom gets confused counting money, I'd rather settle from my end before he comes
+pay_online|today|afternoon|2 o clock today okay. QR only, I don't have cash
+pay_online|none|none|I don't like keeping money with the maid. Can it be done through app?
+pay_online|none|none|Rupay card is accepted?
+pay_online|none|none|no have cash sir only google pay
+pay_online|none|none|I've got a hundred apps on this phone, let me use one of them to pay
+pay_online|none|none|cash is so 2010 lol, qr?
+pay_online|none|none|credit card use can?
+pay_online|none|evening|after 6 come with that beep beep machine for card
+pay_online|none|none|sir my friend send money for me to your account he have phone pay i no have
+pay_online|none|none|He had no change, I had no change. Let's avoid this comedy, I'll do it by phone
+pay_online|tomorrow|evening|tomorrow night 8 with qr code please
+pay_online|none|none|Foreign card works with you? Visa from UK
+pay_online|none|none|how to pay from mobile
+pay_online|none|none|give number i will do paytm now now
+pay_online|none|none|gpay ok?
+pay_online|none|none|only card with me
+pay_online|none|none|scan and pay?
+pay_online|none|none|zero cash at home
+pay_online|none|none|QR pls
+pay_online|none|none|can I swipe?
+pay_online|none|none|Net banking is there?
+pay_online|none|none|phonepe number?
+pay_online|none|none|wallet empty, phone full 😅
+pay_online|none|none|will transfer, share details
+new_address|none|none|I shifted house last month
+new_address|none|none|address is old one
+new_address|none|none|send to my office instead
+new_address|none|none|We are not staying there now, we vacated the flat. Where to send you the new one?
+new_address|tomorrow|none|can you bring it to my shop tomorrow, not home
+new_address|none|none|wrong adress sir, pin code also wrong
+new_address|none|none|I am at my mothers place for delivery of baby, will be here 3 months. Better you send here only
+new_address|none|none|chng location pls
+new_address|none|none|I am in hostel now, that is my parents house address. Want it at hostel
+new_address|none|none|we moved
+new_address|none|none|not this address, other one
+new_address|none|none|I gave my old house by mistake, app took it automatically
+new_address|none|none|Please redirect the parcel to my daughter's residence as I am staying with her at present.
+new_address|none|none|can i give u different address?
+new_address|none|evening|bring to my gym in evening, i am never at home that time
+new_address|none|none|house number is missing one digit there
+new_address|none|none|Got transferred to another city last week. Will it still come if I give the address here?
+new_address|none|none|office address pls, home there is no one to take
+new_address|none|none|send to other house
+new_address|none|none|I have relocated. Kindly update my address.
+new_address|none|none|this is my rented room address, i left that room
+new_address|none|none|How to change delivery address
+new_address|tomorrow|evening|tomorrow evening i will be at my sisters place, drop there instead
+new_address|none|none|landmark is wrong so he is going to some other lane always
+new_address|none|none|can he come to my workplace, i am there 12 hours daily
+new_address|none|none|no we live in different colony now
+new_address|none|none|Flat no is wrong, it is typed by my kid
+new_address|none|none|deliver somewhere else pls
+new_address|none|none|this address i dont stay anymore
+new_address|none|none|I am at my in laws house now, will stay here for long. Can the parcel come here
+new_address|none|none|wrong block
+new_address|none|none|Kindly send the same to my native place, as I have retired and settled there.
+new_address|today|none|i am at my office today so bring it here instead of house
+new_address|none|none|I want to edit the address, street name is not proper
+new_address|none|none|my PG closed down so i had to move out, now in new PG
+new_address|none|none|my old company address is there in the app, i resigned 2 months back
+new_address|none|none|new house now
+new_address|none|none|i want it at my office
+new_address|none|none|adress change
+new_address|later|none|We are shifting this weekend. After shifting, bring it to the new flat next week.
+new_address|none|none|You have my previous address. I sold that house two years ago.
+new_address|none|none|send it to my friends room, i am staying with him nowadays
+new_address|none|none|He went to the wrong building because the tower name is missing, i need to correct it
+new_address|none|none|is it ok if i take it at a different place
+new_address|none|afternoon|afternoon i sit in my shop, deliver there not at the house
+new_address|none|none|i left that pg
+new_address|none|none|bring it to my college instead of hostel
+new_address|later|none|gone to my hometown till next week, send it there only
+new_address|none|none|not staying there anymore
+new_address|none|none|can it come to my frnds room, i sleep there these days
+new_address|none|none|changed hostel block, now in the new building
+new_address|none|evening|give at my coaching centre after 5, not home
+new_address|none|none|sem over, vacated the room. im with parents now
+new_address|none|none|how to edit the location, app is not letting me
+new_address|none|none|We have since shifted to our son's house.
+new_address|none|none|That house has been sold.
+new_address|none|none|The place mentioned is my old quarters, I have retired from there.
+new_address|later|none|I will be in my native place till next month, deliver it at that place next week
+new_address|none|none|give it at my farm house, not in village house
+new_address|none|none|Kindly change the delivery location, I have moved to a flat near the temple.
+new_address|tomorrow|morning|Tomorrow morning I will be at my shop in the bazaar. Bring it there instead of home.
+new_address|none|none|sir road to my house is closed, bring to panchayat office side
+new_address|none|none|We are having repair work in the house and living in a rented place for now
+new_address|none|none|The pin code written is of my previous town.
+new_address|none|evening|Evening is all right but at the clinic where I sit, not at home.
+new_address|none|none|office people receive it better, bring to my office
+new_address|none|none|I got posted to another town
+new_address|none|none|Bring to the hospital where I work, I practically live here
+new_address|none|none|shop shifted to next street sir
+new_address|tomorrow|afternoon|tomorrow noon to 3 I am at the other branch, get it there
+new_address|none|none|quarter changed. new block given to me
+new_address|none|none|My company moved me to a guest house, the flat is locked now
+new_address|none|none|We gave up that place when the lease ended
+new_address|later|none|next week i start staying in company room, send that side after i go there
+new_address|none|none|can he come to the bus depot, i am there more than in house
+new_address|none|none|Wrong building. I typed my previous one out of habit
+new_address|today|evening|I'm at the warehouse till 9 tonight, drop there instead of my flat
+new_address|none|none|I'm at my parents' home for the delivery, can it reach me here?
+new_address|none|none|We moved in with my in-laws
+new_address|none|none|hospital room only, i am with my husband here day and night
+new_address|later|none|we are shifting next week, bring it to the new house after that
+new_address|none|none|Oh no that's our old house!
+new_address|none|none|Deliver at the school where I teach pls
+new_address|none|none|I want it to go straight to my nephew, it's his gift, he lives elsewhere
+new_address|tomorrow|evening|tmrw evening we're at my brother's house, it can come there
+new_address|none|none|Building is under repair so we're staying in another society for now
+new_address|none|none|moved out after the divorce. he still lives there, not me
+new_address|none|none|We're at the hotel for one month, can you bring it to the hotel?
+new_address|today|none|I'm at my mother's today and for the whole week, send there today itself
+new_address|none|none|i am not live there now
+new_address|none|none|Landlord kicked me out, I'm crashing with a friend. Can it come here?
+new_address|none|none|my room change, new room near railway station
+new_address|none|none|That's my ex's flat 😬 please don't go there, I'll give you mine
+new_address|none|none|I'm travelling, can it be sent to the city I'm in now?
+new_address|none|none|the google pin is wrong it shows a lake
+new_address|later|none|joining new place after one week, sir send there when i go
+new_address|none|none|Location is not right, I'll share the live one
+new_address|none|none|Send it to where my wife is, she's at her parents'
+new_address|tomorrow|none|tomorrow I'm at the studio all day, drop it there not home
+new_address|none|none|we got a new home 🎉 so please not the old one
+new_address|none|none|we shifted
+new_address|none|none|old house that is
+new_address|none|none|send to my shop
+new_address|none|none|I live elsewhere now
+new_address|none|none|not this place, my office
+new_address|none|none|room changed
+new_address|none|none|bring to my mothers house
+new_address|none|none|location wrong
+new_address|none|none|Left that town last year
+new_address|none|none|can it go to my hostel?
+person|none|none|give it to the watchman
+person|none|none|box was already open when he showed me so i didnt take
+person|none|none|i want to talk to somebody
+person|none|none|Your delivery boy shouted at my mother. Is this the way to talk to old people?
+person|none|none|leave with neighbour aunty, door opposite
+person|none|none|It is showing delivered in the app but I have not got anything!!
+person|none|none|call me
+person|none|none|I can come and collect from your office, tell where it is
+person|none|none|customer care number pls
+person|none|none|The packet is wet and torn from one side. Who will take responsibility for this?
+person|none|none|he asked 50 rs extra for climbing stairs. very bad behaviour
+person|none|none|which godown is it lying in, i will pick up by bike
+person|none|none|agent number send
+person|none|none|Somebody has signed for my parcel. That is not my signature. Where is it?
+person|none|none|keep it at the medical shop below my building, they know me
+person|none|none|damaged
+person|none|none|I would like to speak with your manager regarding this matter.
+person|none|none|he threw the packet over the gate and glass item is inside, i heard it break
+person|none|none|self pickup possible?
+person|none|none|security will take, he has the money also
+person|none|none|your guy abused me on phone when i said wait 2 minutes. i want to complain
+person|none|none|got msg delivered successfully but where?? nobody gave me
+person|none|none|i am not understanding all this typing, please phone me beta
+person|none|none|Seal was broken and it looked like somebody put tape again on it
+person|none|none|need to talk
+person|none|none|open box
+person|none|none|I will come to the hub and take it myself
+person|none|none|Reception will collect it, just hand over there
+person|none|none|Tracking says delivered 2 days back. I asked all neighbours, watchman, everybody. No parcel.
+person|none|none|the courier fellow was drunk and he was fighting with my father at the gate
+person|none|none|is there anyone who can call me and solve this
+person|none|none|put it inside the shoe rack outside my door, i will manage
+person|none|none|Received an empty packet. Only paper was inside.
+person|none|none|connect to agent
+person|none|none|Boy is demanding tip otherwise he is not giving the parcel
+person|none|none|i ordered phone and in the packet there is soap. what is this??
+person|none|none|call karo pls
+person|none|none|complaint
+person|none|none|bottle was leaking and full box was sticky so i gave it back to him
+person|none|none|I'm passing by your warehouse in the evening, can i take it from there
+person|none|none|my neighbour is ready to take and pay, tell boy to give her
+person|none|none|Fake update. Nobody came, nobody called, and app says I received it.
+person|none|none|human please
+person|none|none|Delivery person refused to come up to the 3rd floor and spoke very rudely when I said I am 70 years old.
+person|none|none|give supervisor no. to me
+person|none|none|just drop at the lobby desk if im not there
+person|none|none|he took my parcel photo and went away with the parcel only, what is this drama
+person|none|none|half of the items are missing from the box
+person|none|none|I want to speak to a real person
+person|none|none|parcel broken
+person|none|none|give to my neighbor
+person|none|none|Your man left it outside in the rain and everything inside is spoiled
+person|none|none|nearest office address? i will collect
+person|none|none|he came inside without asking and was looking here and there, my wife got scared
+person|none|none|ur app is lying, i didnt receive but it says recieved
+person|none|none|This is too complicated to explain here. Please have someone telephone me on my landline.
+person|none|none|gate no 2 guard is there, hand it to him
+person|none|none|someone else took my parcel by saying he is my brother. i have no brother!!
+person|none|none|he told me come down or i will throw it. is this how you train them
+person|none|none|expiry date is over on the item you gave, whom to complain
+person|none|none|box was torn n one side open
+person|none|none|ur guy shouted at me on phone
+person|none|none|just drop it with the watchman
+person|none|none|can i pick it up frm ur office myself
+person|none|none|app says delivered but i got nothing???
+person|none|none|he asked me 50 rs extra to climb the stairs
+person|none|none|the seal is broken, someone opened it before me
+person|none|none|guy came, threw it over the gate and the thing inside cracked
+person|none|none|call me yaar this is confusing
+person|none|none|where is ur nearest hub il come on my bike n collect
+person|none|none|it says handed over to me. handed to whom?? i was in class
+person|none|none|he was drunk i think, talking so badly to my roommate
+person|none|none|wrong colour came out of the box what do i do now
+person|none|none|he took the money n said parcel is in the van, never came back up
+person|none|none|connect me to ur manager pls
+person|none|none|shop below my hostel can keep it for me, uncle knows me
+person|none|none|Kindly provide the telephone number of a responsible officer.
+person|none|none|The carton was wet and pressed from all sides.
+person|none|none|Your boy spoke very rudely to my wife, she is a heart patient.
+person|none|none|The packet is showing as received by me, but I have received nothing at all.
+person|none|none|beta I don't understand this typing, please phone me
+person|none|none|Medicine bottle inside was broken and leaking.
+person|none|none|security man at the gate takes all our parcels, leave with him
+person|none|none|he left it on the road side in the sun and went, dog tore it
+person|none|none|sir empty box came. only paper inside
+person|none|none|Can I send my nephew to your godown to bring it?
+person|none|none|post office man can keep it for me he is known person
+person|none|none|Your courier demanded extra money from an old man like me. Is this your rule?
+person|none|none|Someone has signed in my name and taken my parcel.
+person|none|none|the fan is dented and one blade is bent, who will see to it
+person|none|none|This matter cannot be solved by messages. Let somebody ring me up.
+person|none|none|Leave it with the medical shop downstairs
+person|none|none|parcel tape was cut and pasted again, weight also less
+person|none|none|he abused my watchman
+person|none|none|I pass your warehouse on my route daily, I can lift it myself
+person|none|none|Give me one number where a human picks up
+person|none|none|It shows delivered at 2.14pm. I was at the counter at 2.14pm. Nobody came.
+person|none|none|hand it to reception, they'll sign
+person|none|none|the boy told me bring it from main road or go to hell
+person|none|none|Glass inside is in pieces, I heard it when I shook the box
+person|none|none|your man came to my shop in front of customers and made scene, i want to complain
+person|none|none|Please escalate this. Three tickets, no reply.
+person|none|none|he took 1000 note... sorry 500 note and didn't return balance
+person|none|none|from which counter can i collect it, i finish duty 10 night
+person|none|none|Someone called saying he is courier and wants OTP again and again, get your team to look into it
+person|none|none|driver marked it as handed over to security but security says no
+person|none|none|keep in lift man cabin
+person|none|none|oil has leaked all over the packet, who is responsible
+person|none|none|Aunty next door will take it
+person|none|none|Your man banged on the door like a police raid and frightened my kids
+person|none|none|I'd like to talk to a lady in your office if possible
+person|none|none|Says it was given to me yesterday. We were at the wedding, nobody was home!
+person|none|none|please put it in the milk basket outside the door
+person|none|none|He refused to come up, and I'm on crutches. I want to report him.
+person|none|none|give it to our cook, she lives in the servant room behind
+person|none|none|it was full of ants when I opened it
+person|none|none|Can you give me a phone number? I can't keep typing with a baby in my hand
+person|none|none|he stared at me and asked if I'm alone. Not comfortable. someone must check on this man
+person|none|none|leave with society office
+person|none|none|Photo of delivery shows some other door, not ours
+person|none|none|bottle broke, perfume all over the clothes
+person|none|none|Shall my son come to the sorting centre and pick it? he has a bike
+person|none|none|i open box inside stone is there
+person|none|none|Is there anybody with a brain I can talk to?
+person|none|none|he not give me parcel he say give 100 more
+person|none|none|you say delivered i say where
+person|none|none|tea stall man at corner is my friend, give him
+person|none|none|he called me illiterate because I asked him the way in Hindi
+person|none|none|half the box is eaten by rats!!
+person|none|none|Get your supervisor on the line
+person|none|none|phone screen is having line in the middle, brand new and gone
+person|none|none|Somebody else opened my packet and wore the shirt. There's sweat on it.
+person|none|none|tell him to throw it in the balcony, first floor, haha seriously, or give the guard
+person|none|none|sir please one call i can speak not write
+person|none|none|My courier fought with my father over parking. I want action.
+person|none|none|leave in shop of my cousin just opposite
+person|none|none|CCTV shows he never came, yet your app says it's with me
+person|none|none|This bot is going round in circles, give me a human
+person|none|none|parcel come but charger not inside
+person|none|none|box is crushed
+person|none|none|give the guard
+person|none|none|neighbour will take
+person|none|none|delivered?? where??
+person|none|none|he was very rude
+person|none|none|I'll collect it myself
+person|none|none|somebody opened it
+person|none|none|Your number please, I'll phone
+person|none|none|item came broken
+person|none|none|keep with security
+person|none|none|Manager please
+person|none|none|half the things missing inside
+person|none|none|rider asked for a bribe
+person|none|none|can I come to the hub
+person|none|none|never got it, app says received
+already_paid|none|none|already paid
+already_paid|none|none|i did payment at the time of order, see screenshot
+already_paid|none|none|Money is cut from my account long back. Why cash again?
+already_paid|none|none|it is prepaid order sir
+already_paid|none|none|I have given the cash to delivery person on the same day itself.
+already_paid|none|none|paid by gpay 2 days back, u can check
+already_paid|none|none|payment done
+already_paid|none|none|I paid the full amount while ordering through credit card, bank message also came
+already_paid|none|none|why cash?? i paid na
+already_paid|none|none|The amount of the parcel has been settled by my son already.
+already_paid|none|none|money i gave to ur boy that day, nothing is balance from my side
+already_paid|none|none|alredy payed online
+already_paid|none|none|I have paid
+already_paid|none|none|money deducted from bank on order day only
+already_paid|none|none|cash was given to him, he even counted it in front of me
+already_paid|none|none|Kindly note that payment has been made in advance. Reference is available with me.
+already_paid|none|none|its paid order, not cod
+already_paid|none|none|how many times to pay? i already did upi to that number
+already_paid|none|none|Paid
+already_paid|none|none|I made payment on the link which you sent before
+already_paid|none|none|no pending amount from my side, everything was cleared while booking
+already_paid|none|none|why he is asking money again when it was paid on phonepe
+already_paid|none|none|My daughter has already transferred the money, please verify from your end.
+already_paid|none|none|bro full payment is done long back
+already_paid|none|none|its already paid no?
+already_paid|none|none|amount paid
+already_paid|none|none|I have the receipt with me, full amount has been given
+already_paid|none|none|dont ask cash i paid thru paytm that day only
+already_paid|none|none|Bill shows zero balance, I cleared it with my card at the time of placing the order
+already_paid|none|none|husband paid it from his phone yesterday
+already_paid|none|none|bt i paid while ordering
+already_paid|none|none|money already cut frm my account
+already_paid|none|none|gpay done, hav the ss
+already_paid|none|none|why cash again, it was prepaid
+already_paid|none|none|my dad cleared it frm his card on the day i ordered
+already_paid|none|none|i gave him the money last time itself
+already_paid|none|none|nothing is due from me, see the payment msg
+already_paid|none|none|The amount has already been remitted by me.
+already_paid|none|none|My son has settled the bill from America.
+already_paid|none|none|I have the receipt with me, beta.
+already_paid|none|none|Full payment was made at the time of booking, please verify your records.
+already_paid|none|none|I handed over the cash to your boy the day before yesterday
+already_paid|none|none|Why you are asking again? One time I have given.
+already_paid|none|none|the shop where I ordered took the full amount in advance
+already_paid|none|none|Accounts team released your payment last week
+already_paid|none|none|your boy took 750 from my helper yesterday
+already_paid|none|none|Settled. UTR is with me if you need it
+already_paid|none|none|same bill two times? once I gave, over
+already_paid|none|none|Look at the invoice, balance is zero
+already_paid|none|none|i did it by card on your site, bank sms also came
+already_paid|none|none|I don't owe you anything, that was cleared at checkout
+already_paid|none|none|My husband did it on his phone the same day
+already_paid|none|none|it's a gift from my brother, he took care of the bill
+already_paid|none|none|money has left my account, I have the bank message
+already_paid|none|none|why should i pay twice
+already_paid|none|none|Used my gift card for it, nothing left to give
+already_paid|none|none|I didn't choose COD. It was done by card.
+already_paid|none|none|money i give before, all
+already_paid|none|none|Oh so now I pay twice? Once was plenty, check your account
+already_paid|none|none|amount cut from bank two time even
+already_paid|none|none|I tapped my card at your fancy machine last visit, remember?
+already_paid|none|none|he took it from my wife, 640 rupees, she has it on camera
+already_paid|none|none|transaction successful it says here with a green tick
+already_paid|none|none|no cash on this, i did full in advance
+already_paid|none|none|already done sir that money
+already_paid|none|none|money already gone
+already_paid|none|none|its prepaid boss
+already_paid|none|none|gave it to him yesterday
+already_paid|none|none|cleared from my side
+already_paid|none|none|paid that day only
+wrong_number|none|none|wrong number
+wrong_number|none|none|This is not my order, i think the person who had this sim before me gave it
+wrong_number|none|none|who is that? no one with this name here
+wrong_number|none|none|You are messaging wrong person madam
+wrong_number|none|none|i am not the customer bro
+wrong_number|none|none|Sorry, I do not know this person. Kindly check your records and contact the correct party.
+wrong_number|none|none|wrng no
+wrong_number|none|none|not me
+wrong_number|none|none|I am a school teacher, I never gave my number to any shopping site. This message is for somebody else.
+wrong_number|none|none|this no. belongs to other person now
+wrong_number|none|none|U have wrong contact
+wrong_number|none|none|this is a doctor's clinic, not the person you want
+wrong_number|none|none|bhai galat number
+wrong_number|none|none|Every week I get messages for this lady. I am not her and I dont know her.
+wrong_number|none|none|wrong person
+wrong_number|none|none|You have dialled incorrectly, this number is mine from last 15 years and I have no such order
+wrong_number|none|none|i just took this sim last month, old owner must have ordered
+wrong_number|none|none|sorry im not him
+wrong_number|none|none|this is my office phone, nobody here is that name
+wrong_number|none|none|Not my name. Check number
+wrong_number|none|none|He gave my number by mistake i think, i am living in different state
+wrong_number|none|none|I am not that person
+wrong_number|none|none|no such person here
+wrong_number|none|none|Beta, you have got the wrong number. I am an old lady staying alone, I do not buy from internet.
+wrong_number|none|none|this isnt her number anymore
+wrong_number|none|none|check no. once again, i m not the one who orderd
+wrong_number|none|none|You are texting a plumber 😂 i dont know this customer
+wrong_number|none|none|My number is getting confused with someone else's, please correct it in your system
+wrong_number|none|none|wrong no. pls
+wrong_number|none|none|You want someone else
+wrong_number|none|none|he used to work with me, he left the job. this is not his phone
+wrong_number|none|none|I think there is some mistake in the number, I am a student in kerala and never ordered
+wrong_number|none|none|not mine, wrong contact u have saved
+wrong_number|none|none|Respected sir, the person you are looking for is not known to me.
+wrong_number|none|none|again u msg me, i told na im not that lady
+wrong_number|none|none|who?? im not her
+wrong_number|none|none|bro i just got this sim last week
+wrong_number|none|none|u hav the wrong guy
+wrong_number|none|none|dis is not his phone
+wrong_number|none|none|nobody of that name here
+wrong_number|none|none|i keep getting this other girls msgs, i think she typed her no. wrong
+wrong_number|none|none|not me, check who u r texting
+wrong_number|none|none|think this msg was meant for the last owner of this number
+wrong_number|none|none|You have been misinformed, I am not that gentleman.
+wrong_number|none|none|Beta, there is no such person in our house.
+wrong_number|none|none|This is a residence of senior citizens, you are contacting the wrong party.
+wrong_number|none|none|this phone is mine since 10 years, who is that person I do not know
+wrong_number|none|none|It appears you have dialled incorrectly.
+wrong_number|none|none|sir i am farmer from other district, this name not mine
+wrong_number|none|none|The lady you are asking for used this number before me, I believe.
+wrong_number|none|none|Please check the number, somebody else must be waiting for your message.
+wrong_number|none|none|This is a police quarters landline forwarded to me. Nobody here has that name.
+wrong_number|none|none|He used to work here, left the company. This is now my official phone
+wrong_number|none|none|you've got a dentist's clinic, not your customer
+wrong_number|none|none|one digit mistake you did, this is hardware shop
+wrong_number|none|none|not my name
+wrong_number|none|none|Wrong contact. Please correct your sheet.
+wrong_number|none|none|i am the plumber he called once, why you message me for his parcel
+wrong_number|none|none|Sorry, I think you're after someone else, I'm a mother of two and I don't know any such person
+wrong_number|none|none|This is my daughter's school phone, she is 11
+wrong_number|none|none|different person here
+wrong_number|none|none|No idea who that is, maybe she wrote my number by mistake
+wrong_number|none|none|you keep texting me about a stranger's parcel
+wrong_number|none|none|I'm his ex wife. Message him, not me.
+wrong_number|none|none|hi, this isn't her phone anymore
+wrong_number|none|none|i am in kolkata and you are asking about some house in delhi, not me dear
+wrong_number|none|none|i am not he
+wrong_number|none|none|Congrats, you've reached a pizza shop, not your customer
+wrong_number|none|none|this number is of my company cab, that passenger is not me
+wrong_number|none|none|You people keep calling me by some other man's name
+wrong_number|none|none|sir wrong wrong, i am watchman, he sold this phone to me
+wrong_number|none|none|i not know this person
+wrong_number|none|none|I'm in Dubai since 5 years, that lady is not in my contacts, not in my life
+wrong_number|none|none|mistaken identity boss
+wrong_number|none|none|who is she? not me
+wrong_number|none|none|wrong person sir
+wrong_number|none|none|this is a bakery
+wrong_number|none|none|I'm not that customer
+wrong_number|none|none|new owner of this sim
+which_order|none|none|what parcel?
+which_order|none|none|how much i have to give
+which_order|none|none|Who is this
+which_order|none|none|I ordered 3 things from different apps, this is for which one
+which_order|none|none|when it will reach
+which_order|none|none|May I know which company you are speaking from?
+which_order|none|none|from meesho or flipkart?
+which_order|none|none|My wife orders many things, I dont know about it. What is inside?
+which_order|none|none|amt?
+which_order|none|none|Is it the shoes or the kurti one
+which_order|none|none|which order
+which_order|none|none|what is the total amount
+which_order|none|none|how much more days it will take
+which_order|none|none|I did so many orders in the sale, tell me the item name
+which_order|none|none|you are from where?
+which_order|none|none|order id?
+which_order|none|none|Kindly inform the contents of the parcel and the amount payable.
+which_order|none|none|is it the pressure cooker? that one i was waiting
+which_order|none|none|who sent it to me
+which_order|none|none|where has it reached now
+which_order|none|none|parcel from whom
+which_order|none|none|Price?
+which_order|none|none|what are you talking about, which thing
+which_order|none|none|which date it will come, tell me properly
+which_order|none|none|Sorry, who are you people?
+which_order|none|none|I am not remembering any order. Can you send photo or name of the product
+which_order|none|none|is this for my son's books
+which_order|none|none|how much cash should i keep ready
+which_order|none|none|Whether this is regarding the spectacles or the blood pressure monitor?
+which_order|none|none|wat is in it
+which_order|none|none|what is this
+which_order|none|none|how much is the COD
+which_order|none|none|Is it the saree from the live video or the bedsheet
+which_order|none|none|what is ur company name
+which_order|none|none|From which city is it coming, I am expecting something from my brother
+which_order|none|none|when will i get it
+which_order|none|none|My daughter keeps ordering on my number. Tell me what is it and what is the cost.
+which_order|none|none|order details send
+which_order|none|none|for what u r messaging
+which_order|none|none|kab, when coming
+which_order|none|none|what is it
+which_order|none|none|how much?
+which_order|none|none|Which product sir
+which_order|none|none|i m not getting, who r u and what u want to deliver
+which_order|none|none|How many days more should I wait for this?
+which_order|none|none|Is it the medicine one? that one is urgent, others not
+which_order|none|none|Please let me know the name of the sender and the bill amount.
+which_order|none|none|courier from which company
+which_order|none|none|eta?
+which_order|none|none|there is one gift coming for me from my cousin, is it that?
+which_order|none|none|who dis
+which_order|none|none|how mch do i hav to give
+which_order|none|none|wen is it coming
+which_order|none|none|is it the shoes or the bag
+which_order|none|none|frm which app is this
+which_order|none|none|parcel? wat parcel
+which_order|none|none|so total kitna, 499 or with shipping
+which_order|none|none|u r from which company
+which_order|none|none|is this the one from last month or the new one
+which_order|none|none|remind me wat i ordered, i do too much shopping at 2am 😂
+which_order|none|none|any idea where it has reached
+which_order|none|none|sorry who r u guys, i dont have this no. saved
+which_order|none|none|May I know who is writing?
+which_order|none|none|What are the contents of the parcel?
+which_order|none|none|Please intimate the amount payable.
+which_order|none|none|From where this has come?
+which_order|none|none|is it seeds or the pump sir
+which_order|none|none|By what time may we expect it?
+which_order|none|none|how much rupees I have to keep
+which_order|none|none|I am not able to recollect. Kindly give the particulars.
+which_order|none|none|Your good name and company please
+which_order|none|none|Whose name is written on it, mine or my son's?
+which_order|none|none|it is that spectacles or something else?
+which_order|none|none|beta tell me what is this about
+which_order|none|none|Since how many days it is lying with you and when will it reach us
+which_order|none|none|Has it been sent by my daughter from Pune?
+which_order|none|none|sir which material is this
+which_order|none|none|Tell me the amount, I'll leave it with the guard's wife... no, with my wife
+which_order|none|none|what item, how much
+which_order|none|none|is it my drill machine?
+which_order|none|none|who sent it?
+which_order|none|none|Are you Amazon, Flipkart or whom
+which_order|none|none|tell me what's inside so I know if it's for the shop or home
+which_order|none|none|which day it will reach my place, I have to plan leave
+which_order|none|none|exact amount pls, will keep change ready
+which_order|none|none|where is it lying at present
+which_order|none|none|Order ID and product name please
+which_order|none|none|from whom you are speaking
+which_order|none|none|Is this the baby carrier?
+which_order|none|none|We've got so many wedding gifts coming, who is this one from?
+which_order|none|none|how much cash to keep out for him
+which_order|none|none|will it reach before the function?
+which_order|none|none|Sorry, who's this?
+which_order|none|none|what did I order 😅 pregnancy brain
+which_order|none|none|Is it the medicines? Those are urgent
+which_order|none|none|How big is it? What is it?
+which_order|none|none|amount??
+which_order|none|none|which website is this from
+which_order|none|none|Are you the courier or the shop?
+which_order|none|none|My mother in law wants to know what's coming. what should I tell her
+which_order|none|none|can u tell me what is the bill on it
+which_order|none|none|which parcel you tell
+which_order|none|none|you are who
+which_order|none|none|If it's the drone I'll hug you. If it's my wife's sarees, tell me the damage in rupees
+which_order|none|none|how many money
+which_order|none|none|From where u got... I mean from which store is this thing?
+which_order|none|none|when come parcel
+which_order|none|none|Is this that phone cover from China from ages ago?
+which_order|none|none|sir what is inside packet
+which_order|none|none|I've ordered so much junk this month, give me a hint
+which_order|none|none|so how long more, one day two day
+which_order|none|none|total bill amount say
+which_order|none|none|Introduce yourself first
+which_order|none|none|what's the status, where's it stuck now
+which_order|none|none|show me photo of the item, i forget
+which_order|none|none|for what?
+which_order|none|none|who are you people
+which_order|none|none|whats the bill
+which_order|none|none|which item
+which_order|none|none|coming when?
+which_order|none|none|name of company?
+which_order|none|none|is it my saree
+which_order|none|none|sent by whom
+discount|none|none|give some discount
+discount|none|none|Reduce 100 rs then i will take
+discount|none|none|the same item is 200 less in another app now, can you match it
+discount|none|none|delivery charges remove pls
+discount|none|none|I want my money back
+discount|none|none|You people came late by 10 days. At least waive off the shipping amount.
+discount|none|none|last price?
+discount|none|none|any offer?
+discount|none|none|too costly, make it less
+discount|none|none|499 was the price on the ad and now you are asking 599. I will give 499 only.
+discount|none|none|free delivery karo na
+discount|none|none|Being a senior citizen, may I request some concession?
+discount|none|none|when will refund come in my account
+discount|none|none|if u cut the cod charges then okay
+discount|none|none|can u do less
+discount|none|none|Refund?
+discount|none|none|why 70 rs extra for delivery, other apps give free
+discount|none|none|the site was showing a coupon but it was not applied. adjust that amount please
+discount|none|none|because of delay i should get some money off
+discount|none|none|I returned one item before and refund has not been credited till date. Kindly process.
+discount|none|none|half price and i will take it today only 😄
+discount|none|none|make it 300 final
+discount|none|none|Why should I pay delivery charge when delivery was failed by you
+discount|none|none|cashback was promised, where is it
+discount|none|none|pls less some money sir im student
+discount|none|none|free shipping?
+discount|none|none|Kindly consider a small reduction in the bill as I am purchasing regularly.
+discount|none|none|it was in sale yesterday for less, i should get that rate
+discount|none|none|concession pls
+discount|none|none|too much money, reduce
+discount|none|none|My previous order had problem and you said you will return the amount. Till now nothing came.
+discount|none|none|buy 2 get 1 was there, so bill should be less
+discount|none|none|will u give 10 percent off if i take today
+discount|none|none|dont charge for delivery and i am fine
+discount|none|none|I am a poor man sir, kindly do some adjustment in the price
+discount|none|none|student hu bhai, make it 300
+discount|none|none|bit less pls
+discount|none|none|same one is 150 cheaper on other app, match it?
+discount|none|none|any coupon?
+discount|none|none|its so late, u should give something off
+discount|none|none|where is my money back from the last one
+discount|none|none|my friend got it for half, y am i giving full
+discount|none|none|Some concession for senior citizens?
+discount|none|none|The price is on the higher side. Kindly reconsider.
+discount|none|none|sir poor farmer, take little less
+discount|none|none|In the market it is available for 200 rupees less.
+discount|none|none|final how much? tell last price
+discount|none|none|I had sent one item back in the last month and that amount has not been credited yet.
+discount|none|none|round figure 500 and settle it
+discount|none|none|I am living on pension. Kindly reduce something.
+discount|none|none|I'm also a businessman, give me trade rate
+discount|none|none|less 100 I take now
+discount|none|none|You charged 80 for delivery and delivery itself hasn't happened. Knock it off the bill.
+discount|none|none|sir petrol is costly, business is down, little adjustment you do
+discount|none|none|wholesale fellow is giving at 220, you say 350?
+discount|none|none|do something in rate
+discount|none|none|For all this waiting I deserve some money off
+discount|none|none|full amount is too much for me sir, half ok?
+discount|none|none|anything off for a new mom? 🥺
+discount|none|none|I am a housewife, I manage in small budget. Little less please.
+discount|none|none|make delivery free and we have a deal
+discount|none|none|it's on sale now for 799, why am I giving 1099
+discount|none|none|The gift came after the birthday. You owe me something for that
+discount|none|none|best price?
+discount|none|none|hospital expenses are killing us, can you bring the amount down a little
+discount|none|none|price is high like sky
+discount|none|none|less karo na sir little little
+discount|none|none|You make me wait 10 days, I give you 10 percent less. Fair?
+discount|none|none|last price bolo boss
+discount|none|none|Wrong item last time and my money is still with you people
+discount|none|none|I'll take it for 250, not one rupee more
+discount|none|none|no delivery charge ok? then i take
+discount|none|none|festival offer nothing for me?
+discount|none|none|sir i am poor man 100 rupee less you do
+discount|none|none|reduce little
+discount|none|none|cheaper possible?
+discount|none|none|400 final
+discount|none|none|where's my refund
+discount|none|none|too much rate
+stop_messages|none|none|stop
+stop_messages|none|none|dont msg me again
+stop_messages|none|none|how many times you will send the same message daily
+stop_messages|none|none|Kindly remove my number from your list.
+stop_messages|none|none|My phone is ringing since morning with your messages, enough now
+stop_messages|none|none|unsubscribe
+stop_messages|none|none|Stop sending
+stop_messages|none|none|please do not disturb
+stop_messages|none|none|Every day morning evening same message, are you not tired
+stop_messages|none|none|i will block this number if one more msg comes
+stop_messages|none|none|Enough. No more WhatsApp from you people.
+stop_messages|none|none|y so many msgs
+stop_messages|none|none|dont text
+stop_messages|none|none|Please stop these messages, I am a heart patient and phone keeps buzzing at night
+stop_messages|none|none|leave me alone
+stop_messages|none|none|you have sent 6 msgs since yesterday, whats wrong with u
+stop_messages|none|none|take my number off
+stop_messages|none|none|I told already dont contact, still you are contacting
+stop_messages|none|none|no more messages
+stop_messages|none|none|STOP MESSAGING ME
+stop_messages|none|none|Why are you writing to me again and again
+stop_messages|none|none|i am in office and your msgs are coming every hour, pls stop it
+stop_messages|none|none|Do not send any further communication to this number.
+stop_messages|none|none|reporting you as spam now
+stop_messages|none|none|stop it
+stop_messages|none|none|dont disturb me while working
+stop_messages|none|none|This is harassment, continuously you are messaging
+stop_messages|none|none|who gave you permission to msg so much, no msgs pls
+stop_messages|none|none|I humbly request you to discontinue these messages.
+stop_messages|none|none|blocking u
+stop_messages|none|none|bro chill how many times will u text
+stop_messages|none|none|7th msg since morning
+stop_messages|none|none|ur msgs r filling my phone
+stop_messages|none|none|enough yaar
+stop_messages|none|none|blocking u if one more comes
+stop_messages|none|none|stop spamming
+stop_messages|none|none|even my gf doesnt text me this much, give it a rest
+stop_messages|none|none|take my no. off ur list
+stop_messages|none|none|Kindly do not disturb me again.
+stop_messages|none|none|This constant beeping wakes up my husband who is ill.
+stop_messages|none|none|I request you to remove my number from your system.
+stop_messages|none|none|sir too many message coming, my phone small phone
+stop_messages|none|none|I have replied three times. There is no need to write further.
+stop_messages|none|none|Please leave old people in peace.
+stop_messages|none|none|do not message in night time, or any time
+stop_messages|none|none|One message is sufficient. Ten is harassment.
+stop_messages|none|none|On duty. Do not text this number.
+stop_messages|none|none|phone keeps buzzing in the ward, pls quit it
+stop_messages|none|none|I am driving and you are sending again again message, accident will happen
+stop_messages|none|none|Is there any way to make these texts go away
+stop_messages|none|none|This is my business phone. Keep it free of your messages.
+stop_messages|none|none|i sleep in day time and you people ping ping ping
+stop_messages|none|none|my baby wakes up every time you ping
+stop_messages|none|none|please dont text during the ceremony, or at all
+stop_messages|none|none|We're mourning here. No more of this please.
+stop_messages|none|none|I'm reporting this number if it goes on
+stop_messages|none|none|Same question five times since breakfast!
+stop_messages|none|none|not again 🙄 leave me alone
+stop_messages|none|none|roaming charges, stop sending me things
+stop_messages|none|none|Are you being paid per message or what? Quit it
+stop_messages|none|none|no message no message please
+stop_messages|none|none|My phone is a phone not your notice board
+stop_messages|none|none|one more ping and i go to consumer court
+stop_messages|none|none|day night day night only your message
+stop_messages|none|none|please you not write me again
+stop_messages|none|none|This is worse than those loan people. Let me be.
+stop_messages|none|none|enough is enough, get out of my inbox
+stop_messages|none|none|enough messages
+stop_messages|none|none|dont text me
+stop_messages|none|none|again?? leave me
+stop_messages|none|none|so many msgs uff
+stop_messages|none|none|Remove me
+stop_messages|none|none|not one more message
+angry|none|none|useless people
+angry|none|none|worst service ever 😡
+angry|none|none|What a joke of a company you are running
+angry|none|none|you all are idiots
+angry|none|none|Third class courier, pathetic. Shame on you.
+angry|none|none|nonsense company
+angry|none|none|you people have no brain
+angry|none|none|Are you mad or what
+angry|none|none|irresponsible fellows, you know nothing about doing work
+angry|none|none|pathetic 👎👎
+angry|none|none|Waste fellows
+angry|none|none|go to hell
+angry|none|none|such a horrible company i have never seen in my life
+angry|none|none|You should be ashamed of yourselves.
+angry|none|none|bloody fools
+angry|none|none|cheaters all of you
+angry|none|none|what rubbish
+angry|none|none|You don't know how to do even one job properly, donkeys
+angry|none|none|very very bad 😠😠
+angry|none|none|I curse the day I ordered from you people
+angry|none|none|shameless
+angry|none|none|God will punish you people
+angry|none|none|dumb company dumb staff dumb everything
+angry|none|none|You people are simply good for nothing.
+angry|none|none|hopeless 🤦
+angry|none|none|wat a joke of a company
+angry|none|none|pathetic service
+angry|none|none|clowns 🤡
+angry|none|none|worst app ever, zero stars
+angry|none|none|my grandma delivers faster than u idiots
+angry|none|none|lol u ppl r hopeless
+angry|none|none|Most irresponsible company.
+angry|none|none|In my forty years of service I have not seen such careless people.
+angry|none|none|good for nothing fellows
+angry|none|none|No manners, no sense of duty. Shameful.
+angry|none|none|you people are cheating villagers only
+angry|none|none|Third class service
+angry|none|none|unprofessional to the core
+angry|none|none|if I worked like you my patients would be dead
+angry|none|none|What a bunch of amateurs
+angry|none|none|bogus company
+angry|none|none|Lazy fellows, sitting in AC and typing
+angry|none|none|rubbish service. rubbish people.
+angry|none|none|You ruined my son's birthday. Hope you're proud.
+angry|none|none|heartless people
+angry|none|none|You lot couldn't deliver a baby in a maternity ward
+angry|none|none|Such an awful, awful company
+angry|none|none|disgusting behaviour
+angry|none|none|Liars, all of you
+angry|none|none|useless fellow
+angry|none|none|donkey company
+angry|none|none|You are a disgrace to the whole country's postal history
+angry|none|none|very bad very bad people
+angry|none|none|May your phone always be at 1 percent
+angry|none|none|idiots. absolute idiots.
+angry|none|none|Snails would be insulted if I compared you to them
+angry|none|none|total nonsense company
+angry|none|none|shame on you
+angry|none|none|duffers
+refuses|none|none|no
+refuses|none|none|No no
+refuses|none|none|nope
+refuses|none|none|not ok
+refuses|none|none|No, I do not agree to this.
+refuses|none|none|No thats not right
+refuses|none|none|nahi no
+refuses|none|none|dont do that
+refuses|none|none|No sir.
+refuses|none|none|not like that
+refuses|none|none|no way
+refuses|none|none|Not agreed
+refuses|none|none|no its not
+refuses|none|none|N
+refuses|none|none|no no no
+refuses|none|none|not at all
+refuses|none|none|no yaar
+refuses|none|none|wrong
+refuses|none|none|I am saying no
+refuses|none|none|that one no
+refuses|none|none|noo
+refuses|none|none|never
+refuses|none|none|No I dont think so
+refuses|none|none|definitely not
+refuses|none|none|no madam
+refuses|none|none|nah
+refuses|none|none|not happening bro
+refuses|none|none|na re
+refuses|none|none|nooo
+refuses|none|none|I am not agreeable to this.
+refuses|none|none|No beta.
+refuses|none|none|no sir, this i cannot accept
+refuses|none|none|I do not give my consent.
+refuses|none|none|That is out of question.
+refuses|none|none|No, no, not like this.
+refuses|none|none|I must say no.
+refuses|none|none|Negative.
+refuses|none|none|That doesn't work for me
+refuses|none|none|I said no
+refuses|none|none|Sorry, can't agree to that
+refuses|none|none|no madam no
+refuses|none|none|Oh no no
+refuses|none|none|no dear
+refuses|none|none|I'd rather not
+refuses|none|none|no thats wrong
+refuses|none|none|Absolutely not.
+refuses|none|none|Sorry, no.
+refuses|none|none|please don't do it like that
+refuses|none|none|No chance
+refuses|none|none|sorry not agreeing
+refuses|none|none|👎
+unclear|none|none|hi
+unclear|none|none|wait
+unclear|none|none|hmm
+unclear|none|none|one min i am driving
+unclear|none|none|Good morning 🌹 have a blessed day
+unclear|none|none|I will ask my husband and tell
+unclear|none|none|do you also sell mobile covers?
+unclear|none|none|maybe i take, maybe not, let me see
+unclear|none|none|bro did you see the match yesterday what a six
+unclear|none|none|actually the thing is
+unclear|none|none|👍👎
+unclear|none|none|in meeting will msg u later
+unclear|none|none|ha ha very funny
+unclear|none|none|Is the gas cylinder booking done or not? I booked 4 days ago.
+unclear|none|none|??
+unclear|none|none|my brother knows about it not me
+unclear|none|none|I am thinking
+unclear|none|none|What to do, life is like this only
+unclear|none|none|asdfgh sorry baby was playing with phone
+unclear|none|none|network problem here cant read your msg
+unclear|none|none|either cancel or bring, whatever is easy for you
+unclear|none|none|hello
+unclear|none|none|ok wait let me check
+unclear|none|none|Reached?
+unclear|none|none|I want but i also dont want, confused 😅
+unclear|none|none|My wife is cooking now, she only decides these things
+unclear|none|none|happy new year to you and your family
+unclear|none|none|pls send electrician, fan is not working
+unclear|none|none|What do you mean?
+unclear|none|none|if
+unclear|none|none|tell me a joke
+unclear|none|none|thank you
+unclear|none|none|i was saying that because last time when he
+unclear|none|none|Very hot today no?
+unclear|none|none|is it raining there also
+unclear|none|none|sry sent to wrong chat
+unclear|none|none|mm lets see
+unclear|none|none|My recharge is not done, 299 pack, please check
+unclear|none|none|only god knows
+unclear|none|none|5 min
+unclear|none|none|voice message not opening
+unclear|none|none|My uncle also had one courier business in the 90s, those days were different
+unclear|none|none|hlo
+unclear|none|none|busy now
+unclear|none|none|Let me think and tell you by night
+unclear|none|none|God bless you child
+unclear|none|none|are you single
+unclear|none|none|cancel or no cancel what is better you say
+unclear|none|none|but
+unclear|none|none|Table for 4 people tonight, is it available?
+unclear|none|none|typing with one hand, other hand has shopping bags
+unclear|none|none|same to you
+unclear|none|none|I dont know, ask my mother
+unclear|none|none|lol
+unclear|none|none|My daughter got 92 percent in her board exams, very happy today
+unclear|none|none|can u repeat
+unclear|none|none|maybe
+unclear|none|none|it depends
+unclear|none|none|petrol price is so high nowadays what will common man do
+unclear|none|none|🙏🙏
+unclear|none|none|the last one was better than the one that came
+unclear|none|none|send me the menu
+unclear|none|none|on call wait
+unclear|none|none|gm
+unclear|none|none|ok but
+unclear|none|none|I will inform you
+unclear|none|none|ask me after some time
+unclear|none|none|my tailor said blouse will be ready by evening, is it ready?
+unclear|none|none|what is your good name
+unclear|none|none|He has gone out and left the phone at home, I am his mother
+unclear|none|none|as you wish
+unclear|none|none|yes no yes no 🤪
+unclear|none|none|hv u eaten
+unclear|none|none|I have some doubt
+unclear|none|none|because of that only i was telling
+unclear|none|none|Is there any vacancy in your company for driver job?
+unclear|none|none|oh
+unclear|none|none|can see your message but spectacles are not with me, will read later
+unclear|none|none|either tomorrow it comes or it goes back, i am not sure what i want
+unclear|none|none|which channel is showing the match
+unclear|none|none|and then?
+unclear|none|none|My knee pain has become too much in this cold
+unclear|none|none|he will tell you
+unclear|none|none|tell the doctor i will come 10 minutes late
+unclear|none|none|yes and no
+unclear|none|none|hold on
+unclear|none|none|Namaste ji
+unclear|none|none|will tell u tmrw
+unclear|none|none|i am in the bus very noisy here
+unclear|none|none|send her
+unclear|none|none|Where is my cab? driver is not picking call
+unclear|none|none|kids are fighting here one sec
+unclear|none|none|not sure
+unclear|none|none|Previously the postman used to come and drink tea with us, now nobody has time
+unclear|none|none|ok then we will see what happens
+unclear|none|none|is this the bank? my card got blocked
+unclear|none|none|who won
+unclear|none|none|cant hear you
+unclear|none|none|I have two minds about it
+unclear|none|none|actually my sister in law she had also
+unclear|none|none|😂😂😂
+unclear|none|none|write in simple words i did not understand
+unclear|none|none|if price falls i take, if my wife says no then i dont take
+unclear|none|none|room rent will be given little late this month sir please adjust
+unclear|none|none|battery 2 percent
+unclear|none|none|in class ttyl
+unclear|none|none|haha nice one
+unclear|none|none|let me ask my roomie
+unclear|none|none|actually i was thinking
+unclear|none|none|did u watch the match yesterday
+unclear|none|none|idk
+unclear|none|none|sry wrong chat
+unclear|none|none|wait my mom is calling
+unclear|none|none|if its
+unclear|none|none|will see
+unclear|none|none|🤔
+unclear|none|none|he said he will but then again who knows
+unclear|none|none|phone on 2% typing frm frnds
+unclear|none|none|the thing is
+unclear|none|none|send me ur insta
+unclear|none|none|have to think abt it
+unclear|none|none|ok but no
+unclear|none|none|Hold on, I am searching for my spectacles.
+unclear|none|none|I will discuss with my family members.
+unclear|none|none|Is this the electricity office?
+unclear|none|none|when you will send the borewell people
+unclear|none|none|How are you beta? Have you taken food?
+unclear|none|none|My pension certificate is still pending since months, please look into it
+unclear|none|none|rain is good this year
+unclear|none|none|The matter is that my son
+unclear|none|none|Message received.
+unclear|none|none|Please repeat, I did not follow.
+unclear|none|none|i am not knowing english good
+unclear|none|none|what is rate of onion today in mandi
+unclear|none|none|Let me see
+unclear|none|none|It depends on many things
+unclear|none|none|Is it the gas booking? One cylinder please.
+unclear|none|none|Who can say what will happen in life
+unclear|none|none|I pressed something by mistake
+unclear|none|none|son will tell you
+unclear|none|none|One minute, somebody has come at the door
+unclear|none|none|I had written one letter regarding
+unclear|none|none|customer standing, 2 min
+unclear|none|none|Will revert.
+unclear|none|none|Rate list please for bulk cartons
+unclear|none|none|Noted, will check with my partner
+unclear|none|none|ha ha my boss also says same
+unclear|none|none|in a meeting
+unclear|none|none|tea break over
+unclear|none|none|Your car is ready, please collect from garage
+unclear|none|none|ok but first
+unclear|none|none|sir i am at toll
+unclear|none|none|Let me see how the day goes
+unclear|none|none|that depends on my manager
+unclear|none|none|Madam blood report has come, sugar is high
+unclear|none|none|busy
+unclear|none|none|Please find attached
+unclear|none|none|what to say
+unclear|none|none|yes no yes no, tell him himself he knows
+unclear|none|none|and then the other thing also
+unclear|none|none|hands full rn
+unclear|none|none|can do, or maybe leave it, I'm not sure
+unclear|none|none|wait, baby crying
+unclear|none|none|Doctor is here, one moment
+unclear|none|none|Awww so sweet
+unclear|none|none|will ask my husband
+unclear|none|none|Is admission open for nursery?
+unclear|none|none|asdfghjkkl
+unclear|none|none|sorry my son is playing with the phone
+unclear|none|none|congratulations to the bride and groom!! 💐
+unclear|none|none|I could or I could not
+unclear|none|none|If the nurse comes early then
+unclear|none|none|boarding now
+unclear|none|none|Do you also do party decoration
+unclear|none|none|ok wait let me see something
+unclear|none|none|My tooth is paining so much
+unclear|none|none|We'll talk
+unclear|none|none|the thing about weddings is nobody sleeps
+unclear|none|none|Hmm, let's see what mummy says
+unclear|none|none|either way
+unclear|none|none|half the family says keep it, half says no 😂
+unclear|none|none|he
+unclear|none|none|is this the tiffin service? two veg for tonight
+unclear|none|none|wait yaar im on bike
+unclear|none|none|Knock knock
+unclear|none|none|you speak tamil?
+unclear|none|none|india won!!! 🇮🇳🏏
+unclear|none|none|what you say i no understand
+unclear|none|none|it was the best of times it was the worst of times
+unclear|none|none|Is the 2BHK still available for rent?
+unclear|none|none|driving, later talk
+unclear|none|none|some time yes some time no
+unclear|none|none|because
+unclear|none|none|my friend will say to you
+unclear|none|none|passport office opening time?
+unclear|none|none|so basically what happened is
+unclear|none|none|hahaha
+unclear|none|none|Let me finish my biryani first
+unclear|none|none|sir visa come or not come
+unclear|none|none|50 50
+unclear|none|none|Nice weather today no?
+unclear|none|none|either bring or don't, I'm honestly confused myself
+unclear|none|none|...
+unclear|none|none|My horoscope says avoid decisions today
+unclear|none|none|recharge my number with 239 plan
+unclear|none|none|what?
+unclear|none|none|on a call
+unclear|none|none|table for four tonight
+unclear|none|none|papa knows
+unclear|none|none|good night sweet dreams
+unclear|none|none|leak in kitchen, plumber come
+unclear|none|none|hmm not sure
+unclear|none|none|but if
+unclear|none|none|is gym open today
+unclear|none|none|oops
