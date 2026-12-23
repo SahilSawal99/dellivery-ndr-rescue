@@ -6,16 +6,17 @@ from typing import Any
 
 from sqlalchemy import case, func, select
 
-from . import dates
+from . import agent, dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
-from .brands import ACTIONS, STANDARD
+from .brands import ACTIONS, STANDARD, Answer, Rules, one_line, tidy
 from .costs import Prices, cost
 from .db import BrandSettings, Conversation, Event, Message, TmsWrite, utc
+from .reader import system_prompt
 from .replies import LANGUAGES, TONES, say
 from .service import NotFound, Service
 from .understand import offers_money
 
-ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ",
+ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ", "APP_READ", "BRAND_ANSWERED",
            "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
 
 
@@ -148,22 +149,57 @@ class Desk:
             names = s.scalars(select(Conversation.order["brand"].as_string()).distinct()).all()
             saved = {row.brand: row for row in s.scalars(select(BrandSettings))}
         return {"brands": [self._brand(name, saved.get(name)) for name in sorted({*names, *saved}, key=str.lower)],
+                "ai_model": self.service.reader is not None,
                 "examples": {tone: say("hello", "en", tone, name="Asha", brand="{brand}", item="Kurta", amount=399) for tone in TONES}}
 
     @staticmethod
     def _brand(name: str, row: BrandSettings | None) -> dict[str, Any]:
         rules = row or STANDARD
         return {"name": name, "tone": rules.tone, "languages": list(rules.languages), "actions": list(rules.actions),
+                "answers": list(rules.answers), "notes": rules.notes,
                 "changed_at": iso(row.changed_at) if row else None, "changed_by": row.changed_by if row else ""}
 
-    def set_brand(self, name: str, tone: str, languages: list[str], actions: list[str], by: str = "") -> None:
+    def set_brand(self, name: str, tone: str, languages: list[str], actions: list[str], by: str = "",
+                  answers: list[dict[str, Any]] | None = None, notes: str | None = None) -> None:
+        """`answers` and `notes` are the brand's business rules. None leaves them as they are."""
         if name not in {brand["name"] for brand in self.brands()["brands"]}:
             raise NotFound(name)
+        if answers is not None:
+            answers = self._tidy(answers, name)
         languages, actions = [x for x in LANGUAGES if x in languages], [x for x in ACTIONS if x in actions]
         if tone not in TONES or not languages:
             raise NotAllowed("Choose a tone and at least one language.")
         with self.service._lock(f"brand:{name}"), self.db.session() as s:
-            s.merge(BrandSettings(brand=name, tone=tone, languages=languages, actions=actions, changed_at=self.service._now(), changed_by=by))
+            old = s.get(BrandSettings, name)
+            s.merge(BrandSettings(brand=name, tone=tone, languages=languages, actions=actions, changed_at=self.service._now(), changed_by=by,
+                                  answers=answers if answers is not None else old.answers if old else [],
+                                  notes=notes.replace("\x00", "").strip() if notes is not None else old.notes if old else ""))
+
+    @staticmethod
+    def _tidy(answers: list[dict[str, Any]], brand: str) -> list[dict[str, Any]]:
+        try:
+            return tidy(answers, brand)
+        except ValueError as exc:
+            raise NotAllowed(str(exc)) from None
+
+    def try_brand(self, name: str, tone: str, languages: list[str], actions: list[str], answers: list[dict[str, Any]],
+                  notes: str, text: str = "") -> dict[str, Any]:
+        """
+        What the agent would say with these settings, before anyone saves them:
+        the first message of a made-up customer who was not at home. Without the
+        AI model, and nothing is stored or sent.
+        """
+        rules = Rules(tone, tuple(languages), tuple(actions), tuple(map(Answer.load, self._tidy(answers, name))), notes.strip())
+        result: dict[str, Any] = {"prompt": system_prompt(rules, name)}
+        if text := one_line(text):
+            order = Order(name, "Kurta", 399, "CUSTOMER_NOT_REACHABLE", "", "Pune", "", "Asha")
+            step, language = agent.handle(order, agent.new_state() | {"awaiting": "start"}, text, rules.language("en"), lambda _: True, rules)
+            reading, unknown = step.reading, (say("not_understood", language), say("redirect", language, brand=name))
+            result["says"] = " ".join(step.replies) or say("opted_out", language)
+            result["by"] = ("rule" if reading and reading.by == "brand" else "unknown" if result["says"].startswith(unknown)
+                            else "reader" if reading and reading.intent != "unclear" else "agent")
+            result["because"] = str(reading) if result["by"] in ("rule", "reader") else ""
+        return result
 
     # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 

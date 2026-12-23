@@ -3,6 +3,7 @@ const REASON = { CUSTOMER_NOT_REACHABLE: "Not reachable", ADDRESS_ISSUE: "Addres
 const LANGUAGE = { en: "English", hinglish: "Hinglish", hi: "Hindi", ta: "Tamil" };
 const EVENT = {
   NDR_RECEIVED: "Delivery failed", CUSTOMER_CONTACTED: "Customer contacted", REMINDER_SENT: "Reminder sent", AI_READ: "Unclear message, read by AI",
+  APP_READ: "Unclear message, read by our own reader", BRAND_ANSWERED: "Answered with a business rule",
   TMS_REATTEMPT_OK: "Re-attempt booked", TMS_ADDRESS_OK: "Address updated", TMS_PREPAID_OK: "Switched to online payment",
   TMS_RTO_OK: "Return confirmed", TMS_OPT_OUT_OK: "Opt-out recorded in the TMS", TMS_REATTEMPT_REJECTED: "TMS refused the re-attempt",
   TMS_ADDRESS_REJECTED: "TMS refused the address", TMS_PREPAID_REJECTED: "TMS refused the payment change", TMS_RTO_REJECTED: "TMS refused the return",
@@ -256,12 +257,14 @@ function drawMatrix(groups) {
 
 // -- settings per brand ------------------------------------------------------------------
 
-function drawBrands({ brands, examples }) {
+function drawBrands({ brands, examples, ai_model: aiModel }) {
+  drawBrands.aiModel = aiModel;
   draw($("brand-table"), brands, () => brands.length ? [el("table", {},
-    el("thead", {}, el("tr", {}, ...["Brand", "Tone", "Answers in", "Online payment", "Address changes", "Returns", ""].map((text) => el("th", { scope: "col", text })))),
+    el("thead", {}, el("tr", {}, ...["Brand", "Tone", "Answers in", "Online payment", "Address changes", "Returns", "Business rules", ""].map((text) => el("th", { scope: "col", text })))),
     el("tbody", {}, ...brands.map((b) => el("tr", {}, el("th", { scope: "row", text: b.name }), el("td", { text: TONE[b.tone] }),
       el("td", { text: b.languages.length === Object.keys(LANGUAGE).length ? "All four languages" : b.languages.map((l) => LANGUAGE[l]).join(", ") }),
       ...Object.entries(MAY).map(([action, may]) => el("td", {}, b.actions.includes(action) ? may.on : el("span", { class: "slip", text: may.no }))),
+      el("td", { text: b.answers.length || "None", class: b.answers.length ? "" : "soft" }),
       el("td", { class: "number" }, el("button", { text: "Edit", "data-key": `edit-${b.name}`, "aria-label": `Edit ${b.name}`, title: b.changed_at && `Changed ${dayLabel(b.changed_at)}${b.changed_by && ` by ${b.changed_by}`}`, onclick: () => editBrand(b, examples) }))))))]
     : [el("p", { class: "soft", text: "A brand appears here with its first failed delivery." })]);
 }
@@ -270,27 +273,100 @@ function option(type, name, value, checked, title, note) {
   return el("label", { class: "option" }, el("input", { type, name, value, checked: checked ? "" : null }), el("span", {}, el("strong", { text: title }), note && el("span", { class: "soft small", text: note })));
 }
 
+// One business rule: how customers ask it, what the agent answers, and if a person takes over then.
+function ruleCard(rule = { asks: [], says: {}, person: false }) {
+  const area = (part, text, value, more = {}) => el("label", {}, el("span", { text }), el("textarea", { rows: 2, "data-part": part, ...more, text: value }));
+  const others = Object.entries(LANGUAGE).filter(([key]) => key !== "en");
+  const card = el("div", { class: "rule" },
+    area("asks", "Words to look for, one on each line", rule.asks.join("\n"), { placeholder: "exchange\nsize change\nsize chhota" }),
+    area("en", "The agent answers", rule.says.en || "", { maxlength: 400, placeholder: "Yes, within 7 days. The courier brings the new size." }),
+    el("details", { open: others.some(([key]) => rule.says[key]) ? "" : null }, el("summary", { text: "The answer in other languages" }),
+      el("p", { class: "soft small", text: "Without these, customers get the English answer." }), ...others.map(([key, name]) => area(key, name, rule.says[key] || "", { maxlength: 400 }))),
+    el("div", { class: "rule-foot" }, option("checkbox", "", "", rule.person, "Then pass it to a person"),
+      el("button", { type: "button", class: "link", text: "Remove", onclick: () => { card.remove(); $("brand-add").focus(); } })));
+  return card;
+}
+
+function chosenRules() {
+  return [...$("brand-rules").children].map((card) => {
+    const text = (part) => card.querySelector(`[data-part="${part}"]`).value.trim();
+    return { asks: text("asks").split("\n").filter((line) => line.trim()), person: card.querySelector("input").checked,
+      says: Object.fromEntries(Object.keys(LANGUAGE).map((key) => [key, text(key)]).filter(([, answer]) => answer)) };
+  });
+}
+
+function addRule(rule) {
+  const card = ruleCard(rule);
+  $("brand-rules").append(card);
+  card.querySelector(rule ? '[data-part="en"]' : "textarea").focus();
+}
+
+const SAID_BY = {
+  rule: (because) => `From your business rule “${because}”`, reader: (because) => `Our own reader took it as: ${because}`,
+  agent: () => "The agent knows this without your rules", unknown: () => "The agent does not know this yet",
+};
+
+function showSaid({ says, by, because }, text) {
+  $("brand-said").replaceChildren(el("p", { class: "bubble", text: says }), el("p", { class: "soft small", text: SAID_BY[by](because) }),
+    ...(by === "unknown" ? [el("button", { type: "button", text: "Add a rule for it", onclick: () => addRule({ asks: [text], says: {}, person: false }) })] : []));
+  $("brand-said").scrollIntoView({ block: "nearest" });
+}
+
 function editBrand(brand, examples) {
   const show = (b) => {
     $("brand-tones").replaceChildren(...Object.entries(TONE).map(([tone, name]) => option("radio", "tone", tone, b.tone === tone, name, examples[tone].replace("{brand}", brand.name))));
     $("brand-languages").replaceChildren(...Object.entries(LANGUAGE).map(([key, name]) => option("checkbox", "language", key, b.languages.includes(key), name)));
     $("brand-actions").replaceChildren(...Object.entries(MAY).map(([key, may]) => option("checkbox", "action", key, b.actions.includes(key), may.name, may.off)));
   };
+  const choice = () => {
+    const chosen = new FormData($("brand-form"));
+    return { name: brand.name, tone: chosen.get("tone"), languages: chosen.getAll("language"), actions: chosen.getAll("action"), answers: chosenRules(), notes: $("brand-notes").value };
+  };
+  const failed = (error) => {
+    if (error.status === 401) { $("brand-dialog").close(); signedOut(); return; }
+    $("brand-error").textContent = error.message;
+    $("brand-error").scrollIntoView({ block: "nearest" });
+  };
+  const attempt = async (text) => {  // asks the server, so what you see is what the agent does
+    $("brand-error").textContent = "";
+    if (text) $("brand-said").replaceChildren();
+    try {
+      const result = await api("/api/ops/brands/try", { ...choice(), text });
+      $("brand-prompt").querySelector("pre").textContent = result.prompt;
+      if (text) showSaid(result, text);
+    } catch (error) { failed(error); }
+  };
   show(brand);
+  $("brand-rules").replaceChildren(...brand.answers.map((rule) => ruleCard(rule)));
+  $("brand-notes").value = brand.notes;
+  $("brand-notes-about").textContent = drawBrands.aiModel ? "They become part of its system prompt, with your rules. They explain your business, and cannot change what the agent is allowed to do."
+    : "They become part of its system prompt. No AI model is connected at the moment, so the notes have no effect yet. Your business rules work without one.";
+  $("brand-text").value = "";
+  $("brand-said").replaceChildren();
+  $("brand-prompt").open = false;
+  $("brand-prompt").ontoggle = () => { if ($("brand-prompt").open) attempt(""); };
+  $("brand-add").onclick = () => addRule();
+  $("brand-try").onclick = async () => {
+    const text = $("brand-text").value.trim();
+    if (!text) { $("brand-text").focus(); return; }
+    const ready = busy($("brand-try"), "Trying...");
+    await attempt(text);
+    ready();
+  };
+  $("brand-text").onkeydown = (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); $("brand-try").click(); } };
   $("brand-title").textContent = brand.name;
   $("brand-error").textContent = "";
   $("brand-standard").onclick = () => show({ tone: "friendly", languages: Object.keys(LANGUAGE), actions: Object.keys(MAY) });
   $("brand-form").onsubmit = async (event) => {
     event.preventDefault();
-    const chosen = new FormData($("brand-form"));
-    if (!chosen.has("language")) { $("brand-error").textContent = "Choose at least one language."; return; }
+    if (!new FormData($("brand-form")).has("language")) { $("brand-error").textContent = "Choose at least one language."; return; }
     $("brand-error").textContent = "";
     const ready = busy($("brand-save"), "Saving...");
     try {
-      drawBrands(await api("/api/ops/brands", { name: brand.name, tone: chosen.get("tone"), languages: chosen.getAll("language"), actions: chosen.getAll("action") }));
+      drawBrands(await api("/api/ops/brands", choice()));
       $("brand-dialog").close();
       toast(`Saved for ${brand.name}.`);
-    } catch (error) { if (error.status === 401) { $("brand-dialog").close(); signedOut(); } else $("brand-error").textContent = error.message; }
+    } catch (error) { failed(error); }
     ready();
   };
   $("brand-dialog").showModal();

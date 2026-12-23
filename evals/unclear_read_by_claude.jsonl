@@ -1,5 +1,5 @@
 {"text": "My roommate sent him away, I had no idea. Do bring it.", "intent": "deliver", "day": "none", "slot": "none"}
-{"text": "Not this week, I'm travelling", "intent": "another_time", "day": "none", "slot": "none"}
+{"text": "Not this week, I'm travelling", "intent": "another_time", "day": "later", "slot": "none"}
 {"text": "sounds good to me", "intent": "deliver", "day": "none", "slot": "none"}
 {"text": "Something came up, push it by one day", "intent": "deliver", "day": "in_2_days", "slot": "none"}
 {"text": "Found it cheaper on another site, so no thanks", "intent": "return", "day": "none", "slot": "none"}

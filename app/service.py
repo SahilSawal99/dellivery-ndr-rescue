@@ -11,7 +11,7 @@ from sqlalchemy import func, or_, select, update
 
 from . import agent, dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, WriteResult
-from .brands import STANDARD, Rules
+from .brands import STANDARD, Answer, Rules
 from .db import BrandSettings, Conversation, Database, Event, Message, OptOut, TmsWrite, utc
 from .masking import hash_phone
 from .reader import Reader
@@ -21,6 +21,7 @@ from .understand import understand
 
 log = logging.getLogger(__name__)
 MAX_MESSAGE = 1000
+READ_BY = {"ai": "AI_READ", "app": "APP_READ", "brand": "BRAND_ANSWERED"}
 SEND_ORDER = ("opt_out", "address", "prepaid", "reattempt", "rto")  # a booking to the wrong address would only fail again
 
 
@@ -31,6 +32,10 @@ def _decision(payload: dict) -> dict:
 
 class NotFound(Exception):
     pass
+
+
+def rules_of(row: BrandSettings) -> Rules:
+    return Rules(row.tone, tuple(row.languages), tuple(row.actions), tuple(map(Answer.load, row.answers)), row.notes)
 
 
 class Service:
@@ -132,16 +137,16 @@ class Service:
                 rules = self.rules(s, order)
 
             state, tms = dict(c.state), self.tms(c.tms_api_key)
-            ask_ai = partial(self.reader.read, conversation_id) if self.reader else None
+            ask_ai = partial(self.reader.read, conversation_id, rules=rules, brand=order.brand) if self.reader else None
             step, language = agent.handle(order, state, text, c.language, self._pincode_check(tms), rules, ask_ai)
-            read_by_ai = step.read_by_ai
+            reading = step.reading
             if step.writes:
                 step = agent.finish(order, state, language, self._write(c, step.writes), rules)
 
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
-                if read_by_ai:
-                    self._event(s, c, "AI_READ", read_by_ai)
+                if reading and (reading.by == "ai" or reading.intent != "unclear"):
+                    self._event(s, c, READ_BY[reading.by], str(reading))
                 self._save(s, c, state, language, step)
                 return step.replies
 
@@ -392,7 +397,7 @@ class Service:
     def rules(s, order: Order) -> Rules:
         """The brand's settings as they are now, so a change counts from the customer's next message."""
         row = None if order.standard_rules else s.get(BrandSettings, order.brand)
-        return Rules(row.tone, tuple(row.languages), tuple(row.actions)) if row else STANDARD
+        return rules_of(row) if row else STANDARD
 
     # -- small helpers --------------------------------------------------------------------
 

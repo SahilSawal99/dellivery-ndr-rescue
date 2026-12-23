@@ -33,6 +33,14 @@ def test_anything_more_than_a_clear_yes_is_not_booked(asked, text):
     assert asked.says(text) and asked.booked is None
 
 
+@pytest.mark.parametrize("text", ["good morning ji 🙏", "Good evening sir", "gud mrng ji", "शुभ प्रभात जी", "गुड मॉर्निंग", "காலை வணக்கம்"])
+def test_a_greeting_is_not_a_yes_and_names_no_time(asked, text):
+    asked.says(text)
+    assert asked.booked is None
+    asked.says("yes")
+    assert asked.booked == (WED, "evening")
+
+
 @pytest.mark.parametrize("text", [
     "yes", "Yes, correct", "YES!!", "yes please", "ok thanks", "okay sir", "good", "alright", "that's right", "bilkul", "👍", "👌", "ok done 👍",
     "yes, call before coming", "yes i will be home", "yes please send fast", "yes go ahead and book it", "yes I am available then",

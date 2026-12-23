@@ -45,12 +45,18 @@ class Understanding:
     any_time: bool = False               # "any time", "as soon as possible"
     address: dict[str, str] = field(default_factory=dict)  # line1, landmark, pincode
     unknown: set[str] = field(default_factory=set)         # words that mean nothing to these rules
+    about: str = ""                      # a question on the side, one of knowledge.ABOUT. Only a reader finds it
 
     @property
     def is_request(self) -> bool:
         """Something about the delivery that we can act on."""
         return bool(self.day or self.slot or self.any_time or self.rto or self.prepaid
                     or self.address or self.address_is_right or self.new_address or self.new_time)
+
+    @property
+    def asks_something(self) -> bool:
+        """A question that we answer before we repeat our own."""
+        return self.asks_which_order or bool(self.about)
 
     @property
     def puzzling(self) -> bool:
@@ -304,7 +310,8 @@ SLOT_WORDS = {
     "evening": _rx("evening|eve|shaam|sham|shyam|night|tonight|raat|maalai\\w*|malaila|saayang?a+la\\w*|sayang?a+la\\w*|saayandh?[ai]ra\\w*|sayandh?[ai]ra\\w*",
                    "शाम|रात|इवनिंग|ईवनिंग|மாலை|இரவு|சாயங்கால|சாயந்தி?ர|ஈவ்னிங்|ராத்திரி"),
 }
-GREETING = _rx("good (?:morning|afternoon|evening|night)", "शुभ (?:प्रभात|संध्या)|(?:காலை|மாலை|மதிய) வணக்கம்")
+GREETING = _rx("(?:good|gud|gd|shubh) ?(?:morning|afternoon|evening|night|prabhat|sandhya)(?: (?:ji|sirji))?",  # "ji" alone is a yes
+               "(?:शुभ (?:प्रभात|संध्या)|सुप्रभात|गुड ?(?:मॉर्निंग|मार्निंग|मोर्निंग|इवनिंग|ईवनिंग|आफ्टरनून|नाइट))(?: जी)?|(?:காலை|மாலை|மதிய) வணக்கம்|குட் ?(?:மார்னிங்|ஈவினிங்|நைட்)")
 ANY_TIME = _rx(r"any ?time|any ?day|whenever|asap|as soon as possible|immediately|right away|jaldi|kabhi bhi|turant",
                "कभी भी|जल्दी|तुरंत|எப்போது வேண்டுமானாலும்|எப்ப வேணாலும்|சீக்கிரம்|உடனே")
 LATER = _rx(r"next (?:week|month)|after (?:a|one|1) week|agle (?:hafte|mahine)|(?:ek|1) hafte.*",
@@ -635,7 +642,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.pays_cash = bool(NOT_PREPAID.search(low))
     u.new_time = bool(NEW_TIME.search(rest)) and not (u.day or u.slot or u.any_time or u.rto or u.address or u.new_address or NOT_CHANGE.search(rest))
 
-    answer = NO_PROBLEM.sub(" yes ", rest)
+    answer = NO_PROBLEM.sub(" yes ", GREETING.sub(" ", rest))
     u.no = bool(NO.search(answer)) and not u.rto
     u.yes = (bool(YES.search(answer)) or u.keeps_order) and not u.no
     u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))

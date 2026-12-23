@@ -41,7 +41,7 @@ class FakeReader:
     def __init__(self, *readings):
         self.readings, self.asked = list(readings), []
 
-    def read(self, chat, text, question):
+    def read(self, chat, text, question, rules=None, brand=""):
         self.asked.append((chat, text, question))
         return self.readings.pop(0) if self.readings else None
 
@@ -166,7 +166,7 @@ def test_without_an_answer_from_the_ai_everything_is_as_before(stage):
         expected = handle(order, alone, text)
         assert handle(order, failed, text, ask_ai=lambda *_: None) == expected and failed == alone
         step, lang = handle(order, unsure, text, ask_ai=lambda *_: Reading("unclear"))
-        assert (replace(step, read_by_ai=""), lang) == expected and unsure == alone
+        assert (replace(step, reading=None), lang) == expected and unsure == alone
 
 
 @pytest.mark.parametrize("stage, reading, reply", [

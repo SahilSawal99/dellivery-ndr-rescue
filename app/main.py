@@ -74,11 +74,25 @@ class DeskAction(BaseModel):
     slot: Literal["morning", "afternoon", "evening"] | None = None
 
 
+class BusinessRule(BaseModel):
+    asks: list[Annotated[str, Field(max_length=150)]] = Field(max_length=40)
+    says: dict[Literal["en", "hinglish", "hi", "ta"], Annotated[str, Field(max_length=400)]]
+    person: bool = False
+
+
 class BrandChoice(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     tone: Literal["friendly", "formal"]
     languages: list[Literal["en", "hinglish", "hi", "ta"]] = Field(min_length=1, max_length=4)
     actions: list[Literal["prepaid", "address", "rto"]] = Field(max_length=3)
+    answers: list[BusinessRule] | None = Field(None, max_length=20)  # None: leave them as they are
+    notes: str | None = Field(None, max_length=1500)
+
+
+class BrandTrial(BrandChoice):
+    answers: list[BusinessRule] = Field([], max_length=20)
+    notes: str = Field("", max_length=1500)
+    text: str = Field("", max_length=1000)
 
 
 class TestShipment(BaseModel):
@@ -369,8 +383,13 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
 
     @ops.post("/brands")
     def set_brand(body: BrandChoice, by: str = Depends(signed_in)) -> dict:
-        desk.set_brand(body.name, body.tone, body.languages, body.actions, by)
+        desk.set_brand(**body.model_dump(), by=by)
         return desk.brands()
+
+    @ops.post("/brands/try")
+    def try_brand(body: BrandTrial) -> dict:
+        """What the agent would say with these settings. Nothing is saved."""
+        return desk.try_brand(**body.model_dump())
 
     @ops.get("/conversations/{conversation_id}")
     def one_conversation(conversation_id: str) -> dict:

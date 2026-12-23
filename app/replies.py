@@ -213,6 +213,39 @@ TEXT = {
     "order_info": {
         "en": "This is about your {brand} order: {item}, Rs {amount} cash on delivery.", "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount} cash on delivery.",
         "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount} कैश ऑन डिलीवरी।", "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount} பணம் கொடுத்து பெறுதல்."},
+    "about_robot": {
+        "en": "I'm an automated assistant, not a person. To reach a person, reply HELP.",
+        "hinglish": "Main ek automated assistant hoon, insaan nahi. Kisi insaan se baat karne ke liye HELP likhein.",
+        "hi": "मैं एक ऑटोमैटिक असिस्टेंट हूँ, इंसान नहीं। किसी इंसान से बात करने के लिए HELP लिखें।",
+        "ta": "நான் ஒரு தானியங்கி உதவியாளர், மனிதர் இல்லை. ஒருவரிடம் பேச HELP என அனுப்புங்கள்."},
+    "about_genuine": {
+        "en": "This is about your {brand} order: {item}, Rs {amount} cash on delivery. I will never ask you here for a card number, a PIN or an OTP.",
+        "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount} cash on delivery. Main yahan kabhi card number, PIN ya OTP nahi maangunga.",
+        "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount} कैश ऑन डिलीवरी। मैं यहाँ कभी कार्ड नंबर, PIN या OTP नहीं माँगूँगा।",
+        "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount} பணம் கொடுத்து பெறுதல். கார்டு எண், PIN அல்லது OTP எதையும் இங்கே கேட்க மாட்டேன்."},
+    "about_sunday": {
+        "en": "We do not deliver on Sundays.", "hinglish": "Sunday ko delivery nahi hoti.",
+        "hi": "रविवार को डिलीवरी नहीं होती।", "ta": "ஞாயிற்றுக்கிழமை டெலிவரி இல்லை."},
+    "about_exact_time": {
+        "en": "I can only book the morning, the afternoon or the evening. I cannot promise an exact hour.",
+        "hinglish": "Main sirf subah, dopahar ya shaam book kar sakta hoon. Pakka time nahi bata sakta.",
+        "hi": "मैं सिर्फ़ सुबह, दोपहर या शाम बुक कर सकता हूँ। पक्का समय नहीं बता सकता।",
+        "ta": "காலை, மதியம் அல்லது மாலை என்று மட்டுமே பதிவு செய்ய முடியும். சரியான நேரத்தைச் சொல்ல முடியாது."},
+    "about_change_later": {
+        "en": "Yes, you can still change it later. Just write here before the delivery.",
+        "hinglish": "Haan, baad mein bhi badal sakte hain. Delivery se pehle yahan likh dein.",
+        "hi": "हाँ, बाद में भी बदल सकते हैं। डिलीवरी से पहले यहाँ लिख दें।",
+        "ta": "ஆம், பிறகும் மாற்றலாம். டெலிவரிக்கு முன் இங்கே எழுதுங்கள்."},
+    "about_privacy": {
+        "en": "We have your details from your {brand} order, and use them only to deliver it.",
+        "hinglish": "Aapki details aapke {brand} order se mili hain, aur sirf delivery ke liye istemal hoti hain.",
+        "hi": "आपकी जानकारी आपके {brand} ऑर्डर से मिली है, और सिर्फ़ डिलीवरी के लिए इस्तेमाल होती है।",
+        "ta": "உங்கள் விவரங்கள் உங்கள் {brand} ஆர்டரிலிருந்து கிடைத்தவை. டெலிவரிக்கு மட்டுமே பயன்படுத்துகிறோம்."},
+    "about_why": {
+        "en": "I only know what the courier reported. If it is not right, reply HELP and a person will look at it.",
+        "hinglish": "Mujhe sirf wahi pata hai jo courier ne bataya. Agar yeh sahi nahi hai to HELP likhein, ek insaan ise dekhega.",
+        "hi": "मुझे सिर्फ़ वही पता है जो कूरियर ने बताया। अगर यह सही नहीं है तो HELP लिखें, एक व्यक्ति इसे देखेगा।",
+        "ta": "கூரியர் சொன்னது மட்டுமே எனக்குத் தெரியும். அது சரியில்லை என்றால் HELP என அனுப்புங்கள், ஒருவர் பார்ப்பார்."},
     "close_politely": {
         "en": "I'm sorry for the trouble. I won't take more of your time. If you need help with this order, reply HELP and our delivery desk will take over.",
         "hinglish": "Pareshani ke liye maaf kijiye. Main aapka aur samay nahi lunga. Is order mein madad chahiye ho to HELP likhein, hamari delivery team dekhegi.",

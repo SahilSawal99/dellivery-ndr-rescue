@@ -15,8 +15,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from . import dates
-from .brands import ACTIONS, STANDARD, Rules
+from . import dates, knowledge, own_reader
+from .brands import ACTIONS, STANDARD, Answer, Rules
 from .masking import is_private, mask, mask_names
 from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
@@ -39,7 +39,7 @@ NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
 MAX_UNCLEAR = 3  # messages in a row that got us no further; then a person takes over
 NOTES = {"prepaid": "Online payment", "address": "Address change", "rto": "Return"}
 
-# Everything a reading by the AI can change. "yes" and "stop" are left out on purpose: those two write
+# Everything a reading can change. "yes" and "stop" are left out on purpose: those two write
 # to the TMS, so they must be the customer's own words. Nothing here can cause a write by itself.
 FROM_AI = {"deliver": "keeps_order", "another_time": "new_time", "return": "rto", "pay_online": "prepaid", "new_address": "new_address",
            "person": "wants_human", "already_paid": "already_paid", "wrong_number": "wrong_number", "which_order": "asks_which_order",
@@ -70,7 +70,11 @@ class Step:
     writes: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
     status: str = WAITING
     note: str = ""  # for the desk, in the timeline
-    read_by_ai: str = ""  # what the AI made of the message, for the timeline
+    reading: Reading | None = None  # what a reader made of the message, for the timeline
+
+    @property
+    def read_by_ai(self) -> str:
+        return str(self.reading) if self.reading and self.reading.by == "ai" else ""
 
 
 def new_state() -> dict[str, Any]:
@@ -110,23 +114,21 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     if state["awaiting"] == "stop" and u.besides_yes & SAYS_STOP and u.besides_yes <= PLAIN_STOP:
         u.stop = True  # "band karo", in answer to "Reply STOP to stop these messages"
     clear = state["awaiting"] == "confirm" and u.yes and _clear_yes(state, u)
-    reading = None
-    if ask_ai and u.puzzling and not clear and _may_leave(order, state, text):
-        hidden = (order.name, *order.surname.split(), order.line1)
-        reading = ask_ai(mask_names(mask(text, hidden)), _question(order, state, "en", rules))
+    reading = _read(order, state, text, u, rules, ask_ai) if u.puzzling and not clear else None
     if reading:
-        u = _from_ai(reading, u)
+        u = _from_reading(reading, u)
     no_online = u.prepaid and "prepaid" not in rules.actions
     if no_online:
         u.prepaid = False
     before = deepcopy({**state, "unclear": 0})
-    step = _decide(order, state, text, u, lang, is_serviceable, rules, no_online)
+    answer = reading.answer if reading else None
+    step = _answer(order, state, answer, lang, rules) if answer else _decide(order, state, text, u, lang, is_serviceable, rules, no_online)
     if _long_over(state) and not (step.status == OPTED_OUT or state["awaiting"] == "stop") and (
             step.writes or {**state, "unclear": 0} != before):
         step = _to_desk(lang, "wants a change days after the booked delivery")  # that parcel has most likely come
     if {**state, "unclear": 0} != before:
         state["unclear"] = 0
-    elif (step.status == WAITING or u.puzzling) and not (step.writes or u.asks_discount or u.asks_which_order or no_online):
+    elif (step.status == WAITING or u.puzzling) and not (step.writes or u.asks_discount or u.asks_something or answer or no_online):
         state["unclear"] += 1  # it got us no further, and it was not a question that we answered
         if state["unclear"] >= MAX_UNCLEAR:
             step = _to_desk(lang, "not understood three times")
@@ -136,7 +138,7 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         hand_over(state)
     elif not step.writes:
         state["with_desk"] = False
-    step.read_by_ai = str(reading or "")
+    step.reading = reading
     return step, lang
 
 
@@ -154,17 +156,44 @@ def hand_over(state: dict, to_desk: bool = True) -> None:
     state["with_desk"] = to_desk
 
 
-def _may_leave(order: Order, state: dict, text: str) -> bool:
-    """May this message go to the AI? Never while we wait for an address, nor when it may hold one, or someone's name."""
+def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
+          ask_ai: Callable[[str, str], Reading | None] | None) -> Reading | None:
+    """
+    The rules do not know these words. Who does? First the brand's own answers,
+    then the AI model if there is one, and our own small reader if there is not.
+    Only the AI is outside this server, so only it is kept from private messages.
+    """
+    for_the_desk = state.get("with_desk") or _missed(state)
+    if not for_the_desk and state["awaiting"] not in ("line1", "landmark") and (answer := knowledge.find(text, rules.answers)):
+        return Reading("rule", answer=answer, by="brand")
     waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "landmark", "pincode", "city", "other_address")
                            or (state["awaiting"] == "start" and order.reason == "ADDRESS_ISSUE"))
-    return not (waiting_for_address or may_hold_address(text) or is_private(text))
+    if waiting_for_address or may_hold_address(text):
+        return None
+    if ask_ai and not is_private(text):
+        hidden = (order.name, *order.surname.split(), order.line1)
+        if reading := ask_ai(mask_names(mask(text, hidden)), _question(order, state, "en", rules)):
+            return reading
+    reading = None if u.pays_cash else own_reader.read(text)
+    if reading and state["booked"] and reading.intent in ("return", "pay_online"):
+        return None  # "no, leave it": a guess must not put a booked delivery in doubt
+    return reading
 
 
-def _from_ai(reading: Reading, by_rules: Understanding) -> Understanding:
-    if reading.intent not in FROM_AI:
-        return by_rules  # the AI is not sure either
+def _answer(order: Order, state: dict, answer: Answer, lang: str, rules: Rules) -> Step:
+    """The brand's own words, and then our open question again. It changes nothing about the delivery."""
+    if answer.person:
+        return Step([f"{answer.text(lang)} {say('to_desk', lang)}"], status=NEEDS_DESK, note=f"asked: {answer.asks[0]}")
+    return _tell(order, state, answer.text(lang), lang, rules)
+
+
+def _from_reading(reading: Reading, by_rules: Understanding) -> Understanding:
+    if reading.intent not in FROM_AI and reading.intent not in knowledge.ABOUT:
+        return by_rules  # the reader is not sure either
     u = Understanding(language=by_rules.language, besides_yes={"read by AI"})  # so it never passes for a clear yes
+    if reading.intent in knowledge.ABOUT:
+        u.about = reading.intent
+        return u
     setattr(u, FROM_AI[reading.intent], True)
     if reading.intent in ("deliver", "pay_online", "new_address"):
         u.day, u.slot = reading.day, reading.slot
@@ -186,13 +215,13 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         return _to_desk(lang, why)
     if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
         return _to_desk(lang, "wrote again")  # an "ok" does not take the case back from the desk
-    if _missed(state) and (u.unknown or u.no or u.asks_which_order) and not (u.is_request or u.abuse):
+    if _missed(state) and (u.unknown or u.no or u.asks_something) and not (u.is_request or u.abuse):
         return _to_desk(lang, "wrote after the booked time")  # "nobody came yesterday", or perhaps "it is damaged"
     if "rto" in state["done"]:
         # The TMS would accept a new booking here, but the parcel may be on its way back.
         if (u.is_request or u.keeps_order or u.wants_change) and not u.rto:
             return _to_desk(lang, "wants it after all, but it is going back")
-        return Step([say("done_rto", lang, rules.tone)], status=RESOLVED)
+        return Step([_told(order, u, lang) if u.about else say("done_rto", lang, rules.tone)], status=RESOLVED)
     if u.abuse and not (u.is_request or no_online):
         _clear(state)
         return Step([say("close_politely", lang)], status=CLOSED, note="angry")
@@ -209,13 +238,13 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             state["awaiting"] = "line1" if u.new_address else "day"
             question = _question(order, state, lang, rules)
         return Step([question])
-    if not changed and awaiting in ("landmark", "line1") and not (u.asks_discount or u.asks_which_order or u.new_address):
+    if not changed and awaiting in ("landmark", "line1") and not (u.asks_discount or u.asks_something or u.new_address):
         changed = _take_free_text(state, awaiting, text, u)
 
     if not changed:
         if awaiting == "other_address" and (u.no_other_address or u.no):
             state["rto"] = True  # then a return is all we can offer, and they still have to confirm it
-        elif awaiting == "other_address" and not (u.asks_which_order or u.asks_discount or u.new_address):
+        elif awaiting == "other_address" and not (u.asks_something or u.asks_discount or u.new_address):
             return Step([_question(order, state, lang, rules)])
         elif awaiting == "city" and u.yes:
             state["pin_ok_for_city"] = state["address"].get("pincode")
@@ -245,7 +274,7 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             state["awaiting"] = "change"
             return Step([_question(order, state, lang, rules)])
         elif state["booked"] and not _pending(state) and awaiting in (None, "change", "stop") and not (
-                u.asks_which_order or u.wants_change or (awaiting == "change" and u.yes)):  # those want something
+                u.asks_something or u.wants_change or (awaiting == "change" and u.yes)):  # those want something
             return Step([say("all_set", lang, rules.tone)], status=RESOLVED)
         elif not (u.yes or u.no or u.keeps_order or u.is_request or u.wants_change or no_online):
             return _off_topic(order, state, u, lang, rules)
@@ -295,10 +324,20 @@ def _confirmed(order: Order, state: dict, lang: str, rules: Rules) -> Step:
 
 
 def _off_topic(order: Order, state: dict, u: Understanding, lang: str, rules: Rules) -> Step:
-    if u.asks_which_order:
-        about = say("order_info", lang, brand=order.brand, item=order.item, amount=order.amount)
-    else:
-        about = say("redirect", lang, brand=order.brand) if u.off_topic else say("not_understood", lang)
+    if u.asks_something:
+        return _tell(order, state, _told(order, u, lang), lang, rules)
+    return _tell(order, state, say("redirect", lang, brand=order.brand) if u.off_topic else say("not_understood", lang), lang, rules)
+
+
+def _told(order: Order, u: Understanding, lang: str) -> str:
+    """What we know about what they asked."""
+    return say(f"about_{u.about}" if u.about else "order_info", lang, brand=order.brand, item=order.item, amount=order.amount)
+
+
+def _tell(order: Order, state: dict, about: str, lang: str, rules: Rules) -> Step:
+    """Say this, and ask our open question again: their next yes will be taken as the answer to it."""
+    if "rto" in state["done"]:
+        return Step([about], status=RESOLVED)
     if state["booked"] and state["awaiting"] is None:
         state["awaiting"] = "change"
     return Step([f"{about} {_question(order, state, lang, rules)}"])

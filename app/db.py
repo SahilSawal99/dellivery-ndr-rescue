@@ -84,6 +84,8 @@ class BrandSettings(Base):
     tone: Mapped[str] = mapped_column(String(10))
     languages: Mapped[list] = mapped_column(JSON)
     actions: Mapped[list] = mapped_column(JSON)
+    answers: Mapped[list] = mapped_column(JSON, default=list, server_default="[]")  # its business rules, as in brands.tidy()
+    notes: Mapped[str] = mapped_column(Text, default="", server_default="")  # for the AI model
     changed_at: Mapped[datetime]
     changed_by: Mapped[str] = mapped_column(String(30), default="")  # empty for the shared login
 
