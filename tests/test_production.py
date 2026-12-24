@@ -14,12 +14,13 @@ from sqlalchemy.exc import IntegrityError
 
 from app import migrate
 from app.auth import Auth
+from app.background import _every
 from app.config import Settings
 from app.db import Base, Conversation, Database, Message, OptOut, TmsWrite
 from app.desk import Desk, NotAllowed
 from app.limits import Limit, caller
 from app.logs import JsonFormatter
-from app.main import _every, create_app
+from app.main import create_app
 from app.service import NotFound
 from tests.test_conversations import Chat
 
@@ -111,7 +112,7 @@ def test_unknown_chats_leave_nothing_in_memory(chat):
 
 
 def test_the_test_hooks_cannot_use_up_every_thread(chat, monkeypatch):
-    monkeypatch.setattr("app.main.HOOKS_AT_ONCE", 1)
+    monkeypatch.setattr("app.api.evaluation.HOOKS_AT_ONCE", 1)
     inside, leave = threading.Event(), threading.Event()
 
     def slow_start(*_, **__):

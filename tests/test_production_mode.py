@@ -4,8 +4,9 @@ from dataclasses import replace
 import pytest
 
 from app import config, logs
+from app.background import Pace, _every
 from app.config import BadSettings, Settings, problems
-from app.main import Pace, _every, create_app
+from app.main import create_app
 from tests.test_conversations import Chat
 from tests.test_desk_work import web
 

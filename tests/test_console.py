@@ -7,7 +7,7 @@ from datetime import date, datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from app import dates, main
+from app import background, dates, main
 from app.auth import Auth
 from app.config import Settings, load
 from app.costs import Prices
@@ -371,8 +371,8 @@ def test_it_stays_awake_at_night_too_until_the_results(monkeypatch, nights_until
 def test_staying_awake_does_not_wake_the_database(chat, monkeypatch):
     """The lock that the other jobs take would do that every 10 minutes, and its free hours are limited."""
     visited, asked = threading.Event(), []
-    monkeypatch.setattr(main, "AWAKE_SECONDS", 0.01)
-    monkeypatch.setattr(main, "stay_awake", lambda *_, **__: visited.set())
+    monkeypatch.setattr(background, "AWAKE_SECONDS", 0.01)
+    monkeypatch.setattr(background, "stay_awake", lambda *_, **__: visited.set())
     monkeypatch.setattr(chat.service.db, "only_one", asked.append)
     with TestClient(create_app(Settings("http://tms", "sqlite://", False, 60, False), service=chat.service)):
         assert visited.wait(5)
