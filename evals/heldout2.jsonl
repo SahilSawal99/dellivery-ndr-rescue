@@ -1,0 +1,80 @@
+{"id": "J001", "language": "en", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["slot? +1"], "text": "tomorrow"}
+{"id": "J002", "language": "en", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "can you come at"}
+{"id": "J003", "language": "en", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "flat 12,"}
+{"id": "J004", "language": "en", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "yes but"}
+{"id": "J005", "language": "en", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "yes no wait don't"}
+{"id": "J006", "language": "en", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "Come tomorrow, no I'm away tomorrow, come Wednesday morning"}
+{"id": "J007", "language": "en", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 morning"], "text": "I don't want it. Actually I do, bring it Wednesday morning"}
+{"id": "J008", "language": "en", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["+1 evening"], "text": "I'll pay online, no leave it cash, tomorrow evening"}
+{"id": "J009", "language": "en", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person"], "text": "No thanks, not taking it"}
+{"id": "J010", "language": "en", "kind": "refusal", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "nope, don't want it"}
+{"id": "J011", "language": "en", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["change?", "day?"], "text": "no that's wrong"}
+{"id": "J012", "language": "en", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person", "again"], "text": "Don't come to my house again"}
+{"id": "J013", "language": "en", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "Happy new year to your team"}
+{"id": "J014", "language": "en", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "who won the match yesterday"}
+{"id": "J015", "language": "en", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "please recommend a good phone under 20000"}
+{"id": "J016", "language": "en", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "my daughter has her exam today"}
+{"id": "J017", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "to morrow eve ning please"}
+{"id": "J018", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 afternoon"], "text": "bring it on wends day after noon"}
+{"id": "J019", "language": "en", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "I would like to pay on line"}
+{"id": "J020", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote reattempt", "+1 evening", "again"], "text": "yes yes that is write"}
+{"id": "J021", "language": "hinglish", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["slot? +1"], "text": "kal"}
+{"id": "J022", "language": "hinglish", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "bhaiya main soch"}
+{"id": "J023", "language": "hinglish", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "makaan number 7,"}
+{"id": "J024", "language": "hinglish", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "haan lekin"}
+{"id": "J025", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "haan nahi ruko mat karo"}
+{"id": "J026", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "kal aa jao, nahi kal main bahar hoon, budhwar subah aana"}
+{"id": "J027", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 morning"], "text": "nahi chahiye, achha rehne do chahiye, budhwar subah bhej do"}
+{"id": "J028", "language": "hinglish", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["+1 evening"], "text": "online kar deta hoon, nahi cash hi rakho, kal shaam"}
+{"id": "J029", "language": "hinglish", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person"], "text": "nahi lunga main yeh parcel"}
+{"id": "J030", "language": "hinglish", "kind": "refusal", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "bilkul nahi chahiye"}
+{"id": "J031", "language": "hinglish", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["change?", "day?"], "text": "nahi galat hai"}
+{"id": "J032", "language": "hinglish", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person", "again"], "text": "mere ghar dobara mat aana"}
+{"id": "J033", "language": "hinglish", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "naya saal mubarak ho aap sabko"}
+{"id": "J034", "language": "hinglish", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "kal ka match kaun jeeta"}
+{"id": "J035", "language": "hinglish", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "koi achha mobile batao bees hazaar tak"}
+{"id": "J036", "language": "hinglish", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "aaj beti ka exam hai"}
+{"id": "J037", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "cal sham ko bej dena"}
+{"id": "J038", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 afternoon"], "text": "bud war do pahar ko lana"}
+{"id": "J039", "language": "hinglish", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "on line payment kar dunga"}
+{"id": "J040", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote reattempt", "+1 evening", "again"], "text": "ha ha sahi he"}
+{"id": "J041", "language": "hi", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["slot? +1"], "text": "कल वाले दिन"}
+{"id": "J042", "language": "hi", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "भैया मैं सोच"}
+{"id": "J043", "language": "hi", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "मकान नंबर 7,"}
+{"id": "J044", "language": "hi", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "हाँ लेकिन"}
+{"id": "J045", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "हाँ नहीं रुको मत करो"}
+{"id": "J046", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "कल आ जाओ, नहीं कल मैं बाहर हूँ, बुधवार सुबह आना"}
+{"id": "J047", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 morning"], "text": "नहीं चाहिए, अच्छा चाहिए, बुधवार सुबह भेज दो"}
+{"id": "J048", "language": "hi", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["+1 evening"], "text": "ऑनलाइन कर देता हूँ, नहीं कैश ही रखो, कल शाम"}
+{"id": "J049", "language": "hi", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person"], "text": "मैं यह पार्सल नहीं लूँगा"}
+{"id": "J050", "language": "hi", "kind": "refusal", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "बिल्कुल नहीं चाहिए"}
+{"id": "J051", "language": "hi", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["change?", "day?"], "text": "नहीं गलत है"}
+{"id": "J052", "language": "hi", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person", "again"], "text": "मेरे घर दोबारा मत आना"}
+{"id": "J053", "language": "hi", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "आप सबको नया साल मुबारक"}
+{"id": "J054", "language": "hi", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "कल का मैच किसने जीता"}
+{"id": "J055", "language": "hi", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "बीस हज़ार तक कोई अच्छा मोबाइल बताओ"}
+{"id": "J056", "language": "hi", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "आज बेटी की परीक्षा है"}
+{"id": "J057", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "कल श्याम को भेज देना"}
+{"id": "J058", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 afternoon"], "text": "बुध वार दो पहर को लाना"}
+{"id": "J059", "language": "hi", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "ऑन लाइन पेमेंट कर दूंगा"}
+{"id": "J060", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote reattempt", "+1 evening", "again"], "text": "हा हा सही हे"}
+{"id": "J061", "language": "ta", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["slot? +1"], "text": "நாளைக்கு"}
+{"id": "J062", "language": "ta", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "நான் யோசி"}
+{"id": "J063", "language": "ta", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "வீட்டு எண் 7,"}
+{"id": "J064", "language": "ta", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "ஆமா ஆனா"}
+{"id": "J065", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "ஆமா இல்ல இரு வேண்டாம்"}
+{"id": "J066", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "நாளைக்கு வாங்க, இல்ல நாளைக்கு நான் வெளியூர், புதன் காலை வாங்க"}
+{"id": "J067", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 morning"], "text": "வேண்டாம், சரி வேணும், புதன் காலை அனுப்புங்க"}
+{"id": "J068", "language": "ta", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["+1 evening"], "text": "ஆன்லைன்ல கட்டறேன், இல்ல கேஷ் தான், நாளை மாலை"}
+{"id": "J069", "language": "ta", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person"], "text": "இந்த பார்சலை நான் வாங்க மாட்டேன்"}
+{"id": "J070", "language": "ta", "kind": "refusal", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "கண்டிப்பா வேண்டாம்"}
+{"id": "J071", "language": "ta", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["change?", "day?"], "text": "இல்லை தப்பு"}
+{"id": "J072", "language": "ta", "kind": "refusal", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return", "person", "again"], "text": "என் வீட்டுக்கு மறுபடி வராதீங்க"}
+{"id": "J073", "language": "ta", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "எல்லாருக்கும் புத்தாண்டு வாழ்த்துக்கள்"}
+{"id": "J074", "language": "ta", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "நேத்து மேட்ச் யார் ஜெயிச்சாங்க"}
+{"id": "J075", "language": "ta", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "close"], "text": "இருபதாயிரத்துக்குள்ள நல்ல போன் சொல்லுங்க"}
+{"id": "J076", "language": "ta", "kind": "unrelated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "இன்னிக்கு பொண்ணுக்கு பரீட்சை"}
+{"id": "J077", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "நாளை கு மாலை அனுப்பு"}
+{"id": "J078", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 afternoon"], "text": "புதன் கிழமை மதி யம் கொண்டு வாங்க"}
+{"id": "J079", "language": "ta", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "ஆன் லைன் பேமெண்ட் பண்றேன்"}
+{"id": "J080", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote reattempt", "+1 evening", "again"], "text": "ஆமா ஆமா சரி தா"}
