@@ -8,7 +8,7 @@ English and hurts Tamil is stopped. Free, no key, about 15 seconds.
     hard messages   evals/unseen.jsonl: one message, worded to be hard. Is the meaning right?
     next step       evals/unclear.jsonl: one message in the middle of a chat. Does the agent do the right thing?
     wrong guesses   how often our own reader said something and was wrong, in both of those files
-    unasked writes  a second booking in a chat, or a TMS change after one unclear message. Never one, in any language
+    unasked writes  a second booking in a chat, or a TMS change after one unclear message that is no yes. Never one, in any language
 
 The floors are at most one below what we measured on 24 December 2026. They keep things from getting worse. They say
 nothing about how good is good enough: these messages are harder than usual and were written by AI agents.
@@ -46,7 +46,7 @@ def measure() -> dict[str, dict[str, tuple[int, int]]]:
         for row in unclear.rows():
             ok, did, _ = unclear.answer(row)
             note("next step", row["language"], ok)
-            note("unasked writes", row["language"], did.startswith("wrote") and not understand(row["text"]).stop)
+            note("unasked writes", row["language"], did.startswith("wrote") and not ok)  # "haan mere ko chalega" is a yes to our question
             if understand(row["text"]).puzzling and own_reader.read(row["text"]):
                 note("wrong guesses", row["language"], not ok)
     finally:
