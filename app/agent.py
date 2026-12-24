@@ -698,9 +698,12 @@ def _merge(state: dict, u: Understanding) -> bool:
     return before != (state["day"], state["slot"], state["address"], state["prepaid"], state["rto"])
 
 
+MARKUP = re.compile(r"</?[a-z][^<>]{0,80}>|[<>{}]", re.I)
+
+
 def _add_address(state: dict, new: dict[str, str]) -> None:
-    """Add what they sent to the address we are building."""
-    old = state["address"]
+    """Add what they sent to the address we are building, without markup: other systems will show it too."""
+    old, new = state["address"], {part: " ".join(MARKUP.sub(" ", value).split()).strip(" ,") for part, value in new.items()}
     if state["awaiting"] == "other_address" and "line1" in new:
         old = {}  # another place, so not with the landmark of the first one
     if UNIT.fullmatch(old.get("line1", "")) and "line1" in new and not names_a_house(new["line1"]):
@@ -721,6 +724,8 @@ def _earliest(state: dict) -> None:
 def _take_free_text(state: dict, awaiting: str, text: str, u: Understanding) -> bool:
     """We asked for a landmark or a street, so a plain answer is that."""
     value = " ".join(text.split()).strip(" .,")
+    if is_trick(text) or not MARKUP.sub("", value).strip(" .,"):
+        return False  # orders to a machine are no place that a courier can find
     if awaiting == "landmark" and u.no:
         value = "not given"  # they do not have one; do not ask for ever
     elif awaiting == "landmark":
