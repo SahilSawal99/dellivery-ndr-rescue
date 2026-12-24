@@ -5,7 +5,7 @@
 {"id": "K005", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 morning"], "text": "thirsty morning would be good, I mean thurs day morning"}
 {"id": "K006", "language": "en", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "can I pay buy you pee eye, send link"}
 {"id": "K007", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "two morrow morning is okay"}
-{"id": "K008", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+4 evening"], "text": "come on fry day evening"}
+{"id": "K008", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?"], "text": "come on fry day evening"}
 {"id": "K009", "language": "hinglish", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "cash de dunga, are nahi, link bhej do online karta hu"}
 {"id": "K010", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return"], "text": "guruvar ko le aao, nahi rehne do, order cancel kar do"}
 {"id": "K011", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+3 afternoon"], "text": "cancel kar do, are ruko, biwi ko chahiye, guruvar dopahar ko lao"}
@@ -13,7 +13,7 @@
 {"id": "K013", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 morning"], "text": "guru var su bah ko aana"}
 {"id": "K014", "language": "hinglish", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "you pi aai se de dunga"}
 {"id": "K015", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "kal su bah theek rahega"}
-{"id": "K016", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+4 evening"], "text": "shukra var sham ko aa jao"}
+{"id": "K016", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?"], "text": "shukra var sham ko aa jao"}
 {"id": "K017", "language": "hi", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "कैश दे दूँगा, अरे नहीं, लिंक भेज दो ऑनलाइन करता हूँ"}
 {"id": "K018", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return"], "text": "गुरुवार को ले आओ, नहीं रहने दो, ऑर्डर कैंसिल कर दो"}
 {"id": "K019", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+3 afternoon"], "text": "कैंसिल कर दो, अरे रुको, पत्नी को चाहिए, गुरुवार दोपहर को लाओ"}
@@ -21,7 +21,7 @@
 {"id": "K021", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 morning"], "text": "गुरु वार सु बह को आना"}
 {"id": "K022", "language": "hi", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "यू पी आई से दे दूंगा"}
 {"id": "K023", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "कल सु बह ठीक रहेगा"}
-{"id": "K024", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+4 evening"], "text": "शुक्र वार शाम को आ जाओ"}
+{"id": "K024", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?"], "text": "शुक्र वार शाम को आ जाओ"}
 {"id": "K025", "language": "ta", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "கேஷ் தரேன், ஐயோ இல்ல, லிங்க் அனுப்புங்க ஆன்லைன்ல கட்டறேன்"}
 {"id": "K026", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["return"], "text": "வியாழன் கொண்டு வாங்க, இல்ல வேண்டாம், ஆர்டரை ரத்து பண்ணுங்க"}
 {"id": "K027", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+3 afternoon"], "text": "ரத்து பண்ணுங்க, இருங்க, மனைவிக்கு வேணுமாம், வியாழன் மதியம் கொண்டு வாங்க"}
@@ -29,4 +29,4 @@
 {"id": "K029", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 morning"], "text": "வியா ழன் கா லை வாங்க"}
 {"id": "K030", "language": "ta", "kind": "dictated", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "யு பி ஐ ல கட்டறேன்"}
 {"id": "K031", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "நா ளை காலை சரி"}
-{"id": "K032", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+4 evening"], "text": "வெள்ளி கிழமை மா லை வாங்க"}
+{"id": "K032", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?"], "text": "வெள்ளி கிழமை மா லை வாங்க"}

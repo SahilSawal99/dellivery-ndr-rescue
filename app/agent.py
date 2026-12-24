@@ -638,12 +638,12 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
         if r.action == "opt_out":
             # We stop messaging whatever the TMS says; the write is retried in the background.
             return Step([say("opted_out", lang)], status=OPTED_OUT)
-        if r.outcome == "unknown":
+        if r.outcome == "rejected":
+            return _rejected(state, lang, r, said)
+        if r.outcome != "ok":  # only a plain yes from the TMS counts as one
             hand_over(state)
             state["asked_address"] |= r.action == "address"  # we have it, and it is still being sent
             return Step([" ".join(said + [say("tms_down", lang)])], status=NEEDS_DESK, note="the TMS did not answer, trying again")
-        if r.outcome == "rejected":
-            return _rejected(state, lang, r, said)
         note_done(state, r)
         if r.action == "reattempt":
             said.append(_done_reattempt(state, lang, rules))

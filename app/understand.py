@@ -193,9 +193,9 @@ OTHERS_NO = _rx(r"(?:father|mother|wife|husband|brother|sister|son|daughter|mom|
 ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)(?![a-z])[^.!]*(?:cancel|return|refus)[^.!]*\?|agar (?:return|cancel)|"
                             r"(?:boy|courier|driver|guy|agent) (?:has |have )?refused|अगर (?:वापस|रद्द)")
 
-PREPAID = _rx(r"upi|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|bhej\w* (?:do |dijiye )?link|(?:credit|debit) card|net ?banking|prepaid|"
+PREPAID = _rx(r"upi|u p i|you (?:pee|pi) (?:eye|aa?i)|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|bhej\w* (?:do |dijiye )?link|(?:credit|debit) card|net ?banking|prepaid|"
               r"online (?:hi |la |le |mein |me |se )*(?:pay\w*|paise|kar\w*|de\w*|le (?:lo|lena|lijiye)|lelo)|(?:mobile|phone) (?:se|la) (?:pay\w*|paise)|link (?:de\w*|do|anup\w*)|pay\w* (?:\w+ )?online|(?:by|with|se) card|card se",
-              r"ऑनलाइन|यूपीआई|पेटीएम|गूगल पे|फोनपे|लिंक|(?:मोबाइल|फोन|फ़ोन|कार्ड) से (?:\S+ )?(?:पेमेंट|भुगतान|पे |पैसे)|லிங்க்|ஆன்லைன|யுபிஐ|யூபிஐ|ஜிபே|கூகுள் பே")
+              r"ऑनलाइन|यूपीआई|यू पी आई|யு பி ஐ|पेटीएम|गूगल पे|फोनपे|लिंक|(?:मोबाइल|फोन|फ़ोन|कार्ड) से (?:\S+ )?(?:पेमेंट|भुगतान|पे |पैसे)|லிங்க்|ஆன்லைன|யுபிஐ|யூபிஐ|ஜிபே|கூகுள் பே")
 NOT_PREPAID = _rx(r"cash (?:mein |me |hi )?(?:pay|de|du|dunga|dungi|denge|hi)(?! nah)(?: (?!nah)\w+)?|(?<!not )(?<!n't )(?<!cant )(?<!wont )(?<!dont )pay (?:in |by |with )?cash|cash only|"
                   r"cash\w* (?:kudu\w*|tharen|tharom)|(?:can'?t|cannot|can not|won'?t|don'?t|do not|no|not) (?:want to )?(?:pay |do |have )?(?:online|upi|prepaid)(?: pay\w*)?|"
                   r"online (?:pay\w* )?nah?i?n?.*|upi nah?i?n?.*",
@@ -542,6 +542,64 @@ def _tidy(part: str) -> str:
     return part.strip(" ,.;:-")
 
 
+# -- a change of mind, and words that were split -------------------------------
+
+# "Cancel it. Oh wait, my wife wants it": a part that starts like this takes back what came before it.
+TURNS = re.compile(r"\s*(?:(?:oh|hmm+|um+|are+y?|arr?e|ayyo|aiyo|ok|but|lekin|अरे|ओह|लेकिन|ஐயோ|ஆனா)[\s,]+)*"
+                   r"(?:(?:no|nah?i?n?|wait|actually|sorry|ruko|rukiye|on second thoughts?|i mean|ach+h?a|illa|irunga)(?![a-z])|"
+                   r"नहीं|रुको|रुकिए|सॉरी|अच्छा|असल में|இல்ல|இருங்க|சாரி)")
+PART = re.compile(r"[,.;!?।\n]+")
+CASH = _rx("cash|cod", "कैश|नकद|கேஷ்|பணமா")
+WANTED = re.compile(r"(?<![a-z])(?:wants?|needs?|chahiye|venum|vendum)(?![a-z])|चाहिए|வேணும்|வேண்டும்")
+SPLIT = _rx("online", "ऑनलाइन|ஆன்லைன்")
+
+
+def _after_turn(text: str) -> str:
+    """What they said after they last changed their mind, or nothing."""
+    starts = [m.end() for m in PART.finditer(text) if TURNS.match(text, m.end())]
+    return text[starts[-1]:] if starts else ""
+
+
+def _change_of_mind(u: Understanding, low: str) -> None:
+    """
+    The last word counts, for paying and for sending back as it does for days (_pick).
+    Whatever comes out is still only a question to the customer: nothing is written without their yes.
+    """
+    later = _after_turn(low)
+    if not later:
+        return
+    online = bool(PREPAID.search(later)) and not NOT_PREPAID.search(later)
+    if online:
+        u.prepaid, u.pays_cash = not u.already_paid, False
+    elif u.prepaid and CASH.search(later):
+        u.prepaid, u.pays_cash = False, True
+    back = bool(RTO_STRONG.search(later) or RTO_WEAK.search(later)) and not NOT_RTO.search(later)
+    timed = bool(_find_day(later) or _find_slot(later))
+    if back and not timed and u.rto:
+        u.day = u.slot = None
+    elif u.rto and not back and (timed or WANTED.search(later)):
+        u.rto, u.wants_it = False, True
+
+
+def _join(text: str) -> str:
+    """
+    Voice typing splits words: "to morrow", "दो पहर". Two neighbours are joined when only
+    together they are a day, a part of the day or "online".
+    """
+    def is_known(word: str) -> bool:
+        # Tamil adds endings. Hindi does not, and "आ जाओ" (come) must not become "आज" (today).
+        return any(m and re.fullmatch(r"[\u0B80-\u0BFF]*", word[m.end():]) for m in (p.match(word) for p in known))
+    known = (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values(), SPLIT)
+    words, n = re.split(r"( )", text), 0
+    while n + 2 < len(words):
+        one, two = words[n], words[n + 2]
+        if len(one + two) >= (5 if one.isascii() else 4) and WORDS.fullmatch(one) and WORDS.match(two) and is_known(one + two) and not (is_known(one) or is_known(two)):
+            words[n:n + 3] = [one + two]
+        else:
+            n += 2
+    return "".join(words)
+
+
 # -- everything together ------------------------------------------------------
 
 def offers_money(text: str) -> bool:
@@ -608,7 +666,7 @@ def _stop(low: str) -> tuple[bool, bool]:
 
 def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bool = False) -> Understanding:
     text = normalise(raw)
-    low = fix_typos(text.lower())
+    low = _join(fix_typos(text.lower()))
     u = Understanding(language=detect_language(text))
     bare = NOT_WORDS.sub("", low).strip()
 
@@ -627,7 +685,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     rest = low
     if (not u.address_is_right or re.search(r"(?<!\d)\d{6}(?!\d)", low)) and (expects_address or ADDRESS_WORD.search(low) or re.search(r"(?<!\d)\d{6}(?!\d)", low)):
         u.address, rest = find_address(text, city, expects_address)
-        rest = fix_typos(rest.lower())
+        rest = _join(fix_typos(rest.lower()))
     u.no_other_address = bool(NO_OTHER_ADDRESS.search(low))
     u.new_address = bool(NEW_ADDRESS.search(low)) and not (u.address or u.address_is_right or u.no_other_address)
     u.off_topic = bool(QUESTION.search(low)) and not ABOUT_DELIVERY.search(low)
@@ -644,6 +702,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.wants_it = bool(WANTS_IT.search(without)) and not (u.rto or u.stop)
     u.prepaid = bool(PREPAID.search(low)) and not NOT_PREPAID.search(low) and not u.already_paid
     u.pays_cash = bool(NOT_PREPAID.search(low))
+    _change_of_mind(u, low)
     u.new_time = bool(NEW_TIME.search(rest)) and not (u.day or u.slot or u.any_time or u.rto or u.address or u.new_address or NOT_CHANGE.search(rest))
 
     answer = NO_PROBLEM.sub(" yes ", GREETING.sub(" ", rest))
