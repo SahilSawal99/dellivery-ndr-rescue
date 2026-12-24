@@ -186,3 +186,27 @@ def test_an_old_chat_that_waits_for_the_city_goes_on():
     asked = Asked(*WISHES["address"])
     asked.state["awaiting"] = "city"
     assert not asked.says("yes").writes and asked.state["awaiting"] == "confirm" and asked.says("yes").writes
+
+
+# Each begins like a small word that the rules cut off: "is", "to", "ko", "h" for "hai", "no", "my", "yes".
+NAMES = (
+    "Hanuman Mandir|Hope Farm|Haiku Cafe|Isha Hospital|Iskcon Temple|Tomar Dairy|Kohinoor Palace|Arena Gym|Areca Hotel|Noble Hospital|Myra Salon|"
+    "Theka|Italia Pizza|Inox Cinema|Onida House|Maikhana Bar|Usha Showroom|Yes Bank|Abids Circle|Kidzee School|Kamat Hotel|Navrang Cinema|"
+    "Jio Store|Sethi Sweets|Paras Hospital|Dominos Pizza|Yamaha Showroom|Aurora Towers|Andhra Bank|Butterfly Park|Basant Talkies|Okhla Depot|"
+    "Sona Sweets|Hill View School|Union Bank|English School|Allen Institute|Delhi Haat|Jai Hind College|Notre Dame School").split("|")
+
+
+@pytest.mark.parametrize("awaiting, sentences", [
+    ("confirm", "landmark is {}|landmark should be {}|landmark {} hai|landmark: {}|landmark ka naam {} hai|landmark galat hai, {} hai|"
+                "change the landmark to {}|not Forum Mall, {}|landmark ko {} kar do|landmark has to be {}|it's near {}|{} ke paas"),
+    ("landmark", "{}|it is {}|{} hai|landmark is {}|landmark {}|near {}|{} ke paas|ghar {} ke paas hai|{} is the landmark|its {}")])
+def test_no_letter_of_a_landmark_gets_lost(awaiting, sentences):
+    wrong = []
+    for sentence in sentences.split("|"):
+        for name in NAMES:
+            asked = Asked(*WISHES["address"])
+            asked.state["awaiting"], asked.state["address"]["landmark"] = awaiting, "Forum Mall" if awaiting == "confirm" else ""
+            asked.says(sentence.format(name))
+            if asked.state["address"] != {"line1": "Flat 302, Shanti Apartments", "landmark": name, "pincode": "411021"}:
+                wrong.append((sentence.format(name), asked.state["address"]))
+    assert wrong == []

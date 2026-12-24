@@ -32,7 +32,7 @@ from .agreed import (
     WITH_RETURN,
 )
 from .brands import ACTIONS, STANDARD, Answer, Rules
-from .correct import corrected, named_details
+from .correct import corrected, named_details, named_place
 from .guard import is_trick
 from .leave_with import IS_THERE, NOBODY_ELSE, SOMEBODY
 from .masking import is_private, mask, mask_names
@@ -678,6 +678,8 @@ def _take_free_text(state: dict, awaiting: str, text: str, u: Understanding) -> 
     value = " ".join(text.split()).strip(" .,")
     if awaiting == "landmark" and u.no:
         value = "not given"  # they do not have one; do not ask for ever
+    elif awaiting == "landmark":
+        value = named_place(value) or value  # "it is SBI ATM"
     elif u.no or u.yes or not 3 <= len(value) <= 120:
         return False
     _add_address(state, {awaiting: value})

@@ -6,14 +6,14 @@ address.find_address(), and the customer sees the whole address again before any
 """
 import re
 
-from .address import LANDMARK, best_pincode, has_time, is_talk, tidy
+from .address import HOME_IS_NEAR, LANDMARK, best_pincode, has_time, is_talk, tidy
 from .numerals import dates_in
 
 _NAME = "flat|house|door|plot|shop|room|makan|ghar|apartment|apt|unit|फ्लैट|मकान|घर|दुकान|வீட்டு|வீடு|கதவு|பிளாட்|ப்ளாட்"
 _NO = r"numbers?|nambar|no\.?|num|नंबर|नम्बर|எண்|நம்பர்"
 _LABEL = rf"(?:(?:{_NAME})(?: (?:ka|का))?(?: (?:{_NO}))?|(?:{_NO}))"
 _NUMBER = r"(?:[a-z]{1,2}[ -]?)?\d{1,5}(?: ?[a-z](?![a-z]))?(?:[/-][a-z0-9]{1,4}){0,2}"
-_IS = r"(?:is|are|hai|h|है|to|ko|को|should be|must be|will be|has to be|hona chahiye|=|:|-)"
+_IS = r"(?:(?:is|are|hai|h|to|ko|should be|must be|will be|has to be|hona chahiye)(?![a-z])|(?:है|को)(?![\u0900-\u0963])|=|:|-)"  # and not the "H" of "Hope Farm"
 _LANDMARK = r"(?:(?:nearest|near ?by|closest|main) )?(?:land ?mark|लैंडमार्क|அடையாளம்|லேண்ட்மார்க்)(?: (?:ka naam|name|का नाम))?"
 _WRONG = r"(?:is |was |are )?(?:wrong|incorrect|not (?:right|correct)|galat|thappu|tappu|गलत|ग़लत|தப்பு|தவறு)(?: (?:written|likha|likhi|लिखा|लिखी))?(?: (?:hai|h|है))?"
 _CHANGE = r"(?:badal(?:na)?|change|badlo|बदल(?:ना)?|चेंज|மாத்துங்க|மாற்றவும்)(?: (?:do|dijiye|karo|kar do|hai|दो|दीजिए|करो|है))*"
@@ -21,7 +21,7 @@ _NOT = r"(?:not|instead of|rather than)"                                        
 _NAHI = r"(?:nahi+n?|nahin|nhi|illai?|नहीं|இல்லை|இல்ல)(?: (?:hai|h|है))?"  # "8 nahi, 18": the wrong one comes first
 
 LEAD = re.compile(
-    r"^(?:(?:aama|aamam|seri|aana|ஆம்|ஆமா|ஆமாம்|சரி|no|nope|nahi+n?|nahin|nhi|sorry|actually|oh|wait|ok|okay|yes|haan|ji|please|pls|plz|kindly|but|lekin|and|aur|bas|sirf|just|only|small|one|correction|mistake|typo|"
+    r"^(?:(?:aama|aamam|seri|aana|ஆம்|ஆமா|ஆமாம்|சரி|no|nope|nahi+n?|nahin|nhi|sorry|actually|oh|wait|ok|okay|yes(?! bank)|haan|ji|please|pls|plz|kindly|but|lekin|and|aur|bas|sirf|just|only|small|one|correction|mistake|typo|"
     r"it'?s|it is|this is|that is|that'?s|its|is|the|my|our|ye|yeh|to|change|correct|update|edit|make|make it|should be|it should be|it|here|"
     r"(?:building|society|apartments?|complex|tower|road|street|area|colony|locality)(?: (?:ka )?(?:name|naam))?(?= (?:is|hai|should be|:))|(?:building|society|road|street) (?:ka )?(?:name|naam)(?=[\s:,-]+\S)|"
     r"नहीं|सॉरी|जी|हाँ|हां|बस|सिर्फ|लेकिन|और|यह|ये|मेरा|इल्लै|இல்லை|இல்ல|சாரி|ஆனா|அது|இது|மற்றும்|என்)(?:[\s:,-]+|$))+", re.I)
@@ -53,8 +53,10 @@ def _value(part: str) -> str:
     return part
 
 
-def _place(part: str) -> str:
+def named_place(part: str) -> str:
     """The landmark in "the landmark should be SBI ATM", "near SBI ATM" or "SBI ATM ke paas"."""
+    if m := HOME_IS_NEAR.search(part):
+        return tidy(m[1])
     part = re.sub(rf"^{_LANDMARK}(?:\s*{_IS})*\s*", "", _value(part), flags=re.I)
     for pattern in LANDMARK:
         if m := pattern.search(part):
@@ -119,9 +121,11 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
     """What `part` changes, if all of it is one detail: a house number, a floor, a wing or a landmark."""
     line1, value = address["line1"], _value(part)
     if IS_LANDMARK.fullmatch(label) or (m := IS_LANDMARK.match(value)):
-        place = _place(part)
+        place = named_place(part)
         said_nothing = not place or SAYS_RIGHT.match(place) or IS_LANDMARK.fullmatch(place)
         return {} if said_nothing else {"landmark": place}
+    if m := HOME_IS_NEAR.fullmatch(part.strip()):
+        return {"landmark": tidy(m[1])}
     if any(m := pattern.fullmatch(value) for pattern in LANDMARK):
         return {"landmark": tidy(m[1])}
     if m := UNIT.match(value):
@@ -237,8 +241,8 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
             fix({"line1": _with_wing(now["line1"], (letter["a"] or letter["b"]).upper()) or ""}, n, *([k] if k is not None else []))
             continue
         for key in ("line1", "landmark"):
-            for this in (wrong, re.sub(rf"^{_LABEL}\s+", "", wrong, flags=re.I), _place(wrong)):
-                value = _place(right) if key == "landmark" else right
+            for this in (wrong, re.sub(rf"^{_LABEL}\s+", "", wrong, flags=re.I), named_place(wrong)):
+                value = named_place(right) if key == "landmark" else right
                 swapped = _swap(now.get(key, ""), this, value)
                 if swapped and fix({key: value if key == "landmark" else swapped}, n, *([k] if k is not None else [])):
                     break

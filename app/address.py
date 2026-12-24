@@ -105,11 +105,13 @@ _NEARBY = (
     ("(?:um|and|aprom)", r"(?:(?:veetu|veetuku|veettukku|building) ?)?(?:pakkathu?la(?:ye)?|pakkathil\w*|pakkam|arugil\w*|kitta(?:ye)?|[ei]dh?ir\w*|[ei]thir\w*|pinnadi|munnadi)", r"(?:oru )?([^,.;।\n\x01]+?)", r" (?:ir[ru]?uk+\w*|ul+adh?u|ul+athu|undu)(?![a-z])"),
     ("(?:மற்றும்|வீட்டு|வீட்டுக்கு|என்|எங்க)", "(?:அருகில்|அருகிலேயே|அருகே|பக்கத்தில்|பக்கத்துல|பக்கத்துலயே|எதிரில்|எதிர்ல|எதிரே|பின்னாடி|முன்னாடி|பின்னால்|கிட்ட)", r"(?:ஒரு )?([^,.;।\n\x01]+?)", " (?:உள்ளது|உண்டு|இருக்(?:கு|கிறது|குது|குதுங்க|குங்க))(?![\u0B80-\u0BFF])"),
 )
+HOME_IS_NEAR = re.compile(r"(?:^|(?<=[,.;।\n])) *(?:(?:mera|hamara|humara|apna) )?ghar ([^,.;।\n\x01]+?) ke (?:paas|pass|pas|nazdeek|nazdik|kareeb|bagal|saa?mne|pee?che)(?: (?:hi|mein|me))? (?:hai|he|h)(?![a-z])", re.I)
 LANDMARK = [
-    re.compile(r"(?:(?<![a-z])(?:(?:and|the|my|our|a) )*(?:(?:nearest|near ?by|closest|main|famous) )?landmark|लैंडमार्क|லேண்ட்மார்க்)(?: near ?by)?\s*(?:is|hai|है|:|-)*\s*(?:near\s+)?([^,.;।\n\x01]+)", re.I),
+    re.compile(r"(?:(?<![a-z])(?:(?:and|the|my|our|a) )*(?:(?:nearest|near ?by|closest|main|famous) )?landmark|लैंडमार्क|லேண்ட்மார்க்)(?: near ?by)?\s*(?:(?:is|hai)(?![a-z])|है|:|-)*\s*(?:near\s+)?([^,.;।\n\x01]+)", re.I),
     *(re.compile(rf"(?:^|(?<=[,.;।\n])) *(?:{also} )*{near}{' ' if near else ''}{thing}{there_is}", re.I) for also, near, thing, there_is in _NEARBY),
     re.compile(r"(?<![a-z])(?:near(?: to| by)?|close to|adjacent to|adjoining|facing|across from)\s+([^,.;।\n\x01]+)", re.I),
     re.compile(r"(?<![a-z])((?:opposite|opp\.?|behind|beside|next to|in front of|(?:right |just )?(?:above|on top of)(?! (?:the )?(?:address|mentioned|given|said|details?|number|all|one)))\s+[^,.;।\n\x01]+)", re.I),
+    HOME_IS_NEAR,
     re.compile(_PLACE + r" +ke +(?:paas|pass|pas|samne|saamne|samney|peeche|piche|peechhe|bagal|nazdeek|najdeek|nazdik|najdik|kareeb|karib|upar|oopar|neeche|niche)(?: mein| me)?(?![a-z])", re.I),
     re.compile(_PLACE + r"(?: +k?ku|kku)? +(?:pakkathu?la|pakkathil\w*|pakkam|arugil\w*|kitta(?!\s+(?:pes|sol|kel|ket|kek|k[uo]du|vi[dt]|thar))|[ei]dh?irla|[ei]thiril\w*|[ei]thirla|pinnadi|munnadi)(?![a-z])", re.I),
     re.compile(_PLACE + r" *के *(?:पास|सामने|पीछे|बगल|नज़दीक|नजदीक|करीब|क़रीब|ऊपर|नीचे)(?: में)?"),
