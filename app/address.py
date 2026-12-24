@@ -7,6 +7,7 @@ what of the message is something else: "Flat 8, Rose Villa, Baner Road, near SBI
 import re
 
 from .agreed import PLAIN_DELIVERY, besides_yes
+from .numerals import dates_in, plain_numbers
 from .when import DAY_IN_A_NAME, RELATIVE, SLOT_WORDS, WEEKDAYS, find_day, find_slot
 from .words import ASKING, HELLO, PLAIN, QUESTION, WORDS, fix_typos, normalise, rx
 
@@ -23,6 +24,15 @@ NEW_ADDRESS = rx(rf"(?:i|we)(?:'ve| have| had)? (?:\w+ )?(?:moved|shifted|reloca
                   r"(?:मकान|घर|फ्लैट) (?:का )?न(?:ंब|म्ब)र (?:\S+ )?(?:छूट|गलत|ग़लत|रह गय|नहीं)|வீட்டு (?:நம்பர்|எண்)\S* (?:\S+ )?(?:விட்டு|தப்பு|தப்பா|தவறு|இல்ல)|"
                   r"அட்ர[ஸெ]\S* (?:\S+ )?(?:மாற்ற|மாத்த|மாறி|தப்பு|தப்பா|தவறு)|पता (?:\S+ )?(?:अधूरा|बदल|गलत|ग़लत|अलग|नया|पुराना|(?:सही|ठीक) नहीं)|(?:नया|दूसरा|अलग|गलत|ग़लत|पुराना) पता|"
                   r"முகவரி\S* (?:\S+ )?(?:மாற்ற|மாறி|தவறு|தப்பு|பழைய)|(?:புதிய|வேறு|வேற|தவறான|பழைய) முகவரி")
+
+# "Yes, we have shifted to Noida", when we had read their new address out to them: it says why that one is right.
+_ON = r"(?:(?! (?:but|and|so|lekin|par|aur|magar|please|pls)(?![a-z])| (?:लेकिन|और|मगर)|(?: ஆனா))[^.,;:!?।\n])*"
+MOVED = re.compile(
+    rf"(?<![a-z])(?:(?:because|since|as|cause) )?(?:i|we)(?:'ve| have|'m| am|'re| are)? (?:\w+ ){{0,2}}?(?:moved|shifted|relocated|live|living|stay|staying)(?![a-z]){_ON}|"
+    rf"(?<![a-z])(?:(?:ab|abhi|main|mai|hum|ham|log|kyu?n?ki) )+(?:[a-z]+ ){{0,3}}?(?:(?:shift|move) (?:ho|kar)|(?:mein|me|main) re?ht[aei])(?![a-z]){_ON}|"
+    rf"(?:(?:अब|अभी|मैं|हम|लोग|क्योंकि) )+(?:[^\s.,]+ ){{0,3}}?(?:(?:शिफ्ट|मूव) हो|में रहत){_ON}|"
+    rf"(?<![a-z])(?:(?:naan|naanga|ippo|ippodhu) )+(?:[a-z]+ ){{0,3}}?(?:maari[td]\w+|iruk+[eo]\w+){_ON}|"
+    rf"(?:(?:நான்|நாங்க|நாங்கள்|இப்போ|இப்போது) )+(?:[^\s.,]+ ){{0,3}}?(?:மாறிட்|மாறிவிட்|இருக்கே|இருக்கோ|வசிக்){_ON}", re.I)
 
 NO_OTHER_ADDRESS = rx(r"only (?:\w+ )?(?:address|one|place)|no (?:other|another|different) (?:address|place)|(?:do not|don'?t|dont) have (?:any |an )?(?:other|another)|"
                        r"(?:aur|dusra|doosra|dusri) (?:\w+ )?(?:\w+ )?nah?i?n?|yahi (?:ek |ek hi )?(?:address|pata)|vera (?:address )?illa",
@@ -45,7 +55,7 @@ COURTESY = re.compile(r"(?:thanks?|thank you|please|ok|okay|hai|hi|hello|dhanyav
 # "Rose Villa, MG Road" has no number but is an address; "the address is wrong" is not.
 STREET = rx(r"road|rd|street|st|nagar|colony|apartments?|sector|lane|society|cross|layout|enclave|residency|villa|marg|vihar|gali|mohalla|salai|theru",
              "रोड|मार्ग|गली|कॉलोनी|नगर|मोहल्ला|अपार्टमेंट|தெரு|நகர்|சாலை")
-UNIT = re.compile(r"(?:(?:flat|house|h|door|d|plot|shop|room|makan|ghar|फ्लैट|मकान|வீட்டு|கதவு)\.? ?)?(?:(?:no|number|num|नंबर|நம்பர்|எண்)\.? ?)?[a-z]?[ -]?\d+[ -]?[a-z]?(?:/\d+)?", re.I)
+UNIT = re.compile(r"(?:(?:flat|house|h|door|d|plot|shop|room|makan|ghar|फ्लैट|मकान|வீட்டு|கதவு)\.? ?)?(?:(?:no|number|num|नंबर|நம்பர்|எண்)\.? ?)?[a-z]?[ -]?\d+[ -]?[a-z]?(?:[/-]\d+[a-z]?){0,3}", re.I)
 # "Sorry, I typed 5 digits" and "I called 3 times" have a number in them, but no address.
 NOT_ADDRESS = rx(r"digits?|typ(?:o|ed|ing)|miss(?:ed|ing)|mistake\w*|extra|zyada|jyada|ch+h?u?t\w* ga?y\w*|(?:lag|reh|rah) ga?y\w*|call(?:s|ed|ing)?|phone[ds]?|times|"
                   r"hours?|minutes?|mins?|ghant[ea]|baa?r|wait\w*|paid|rupees|rs\.? ?\d+|percent|order(?:s|ed)?|nobody|no one",
@@ -205,6 +215,27 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
 BEFORE_A_NUMBER = (ASKING | PLAIN | HELLO | PLAIN_DELIVERY | HERE | set("""
     changed likh likho lo lijiye note noted add addr address pata new mera meri mere hamara naya nayi my our wrong right enga en veedu veetu
     लिख लो लीजिए लिखिए लिखो नोट पता नया नई मेरा मेरे हमारा भैया भाई வீடு எங்க என் முகவரி அட்ரஸ்""".split())) - set("home house ghar घर no one".split())
+# "3rd Main", "Road No 2", "Sector 12" and "2nd floor" have a number that is not the one of the house.
+STREET_NUMBER = re.compile(
+    r"\d+ ?(?:st|nd|rd|th)(?![a-z])|\d+ ?-?(?:वीं|वां|वाँ|वी|வது|ஆவது|ஆம்)|"
+    r"(?:(?<![a-z])(?:road|rd|street|st|galli|gali|lane|sector|sec|phase|block|ward|cross|main|stage|floor|gate|tower|building|bldg|wing)|गली|सेक्टर|फेज|फेज़|रोड|लेन|वार्ड|ब्लॉक|தெரு|செக்டர்|பிளாக்)"
+    r"\.?(?: ?(?:number|num|no|नंबर|नं|எண்|நம்பர்)\.?)? ?-? ?\d+[a-z]?(?![a-z\d])", re.I)
+# "It's 45/2", "ghar ka number 45 hai", "45": a house number, and nothing else.
+_ONLY_A_NUMBER = re.compile(
+    rf"\W*(?:(?:it'?s|it is|its|is|my|mera|mere|hamara|the|so|ok|sorry|actually|that'?s|this is|ghar|makan|house|en|enga|veetu|veettu|मेरा|हमारा|मेरे|घर|मकान|यह|என்|எங்க|வீட்டு) )*"
+    rf"(?:{_NUMBER} ?)?(?:(?:is|hai|है) )?[:=-]? ?(?P<number>{_UNIT_NO})(?: {_NUMBER})?(?: (?:hai|h|है|only|hi|please|pls|plz|sir|ji|bhai|dhaan|than|தான்))*\W*", re.I)
+
+
+def house_number(text: str) -> str:
+    """Their house number, if they sent that alone."""
+    m = None if dates_in(text.lower()) else _ONLY_A_NUMBER.fullmatch(" ".join(normalise(text).split()))
+    return m["number"] if m and len(re.sub(r"\D", "", m["number"])) < 6 else ""
+
+
+def names_a_house(line1: str) -> bool:
+    return bool(re.search(r"\d", STREET_NUMBER.sub(" ", line1)))
+
+
 FIRST_NUMBER = re.compile(rf"(?:(?<![a-z])(?:flat|house|door|plot|shop|room|makan|ghar|h|d|no|number|फ्लैट|मकान|घर|दुकान|கதவு|வீட்டு|பிளாட்)[ .]*(?:(?:no|number|num|ka number|नंबर|का नंबर|எண்|நம்பர்)[ .]*)?)?(?<![\w/-])(?!(?:it|at|is|to|my|on|in|of|by|hu|ho|me|pe|ka|ki|ke|ko|lo|so|am|we|us|ab|hi|ye|do|en)[ -]){_UNIT_NO}", re.I)
 
 
@@ -217,7 +248,7 @@ def _from_the_number(line1: str) -> str:
 
 
 def has_time(text: str) -> bool:
-    text = fix_typos(text)
+    text = plain_numbers(fix_typos(text))
     return bool(find_day(text) or find_slot(text))
 
 
@@ -230,7 +261,11 @@ def part_talk(piece: str) -> tuple[str, str]:
     """("Baner Road", "tomorrow evening please"): when to come, or what to do, at either end is not part of the address."""
     piece, talk = " ".join(piece.split()), ""
     low = DAY_IN_A_NAME.sub(lambda m: "." * len(m.group()), piece.lower())
-    times = sorted((m.start(), TAMIL_END.match(low, m.end()).end()) for rx in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values(), CLOCK) for m in rx.finditer(low))
+    dated = dates_in(low)
+    for start, end in dated:
+        low = low[:start] + "aaj".ljust(end - start) + low[end:]  # "31 Dec" is a day too
+    times = sorted([*dated, *((m.start(), TAMIL_END.match(low, m.end()).end())
+                              for rx in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values(), CLOCK) for m in rx.finditer(low))])
     times = times[:6] + times[6:][-6:]  # nobody names more than that
     if (start := next((start for start, _ in times if is_talk(low[start:])), None)) is not None:
         piece, talk = piece[:start], piece[start:]

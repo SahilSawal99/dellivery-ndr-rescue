@@ -16,6 +16,9 @@ def hindi(words: str) -> str:
     return rf"(?:(?<![\u0900-\u0963])|(?<=कल)|(?<=आज)|(?<=परसों))(?:{words})(?=को|का|की|के|से|तक|ही|भी|तो|सुबह|शाम|रात|दोपहर|[^\u0900-\u0963]|$)"
 
 
+# A month in Latin letters, and not just how it begins: "market 5" and "maybe 24" are no dates, nor is "24 may be fine".
+MONTH = (r"(?:jan(?:\w{0,3}r[iy])?|feb(?:\w{0,4}r[iy])?|mar(?:ch)?|apr(?:i?l)?|may(?! (?:be|come|not|work|suit|do|i|we|you|he|they|have|need|also|go|take)(?![a-z]))|june?|july?|"
+         r"aug(?:u?st)?|sep(?:t|t?\w{0,2}mb?\w?r)?|oct(?:\w{0,3}b?\w?r)?|nov(?:\w{0,2}mb?\w?r)?|dec(?:\w{0,3}mb?\w?r)?)")
 INDIC = r"\u0900-\u0963\u0966-\u0D7F"  # letters and vowel signs, without the Hindi full stop (।)
 WORDS = re.compile(rf"[\w{INDIC}]+")
 NOT_WORDS = re.compile(rf"[^\w\s{INDIC}]")

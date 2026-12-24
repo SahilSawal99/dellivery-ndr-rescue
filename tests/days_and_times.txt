@@ -162,7 +162,7 @@ slot? 22                   | Tomorrow? No problem!
 slot? 22                   | Don't forget to come tomorrow
 slot? 22                   | why not tomorrow?
 day?                       | I did not get it today
-slot? 21                   | Nobody came today
+day?                       | Nobody came today
 slot? 22                   | Yes tomorrow, I won't be out
 slot? 22                   | I can't wait, bring it tomorrow
 slot? 22                   | no need to call, just come tomorrow
@@ -176,7 +176,7 @@ slot? 22                   | Sorry I was busy today, come tomorrow
 slot? 22                   | There is no one else at home, but I am there tomorrow
 slot? 22                   | Not today but tomorrow
 confirm 22 evening         | Not in the morning, tomorrow evening
-slot? 21                   | I didn't see your call today
+day?                       | I didn't see your call today
 day?                       | You did not come today
 slot? 23                   | Wednesday, not a day later
 slot? 22                   | If not today then tomorrow
@@ -259,7 +259,7 @@ address? then 22           | कल ऑफिस के पते पर, हम
 [A "no", and still they want that day, or refuse nothing: Tamil]
 slot? 22                   | நாளைக்கு பிரச்சனை இல்ல
 slot? 22                   | நாளைக்கு வரலாம், பரவாயில்லை
-nothing                    | நேற்று யாரும் வரல
+day?                       | நேற்று யாரும் வரல
 day?                       | இன்னைக்கு யாரும் வரல
 slot? 22                   | நாளைக்கு நான் பிஸி இல்ல
 slot? 22                   | naalaikku problem illa
@@ -402,3 +402,386 @@ confirm 21 evening         | कल तो मैं ऑफिस में थ�
 confirm 22 morning         | kal subah 10 baje aana, pichli baar gate band tha
 confirm 22 morning         | कल सुबह आना, पिछली बार गेट बंद था
 confirm 23 evening         | parso shaam ko, kal to bahar tha main
+
+[Not then, and they name the day last: English]
+day? 21 23 24              | no need to come tomorrow
+day? 21 23 24              | you need not come tomorrow
+day? 21 23 24              | you don't have to come tomorrow
+day? 21 23 24              | no one should come tomorrow
+day? 21 23 24              | please tell him not to come tomorrow
+day? 21 23 24              | ask the courier not to come tomorrow
+day? 21 23 24              | I would rather you did not come tomorrow
+day? 21 23 24              | kindly do not deliver tomorrow
+day? 21 23 24              | tomorrow is a no for me
+day? 21 23 24              | no delivery tomorrow please
+day? 21 23 24              | no deliveries on Tuesday
+slot? 22                   | I can't today, come tomorrow
+slot? 22                   | not today but tomorrow
+slot? 22                   | don't return it, come tomorrow
+day? 21 23 24              | it's better not to come tomorrow
+day? 21 23 24              | there will be no one to receive it tomorrow
+day? 21 23 24              | tomorrow no need to come
+day? 21 23 24              | he doesn't need to come tomorrow
+day? 21 23 24              | tomorrow I am not there
+day? 21 23 24              | please avoid sending it tomorrow
+day? 21 23 24              | hold it tomorrow, we are out
+slot? 22                   | there will be someone tomorrow
+slot? 22                   | no issues tomorrow
+slot? 22                   | why not tomorrow
+slot? 22                   | why didn't he come? tell him to come tomorrow
+slot? 22                   | nobody came today, send him tomorrow
+slot? 22                   | need it tomorrow
+slot? 22                   | must come tomorrow
+slot? 22                   | he must come tomorrow, not later
+day? 21 23 24              | do not send your boy to my place tomorrow
+day? 21 23 24              | please don't send anybody tomorrow
+day? 21 23 24              | tomorrow please don't send anyone
+day? 21 23 24              | don't send that parcel to my house tomorrow
+day? 21 23 24              | tell your rider not to visit tomorrow
+day? 21 23 24              | nobody can open the door tomorrow
+day? 21 23 24              | tomorrow nobody can take it
+day? 21 23 24              | we are not here tomorrow
+slot? 22                   | don't be late tomorrow
+slot? 22                   | don't come late tomorrow
+slot? 22                   | don't send it back, bring it tomorrow
+slot? 22                   | don't cancel, come tomorrow
+slot? 22                   | don't forget to come tomorrow
+slot? 22                   | please don't miss me tomorrow
+slot? 22                   | don't call me, just come tomorrow
+slot? 23                   | not tomorrow, day after
+slot? 23                   | don't come tomorrow come on wednesday
+slot? 23                   | no delivery tomorrow, send on wednesday
+day? 21 23 24              | I'd rather you didn't come tomorrow
+day? 21 23 24              | it would be better if you did not come tomorrow
+day? 21 23 24              | better if you didn't come tomorrow
+day? 21 23 24              | I'd prefer it if you did not send it tomorrow
+slot? 22                   | your boy did not come yesterday, come tomorrow
+slot? 23                   | you did not come today, Wednesday then
+
+[Not then, and they name the day last: Hinglish]
+day? 22 23 24              | mat aana aaj
+day? 21 23 24              | mat aana kal
+day? 21 23 24              | mat bhejna kal, main nahi hu
+day? 21 23 24              | please mat aaiye kal
+day? 22 23 24              | mat laana aaj
+day? 22 23 24              | nahi aana aaj
+day? 21 23 24              | ghar pe nahi hu kal
+day? 22 23 24              | main nahi hu aaj
+day? 21 23 24              | nahi milunga kal
+day? 21 23 24              | main nahi rahunga kal
+day? 21 23 24              | nahi ho payega kal
+day? 21 23 24              | busy hu kal
+day? 21 23 24              | bahar hu kal
+day? 21 23 24              | office me hu kal
+day? 21 23 24              | mat bhejo parcel kal
+day? 21 23 24              | kal ke din mat aana
+day? 21 23 24              | parcel mat lana kal please
+slot? 22                   | mat aana kal shaam
+slot? 22                   | mat aana kal shaam ko
+slot? 22                   | aaj mat bhejna kal bhejna
+slot? 22                   | aaj mat bhejna kal
+slot? 23                   | mat aana kal, parso aana
+slot? 23                   | mat aana kal parso aana
+slot? 23                   | kal nahi parso
+slot? 22                   | mat bhejna aaj, kal bhejna
+slot? 22                   | aaj nahi aana kal aana
+slot? 22                   | pehle mat bhejna, kal bhejna
+slot? 22                   | wapas mat bhejna, kal aana
+slot? 22                   | wapas mat bhejna kal aana
+slot? 22                   | return mat karna kal le aana
+slot? 22                   | cancel mat karo kal bhej do
+slot? 22                   | guard ko mat dena kal aana
+slot? 22                   | bhulna mat kal
+slot? 22                   | mat bhulna kal aana hai
+slot? 22                   | mana mat karo kal lunga
+day? 21 23 24              | mat aaiyega kal please, bahar jana hai
+day? 21 23 24              | kal ke liye mat rakhna
+day? 21 23 24              | mat rakhna kal ke liye
+day? 21 23 24              | kal nahi chahiye
+day? 21 23 24              | nahi le paungi kal, office hai
+day? 21 23 24              | koi nahi rahega ghar pe kal
+day? 21 23 24              | ghar pe koi nahi hai kal
+day? 21 23 24              | hum log nahi honge kal
+day? 21 23 24              | main ghar par nahi rahungi kal
+day? 21 23 24              | nahi rahenge hum kal
+day? 21 23 24              | kaam hai kal
+day? 21 23 24              | shaadi me jana hai kal
+day? 21 23 24              | bahar jana hai kal
+day? 21 22 24              | budhwar ko mat aana
+day? 21 22 24              | mat aana budhwar ko
+day? 21 22 24              | mat bhejiyega 23 ko
+day? 21 22 24              | mat aana 23 tarikh ko
+slot? 22                   | mat aana kal subah
+slot? 22                   | nahi rahunga kal subah
+slot? 22                   | nahi aaj nahi kal
+slot? 22                   | mana mat karna kal aa jana
+slot? 22                   | mat bhoolna kal
+slot? 22                   | kal zaroor aana, mat bhulna
+slot? 22                   | koi dikkat nahi kal
+slot? 22                   | mujhe koi problem nahi hai kal
+slot? 22                   | nahi nahi, kal aao
+slot? 22                   | cancel nahi karna hai kal bhej do
+slot? 22                   | parcel wapas mat bhejna kal ghar pe hu
+slot? 22                   | guard ke paas mat rakhna kal aana
+slot? 22                   | aaj nahi hu kal hu
+slot? 22                   | aaj bahar hu kal aana
+slot? 22                   | aaj ghar pe nahi hu kal rahunga
+slot? 22                   | aaj busy hu kal bhejo
+day? 21 23 24              | parcel mat bhijwana kal
+day? 21 23 24              | kal mat bhijwana
+day? 21 23 24              | mat aaye koi kal
+day? 21 23 24              | kal koi mat aaye
+day? 21 23 24              | delivery wale ko mat bhejna kal
+day? 21 23 24              | ladke ko mat bhejiye kal
+day? 21 23 24              | kisi ko mat bhejna kal
+day? 21 23 24              | nahi chalega kal
+day? 21 23 24              | kal nahi chalega
+day? 21 23 24              | ghar band rahega kal
+day? 21 23 24              | hum sab bahar rahenge kal
+day? 21 23 24              | main office me rahungi kal pura din
+day? 21 23 24              | duty hai meri kal
+day? 21 23 24              | exam hai mera kal
+slot? 22                   | mat bhejna kal shaam ke time
+slot? 22                   | kal shaam ko koi nahi hoga
+slot? 22                   | koi nahi hoga kal shaam ko
+slot? 22                   | nahi mat bhejo wapas, kal aao
+slot? 22                   | kal hi aana, mat bhoolna
+slot? 22                   | kal pakka aana, wapas mat jana
+slot? 22                   | kal ghar pe hi hu
+slot? 22                   | ghar pe hu kal
+slot? 22                   | main ghar pe rahungi kal
+slot? 22                   | koi na koi rahega ghar pe kal
+slot? 22                   | free hu kal
+slot? 22                   | kal free hu, mat jaldi karna
+slot? 22                   | chalega kal
+slot? 22                   | haan chalega kal
+slot? 22                   | office me de dena kal
+confirm 22 evening         | koi dikkat nahi hai kal shaam ko
+confirm 22 evening         | shaam ko ghar pe hu kal
+day? 21 23 24              | kal apne ladke ko mat bhejna
+day? 21 23 24              | apne ladke ko mat bhejna kal
+day? 21 23 24              | kal ko mat bhejna please
+day? 21 23 24              | mat bhejna yaar kal ko
+day? 21 23 24              | kal hum ghar pe nahi rahenge
+day? 21 23 24              | ghar pe nahi rahenge hum kal
+day? 21 23 24              | kal hospital jana hai
+day? 21 23 24              | hospital jana hai kal
+day? 21 23 24              | main kal bahar rahungi
+day? 21 23 24              | main bahar rahungi kal
+day? 21 23 24              | kal shaadi hai ghar me
+day? 21 23 24              | ghar me shaadi hai kal
+day? 21 23 24              | parcel mat bhejna aap kal
+day? 21 22 24              | parso mat aana
+day? 21 22 24              | mat aana parso
+day? 21 22 24              | busy hu parso
+day? 22 23 24              | aaj mat aana bhai
+day? 22 23 24              | mat aana aaj bhai
+slot? 22                   | mat bhejna kisi ko kal subah
+slot? 22                   | koi nahi hoga ghar pe kal shaam
+slot? 22                   | mat bhejna wapas, kal aana
+slot? 22                   | wapas mat bhejna, main kal ghar pe hu
+slot? 22                   | kal bhejo aaj mat bhejo
+slot? 22                   | kal aana aaj ghar pe nahi hu
+slot? 22                   | kal aa jao, aaj koi nahi hai
+slot? 22                   | aaj koi nahi hai kal aa jao
+slot? 22                   | aaj nahi kal
+slot? 22                   | aaj nahi, kal
+slot? 22                   | nahi aaj mat aana, kal theek hai
+slot? 22                   | cancel mat karna, kal le lunga
+slot? 22                   | phone mat karna kal, seedha aa jana
+slot? 23                   | kal nahi, parso aana
+slot? 23                   | mat aana kal, budhwar ko aao
+address? then 22           | office me aa jana kal
+address? then 22           | office me hu, wahin de do kal
+address? then 22           | kal office me hu wahan bhej do
+
+[Not then, and they name the day last: Hindi]
+day? 22 23 24              | मत आना आज
+day? 21 23 24              | मत भेजिए कल
+day? 21 23 24              | घर पर नहीं हूँ कल
+day? 21 23 24              | मैं नहीं रहूँगा कल
+slot? 22                   | वापस मत भेजना, कल आना
+slot? 22                   | कैंसिल मत करना कल ले लूँगा
+day? 21 23 24              | मुझे कल मत भेजना
+day? 21 23 24              | कोई नहीं होगा कल
+day? 21 23 24              | मैं घर पर नहीं रहूँगी कल
+day? 21 23 24              | ऑफिस में रहूँगा कल
+day? 21 23 24              | बाहर जाना है कल
+slot? 22                   | आज नहीं हूँ कल आइए
+slot? 22                   | आज मत आना कल आना
+day? 21 23 24              | किसी को मत भेजिए कल
+day? 21 23 24              | कल किसी को मत भेजिए
+day? 21 23 24              | कल नहीं चलेगा
+day? 21 23 24              | नहीं चलेगा कल
+day? 21 23 24              | घर बंद रहेगा कल
+day? 21 23 24              | मेरी ड्यूटी है कल
+slot? 22                   | घर पर हूँ कल
+slot? 22                   | कल घर पर ही रहूँगी
+day? 21 23 24              | कल अपने लड़के को मत भेजना
+day? 21 23 24              | अपने लड़के को मत भेजना कल
+day? 21 23 24              | कल हम बाहर रहेंगे
+day? 21 23 24              | हम बाहर रहेंगे कल
+day? 21 23 24              | कल अस्पताल जाना है
+day? 21 23 24              | अस्पताल जाना है कल
+slot? 22                   | कल आइए आज घर पर नहीं हूँ
+slot? 22                   | आज कोई नहीं है कल आइए
+
+[Not then, and they name the day last: Tamil]
+day? 22 23 24              | vara vendam innaiku
+day? 21 23 24              | varaadheenga naalaiku
+day? 22 23 24              | வராதீங்க இன்னைக்கு
+day? 21 23 24              | வர வேண்டாம் நாளைக்கு
+day? 21 23 24              | நான் இருக்க மாட்டேன் நாளைக்கு
+day? 21 23 24              | irukka maaten naalaiku
+day? 21 23 24              | veetla illa naalaiku
+slot? 22                   | thirumba anuppa vendam naalaiku vaanga
+slot? 22                   | cancel panna vendam naalaiku kondu vaanga
+slot? 22                   | திருப்பி அனுப்ப வேண்டாம் நாளைக்கு வாங்க
+day? 21 23 24              | வேலை இருக்கு நாளைக்கு
+day? 21 23 24              | வீட்ல யாரும் இருக்க மாட்டாங்க நாளைக்கு
+day? 21 23 24              | அனுப்பாதீங்க நாளைக்கு
+day? 21 23 24              | naan irukka maaten naalaiku
+day? 21 23 24              | veetla yaarum irukka maatanga naalaiku
+day? 21 23 24              | anuppadheenga naalaiku
+day? 21 23 24              | velai iruku naalaiku
+slot? 22                   | நாளைக்கு சாயங்காலம் வர வேண்டாம்
+slot? 22                   | வர வேண்டாம் நாளைக்கு சாயங்காலம்
+slot? 22                   | இன்னைக்கு வர வேண்டாம் நாளைக்கு வாங்க
+slot? 22                   | innaiku mudiyadhu naalaiku vaanga
+slot? 22                   | வேண்டாம்னு சொல்லல நாளைக்கு வாங்க
+day? 21 23 24              | நாளைக்கு யாரையும் அனுப்பாதீங்க
+day? 21 23 24              | யாரையும் அனுப்பாதீங்க நாளைக்கு
+day? 21 23 24              | நாளைக்கு ஒத்து வராது
+day? 21 23 24              | naalaiku yaarum illa
+day? 21 23 24              | yaarum illa veetla naalaiku
+day? 21 23 24              | oorla illa naalaiku
+slot? 22                   | வீட்ல இருப்பேன் நாளைக்கு
+slot? 22                   | veetla irupen naalaiku
+day? 21 23 24              | நாளைக்கு பையனை அனுப்பாதீங்க
+day? 21 23 24              | பையனை அனுப்பாதீங்க நாளைக்கு
+day? 21 23 24              | நாளைக்கு நாங்க வெளியூர் போறோம்
+day? 21 23 24              | வெளியூர் போறோம் நாளைக்கு
+day? 21 23 24              | naalaiku payyana anuppadheenga
+day? 21 23 24              | payyana anuppadheenga naalaiku
+day? 21 23 24              | naanga veliyoor porom naalaiku
+slot? 22                   | வீட்ல யாரும் இல்ல நாளைக்கு சாயங்காலம்
+slot? 22                   | நாளைக்கு வாங்க இன்னைக்கு யாரும் இல்ல
+slot? 22                   | இன்னைக்கு யாரும் இல்ல நாளைக்கு வாங்க
+slot? 22                   | naalaiku vaanga innaiku yaarum illa
+
+[Not now, but when?: English]
+day?                       | don't come now
+day?                       | please don't send it now
+day?                       | he should not come now
+day?                       | no need to come now
+day?                       | not at this moment
+day?                       | don't deliver right now
+day?                       | do not bring it now please
+day?                       | I'm not home now
+day?                       | nobody is home right now
+day?                       | he shouldn't come right now
+day?                       | please hold it for now
+day?                       | don't come right now, I'm outside
+day?                       | he shouldn't deliver at this moment
+day?                       | wait, not now
+day?                       | nobody did come today
+
+[Not now, but when?: Hinglish]
+day?                       | abhi mat aana
+day?                       | abhi mat bhejo
+day?                       | mat aana abhi
+day?                       | mat aao abhi please
+day?                       | abhi nahi aana
+day?                       | abhi ghar pe nahi hu
+day?                       | abhi mat bhejna please
+day?                       | mat bhejo abhi, bahar hu
+
+[Not now, but when?: Hindi]
+day?                       | अभी मत आइए
+day?                       | मत आना अभी
+day?                       | अभी घर पर नहीं हूँ
+
+[Not now, but when?: Tamil]
+day?                       | ippo vara vendam
+day?                       | vara vendam ippo
+day?                       | இப்போ வராதீங்க
+day?                       | வராதீங்க இப்போ
+day?                       | இப்போ வீட்ல இல்ல
+day?                       | ippo veetla illa
+
+[They want it, but not late: English]
+slot? 22                   | please don't come so late tomorrow
+slot? 22                   | come tomorrow, don't be late
+confirm 22 morning         | come tomorrow morning but don't be late
+confirm 22 evening         | tomorrow evening, please don't be late this time
+slot? 22                   | please don't come too early tomorrow
+slot? 22                   | tomorrow is fine but not too early
+confirm 22 morning         | tomorrow morning, not too early please
+confirm 22 evening         | tomorrow evening but not too late
+slot? 23                   | don't come late on Wednesday
+slot? 22                   | don't delay it, send tomorrow
+confirm 22 morning         | no more delay please, tomorrow morning
+slot? 22                   | don't make me wait, come tomorrow
+day? 21 23 24              | don't come tomorrow, I will be late from office
+slot? 22                   | don't come late in the evening tomorrow
+slot? 22                   | tomorrow works, just don't be late like last time
+confirm 22 morning         | send him tomorrow morning, tell him not to be late
+slot? 23                   | wednesday please, and no delays this time
+slot? 22                   | tomorrow, and please hurry up
+slot? 22                   | don't keep me waiting any longer, come tomorrow
+slot? 22                   | tomorrow, but not late in the evening
+day? 21 23 24              | I don't want it late, but tomorrow nobody is home
+day? 21 23 24              | don't come tomorrow, I come home late
+confirm 22 morning         | don't come early in the evening, come tomorrow morning
+slot? 23                   | don't send it early, wednesday is best
+
+[They want it, but not late: Hinglish]
+slot? 22                   | kal aana, late mat karna
+confirm 22 morning         | kal subah aana, late mat karna
+confirm 22 evening         | kal shaam ko aana, der mat karna
+slot? 22                   | kal late mat aana
+slot? 22                   | kal jaldi mat aana
+slot? 22                   | mat late karna kal
+confirm 22 evening         | kal shaam ko bhejna aur late mat hona
+slot? 22                   | kal zyada late mat aana
+slot? 22                   | kal bahut late mat karna
+confirm 22 morning         | kal subah bahut jaldi mat aana
+slot? 23                   | budhwar ko aana, der se mat aana
+slot? 22                   | aur der mat karo, kal bhej do
+slot? 22                   | ab aur late mat karo kal bhejo
+confirm 22 evening         | intezaar mat karwana, kal shaam ko aa jana
+day? 21 23 24              | kal mat aana, late aaunga ghar
+slot? 22                   | kal late evening mat aana
+confirm 22 evening         | kal shaam 6 baje, late nahi hona chahiye
+slot? 22                   | kal pakka bhejna, deri mat karna
+slot? 22                   | kal hi bhejo, aur kitna late karoge
+slot? 24                   | guruvar ko bhejo der mat karna bhai
+confirm 22 afternoon       | kal dopahar ko, zyada der mat karna
+day? 21 23 24              | kal late mat karna matlab kal mat aana, main late ghar aaunga
+day? 22 23 24              | aaj bahut late ho jayega, aaj mat aana
+slot? 22                   | aaj late ho jayega, kal aana
+slot? 22                   | main aaj late aaunga, kal bhejna
+confirm 22 morning         | jaldi karo yaar, kal bhej do
+
+[They want it, but not late: Hindi]
+slot? 22                   | कल आना, लेट मत करना
+confirm 22 morning         | कल सुबह आना, देर मत करना
+confirm 22 evening         | कल शाम को भेजिए, देर मत कीजिएगा
+slot? 22                   | कल देर से मत आना
+slot? 22                   | कल जल्दी मत आना
+slot? 22                   | अब और देर मत करो, कल भेज दो
+confirm 22 morning         | कल सुबह भेजो, ज्यादा देर मत करना
+slot? 23                   | बुधवार को, इस बार देर नहीं होनी चाहिए
+
+[They want it, but not late: Tamil]
+slot? 22                   | naalaiku vaanga, late pannadheenga
+confirm 22 morning         | naalaiku kaalaila vaanga, late aagama vaanga
+confirm 22 evening         | naalaiku saayangaalam vaanga, romba late venam
+slot? 22                   | நாளைக்கு வாங்க, லேட் பண்ணாதீங்க
+confirm 22 morning         | நாளைக்கு காலைல வாங்க, லேட்டா வராதீங்க
+confirm 22 evening         | நாளைக்கு சாயங்காலம், ரொம்ப லேட் வேண்டாம்
+slot? 22                   | நாளைக்கு லேட்டா வராதீங்க
+slot? 22                   | இனிமே லேட் பண்ணாம நாளைக்கு அனுப்புங்க
+slot? 22                   | naalaiku anuppunga, inime late pannadheenga
+confirm 23 evening         | புதன்கிழமை மாலை வாங்க, தாமதம் வேண்டாம்
+confirm 22 evening         | nalaiku evening vaanga aana romba late-ah vara vendam

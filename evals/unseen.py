@@ -23,6 +23,7 @@ from pathlib import Path
 from app import knowledge, own_reader
 from app.agent import FROM_AI, doubtful
 from app.brands import Answer
+from app.leave_with import NOBODY_ELSE
 from app.replies import LANGUAGES
 from app.understand import understand
 
@@ -36,6 +37,9 @@ def by_rules(text: str) -> str:
         return "unclear"
     if u.stop:
         return "stop_messages"
+    if u.complains or (u.damaged and not u.rto) or u.leave_with not in ("", NOBODY_ELSE):
+        # The readers' word for a rude courier or a torn parcel, and for "leave it with the guard" (the agent notes that and asks for the day).
+        return "person"
     for meaning, name in FROM_AI.items():
         if meaning not in ("deliver", "refuses") and getattr(u, name):
             return meaning
@@ -55,13 +59,13 @@ def messages() -> list[dict]:
 
 def questions() -> list[dict]:
     """Each question that the rules do not take for a request, with the brand's rule that was found for it."""
-    wanted = {topic: tuple(line for line in lines if understand(line).puzzling)  # the Brands page refuses the others
+    wanted = {topic: tuple(line for line in lines if understand(line).for_the_brand)  # the Brands page refuses the others
               for topic, lines in json.loads((HERE / "brand_rules.json").read_text(encoding="utf-8")).items()}
     answers = [Answer(lines, {"en": topic}) for topic, lines in wanted.items()]
     rows = [dict(zip(("topic", "language", "text"), line.split("|"), strict=True))
             for line in (HERE / "brand_questions.txt").read_text(encoding="utf-8").splitlines()]
     rows += [{"topic": None, "language": row["language"], "text": row["text"]} for row in messages()]  # no rule fits these
-    rows = [row for row in rows if understand(row["text"]).puzzling]
+    rows = [row for row in rows if understand(row["text"]).for_the_brand]
     for row in rows:
         found = knowledge.find(row["text"], answers)
         row["found"] = found.says["en"] if found else None

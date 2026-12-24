@@ -7,8 +7,8 @@ what was asked, and which of these words fit it: "yes, send it back" is a clear 
 """
 import re
 
-from .when import MONTHS, MONTHS_INDIC, RELATIVE, SLOT_WORDS, WEEKDAYS
-from .words import PLAIN, WORDS, rx
+from .when import MONTHS_INDIC, RELATIVE, SLOT_WORDS, WEEKDAYS
+from .words import MONTH, PLAIN, WORDS, rx
 
 ADDRESS_RIGHT = rx(r"address (?:is|hi|to|bilkul)? ?(?:(?!not |nah)\w+ )?(?:correct|right|sahi|same|fine|theek)(?! nah| nhi)(?: \w+)?|(?:same|wahi|wohi|us+i|purane?a?|old) (?:address|pata)|(?:pata|address) (?:sahi|theek|wahi)(?! nah| nhi)",
                     "पता (?:सही|ठीक|वही)(?! नहीं)|(?:वही|उसी|पुराने|पुराना) (?:पता|पते|एड्रेस)|அதே முகவரி|முகவரி (?:சரி(?!யில்லை|யான)[\u0B80-\u0BFF]*|அதே)")
@@ -54,7 +54,8 @@ def besides_yes(text: str) -> set[str]:
     by_then = {"by"} if "க்குள்" in text else set()  # "by evening" is not "in the evening"
     for name, words in MONTHS_INDIC.items():
         text = re.sub(words, name, text)
-    text = re.sub(rf"(?<!\d)\d{{1,2}}(?:st|nd|rd|th)?\s*(?:{MONTHS})[a-z]*", " ", text)
+    text = re.sub(rf"(?<!\d)\d{{1,2}}(?:st|nd|rd|th)?\s*{MONTH}(?![a-z])", " ", text)
+    text = re.sub(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)(?![a-z])", r"\1", text)
     for pattern in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values()):
         text = re.sub(rf"(?:{pattern.pattern})[\u0B80-\u0BFF]*", " ", text)  # Tamil adds endings: "மாலையில்"
     left = set(WORDS.findall(text)) - PLAIN

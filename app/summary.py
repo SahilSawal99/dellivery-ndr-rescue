@@ -8,9 +8,10 @@ from collections.abc import Sequence
 from datetime import date, datetime, timedelta
 
 from . import dates
-from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING
+from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, RUDE, WAITING
 from .core import BOOKED, DELIVERED, FAILED_AGAIN, ON_ITS_WAY, RETURNED
 from .db import Conversation, TmsWrite, utc
+from .leave_with import NOBODY_ELSE
 
 WENT_WRONG = {
     "CUSTOMER_NOT_REACHABLE": "the courier could not reach {name}", "ADDRESS_ISSUE": "the courier could not find the address of {name}",
@@ -24,6 +25,8 @@ WHY = {
     "went_quiet": ("they stopped answering halfway", "Take it over and ask once more, or decide with the brand."),
     "wants_person": ("they asked for one", "Take it over and write to them."),
     "not_understood": ("the agent did not understand them", "Read their messages and answer them."),
+    "complaint": ("they complained about the courier", "Answer them, and tell whoever is responsible for the courier."),
+    "damaged": ("they say that the parcel is damaged or was opened", "Ask the brand what should happen to it, then answer them."),
     "claim": ("they say it is paid, already delivered, or not theirs", "Check that with the brand, then answer them."),
     "question": ("a business rule passes their question on", "Answer their question."),
     "brand_setting": ("the brand wants a person to do this", "Do what the customer asked for, or explain why not."),
@@ -85,6 +88,12 @@ def _story(c: Conversation, writes: Sequence[TmsWrite], first_told: datetime | N
         said.append("They have not answered, not even after a reminder." if c.reminded_at else "They have not answered yet.")
     else:
         said.append("Nobody has written to them yet.")
+
+    if where := c.state.get("leave_with"):
+        said.append(f"They asked the courier to {'give it to nobody else' if where == NOBODY_ELSE else f'leave it {where}'}.")
+
+    if about := c.state.get("about_courier"):
+        said.append(f"They say that {'the courier was rude or asked for more money' if about == RUDE else 'nobody came or called'}.")
 
     ok = [w for w in writes if w.status == "ok"]
     did = {w.action for w in ok}

@@ -1,0 +1,382 @@
+# What customers answer, message by message (">>"), and what we have understood in the end. "Now" is Monday 21 December 2026, 10:00,
+# so we can come on the 21st, 22nd, 23rd and 24th. tests/test_numbers.py says how each part is checked.
+
+[days and times: the day of the month, the part of the day, "-" for neither, "not 24" for what they refuse, "desk" for a person]
+# Latin letters
+24 evening     | 24 evening
+24             | 24 ko bhej do
+24 evening     | 24 ko shaam ko aana
+24             | mujhe 24 ko chahiye
+23 morning     | 23 ko subah
+24 morning     | 24 thethi kaalai
+23 evening     | 23 thethi saayangalam vaanga
+24             | deliver on 24
+23             | send it on the 23
+24 evening     | come 24 evening
+24 evening     | bhai 24 ki shaam ko
+24             | chaubees tareekh ko
+23 morning     | teis tareekh subah
+23 evening     | twenty third evening
+24 morning     | twenty-fourth morning please
+23 afternoon   | the twenty third of december, afternoon
+24 evening     | 24-12 evening
+24 morning     | 24.12 morning
+23 evening     | 23 5pm
+23 morning     | 23 between 10 and 12
+23 morning     | 23 morning please
+24 evening     | evening 24
+22 evening     | kal paanch baje
+22 evening     | kal panch baje aana
+22 afternoon   | kal do baje
+22 afternoon   | kal teen baje
+22 morning     | kal gyarah baje
+22 evening     | kal chhe baje ke baad
+22 evening     | kal saadhe paanch baje
+22 evening     | kal 5 bajkar
+22 evening     | kal chaar se paanch baje ke beech
+22 evening     | kal 4-5 ke beech
+22 evening     | naalaiku anju manikku
+22 morning     | naalaiku pathu manikku
+22 afternoon   | nalaiku moonu mani
+22 evening     | tomorrow at five
+22 evening     | tomorrow five pm
+22 evening     | tomorrow around four thirty
+22 morning     | tomorrow eleven am
+22 evening     | tomorrow at half past four
+22 morning     | tomorrow, half past ten
+22 evening     | tomorrow after six
+22 morning     | tomorrow before twelve
+22 evening     | kal 5:30
+22 evening     | kal 17:00
+22 evening     | tomorrow 5:30
+22 evening     | tomorrow 5.30
+22 morning     | tomorrow 10:30-12
+22 evening     | tomorrow 5
+22 evening     | kal 5
+22 morning     | tomorrow 11
+22 morning     | tomorrow 10-12
+23 morning     | wednesday 11
+24             | 24
+24             | 24 ok
+24             | 24 please
+24             | on 24
+24             | 24 ko
+23 evening     | 23, 5
+23             | 23 is fine
+23             | 23 theek hai
+22             | 22 or 23
+23             | 24 nahi, 23
+24             | 22 ko nahi 24 ko
+not 24         | 24 ko mat aana
+not 24         | not on 24
+not 21 22 23 24 | 24 ke baad
+-              | naan 2 mani neram wait pannen
+-              | I waited 2 hours
+-              | 2 ghante wait kiya
+-              | 2 log the ghar pe
+-              | I have 2 orders
+-              | my flat is on the 5th floor
+24 evening     | evening >> 24
+24 evening     | evening >> 24.
+24 evening     | evening >> on 24
+24 evening     | evening >> 24 ko
+24 evening     | evening >> 24 okay
+22 evening     | evening >> 22 or 23
+evening; no 26 | evening >> 26
+21 evening     | evening >> first one
+24 evening     | evening >> the last one
+22 evening     | evening >> second
+21 evening     | evening >> pehla wala
+21 evening     | evening >> 1st
+22 evening     | evening >> 2
+23 evening     | evening >> twenty third
+22 afternoon   | tomorrow >> 2
+22 evening     | tomorrow >> 5
+22 morning     | tomorrow >> 11
+22 morning     | tomorrow >> 10-12
+22 evening     | tomorrow >> 5-6
+22 evening     | tomorrow >> five
+22 evening     | tomorrow >> paanch
+22 afternoon   | tomorrow >> second one
+22 evening     | tomorrow >> last one
+22 morning     | tomorrow >> the first
+22 evening     | tomorrow >> 3rd one
+22 afternoon   | tomorrow >> option 2
+24             | tomorrow >> 24
+22 evening     | tomorrow >> 4:30
+22 morning     | tomorrow >> 11 to 1
+22 evening     | tomorrow >> after 5
+24 evening     | tomorrow evening >> 24
+24 evening     | tomorrow evening >> no, 24
+22 morning     | tomorrow evening >> 11
+22 afternoon   | tomorrow evening >> make it 2
+24 evening     | tomorrow evening >> 24 instead
+22             | 22 ko aa jana
+22 afternoon   | 22 ko dopahar mein bhejna
+23             | sir 23 ko bhej dijiye
+23 morning     | 23 theidhi morning vaanga
+24 evening     | please deliver on the 24 in the evening
+23             | can you come on 23?
+24 evening     | 24 night
+23 evening     | night 23
+23 morning     | 23 subah subah
+22 afternoon   | baais tareekh ko dopahar
+22 afternoon   | twenty second afternoon
+24             | twenty four december
+23 evening     | 23/12 ko sham
+23             | 23-12
+23 evening     | dec 23 ko shaam
+22 evening     | 22 after 5
+22 morning     | 22 at 11
+22 morning     | kal baarah baje se pehle
+22 evening     | kal saat baje
+22 morning     | kal nau baje subah
+22 afternoon   | kal dhai baje
+22 morning     | kal das baje ke aas paas
+22 evening     | kal shaam chhe baje
+23 afternoon   | parso ek baje
+22 morning     | kal 11 bajey aana
+22 afternoon   | kal teen se chaar ke beech
+22 morning     | kal 11-1 ke beech
+22 evening     | naalaiku aaru mani
+22 morning     | nalaiku pathinoru mani ku vaanga
+22 afternoon   | naalaiku rendu manikku
+22 morning     | tomorrow at eleven
+22 evening     | tomorrow six pm
+23 afternoon   | day after tomorrow at two thirty
+22 evening     | tomorrow at quarter past five
+22 evening     | tomorrow between four and six
+23 morning     | wednesday by eleven
+22 evening     | tomorrow after five please
+22 morning     | kal 11:30
+22 evening     | tomorrow 16:30
+22 afternoon   | tomorrow 2.30
+22 evening     | kal 6
+23 morning     | parso 11
+22 evening     | tuesday 5
+22 evening     | tomorrow 4-6
+22 morning     | kal 10-11
+22             | 22
+23             | 23 pls
+23             | 23 ok hai
+24             | haan 24
+22             | ok 22
+24 morning     | 24, 11
+22 evening     | 22 5 baje
+23             | 23 works
+23             | 23 chalega
+24             | 24 sahi rahega
+23             | 23 ya 24
+24             | 23 nahi 24
+not 23         | don't come on 23
+not 23         | 23 ko nahi
+24             | 22 ko mat bhejna, 24 ko bhejna
+-              | 1 mani neram wait pannom
+-              | waited for 3 hours yesterday
+-              | do ghante se wait kar raha hu
+-              | 2 parcel aane the
+-              | hum 4 log hain
+-              | 2 orders were placed
+-              | he called 2 times
+-              | 5 minute me aa raha hu bola tha
+23 evening     | evening >> 23
+23 evening     | evening >> 23 ko bhej do
+22 evening     | evening >> 22 pls
+24 evening     | evening >> on the 24
+23 evening     | evening >> 23 or 24
+evening; no 28 | evening >> 28
+24 evening     | evening >> last
+21 evening     | evening >> the first day
+23 evening     | evening >> third one
+22 evening     | evening >> dusra wala
+24 evening     | evening >> aakhri din
+23 evening     | evening >> 3rd
+21 evening     | evening >> 1
+24 evening     | evening >> twenty fourth
+22 afternoon   | tomorrow >> 1
+22 evening     | tomorrow >> 6
+22 morning     | tomorrow >> 10
+22 morning     | tomorrow >> 11-12
+22 evening     | tomorrow >> 4 to 5
+22 morning     | tomorrow >> eleven
+22 evening     | tomorrow >> chaar
+22 morning     | tomorrow >> first option
+22 evening     | tomorrow >> the last
+22 afternoon   | tomorrow >> dusra
+22 afternoon   | tomorrow >> 2nd one
+22 evening     | tomorrow >> number 3
+23             | tomorrow >> 23
+22 evening     | tomorrow >> 5:15
+22 evening     | tomorrow >> 5 please
+22 evening     | tomorrow >> 5 sharp
+23 evening     | tomorrow evening >> 23
+23 evening     | tomorrow evening >> 23 ko
+24 evening     | tomorrow evening >> nahi 24 ko
+22 morning     | tomorrow evening >> 10
+24 evening     | tomorrow evening >> 24, not 22
+# Hindi
+24             | 24 को भेज दो
+24 evening     | 24 को शाम में आना
+23 evening     | 23 शाम
+24 evening     | चौबीस तारीख को शाम
+24             | चौबीस दिसंबर
+22 evening     | कल पाँच बजे
+22 evening     | कल पांच बजे आना
+22 afternoon   | कल दो बजे
+22 morning     | कल ग्यारह बजे
+22 morning     | नौ बजे कल
+22 evening     | कल साढ़े चार बजे
+22 evening     | कल छह बजे के बाद
+24 evening     | evening >> २४
+24 evening     | evening >> आखिरी वाला
+22 evening     | tomorrow >> पाँच
+23 afternoon   | 23 को दोपहर में भेजिए
+22             | भाई 22 को आ जाओ
+22 evening     | 22 तारीख शाम को
+22 afternoon   | 22 दोपहर
+23 morning     | तेईस तारीख की सुबह
+22 evening     | बाईस को शाम
+24             | दिसंबर 24
+22 evening     | कल शाम सात बजे
+23 morning     | परसों दस बजे
+22 afternoon   | कल तीन बजे के बाद
+22 afternoon   | कल डेढ़ बजे
+22 afternoon   | कल एक बजे आइए
+22 evening     | कल चार से छह बजे
+22 evening     | कल 5:30
+23 evening     | evening >> २३
+21 evening     | evening >> पहला
+22 morning     | tomorrow >> ग्यारह
+# Tamil
+24             | 24 அன்று வாங்க
+24 evening     | 24ம் தேதி மாலை
+23 evening     | 23 சாயங்காலம்
+-              | கல்
+22 evening     | நாளைக்கு அஞ்சு மணிக்கு
+22 evening     | நாளை ஐந்து மணிக்கு வாங்க
+22 morning     | நாளை பத்து மணிக்கு
+22 afternoon   | நாளைக்கு மூணு மணிக்கு
+22 evening     | நாளைக்கு அஞ்சரை மணிக்கு
+-              | 2 மணி நேரம் காத்திருந்தேன்
+24 evening     | evening >> கடைசி நாள்
+22 evening     | tomorrow >> அஞ்சு
+24             | 24 அன்னைக்கு கொண்டு வாங்க
+22 morning     | 22ஆம் தேதி காலை
+22 evening     | நாளைக்கு ஆறு மணிக்கு
+22 morning     | நாளை பதினொரு மணிக்கு வரலாம்
+22 afternoon   | நாளைக்கு ரெண்டு மணிக்கு
+22 evening     | நாளைக்கு நாலரை மணிக்கு
+-              | 3 மணி நேரம் ஆச்சு
+22 evening     | evening >> ரெண்டாவது
+22 evening     | tomorrow >> ஆறு
+
+[now: the first time we have]
+# Latin letters
+21 morning     | send it now
+21 morning     | Please send it now
+21 morning     | I am at home, send it now
+21 morning     | come now
+21 morning     | can you come now?
+21 morning     | deliver it right now please
+21 morning     | I want it now
+21 morning     | sorry I missed the call, please come again now
+21 morning     | now you can send
+21 morning     | abhi bhej do
+21 morning     | abhi aa jao
+21 morning     | main ghar pe hi hu, abhi bhejo
+21 morning     | abhi ke abhi bhejo
+21 morning     | bhej do abhi
+21 morning     | abhi ladke ko bhejo
+21 morning     | mujhe abhi chahiye
+21 morning     | ippo anuppunga
+21 morning     | ippove vaanga
+21 evening     | send it now, or in the evening
+-              | don't send it now
+-              | not now
+-              | abhi mat bhejo
+-              | I can't take it now
+-              | I'm busy now
+-              | abhi busy hu
+-              | abhi nahi
+-              | I am at home now
+-              | abhi tak nahi aaya
+-              | now I have no cash
+-              | I need it but not now
+22             | abhi nahi kal bhejo
+22             | don't come now, come tomorrow
+evening        | not now, come in the evening
+-              | I now have the money
+-              | now what
+-              | where is it now
+22             | abhi nahi, kal bhejo
+22             | not now tomorrow
+22             | ippo vendam naalaikku vaanga
+evening        | abhi mat bhejo shaam ko bhejna
+# Hindi
+21 morning     | अभी भेज दो
+21 morning     | अभी आ जाइए
+21 morning     | मैं घर पर हूँ, अभी भेजिए
+-              | अभी मत भेजो
+22 evening     | अभी नहीं कल शाम को भेजना
+# Tamil
+21 morning     | இப்போ அனுப்புங்க
+21 morning     | இப்பவே கொண்டு வாங்க
+-              | இப்போ வேண்டாம்
+22             | இப்போ வேண்டாம் நாளைக்கு அனுப்புங்க
+
+[an address in pieces: house and street, and what we ask then]
+45/2, 3rd Main, Malleshwaram | landmark | The house number was missing >> It's 45/2 >> 3rd Main, Malleshwaram
+45, MG Road | landmark | address galat hai >> 45 >> MG Road
+45, MG Road | landmark | 45 >> MG Road
+45, Shanti Nagar | landmark | It's 45 >> Shanti Nagar
+45/2, MG Road, Camp | landmark | 45/2 >> MG Road, Camp
+Flat 302, 3rd Main, Malleshwaram | landmark | Flat 302 >> 3rd Main, Malleshwaram
+Flat 302, Road No 2, Banjara Hills | landmark | Flat 302 >> Road No 2, Banjara Hills
+Flat 302, Sector 12 | landmark | Flat 302 >> Sector 12
+flat 302, Shanti Apartments, MG Road | landmark | flat 302 >> Shanti Apartments, MG Road
+14, MG Road | landmark | flat 302 >> 14, MG Road
+302, Shanti Apartments, MG Road | landmark | 302 hai >> Shanti Apartments, MG Road
+45, gali no 3, Gandhi Nagar | landmark | ghar ka number 45 hai >> gali no 3, Gandhi Nagar
+मकान नंबर 45, गांधी नगर, गली नंबर 3 | landmark | मकान नंबर 45 >> गांधी नगर, गली नंबर 3
+45, गांधी नगर | landmark | 45 >> गांधी नगर
+मकान नंबर 45, गांधी नगर | landmark | मकान नंबर 45 है >> गांधी नगर
+வீட்டு எண் 45, காந்தி நகர் 2வது தெரு | landmark | வீட்டு எண் 45 >> காந்தி நகர் 2வது தெரு
+45, காந்தி நகர் | landmark | 45 >> காந்தி நகர்
+45/2, MG Road | pincode | Near SBI ATM >> 45/2 >> MG Road
+45/2, MG Road | landmark | MG Road >> 45/2
+45, MG Road | landmark | MG Road >> 45
+45, MG Road | landmark | MG Road >> number is 45
+number 45, 5th Cross, Indiranagar | landmark | number 45 >> 5th Cross, Indiranagar
+45, Laxmi Colony | landmark | 45 number >> Laxmi Colony
+B-204, Orchid Towers, Baner | landmark | B-204 >> Orchid Towers, Baner
+12-3-45, Phase 2, Hinjewadi | landmark | 12-3-45 >> Phase 2, Hinjewadi
+45, 2nd floor, Shanti Bhavan, MG Road | landmark | 45 >> 2nd floor, Shanti Bhavan, MG Road
+27, Park Street | landmark | house no. 9 >> 27, Park Street
+45, MG Road | landmark | 45 >> 411021 >> MG Road
+45, MG Road | confirm | 45 >> MG Road near SBI ATM 411021
+17/3, 5th Main, Jayanagar | landmark | wrong house number was given >> 17/3 >> 5th Main, Jayanagar
+1204, Palm Residency, Baner Road | landmark | the flat number is missing >> 1204 >> Palm Residency, Baner Road
+88, Laxmi Road | landmark | It is 88 >> Laxmi Road
+Plot 9, Lane 4, Kothrud | landmark | Plot 9 >> Lane 4, Kothrud
+Plot 9, 2nd Cross, Koramangala | landmark | Plot 9 >> 2nd Cross, Koramangala
+7, Block C, Janakpuri | landmark | house number is 7 >> Block C, Janakpuri
+door no 12, 4th Street, Anna Nagar | landmark | door no 12 >> 4th Street, Anna Nagar
+221, Sector 15, Rohini | landmark | makan number 221 hai >> Sector 15, Rohini
+221, Sector 15, Rohini | landmark | 221 >> Sector 15, Rohini
+12, Shiv Kunj, Aundh | landmark | flat number 12 hai >> Shiv Kunj, Aundh
+17, शिवाजी नगर | landmark | घर का नंबर 17 है >> शिवाजी नगर
+17, शिवाजी नगर, गली नंबर 4 | landmark | 17 >> शिवाजी नगर, गली नंबर 4
+फ्लैट 5, रोज़ अपार्टमेंट, लिंक रोड | landmark | फ्लैट 5 >> रोज़ अपार्टमेंट, लिंक रोड
+கதவு எண் 8, அண்ணா நகர் 3வது தெரு | landmark | கதவு எண் 8 >> அண்ணா நகர் 3வது தெரு
+8, அண்ணா நகர் | landmark | 8 >> அண்ணா நகர்
+8, Anna Nagar 3rd street | landmark | veetu number 8 >> Anna Nagar 3rd street
+88, Laxmi Road | landmark | Laxmi Road >> 88
+88, Laxmi Road | landmark | Laxmi Road >> it's 88
+88, Laxmi Road | landmark | Laxmi Road >> house no 88
+88, Laxmi Road | pincode | opposite City Mall >> 88 >> Laxmi Road
+A-12, Road No. 7, Jubilee Hills | landmark | A-12 >> Road No. 7, Jubilee Hills
+14, Rose Garden, Aundh | landmark | flat 5 >> 14, Rose Garden, Aundh
+88, Laxmi Road | confirm | 88 >> Laxmi Road, opposite City Mall, 411030
+88, Laxmi Road | landmark | 88 >> 411030 >> Laxmi Road
+12A, Lake View Road | landmark | 12A >> Lake View Road
+12, Ward No 6, Shivaji Chowk | landmark | 12 >> Ward No 6, Shivaji Chowk

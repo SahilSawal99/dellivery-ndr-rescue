@@ -73,7 +73,7 @@ def next_step(order: Order, before: dict, state: dict, step: agent.Step, lang: s
     for name, text in said.items():
         if step.replies[0].startswith(text):
             return name
-    if state["awaiting"] in ("address", "line1", "landmark", "pincode", "other_address", "city"):
+    if state["awaiting"] in ("address", "line1", "landmark", "pincode", "other_address"):
         return "address?"
     if {**state, "unclear": 0} == {**before, "unclear": 0} or _plan(state) == _plan(before) != "nothing yet":
         return "again"

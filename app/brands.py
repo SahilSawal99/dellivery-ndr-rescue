@@ -82,7 +82,7 @@ def tidy(answers: Iterable[Mapping[str, Any]], brand: str) -> list[dict[str, Any
             if LINK_OR_NUMBER.search(text):
                 raise ValueError(f"Rule {n} has a link or a phone number in its answer. The agent sends neither, "
                                  "so that customers can tell a fake message.")
-        if known := [f'"{ask}"' for ask in asks if not understand(ask, brand=brand).puzzling]:
+        if known := [f'"{ask}"' for ask in asks if not understand(ask, brand=brand).for_the_brand]:
             raise ValueError(f"Rule {n}: the agent already understands {', '.join(known)} as a request or an answer, "
                              "so this rule would never be used for it. Take it out, or say more.")
         kept.append({"asks": asks, "says": says, "person": bool(rule.get("person"))})

@@ -7,6 +7,7 @@ address.find_address(), and the customer sees the whole address again before any
 import re
 
 from .address import LANDMARK, best_pincode, has_time, is_talk, tidy
+from .numerals import dates_in
 
 _NAME = "flat|house|door|plot|shop|room|makan|ghar|apartment|apt|unit|फ्लैट|मकान|घर|दुकान|வீட்டு|வீடு|கதவு|பிளாட்|ப்ளாட்"
 _NO = r"numbers?|nambar|no\.?|num|नंबर|नम्बर|எண்|நம்பர்"
@@ -92,7 +93,7 @@ def _with_unit(line1: str, label: str, number: str) -> str:
     named = re.search(rf"(?<![^\s,])(?:{_LABEL})\.?\s*(?P<number>{_NUMBER})(?=$|[\s,])", line1, re.I)
     found = named or re.search(rf"(?<![^\s,])(?P<number>{_NUMBER})(?=$|[\s,])(?! ?(?:floor|மாடி))", line1, re.I)
     if not found:
-        return f"{label or 'Flat'} {number}, {line1}"
+        return f"{label} {number}, {line1}".strip()
     start, end = found.span("number")
     prefix = re.match(r"[a-z]{1,2}[ -]?(?=\d)", found["number"], re.I)
     if prefix and number[0].isdigit():
@@ -177,8 +178,8 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
     (the parts of the address that they change, the text that was not about that)
     `asked_number`: we have just asked for the house number, so "18" alone is one.
     """
-    if not address.get("line1"):
-        return {}, text
+    if not address.get("line1") or dates_in(text.lower())[:1] == [(0, len(text))]:
+        return {}, text  # "24/12/2026" is a day. "24/12" alone may be the house, so that one is read out to them
     now, new = dict(address), {}
     text = re.sub(r"[^\S\n]+", " ", text).strip()
     if pin := best_pincode(text):

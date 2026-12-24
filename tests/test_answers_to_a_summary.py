@@ -153,3 +153,36 @@ def test_what_we_did_not_propose_changes_nothing(text):
     asked = Asked(*WISHES["day"])
     before = asked.question
     assert not asked.says(text).writes and asked.question == before
+
+
+@pytest.mark.parametrize("text, then", [
+    ("tomorrow I am not there", "day? slot=evening"),
+    ("ok ghar pe koi nahi hai kal", "day? slot=evening"),
+    ("yes but nobody is home tomorrow", "day? slot=evening"),
+    ("haan par kal ghar band rahega", "day? slot=evening"),
+    ("कल घर पर कोई नहीं होगा", "day? slot=evening"),
+    ("நாளைக்கு யாரும் இருக்க மாட்டாங்க", "day? slot=evening"),
+    ("tomorrow evening nobody is home", "slot? day=2026-12-22"),
+    ("kal shaam ko koi nahi hoga", "slot? day=2026-12-22"),
+    ("not in the evening", "slot? day=2026-12-22"),
+    ("haan lekin kal shaam ko koi nahi hoga", "slot? day=2026-12-22"),
+    ("कल शाम को कोई नहीं होगा", "slot? day=2026-12-22"),
+    ("நாளைக்கு சாயங்காலம் யாரும் இருக்க மாட்டாங்க", "slot? day=2026-12-22")])
+def test_who_cannot_be_there_then_is_asked_for_another_time(text, then):
+    asked = Asked("CUSTOMER_NOT_REACHABLE", "tomorrow evening")
+    assert not asked.says(text).writes and asked.question == then
+    assert not asked.says("Thursday morning").writes and asked.question == "confirm? day=2026-12-24 slot=morning"
+    assert asked.says("yes").writes[0][1]["date"] == "2026-12-24"
+
+
+def test_yes_and_an_hour_is_read_out_again_because_we_cannot_promise_an_hour():
+    asked = Asked("CUSTOMER_NOT_REACHABLE", "tomorrow evening")
+    step = asked.says("yes, after 8")
+    assert not step.writes and "I cannot promise an exact hour" in step.replies[0] and asked.says("yes").writes
+
+
+def test_an_old_chat_that_waits_for_the_city_goes_on():
+    """Until 25 December the pincode of another city had a question of its own. Now the summary says it, and one yes is enough."""
+    asked = Asked(*WISHES["address"])
+    asked.state["awaiting"] = "city"
+    assert not asked.says("yes").writes and asked.state["awaiting"] == "confirm" and asked.says("yes").writes

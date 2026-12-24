@@ -2,7 +2,7 @@
 Days and times that do not suit. What the customer refuses is not offered again, in our text or on the buttons, until
 they name it themselves. And "before 12" is the morning, "5 baje ke baad mat aana" the afternoon.
 
-days_and_times.txt holds 336 first messages. Most were used to write the rules, so they show that something stays
+days_and_times.txt holds 728 first messages. Most were used to write the rules, so they show that something stays
 right and say little about new wording. For that, see "Days and hours that do not suit" in docs/testing.md.
 """
 import time

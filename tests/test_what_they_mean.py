@@ -85,6 +85,37 @@ def test_cash_or_online_is_what_they_said_last(name, online, at_least):
     assert wrong == []
 
 
+def booked_for_tuesday_and_asked_about_thursday() -> Asks:
+    asks = Asks()
+    asks.state |= {"awaiting": "confirm", "day": "2026-12-24", "slot": "morning",
+                   "booked": {"date": "2026-12-22", "slot": "evening"}, "done": ["reattempt"]}
+    return asks
+
+
+def test_leaving_it_as_it_was_booked_changes_nothing():
+    wrong = []
+    for text in messages("leave it as it was booked", 145):
+        asks = booked_for_tuesday_and_asked_about_thursday()
+        step = asks.says(text)
+        if step.writes or asks.state["day"] or asks.state["rto"] or " 22" not in " ".join(step.replies):  # "stays booked for Tuesday 22 Dec"
+            wrong.append((text, step.writes or step.replies))
+    assert wrong == []
+
+
+@pytest.mark.parametrize("text", ["no change", "no changes needed", "don't change anything", "my mistake, no change"])
+def test_no_change_may_be_about_either_plan_so_we_ask_again(text):
+    asks = booked_for_tuesday_and_asked_about_thursday()
+    step = asks.says(text)
+    assert not step.writes and "Please confirm: delivery on Thursday 24 Dec, morning" in step.replies[0]
+
+
+def test_without_a_booking_leave_it_is_no_answer_to_the_summary():
+    for text in ("leave it", "rehne do", "रहने दो", "விடுங்க"):
+        asks = Asks()
+        asks.says("tomorrow evening")
+        assert not asks.says(text).writes, text
+
+
 def test_thanking_us_for_the_help_does_not_call_a_person():
     assert [text for text in messages("thanks for the help", 15) if Asks().says(text).status == "needs_desk"] == []
 

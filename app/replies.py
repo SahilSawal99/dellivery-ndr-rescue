@@ -139,6 +139,9 @@ TEXT = {
         "hinglish": "Please ghar ya flat ka number aur gali ya area bhejiye.",
         "hi": "कृपया मकान या फ्लैट नंबर और गली या इलाका भेजिए।",
         "ta": "வீட்டு அல்லது பிளாட் எண், தெரு அல்லது பகுதியை அனுப்புங்கள்."},
+    "need_street": {
+        "en": "Please send the street or area too.", "hinglish": "Please gali ya area bhi bhejiye.",
+        "hi": "कृपया गली या इलाका भी भेजिए।", "ta": "தெரு அல்லது பகுதியையும் அனுப்புங்கள்."},
     "need_unit": {
         "en": "Please send the right house or flat number.", "hinglish": "Please ghar ya flat ka sahi number bhejiye.",
         "hi": "कृपया मकान या फ्लैट का सही नंबर भेजिए।", "ta": "சரியான வீட்டு அல்லது பிளாட் எண்ணை அனுப்புங்கள்."},
@@ -168,10 +171,10 @@ TEXT = {
         "hi": "कोई और पता है, या ऑर्डर वापस भेज दें?",
         "ta": "வேறு முகவரி உள்ளதா, அல்லது ஆர்டரைத் திருப்பி அனுப்பலாமா?"},
     "pincode_city": {
-        "en": "Pincode {pincode} does not look like a {city} pincode. Please send the correct one, or reply YES if it is right.",
-        "hinglish": "Pincode {pincode} {city} ka nahi lag raha. Please sahi pincode bhejiye, ya sahi hai to YES likhein.",
-        "hi": "पिनकोड {pincode} {city} का नहीं लग रहा। कृपया सही पिनकोड भेजिए, या सही है तो हाँ लिखें।",
-        "ta": "பின்கோடு {pincode} {city} உடையது போல் தெரியவில்லை. சரியானதை அனுப்புங்கள், அல்லது சரி என்றால் ஆம் என அனுப்புங்கள்."},
+        "en": "Pincode {pincode} does not look like a {city} pincode.",
+        "hinglish": "Pincode {pincode} {city} ka nahi lag raha.",
+        "hi": "पिनकोड {pincode} {city} का नहीं लग रहा।",
+        "ta": "பின்கோடு {pincode} {city} உடையது போல் தெரியவில்லை."},
 
     # -- confirming back --
     "confirm": {
@@ -197,6 +200,9 @@ TEXT = {
     "what_to_change": {
         "en": "No problem. What should I change?", "hinglish": "Koi baat nahi. Kya badalna hai?",
         "hi": "कोई बात नहीं। क्या बदलना है?", "ta": "பரவாயில்லை. எதை மாற்ற வேண்டும்?"},
+    "stays_booked": {
+        "en": "Until then, your delivery stays booked for {when}.", "hinglish": "Tab tak aapki delivery {when} ke liye hi booked hai.",
+        "hi": "तब तक आपकी डिलीवरी {when} के लिए ही बुक है।", "ta": "அதுவரை உங்கள் டெலிவரி இப்படியே இருக்கும்: {when}."},
 
     # -- after the TMS accepted it --
     "done_reattempt": {
@@ -260,6 +266,16 @@ TEXT = {
         "hinglish": "Main sirf subah, dopahar ya shaam book kar sakta hoon. Pakka time nahi bata sakta.",
         "hi": "मैं सिर्फ़ सुबह, दोपहर या शाम बुक कर सकता हूँ। पक्का समय नहीं बता सकता।",
         "ta": "காலை, மதியம் அல்லது மாலை என்று மட்டுமே பதிவு செய்ய முடியும். சரியான நேரத்தைச் சொல்ல முடியாது."},
+    "with_somebody": {
+        "en": "I have noted that, but I cannot promise it. Somebody has to be there to take the parcel and pay the Rs {amount}.",
+        "hinglish": "Maine yeh note kar liya hai, par iska vaada nahi kar sakta. Wahan parcel lene aur Rs {amount} dene ke liye koi hona chahiye.",
+        "hi": "मैंने यह नोट कर लिया है, पर इसका वादा नहीं कर सकता। वहाँ पार्सल लेने और Rs {amount} देने के लिए कोई होना चाहिए।",
+        "ta": "இதைக் குறித்துக்கொண்டேன், ஆனால் உறுதி சொல்ல முடியாது. பார்சலை வாங்கி Rs {amount} கொடுக்க அங்கே ஒருவர் இருக்க வேண்டும்."},
+    "with_somebody_prepaid": {
+        "en": "I have noted that, but I cannot promise it. Somebody has to be there to take the parcel.",
+        "hinglish": "Maine yeh note kar liya hai, par iska vaada nahi kar sakta. Wahan parcel lene ke liye koi hona chahiye.",
+        "hi": "मैंने यह नोट कर लिया है, पर इसका वादा नहीं कर सकता। वहाँ पार्सल लेने के लिए कोई होना चाहिए।",
+        "ta": "இதைக் குறித்துக்கொண்டேன், ஆனால் உறுதி சொல்ல முடியாது. பார்சலை வாங்க அங்கே ஒருவர் இருக்க வேண்டும்."},
     "about_change_later": {
         "en": "Yes, you can still change it later. Just write here before the delivery.",
         "hinglish": "Haan, baad mein bhi badal sakte hain. Delivery se pehle yahan likh dein.",

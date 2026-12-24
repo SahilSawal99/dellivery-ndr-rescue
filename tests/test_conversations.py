@@ -326,6 +326,21 @@ def test_dropping_a_change_keeps_the_booking(chat):
     assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
 
 
+def test_a_new_day_after_the_booking_keeps_the_time_unless_they_name_one(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes")
+    assert "delivery on Thursday 24 Dec, evening. Is this correct?" in c.says("make it Thursday")
+    c.says("yes")
+    assert c.booked == (THU, "evening") and c.count("REATTEMPT_SCHEDULED") == 2
+
+
+def test_a_no_to_a_change_says_what_stays_booked(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "Thursday morning")
+    assert "Until then, your delivery stays booked for Tuesday 22 Dec, evening." in c.says("no")
+    assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
 def test_an_unfinished_change_is_never_called_all_set(chat):
     c = chat()
     c.says("tomorrow evening", "yes", "Thursday morning")
@@ -677,7 +692,7 @@ def test_a_complaint_with_a_number_is_not_a_street(chat):
 
 def test_a_flat_number_alone_never_replaces_the_street(chat):
     c = chat()
-    assert "with the street" in c.says("tomorrow evening", "yes, flat 302")
+    assert "the street" in c.says("tomorrow evening", "yes, flat 302")
     assert "Flat 302" not in c.says("yes") and c.booked is None
     assert "flat 302, Tulsi Road, landmark SBI ATM" in c.says("Tulsi Road", "near SBI ATM", "411021")
 

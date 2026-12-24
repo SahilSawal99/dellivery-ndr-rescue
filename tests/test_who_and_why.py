@@ -1,0 +1,233 @@
+"""
+What customers write about other people: "leave it with the guard", "my mother didn't know and sent it back", "nobody
+came", "he asked for 100 rupees more". who_and_why.txt holds the messages, in four languages.
+
+They were written while the rules were being improved, so they show that something stays right and say little about new
+wording (for that: docs/testing.md). Below them, whole conversations: what the courier, the desk and the brand get to see.
+"""
+import pytest
+
+from app import agent
+from app.agent import Order
+from app.brands import tidy
+from app.db import Conversation, TmsWrite
+from app.desk import Desk
+from app.escalation import URGENT
+from app.leave_with import leave_with
+from app.replies import TEXT
+from app.words import normalise
+from tests.test_answers_to_a_summary import lists
+from tests.test_business_rules import save
+from tests.test_conversations import TUE, WED, Chat
+
+LISTS = {name.split(":")[0]: [[part.strip() for part in line.split(" | ")] for line in lines] for name, lines in lists("who_and_why.txt").items()}
+
+
+def ids(name: str) -> list[str]:
+    return [row[-1] for row in LISTS[name]]
+
+
+def says(text: str, reason: str = "CUSTOMER_NOT_REACHABLE") -> tuple[agent.Step, dict, str]:
+    """The answer to our first message, without a server."""
+    order = Order(brand="Plum", item="Kurta", amount=399, reason=reason, remark="", city="Pune", line1="x")
+    state = {**agent.new_state(), "awaiting": "start"}
+    step, language = agent.handle(order, state, text, "en", lambda pincode: True)
+    assert not step.writes
+    return step, state, language
+
+
+# -- who should take it ------------------------------------------------------------------
+
+@pytest.mark.parametrize("plan, promise, text", LISTS["leave it with somebody"], ids=ids("leave it with somebody"))
+def test_who_should_take_it_and_when_come_from_one_message(plan, promise, text):
+    step, state, language = says(text)
+    assert (f"{state['day'][-2:]} {state['slot'] or ''}".strip() if state["day"] else "day") == plan
+    assert (TEXT["with_somebody"][language].format(amount=399) in " ".join(step.replies)) == (promise == "yes")
+    assert step.status == "waiting"
+
+
+@pytest.mark.parametrize("where, text", LISTS["the same words, and three meanings"], ids=ids("the same words, and three meanings"))
+def test_a_wish_nobody_else_and_already_there(where, text):
+    assert (leave_with(normalise(text))[1] or "-") == where
+
+
+def test_we_do_not_ask_for_a_day_if_it_is_there_already():
+    for text in ("the parcel is with the guard", "guard ko de diya hai", "गार्ड को दे दिया है"):
+        step, _, _ = says(text)
+        assert step.status == "needs_desk", text
+
+
+# -- why nobody opened, and what the courier did ------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [row[0] for row in LISTS["why nobody opened"]])
+def test_an_excuse_is_no_wish_so_we_go_on_and_ask_for_a_day(text):
+    step, state, _ = says(text)
+    assert (step.status, state["day"], state["rto"], state["awaiting"]) == ("waiting", None, False, "day")
+
+
+@pytest.mark.parametrize("text", [row[0] for row in LISTS["nobody called or came"]])
+def test_we_are_sorry_that_nobody_came_and_ask_for_a_day(text):
+    step, state, language = says(text)
+    assert step.replies[0].startswith(TEXT["about_why"][language].split("{")[0].strip()[:20])
+    assert (step.status, state["day"], state["awaiting"]) == ("waiting", None, "day")
+
+
+@pytest.mark.parametrize("who, text", LISTS["about the courier"], ids=ids("about the courier"))
+def test_a_person_looks_at_complaints_about_the_courier_and_at_nothing_that_only_sounds_like_one(who, text):
+    step, state, _ = says(text)
+    assert (step.status == "needs_desk") == (who == "person")
+    assert (state.get("about_courier") == agent.RUDE) == (who == "person")
+
+
+REASONS = ["CUSTOMER_NOT_REACHABLE", "CUSTOMER_REFUSED", "ADDRESS_ISSUE", "COD_NOT_READY"]
+
+
+@pytest.mark.parametrize("reason", REASONS)
+def test_a_damaged_parcel_is_not_sent_again_before_a_person_has_looked_at_it(reason):
+    assert len(LISTS["the parcel is damaged"]) >= 130
+    wrong = []
+    for then, text in LISTS["the parcel is damaged"]:
+        step, state, _ = says(text, reason)
+        if (got := "desk" if step.status == "needs_desk" else "back" if state["rto"] else "-") != then:
+            wrong.append((text, then, got))
+    assert wrong == []
+
+
+# -- whole conversations ------------------------------------------------------------------
+
+@pytest.fixture
+def chat(tmp_path):
+    return lambda *a, **k: Chat(tmp_path, *a, **k)
+
+
+def notes(chat: Chat) -> list[str]:
+    """What the courier reads in the TMS."""
+    with chat.service.db.session() as s:
+        return [w.payload["note"] for w in s.query(TmsWrite).filter_by(action="reattempt").order_by(TmsWrite.id)]
+
+
+def events(chat: Chat, name: str) -> list[str]:
+    return [e["detail"] for e in chat.service.timeline(chat.awb) if e["event"] == name]
+
+
+def story(chat: Chat) -> str:
+    return Desk(chat.service).conversation(chat.id)["story"]["text"]
+
+
+def test_the_wish_is_read_out_and_goes_to_the_courier_as_a_note(chat):
+    c = chat()
+    asked = c.says("I'll be at work, leave it with the guard tomorrow evening")
+    assert "I cannot promise it" in asked and "Is this correct?" in asked and c.booked is None
+    c.says("yes")
+    assert c.booked == (TUE, "evening")
+    assert notes(c) == ["Confirmed by customer on chat. Asks to leave it with the guard"]
+    assert events(c, "WISH_FOR_THE_COURIER") == ["with the guard"]
+    assert "They asked the courier to leave it with the guard." in story(c)
+
+
+def test_only_to_me_is_a_note_too_and_needs_no_warning(chat):
+    c = chat()
+    assert "promise" not in c.says("tomorrow evening, don't give it to the guard")
+    c.says("yes")
+    assert notes(c) == ["Confirmed by customer on chat. Asks to give it to nobody else"]
+    assert "They asked the courier to give it to nobody else." in story(c)
+
+
+def test_a_wish_that_comes_after_the_booking_makes_no_second_one(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes")
+    assert "I cannot promise it" in c.says("leave it with my neighbour")
+    c.says("ok", "thanks")
+    assert c.count("REATTEMPT_SCHEDULED") == 1 and c.booked == (TUE, "evening")
+    assert events(c, "WISH_FOR_THE_COURIER") == ["with a neighbour"]
+
+
+def test_a_new_day_after_the_wish_keeps_it(chat):
+    c = chat()
+    c.says("guard ko de dena kal shaam", "haan", "parso kar do", "haan")
+    assert c.booked == (WED, "evening") and c.count("REATTEMPT_SCHEDULED") == 2
+    assert notes(c)[-1].endswith("Asks to leave it with the guard")
+
+
+def test_somebody_has_to_pay_unless_it_is_paid(chat):
+    assert "pay the Rs 399" in chat().says("leave it with the guard tomorrow evening")
+    c = chat("COD_NOT_READY")
+    c.says("pay online", "yes")
+    said = c.says("leave it with the guard tomorrow evening")
+    assert "I cannot promise it" in said and "Rs 399" not in said
+
+
+GUARDS = {"asks": ["guard ko de do", "leave it with the guard"], "says": {"en": "We hand parcels only to the buyer."}}
+
+
+def test_the_brands_own_rule_about_guards_comes_first(chat):
+    c = chat()
+    save(c, GUARDS | {"person": False})
+    asked = c.says("leave it with the guard tomorrow evening")
+    assert "We hand parcels only to the buyer." in asked and "promise" not in asked
+    c.says("yes")
+    assert c.booked == (TUE, "evening")
+
+
+def test_and_it_may_ask_for_a_person(chat):
+    c = chat()
+    save(c, GUARDS | {"person": True})
+    assert "We hand parcels only to the buyer." in c.says("leave it with the guard tomorrow evening")
+    assert c.status == "needs_desk" and c.booked is None
+
+
+def test_a_brand_can_write_such_a_rule_and_not_one_for_what_the_agent_does_itself():
+    assert tidy([GUARDS], "Snitch")[0]["asks"] == GUARDS["asks"]
+    with pytest.raises(ValueError, match="already understands"):
+        tidy([GUARDS | {"asks": ["tomorrow evening"]}], "Snitch")
+
+
+def test_a_complaint_goes_to_a_person_first_and_the_desk_sees_what_it_is_about(chat):
+    c = chat()
+    c.says("your delivery boy was very rude, he asked for 100 rupees extra")
+    assert c.status == "needs_desk" and events(c, "ABOUT_THE_COURIER") == [agent.RUDE]
+    with c.service.db.session() as s:
+        reason = s.get(Conversation, c.id).desk_reason
+    assert reason == "complaint" and reason in URGENT
+    assert "They say that the courier was rude or asked for more money." in story(c)
+    assert "because they complained" in story(c)
+
+
+def test_a_damaged_parcel_goes_to_a_person_first_and_the_desk_sees_why(chat):
+    c = chat("CUSTOMER_REFUSED")
+    c.says("the box was open so I refused, bring me a new one tomorrow evening")
+    assert c.status == "needs_desk" and c.booked is None and c.count("RTO_CONFIRMED") == 0
+    with c.service.db.session() as s:
+        reason = s.get(Conversation, c.id).desk_reason
+    assert reason == "damaged" and reason in URGENT
+    assert "they say that the parcel is damaged or was opened" in story(c)
+
+
+def test_who_wants_to_send_a_damaged_parcel_back_is_asked_and_not_argued_with(chat):
+    c = chat("CUSTOMER_REFUSED")
+    assert "send the order back. Is this correct?" in c.says("the box was torn, please cancel the order")
+    c.says("yes")
+    assert c.count("RTO_CONFIRMED") == 1
+
+
+def test_who_complains_and_names_a_day_still_gets_a_new_delivery(chat):
+    c = chat()
+    assert "Is this correct?" in c.says("your courier was rude. come tomorrow evening")
+    c.says("yes")
+    assert c.booked == (TUE, "evening") and events(c, "ABOUT_THE_COURIER") == [agent.RUDE]
+
+
+def test_nobody_came_is_written_down_and_we_go_on(chat):
+    c = chat()
+    c.says("nobody came to my house", "tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening") and events(c, "ABOUT_THE_COURIER") == [agent.NOBODY_CAME]
+    assert "They say that nobody came or called." in story(c)
+
+
+@pytest.mark.parametrize("text", ["wo parcel wapas le gaya", "he took the parcel back", "वो पार्सल वापस ले गया", "பார்சலை திரும்ப எடுத்துட்டு போயிட்டார்"])
+def test_what_the_courier_did_with_it_is_no_wish_for_a_return(chat, text):
+    c = chat()
+    c.says(text)
+    assert c.status == "waiting"
+    c.says("tomorrow evening", "yes")
+    assert c.booked == (TUE, "evening") and c.count("RTO_CONFIRMED") == 0

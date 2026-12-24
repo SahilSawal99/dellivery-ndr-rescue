@@ -1,0 +1,569 @@
+# What customers write about other people: who should take the parcel, why nobody opened, what the courier did.
+# "Now" is Monday 21 December 2026, 10:00. tests/test_who_and_why.py says what has to happen after each kind.
+
+[leave it with somebody: the plan, and whether we say that we cannot promise it]
+# Latin letters
+22 morning   | yes | Leave it with the security guard tomorrow morning, I'll be at work
+22 evening   | yes | leave it with the guard tomorrow evening
+22 afternoon | yes | keep it at the reception tomorrow afternoon
+23           | yes | give it to my neighbour on Wednesday
+22 evening   | yes | guard ko de dena kal shaam
+22           | yes | padosi ke ghar de dena kal
+day          | yes | please hand it to the security
+day          | yes | leave it at the gate
+22           | yes | security kitta kuduthudunga naalaiku
+day          | yes | pakkathu veetla kuduthidunga
+day          | yes | Just drop it with the watchman
+day          | yes | can you leave the parcel with my neighbor in 204?
+22 evening   | yes | You can give it to the receptionist, tomorrow evening
+22           | yes | watchman ke paas rakh do kal
+day          | yes | neeche guard ke paas chhod dena
+22           | yes | I won't be home tomorrow, leave it with the guard
+22           | yes | nobody home tomorrow so give it to the neighbour
+22 afternoon | yes | mere office me rahunga, security ko dena kal dopahar
+22 evening   | no  | hand over to my wife tomorrow evening
+22 morning   | no  | my mother will take it tomorrow morning
+22 evening   | no  | tomorrow evening, my brother will be home
+22 evening   | no  | call the guard at the gate when you come tomorrow evening
+day          | yes | Pls leave it with security, I'm travelling till Friday
+22           | yes | Hand it over to the building guard on Tuesday
+22           | yes | can the guard collect it tomorrow?
+22 morning   | yes | drop at the front desk tomorrow morning
+day          | yes | leave it with the lady next door
+22           | yes | leave it outside my door tomorrow
+23           | yes | keep it with the neighbours in flat 5, day after tomorrow
+22 afternoon | yes | security guard will receive it, tomorrow afternoon
+day          | yes | main ghar pe nahi hu, guard ko de do
+22 morning   | yes | kal subah padosi ko de dena, hum bahar honge
+day          | yes | reception pe rakh dena
+22 evening   | yes | gate pe chhod dena kal shaam ko
+22           | yes | society ke office me de dena kal
+22 evening   | yes | watchman kitta kudunga naalaiku saayangalam
+day          | yes | veliya vachitu ponga
+22 evening   | no  | give it to my son, tomorrow evening
+22 evening   | no  | meri wife le legi kal shaam
+22 morning   | no  | I am the security guard here, come tomorrow morning
+# Hindi
+22 evening   | yes | गार्ड को दे दीजिए कल शाम
+day          | yes | पड़ोसी को दे देना
+22 morning   | yes | कल सुबह वॉचमैन को दे दो, मैं ऑफिस में रहूँगा
+day          | yes | सिक्योरिटी को दे दीजिए
+22 afternoon | yes | कल दोपहर पड़ोस में दे देना
+22           | yes | गेट पर छोड़ देना कल
+# Tamil
+22 morning   | yes | செக்யூரிட்டி கிட்ட குடுத்துடுங்க நாளைக்கு காலைல
+day          | yes | பக்கத்து வீட்டுல குடுங்க
+22           | yes | நாளைக்கு செக்யூரிட்டிகிட்ட குடுங்க
+day          | yes | நான் வீட்ல இருக்க மாட்டேன், பக்கத்து வீட்ல குடுத்துடுங்க
+
+[the same words, and three meanings: a wish, "nobody else", or "already there"]
+# Latin letters
+nobody else      | don't leave it with the guard, come tomorrow evening
+nobody else      | please do not give it to the neighbours
+nobody else      | never leave it at the gate again
+nobody else      | guard ko mat dena
+nobody else      | guard ko na dena, main ghar pe rahunga
+nobody else      | padosi ko mat dijiye
+nobody else      | security kitta kudukkadheenga
+nobody else      | the guard won't take it
+nobody else      | security does not accept parcels
+nobody else      | guard parcel nahi lega
+nobody else      | guard nahi leta
+already there    | he left it with the guard yesterday
+already there    | you already gave it to my neighbour
+already there    | it was left with the security
+already there    | the parcel is with the guard
+already there    | it's already at the reception
+already there    | parcel guard ke paas hai
+already there    | guard ko de diya hai
+already there    | security me rakha hai parcel
+already there    | courier wale ne padosi ko de diya
+already there    | security kitta kuduthutanga
+with the guard   | you should have left it with the guard
+with the guard   | why didn't you leave it with the guard?
+with a neighbour | could have given it to my neighbour
+with the guard   | please left it with the security
+with a neighbour | can it be left with the neighbour?
+with the guard   | it can be handed over to the watchman
+with the guard   | the guard will take it
+with a neighbour | my neighbour can receive it
+with a neighbour | the lady next door will collect it for me
+with the guard   | I'll collect it from the guard later
+with the guard   | I will leave the cash with the guard
+with the guard   | I have left the money with the guard
+with the guard   | ask the guard to keep it
+with the guard   | I've told the guard to take it
+with the guard   | with the guard is fine
+-                | security is ok
+with the guard   | there is a guard downstairs, give it to him
+with the guard   | guard hai neeche, usko de dena
+with the guard   | guard le lega
+with a neighbour | padosi le lenge kal
+with the guard   | security wale rakh lenge
+with the guard   | main guard se le lunga
+with the guard   | guard ko kal shaam ko parcel de dena
+with the guard   | guard ko paise de dunga
+with the guard   | guard ko paise de diye hain
+at the gate      | gate pe rakh do
+at the gate      | gate pe chhod dena
+with the guard   | security me de do
+with a neighbour | bagal wale ko de do
+with a neighbour | saamne wale flat me de dena
+at the reception | neeche reception pe chhod do
+with the guard   | watchman kitta kudunga
+at the gate      | gate la vechudunga
+with the guard   | security vaangipaanga
+at the door      | leave it outside my door
+at the door      | just keep it outside
+with a neighbour | drop it next door
+at the door      | leave it at the doorstep
+-                | deliver it to my doorstep tomorrow
+-                | ghar ke darwaze pe de dena
+-                | give me a call at the gate
+-                | come to the main gate
+-                | call me at the gate
+-                | guard ko bol do ki andar aane de
+-                | guard ko phone kar do
+-                | guard ne nahi aane diya
+-                | the watchman will open the gate for you
+-                | tell the guard you are from Dellivery
+-                | security deposit
+-                | what is the security code?
+-                | my card is ready
+at the gate      | deliver at gate number 3
+-                | I will come down to the gate and take it
+-                | the delivery boy was rude to the guard
+-                | I leave for office at 8, my wife is home till 12
+-                | keep the parcel, I will come to your office
+-                | give it to my wife
+at the gate      | give it to my son at the gate
+at the reception | hand over the parcel to my colleague at the front desk
+-                | parcel aaya tha par guard ne wapas bhej diya
+-                | guard ne mana kar diya
+-                | neighbour refused it
+with the guard   | can the guard collect it tomorrow?
+with a neighbour | will my neighbour take it?
+at the reception | society ke office me de dena kal
+at the door      | veliya vachitu ponga
+at the door      | ghar ke bahar rakh do
+at the door      | darwaze pe rakh do
+at the door      | bahar chhod dena
+-                | main bahar hoon kal
+-                | kal bahar ja raha hu
+-                | bahar se aana
+-                | main kal ghar se bahar rahunga
+-                | I am outside the city till Thursday
+# Hindi
+nobody else      | गार्ड को मत देना
+nobody else      | पड़ोसी के पास मत छोड़ना
+nobody else      | गार्ड नहीं लेगा
+already there    | पार्सल गार्ड के पास है
+already there    | गार्ड को दे दिया था
+with the guard   | गार्ड ले लेगा
+with the guard   | गार्ड के पास रख दीजिए
+at the gate      | गेट पर छोड़ दो
+with a neighbour | सामने वाले घर में दे दो
+with the guard   | मैं गार्ड से ले लूँगा
+at the door      | घर के बाहर रख दीजिए
+-                | नहीं, मैं बाहर हूँ
+# Tamil
+nobody else      | செக்யூரிட்டி கிட்ட குடுக்காதீங்க
+nobody else      | பக்கத்து வீட்டுல குடுக்க வேண்டாம்
+already there    | பார்சல் செக்யூரிட்டி கிட்ட இருக்கு
+already there    | செக்யூரிட்டி கிட்ட குடுத்துட்டாங்க
+with the guard   | வாட்ச்மேன் கிட்ட குடுங்க
+at the gate      | கேட்ல வெச்சுடுங்க
+with the guard   | செக்யூரிட்டி வாங்கிப்பாங்க
+-                | மனைவி கிட்ட குடுங்க
+with the guard   | கார்டு கிட்ட குடுங்க
+-                | கார்டு பேமெண்ட் பண்ணலாமா
+at the door      | வெளிய வெச்சுட்டு போங்க
+-                | நான் வெளியூர்ல இருக்கேன்
+
+[why nobody opened]
+# Latin letters
+the guard did not let him in
+the watchman stopped him at the gate
+security didn't allow the courier inside
+gate was closed
+the gate was locked
+my phone was switched off
+my phone was dead
+my phone was on silent
+the bell is not working
+the doorbell is broken
+I was in the shower
+I was sleeping
+I missed the call
+the lift was not working
+he went to the wrong house
+he came when I was at work
+you came too late
+it was raining heavily
+guard ne andar nahi aane diya
+guard ne rok diya tha
+guard ne wapas bhej diya
+guard ne mana kar diya
+security ne jaane nahi diya
+gate band tha
+mera phone band tha
+phone silent pe tha
+phone switch off tha
+bell kharab hai
+main so raha tha
+main naha raha tha
+bhai ne galti se mana kar diya
+papa ne wapas kar diya tha
+padosi ne return kar diya
+wife ne mana kar diya tha, mujhe chahiye
+lift kharab thi
+baarish ho rahi thi
+security ulla vidala
+watchman thiruppi anupittaru
+gate pooti irundhuchu
+en phone off la irundhuchu
+naan thoongitu irundhen
+anna theriyama vendam nu sollitaar
+sorry my phone was on charging in another room
+battery died, didn't see your call
+we were at a wedding
+I had gone to drop my kids at school
+I was in a meeting and couldn't pick up
+my mobile was not reachable, no network here
+the intercom doesn't work in our building
+our door bell has been out of order
+the lift is under repair, he may have gone back
+my son picked the phone and cut it
+I couldn't hear the bell because of the TV
+I stepped out for 10 minutes
+your delivery boy just called once and cut the call
+my roommate sent him away by mistake
+my sister told him to go back
+my mother didn't know about the parcel so she refused
+my uncle said no because he didn't know
+the society guard turned him away
+security kept him waiting outside and he left
+phone charge nahi tha
+phone ki battery khatam ho gayi thi
+network nahi aa raha tha
+mai bathroom me tha
+hum log shaadi me gaye the
+ghar pe koi nahi tha
+ghanti kaam nahi karti
+doorbell kharab padi hai
+taala laga tha
+light nahi thi, bell nahi baji
+didi ne mana kar diya unhe pata nahi tha
+mummy ne lauta diya galti se
+watchman ne bhaga diya usko
+phone la charge illa
+bell velai seiyala
+naan kulichitu irundhen
+naanga kalyanathuku poyirundhom
+amma theriyama thiruppi anupitaanga
+appa vendam nu sollitaar avarukku theriyathu
+# Hindi
+गार्ड ने अंदर नहीं आने दिया
+गार्ड ने वापस भेज दिया
+गार्ड ने मना कर दिया
+गेट बंद था
+मेरा फोन बंद था
+फोन साइलेंट पर था
+घंटी खराब है
+मैं सो रहा था
+भाई ने गलती से मना कर दिया
+पापा ने वापस कर दिया था
+मेरा मोबाइल स्विच ऑफ था
+बैटरी खत्म हो गई थी
+मैं नहा रहा था
+हम शादी में गए थे
+ताला लगा हुआ था
+लिफ्ट बंद थी
+मम्मी ने गलती से लौटा दिया
+चौकीदार ने भगा दिया उसे
+पत्नी ने मना कर दिया, उसे पता नहीं था
+# Tamil
+செக்யூரிட்டி உள்ள விடல
+வாட்ச்மேன் திருப்பி அனுப்பிட்டார்
+கேட் பூட்டி இருந்துச்சு
+என் போன் ஆஃப்ல இருந்தது
+போன் சைலன்ட்ல இருந்துச்சு
+நான் தூங்கிட்டு இருந்தேன்
+அண்ணன் தெரியாம வேண்டாம்னு சொல்லிட்டார்
+போன்ல சார்ஜ் இல்ல
+பெல் வேலை செய்யல
+நான் குளிச்சிட்டு இருந்தேன்
+நாங்க கல்யாணத்துக்கு போயிருந்தோம்
+வீடு பூட்டி இருந்தது
+அம்மா தெரியாம திருப்பி அனுப்பிட்டாங்க
+வாட்ச்மேன் அவரை உள்ள விடல
+
+[nobody called or came]
+# Latin letters
+the security guard said nobody came
+nobody rang the bell
+nobody called me
+he did not call me
+the delivery boy never called
+the courier never came
+no one came here
+nobody came to my house
+I did not get any call
+kisi ne bell nahi bajayi
+kisi ne call nahi kiya
+mujhe koi call nahi aaya
+delivery wala aaya hi nahi
+koi aaya hi nahi
+yaarum koopidala
+yaarum varala
+I never got a call from him
+your guy didn't even ring the bell
+no one contacted me
+the rider did not come up
+nobody has come till now
+I was at home the whole day, no one came
+he marked it without coming
+he lied, he never came to my house
+aapka banda aaya hi nahi
+kisi ne contact nahi kiya mujhse
+delivery boy ne phone hi nahi kiya
+main to ghar pe hi tha, koi nahi aaya
+usne jhooth bola, wo aaya hi nahi
+delivery boy varave illa
+enakku call edhuvum varala
+# Hindi
+किसी ने फोन नहीं किया
+कोई आया ही नहीं
+कोई डिलीवरी वाला नहीं आया
+मुझे कोई कॉल नहीं आया
+आपके लड़के ने घंटी नहीं बजाई
+# Tamil
+யாரும் கூப்பிடல
+யாரும் வரல
+டெலிவரி பாய் வரவே இல்ல
+எனக்கு எந்த கால்லும் வரல
+
+[about the courier: does a person have to look at it?]
+# Latin letters
+person | your delivery boy was very rude to my wife
+person | the courier shouted at my mother
+person | He abused the guard and left
+person | your man misbehaved with me on the phone
+person | he asked for 50 rupees extra and I said no so he left
+person | the rider threatened me
+person | he was fighting with the watchman at the gate
+person | Very bad behaviour by your courier
+person | the delivery guy used bad language with my sister
+person | he hit my dog and shouted at my son
+person | aapka delivery boy bahut badtameez tha
+person | delivery wale ne mere papa ko gaali di
+person | guard ko gaali de raha tha
+person | aapke ladke ne jhagda kiya guard ke saath
+person | usne extra paise maange isliye maine nahi liya
+person | delivery boy ne dhamki di mujhe
+person | courier wala gate pe khade hoke chilla raha tha
+person | bahut badtameezi se baat ki usne
+person | delivery boy romba mariyadhai illama pesinaar
+person | unga aalu en appa kitta sandai pottutu ponaru
+person | delivery boy extra kaasu kettaar
+agent  | the courier was very polite, please send him again
+agent  | sorry I was rude to him, please send it again
+agent  | gali no 5 me aana
+agent  | please don't let him shout, baby sleeps
+person | Your agent was yelling at my grandmother in front of everyone
+person | the guy wanted a tip before giving me the parcel
+person | he spoke very rudely on call
+person | such rude staff you have
+person | He threw the box at the gate and walked off
+person | driver banged on the door like a madman and scared my kids
+person | he used filthy words with me
+person | Delivery boy was drunk and talking nonsense to my daughter
+person | my wife is scared of him, he stood there and screamed for ten minutes
+person | usne phone pe bahut ulta seedha bola
+person | ladka daaru pi ke aaya tha
+person | mere husband se behes ki usne
+person | delivery wale ka behaviour theek nahi tha
+person | 100 rupay zyada maang raha tha
+person | aapka banda tameez se baat nahi karta
+person | avan romba kevalama pesinan
+person | delivery aal kudichittu vandhirundhar
+person | extra 50 rupees kudutha thaan parcel nu sonnar
+agent  | my son was shouting so I could not hear the bell, come tomorrow
+agent  | I was rude on the phone, sorry, tomorrow is fine
+agent  | the dog was barking at him, come in the evening
+agent  | kids were fighting, did not hear the phone
+agent  | bacche chilla rahe the, bell sunai nahi di
+agent  | Please come tomorrow evening
+agent  | bacche ki tabiyat kharab thi, kal bhejo
+agent  | the previous courier was fine
+agent  | I am scared of dogs so tell him to call from the gate, tomorrow evening
+agent  | gali me paani bhara tha, kal bhejo
+agent  | he took the parcel back, send again tomorrow
+agent  | he wanted cash and I only have UPI
+agent  | does he charge extra for sunday
+agent  | will you charge anything extra for coming again?
+agent  | koi extra charge to nahi lagega
+agent  | koi extra charge lagega kya
+agent  | I want extra time
+agent  | I had a fight at home, was busy, come tomorrow
+agent  | I don't want extra trouble, tomorrow morning please
+agent  | ghar me ladai ho gayi thi, kal aana
+agent  | veetla sandai, naalaikku vaanga
+agent  | no need to shout, tomorrow is fine
+agent  | the boy took 2 hours, I had to leave, come tomorrow
+agent  | the driver took a wrong turn
+agent  | he asked for more time
+person | your guy argued with our watchman
+# Hindi
+person | गेट पे खड़े होकर गाली दे रहा था
+person | आपके लड़के ने मेरी माँ से बदतमीज़ी की
+person | डिलीवरी बॉय ने गार्ड से झगड़ा किया
+person | उसने एक्स्ट्रा पैसे माँगे
+person | उसने फ़ोन पर बहुत बुरी तरह बात की
+person | लड़का नशे में था
+person | आपके डिलीवरी वाले ने मेरे पति से बहस की
+person | 50 रुपये ज़्यादा माँग रहा था
+person | वो आदमी बहुत बदतमीज़ है
+# Tamil
+person | வந்தவர் என் அம்மாவை திட்டிட்டு போயிட்டார்
+person | டெலிவரி பாய் வாட்ச்மேன் கிட்ட சண்டை போட்டார்
+person | உங்க ஆள் மரியாதை இல்லாம பேசினார்
+person | அந்த பையன் ரொம்ப கேவலமா பேசுனான்
+person | ஐம்பது ரூபா கூட கேட்டான்
+person | வந்தவன் குடிச்சிட்டு வந்திருந்தான்
+
+[the parcel is damaged: a person has to look at it, or they want to send it back for that, or it only sounds like it]
+desk | the box was open so I refused
+desk | parcel was damaged
+desk | the packet was torn
+desk | box was wet and crushed
+desk | seal was broken
+desk | it was already opened by someone
+desk | the package looked tampered
+desk | the item inside was broken
+desk | packet phata hua tha
+desk | dabba khula hua tha isliye mana kiya
+desk | parcel toota hua tha
+desk | seal tuti hui thi
+desk | box geela tha
+desk | saman toota hua mila
+desk | डिब्बा फटा हुआ था
+desk | पार्सल खुला हुआ था इसलिए नहीं लिया
+desk | सील टूटी हुई थी
+desk | பாக்ஸ் உடைஞ்சிருந்தது
+desk | பார்சல் பிரிஞ்சிருந்துச்சு அதான் வாங்கல
+desk | parcel kizhinju irundhuchu
+desk | box odanju irundhuchu
+desk | seal open aagi irundhuchu
+desk | the box was open and one thing was missing
+desk | he gave me an open box
+desk | the parcel he brought was leaking
+desk | I didn't take it because the packaging was all ripped
+desk | the carton looked like someone had opened it before
+desk | bottle inside was leaking all over the box
+desk | he brought a crushed box
+desk | your parcel came half open, no way I am taking that
+desk | parcel wet ho gaya tha barish me
+desk | packing khuli hui thi, isliye return kiya
+desk | andar ka saman toota hua lag raha tha
+desk | dibba pichka hua tha
+desk | damage tha parcel
+desk | product damaged hai
+desk | ye to phata hua packet leke aaya tha
+desk | पैकेट गीला था
+desk | बॉक्स दबा हुआ और फटा हुआ था
+desk | अंदर का सामान टूटा हुआ था
+desk | पैकिंग खुली थी
+desk | பெட்டி நசுங்கி இருந்தது
+desk | பார்சல் நனைஞ்சு போயிருந்துச்சு
+desk | சீல் உடைஞ்சிருக்கு
+desk | box kizhinjirundhadhu adhan vendam nu sonnen
+desk | parcel damage aagi irundhuchu
+desk | why was the box already opened??
+desk | it was torn, that's why I refused it
+desk | packet phata tha isliye refuse kiya
+desk | box was damaged so I returned it
+desk | parcel damaged tha isliye cancel kiya
+desk | डिब्बा खुला था इसलिए मना किया
+desk | பாக்ஸ் உடைஞ்சிருந்தது அதான் வேண்டாம்னு சொன்னேன்
+desk | I refused because the seal was broken
+desk | rejected it as the packet was open
+desk | the outer box had a big hole in it
+desk | somebody already used it, the tape was cut
+desk | tape was cut and resealed
+desk | parcel looked like it was dropped, all bent
+desk | half the things were missing from the packet
+desk | bag was open and one shirt missing
+desk | courier gave me a parcel that was fully drenched
+desk | the glass is broken, I can hear it
+desk | it arrived broken last time
+desk | aapne tuta hua piece bheja tha
+desk | box ka tape kata hua tha
+desk | dabbe me chhed tha
+desk | order me se ek cheez gayab thi
+desk | parcel pura bheega hua tha
+desk | uska packet khula mila mujhe
+desk | डिब्बे में छेद था
+desk | पार्सल पूरा भीगा हुआ था
+desk | पैकेट से सामान गायब था
+desk | बॉक्स का टेप कटा हुआ था
+desk | பார்சல்ல ஓட்டை இருந்துச்சு
+desk | பாக்ஸ் ஓபன் பண்ணி இருந்தாங்க
+desk | டேப் கட் ஆகி இருந்துச்சு
+desk | parcel la ottai irundhuchu
+desk | box ah already open panni irundhanga
+desk | the tape had been cut and stuck again
+desk | there was a hole in the box
+desk | kuch saman gayab tha packet se
+desk | parcel me chhed tha isliye nahi liya
+desk | someone has used it before me
+desk | the parcel was drenched so I sent it back
+desk | the seal was removed already
+desk | पैकेट का टेप खुला हुआ था
+desk | பெட்டியில ஓட்டை இருந்தது
+desk | parcel open panni irundhuchu
+desk | tape cut aagi irundhuchu
+back | the box was torn, please cancel the order
+back | box was open, I don't want it
+back | parcel damaged tha, wapas le jao
+back | damaged parcel, return it
+back | packet was wet. cancel
+back | डिब्बा फटा था, वापस ले जाओ
+back | பாக்ஸ் உடைஞ்சிருந்தது, திருப்பி அனுப்புங்க
+back | phata hua tha, nahi chahiye mujhe
+back | the seal was broken so I don't want this anymore
+back | the box was open, take it back and don't bring it again
+-    | the gate was open
+-    | my phone was broken
+-    | will be open tomorrow
+-    | shop is open till 8
+-    | darwaza khula tha
+-    | please don't break it
+-    | phone toot gaya tha
+-    | make sure it is not damaged, come tomorrow evening
+-    | hope it's not broken. bring it tomorrow morning
+-    | the lift was broken so he left
+-    | my car broke down, come tomorrow evening
+-    | gate khula hai, aa jao kal shaam
+-    | shop khuli hai 8 baje tak
+-    | I'll open the box in front of him, tomorrow evening
+-    | can I open the parcel before paying?
+-    | road pe pani bhara tha, sab geela tha, kal aana
+-    | कल शाम को आना, पार्सल टूटना नहीं चाहिए
+-    | நாளைக்கு சாயந்திரம் வாங்க, உடையாம கொண்டு வாங்க
+-    | I had to fix a broken tap, come tomorrow evening
+-    | office was open but the guard was missing, come tomorrow morning
+-    | mera tab khula nahi, kal shaam aana
+-    | can I open the box before I pay, come tomorrow evening
+-    | parcel open panni paakalama? naalaikku saayangaalam vaanga
+-    | பார்சல் ஓபன் பண்ணி பாக்கலாமா? நாளைக்கு சாயங்காலம் வாங்க
+-    | I was missing from home, come tomorrow evening
+-    | my shop is open till 9, bring the parcel tomorrow evening
+-    | the parcel shop is open tomorrow morning, come then
+-    | bring it with tape measure tomorrow evening
+-    | red tape at the gate, come tomorrow evening
+-    | hole street ke paas, kal shaam aana
+-    | they used the wrong address, come tomorrow evening
+-    | phone was missing, call me tomorrow evening
+-    | I missed the parcel, come tomorrow evening
+-    | ek item kam mat lana, kal shaam aana

@@ -178,7 +178,7 @@ class Case:
                 break
             self.wait(.5, 9)
             asks = state["awaiting"]
-            if asks in ("confirm", "city"):
+            if asks == "confirm":
                 self.says("yes")
             elif asks in ("address", "line1", "landmark", "pincode"):
                 self.says("address")

@@ -17,7 +17,7 @@ from datetime import date
 from typing import Any
 
 from . import dates, knowledge, own_reader
-from .address import UNIT, may_hold_address
+from .address import MOVED, UNIT, house_number, may_hold_address, names_a_house
 from .agreed import (
     AT_THE_DOOR,
     NEVER_ORDERED,
@@ -34,16 +34,19 @@ from .agreed import (
 from .brands import ACTIONS, STANDARD, Answer, Rules
 from .correct import corrected, named_details
 from .guard import is_trick
+from .leave_with import IS_THERE, NOBODY_ELSE, SOMEBODY
 from .masking import is_private, mask, mask_names
 from .optout import PLAIN_STOP, SAYS_STOP
 from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
-from .understand import Understanding, only_a_time, understand, without_explanation
+from .short_answers import a_day_that_suits, in_full
+from .understand import Understanding, detect_language, only_a_time, understand, without_explanation
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
 NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
 
 MAX_UNCLEAR = 3  # messages in a row that got us no further; then a person takes over
+NOBODY_CAME, RUDE = "nobody came or called", "rude, or asked for more money"  # what customers say about the courier
 NOTES = {"prepaid": "Online payment", "address": "Address change", "rto": "Return"}
 
 # Everything a reading can change. "yes" and "stop" are left out on purpose: those two write
@@ -87,7 +90,7 @@ class Step:
 
 def new_state() -> dict[str, Any]:
     return {"day": None, "slot": None, "address": {}, "prepaid": False, "rto": False,
-            "awaiting": None, "asked_address": False, "address_ok": False, "pin_ok_for_city": None,
+            "awaiting": None, "asked_address": False, "address_ok": False,
             "unclear": 0, "done": [], "booked": None, "with_desk": False}
 
 
@@ -119,12 +122,33 @@ def first_question(order: Order, language: str | None, booked: dict | None, rule
 
 def handle(order: Order, state: dict, text: str, language: str, is_serviceable: Callable[[str], bool],
            rules: Rules = STANDARD, ask_ai: Callable[[str, str], Reading | None] | None = None) -> tuple[Step, str]:
-    u = understand(text, brand=order.brand, city=order.city,
-                   expects_address=order.reason == "ADDRESS_ISSUE" or bool(state["address"]))
-    awaiting = state["awaiting"]
+    awaiting, wrote, explains = state["awaiting"], text, False
+    if awaiting == "confirm" and state["address"] and not re.search(r"\d", text):
+        text, explains = MOVED.subn(" ", text)  # "yes, we have shifted to Noida" says why the address is right, and asks for no other
+    asks_address = awaiting in ("address", "line1", "landmark") or (awaiting == "start" and order.reason == "ADDRESS_ISSUE")
+    if asks_address or state["address"]:
+        text = a_day_that_suits(text, _days_left(state) or dates.bookable_days())
+    if not asks_address:
+        text = _in_full(state, text)
+    expects_address = (order.reason == "ADDRESS_ISSUE" or bool(state["address"])) and awaiting not in ("day", "slot")  # there "31 Dec" is no house
+    u = understand(text, brand=order.brand, city=order.city, expects_address=expects_address)
+    if text != wrote:
+        u.language, u.keeps_order = detect_language(wrote), u.keeps_order or bool(explains)
+    if asks_address and not (u.stop or UNIT.fullmatch(u.address.get("line1", ""))) and (number := house_number(text)):
+        _add_house_number(state, u, number)
+    if u.complains or u.denies:
+        state["about_courier"] = RUDE if u.complains else NOBODY_CAME
+    u.leaves_it = u.leaves_it if state["booked"] else ""  # "leave it": without a booking, that may be anything
+    if u.leaves_it:
+        u.asks_to_stop = False  # "छोड़ो"
+        if u.leaves_it == "all" and awaiting not in (None, "start", "stop") and not state["rto"]:
+            u.rto = False  # "not needed", and we had asked about a change
+    if u.leave_with and u.leave_with == state.get("leave_with"):
+        u.leave_with = ""  # they have heard what we can and cannot do about that
     if not u.stop:
         u = _with_corrections(order, state, text, u)
-    keep_it = awaiting in ("confirm", "what") and u.no_changes and not (state["prepaid"] or state["rto"])
+    no_changes = awaiting in ("confirm", "what") and u.no_changes and not (state["prepaid"] or state["rto"])
+    keep_it = no_changes and not state["booked"]
     if keep_it:
         u.yes, u.no = True, False  # "no changes needed"
     lang = rules.language(u.language or language)
@@ -136,7 +160,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     elif awaiting not in ("address", "line1", "unit", "landmark", "other_address") and not (u.stop or u.pays_cash or u.prepaid or u.no_other_address):
         if parts := named_details(text, after_yes=u.yes) - ({"number"} if not state["address"] else set()):  # that may be their phone number
             u = replace(u, wrong_parts=parts, address={}, new_address=False, new_time=False, new_slot=False)  # "the landmark is wrong"
-    reading = _read(order, state, text, u, rules, ask_ai) if not (clear or keep_it or u.wrong_parts) and (u.puzzling or doubtful(text, u)) else None
+    is_plain = clear or no_changes or bool(u.wrong_parts)
+    reading = _read(order, state, text, u, rules, ask_ai) if not is_plain and (u.puzzling or doubtful(text, u)) else None
     if reading:
         u = _from_reading(reading, u)
     no_online = u.prepaid and "prepaid" not in rules.actions
@@ -162,6 +187,24 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         state["with_desk"] = False
     step.reading = reading
     return step, lang
+
+
+def _in_full(state: dict, text: str) -> str:
+    """"24", "5" or "the last one", as the answer to what we have just asked."""
+    days = _days_left(state) or dates.bookable_days()
+    slots = _times_left(state, date.fromisoformat(state["day"])) if state["awaiting"] == "slot" and state["day"] else []
+    if state["awaiting"] in ("confirm", "what") and (state["address"] or not state["day"]):
+        return text  # there "18, not 8" is a house
+    return in_full(text, state["awaiting"], days, slots)
+
+
+def _add_house_number(state: dict, u: Understanding, number: str) -> None:
+    """"It's 45/2", when we had asked for the address or for more of it."""
+    street = state["address"].get("line1", "")
+    if not street or UNIT.fullmatch(street):
+        u.address = {**u.address, "line1": number}
+    elif not names_a_house(street):
+        u.address = {**u.address, "line1": f"{number}, {street}"}
 
 
 def _progress(state: dict) -> dict:
@@ -220,9 +263,10 @@ def doubtful(text: str, u: Understanding) -> bool:
     sure of something else, the message counts as one the rules do not understand.
     What a person has to look at, STOP, and an address are never put in doubt.
     """
-    if not u.unknown or u.stop or u.address or u.pays_cash or u.already_paid or u.already_has or u.wrong_number:
+    if not u.unknown or u.stop or u.address or u.pays_cash or u.already_paid or u.already_has or u.wrong_number or u.complains or u.damaged:
         return False
-    if u.keeps_order or u.wants_it or u.wants_change or u.no_other_address or u.none_of_them or (u.refused and u.any_time) or (u.rto and u.yes):
+    if (u.keeps_order or u.wants_it or u.wants_change or u.leaves_it or u.no_changes or u.no_other_address or u.none_of_them
+            or (u.refused and u.any_time) or (u.rto and u.yes)):
         return False  # "don't cancel", "change it", "yes, send it back": no reader knows better than the plain words
     if u.rto and (NEVER_ORDERED.search(text.lower()) or any(
             part.rto and part.unknown <= PLAIN_RETURN for part in map(understand, re.split(r"[.!?।\n]+", text)))):
@@ -241,6 +285,8 @@ def doubtful(text: str, u: Understanding) -> bool:
         return not (u.day or u.slot or (u.new_time and len(text.split()) < 5))  # "can he come at 5?" has an answer to our question in it
     if other.intent == "another_time" and ((u.day and u.slot) or u.several_times):
         return False  # "not that day, I have an exam. Thursday afternoon"
+    if other.intent in ("return", "stop_messages") and u.refused and not (u.no or u.rto):
+        return False  # "it's late now, don't come today" is about the day
     return other.intent != "refuses" and not (u.asks_discount and other.intent == "deliver")
 
 
@@ -256,17 +302,19 @@ def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
     for_the_desk = state.get("with_desk") or _missed(state)
     if not for_the_desk and state["awaiting"] not in ("line1", "landmark") and (answer := knowledge.find(text, rules.answers)):
         return Reading("rule", answer=answer, by="brand")
-    waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "unit", "landmark", "pincode", "city", "other_address")
+    waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "unit", "landmark", "pincode", "other_address")
                            or (state["awaiting"] == "start" and order.reason == "ADDRESS_ISSUE"))
-    if waiting_for_address or u.address:
-        return None
-    if ask_ai and not (is_private(text) or may_hold_address(text)):
+    if u.address or (waiting_for_address and (state["address"] or state["awaiting"] not in ("start", "address") or len(text.split()) < 4)):
+        return None  # "Hub Mall", "Block C, Janakpuri": our reader knows no places
+    if ask_ai and not (waiting_for_address or is_private(text) or may_hold_address(text)):
         hidden = (order.name, *order.surname.split(), order.line1)
         if reading := ask_ai(mask_names(mask(text, hidden)), _question(order, state, "en", rules)):
             return reading
     reading = None if u.pays_cash else own_reader.read(text)
     if reading and state["booked"] and reading.intent in ("return", "pay_online"):
         return None  # "no, leave it": a guess must not put a booked delivery in doubt
+    if reading and reading.intent == "person" and SOMEBODY.search(text.lower()):
+        return None  # "the guard did not let him in": a guard is a person, but not the one from our desk
     if reading and u.maybe_day and reading.intent == "deliver" and reading.chance < own_reader.SURE_OF_A_DAY:
         return None  # "will it rain tomorrow?"
     return reading
@@ -303,9 +351,11 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             return _to_desk(lang, "wants fewer messages, but did not write STOP")
         state["awaiting"] = "stop"
         return Step([say("opt_out_hint", lang)])
-    if u.already_paid or u.already_has or (u.wrong_number and not u.wrong_parts) or (u.wants_human and not u.is_request):
+    if u.already_paid or u.already_has or (u.wrong_number and not u.wrong_parts) or (u.damaged and not u.rto) or (
+            (u.wants_human or u.complains) and not u.is_request):
         why = ("says it is already delivered" if u.already_has else "says it is already paid" if u.already_paid
-               else "says it is the wrong number" if u.wrong_number else "asked for a person")
+               else "says the parcel is damaged" if u.damaged else "says it is the wrong number" if u.wrong_number
+               else "complains about the courier" if u.complains else "asked for a person")
         return _to_desk(lang, why)
     if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
         return _to_desk(lang, "wrote again")  # an "ok" does not take the case back from the desk
@@ -320,9 +370,14 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         _clear(state)
         return Step([say("close_politely", lang)], status=CLOSED, note="angry")
 
+    allowed = knowledge.find(text, rules.answers) if _wishes_somebody(u) else None  # who may take the parcel, in the brand's own words
+    if allowed and allowed.person:
+        return _answer(order, state, allowed, lang, rules)
     awaiting = state["awaiting"]
     ask_again = _hear_refusals(state, u)
     changed = _merge(state, u)
+    if awaiting in ("confirm", "what") and bool(state["day"]) != bool(state["slot"]):
+        changed = True  # "nobody is home tomorrow evening", and that is what we had proposed. When else?
     if u.refused and (u.new_time or u.new_slot) and awaiting in (None, "change") and not _pending(state) and (booked := state["booked"]) \
             and booked["slot"] in _times_left(state, date.fromisoformat(booked["date"])):
         state["awaiting"] = "change"
@@ -349,28 +404,34 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         if not question:
             state["awaiting"] = "line1" if u.new_address else "slot" if state["day"] else "day"
             question = _question(order, state, lang, rules)
-        return _also(order, state, u, lang, Step([question]))
-    if not changed and awaiting in ("landmark", "line1") and not (u.asks_discount or u.asks_something or u.new_address):
+        return _also(order, state, u, lang, Step([question]), allowed)
+    if not changed and awaiting in ("landmark", "line1") and not (u.asks_discount or u.asks_something or u.new_address or u.leave_with):
         changed = _take_free_text(state, awaiting, text, u)
 
     if not changed:
+        if u.leaves_it and awaiting not in (None, "change", "stop", "what"):
+            return _drop_change(order, state, lang, rules)
+        if state["booked"] and u.no_changes and awaiting in ("confirm", "what") and _pending(state):
+            return Step([_question(order, state, lang, rules)])  # no change to this, or to what is booked? They have to say yes
         if awaiting == "other_address" and (u.no_other_address or u.no):
             state["rto"] = True  # then a return is all we can offer, and they still have to confirm it
         elif awaiting == "other_address" and not (u.asks_something or u.asks_discount or u.new_address):
             return Step([_question(order, state, lang, rules)])
-        elif awaiting == "city" and u.yes:
-            state["pin_ok_for_city"] = state["address"].get("pincode")
         elif awaiting == "confirm" and (u.yes or u.rto) and _clear_yes(state, u):
             if state["day"] and (question := _time_question(state, lang)):
                 return Step([question])  # they took so long that the time we offered has passed
             return _confirmed(order, state, lang, rules)
         elif awaiting == "confirm" and (u.yes or u.rto or u.keeps_order or u.is_request):
-            return _also(order, state, u, lang, Step([_question(order, state, lang, rules)]))  # rather than book what they may be correcting
+            return _also(order, state, u, lang, Step([_question(order, state, lang, rules)]), allowed)  # rather than book what they may be correcting
         elif awaiting == "confirm" and (u.no or u.wants_change):
             if state["rto"] or (state["prepaid"] and not (state["address"] or state["day"])):
                 _clear(state)  # that was all we asked
             state["awaiting"] = "what" if _pending(state) else None
-            return Step([say("what_to_change", lang, rules.tone)])
+            stands = [say("stays_booked", lang, when=_booked_for(state, lang))] if u.no and state["booked"] and not _missed(state) else []
+            return Step([" ".join([say("what_to_change", lang, rules.tone), *stands])])
+        elif awaiting == "what" and state["booked"] and (u.no or u.leaves_it or (u.yes and _clear_yes(state, u))):
+            _clear(state)  # "nothing", "ok": we have just told them what is booked
+            return Step([say("all_set", lang, rules.tone)], status=RESOLVED)
         elif awaiting == "what" and u.wants_change:
             return Step([_question(order, state, lang, rules)])
         elif awaiting == "start" and u.yes and not u.keeps_order and order.reason == "COD_NOT_READY" and "prepaid" in rules.actions:
@@ -386,9 +447,9 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         elif awaiting == "stop" and u.yes and not u.keeps_order and not _pending(state):
             return Step([_question(order, state, lang, rules)])  # "ok" is not STOP, and stopping cannot be undone
         elif state["booked"] and u.no and not u.is_request and awaiting not in (None, "change", "stop"):
-            _clear(state)  # they drop the change, so the booking stands
-            state["awaiting"] = "change"
-            return Step([_question(order, state, lang, rules)])
+            return _drop_change(order, state, lang, rules)
+        elif state["booked"] and not _pending(state) and _wishes_somebody(u):
+            return _tell(order, state, _about_somebody(order, state, lang, allowed), lang, rules)
         elif state["booked"] and not _pending(state) and awaiting in (None, "change", "stop") and not (
                 u.asks_something or u.wants_change or (awaiting == "change" and u.yes)):  # those want something
             return Step([say("all_set", lang, rules.tone)], status=RESOLVED)
@@ -396,7 +457,7 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             return _off_topic(order, state, u, lang, rules)
 
     step = _next(order, state, lang, is_serviceable, rules)
-    return _also(order, state, u, lang, step)
+    return _also(order, state, u, lang, step, allowed)
 
 
 def _ask_for(order: Order, state: dict, parts: set[str], lang: str, is_serviceable: Callable[[str], bool], rules: Rules) -> Step:
@@ -425,6 +486,17 @@ def _ask_for(order: Order, state: dict, parts: set[str], lang: str, is_serviceab
     return Step([_question(order, state, lang, rules)])
 
 
+def _drop_change(order: Order, state: dict, lang: str, rules: Rules) -> Step:
+    """The booking stands, and we say so."""
+    _clear(state)
+    state["awaiting"] = "change"
+    return Step([_question(order, state, lang, rules)])
+
+
+def _booked_for(state: dict, lang: str) -> str:
+    return when(date.fromisoformat(state["booked"]["date"]), state["booked"]["slot"], lang)
+
+
 def _missed(state: dict) -> bool:
     """The time we booked is over. The TMS does not tell us whether the parcel came."""
     if not state["booked"]:
@@ -439,8 +511,8 @@ def _long_over(state: dict) -> bool:
 
 def _clear_yes(state: dict, u: Understanding) -> bool:
     """A yes and nothing else. "Yes, I won't be home" has a yes in it, but must not book."""
-    if u.refused:
-        return False  # "yes, before Wednesday"
+    if u.refused or u.hour == "odd" or _wishes_somebody(u):
+        return False  # "yes, before Wednesday", "yes, after 8", "yes, leave it with the guard": first they hear what we can do
     extra = set(u.besides_yes)
     if state["rto"]:
         extra -= WITH_RETURN if extra & SENDS_BACK else set()  # "yes, it is my order" sends nothing back
@@ -481,12 +553,31 @@ def _told(order: Order, state: dict, u: Understanding, lang: str) -> str:
     return say(key, lang, brand=order.brand, item=order.item, amount=order.amount)
 
 
-def _also(order: Order, state: dict, u: Understanding, lang: str, step: Step) -> Step:
+def _wishes_somebody(u: Understanding) -> bool:
+    return u.leave_with not in ("", NOBODY_ELSE, IS_THERE)
+
+
+def _about_somebody(order: Order, state: dict, lang: str, allowed: Answer | None) -> str:
+    """
+    What we can say to "leave it with the guard": it goes into the booking as a note, and nobody knows what
+    the courier will do. Unless the brand has a rule for it.
+    """
+    if allowed:
+        return allowed.text(lang)
+    paid = state["prepaid"] or "prepaid" in state["done"]
+    return say("with_somebody_prepaid" if paid else "with_somebody", lang, amount=order.amount)
+
+
+def _also(order: Order, state: dict, u: Understanding, lang: str, step: Step, allowed: Answer | None = None) -> Step:
     """Before our question, what else they wanted in the same message: a discount, or to know what it costs."""
     if u.asks_discount:
         step.replies.insert(0, say("no_promise_short", lang))
-    elif u.asks_what:
+    elif u.asks_what or (u.about and u.keeps_order):
         step.replies.insert(0, _told(order, state, u, lang))
+    elif u.hour == "odd" or (u.hour and u.yes and state["awaiting"] == "confirm"):
+        step.replies.insert(0, say("about_exact_time", lang))  # "tomorrow at 10 pm", "yes, at 5 sharp"
+    if _wishes_somebody(u):
+        step.replies.insert(0, _about_somebody(order, state, lang, allowed))
     return step
 
 
@@ -511,7 +602,7 @@ def _question(order: Order, state: dict, lang: str, rules: Rules) -> str:
     """
     awaiting = state["awaiting"]
     if awaiting == "confirm":
-        return say("confirm", lang, summary=_summary(order, state, lang, rules))
+        return _read_out(order, state, lang, rules)
     if awaiting == "day":
         return _ask_day(state, lang)
     if awaiting == "slot" and state["day"]:
@@ -519,25 +610,29 @@ def _question(order: Order, state: dict, lang: str, rules: Rules) -> str:
     if awaiting == "what":
         return say("what_to_change", lang, rules.tone)
     if awaiting in ("line1", "unit", "landmark", "pincode"):
-        return say(f"need_{awaiting}", lang)
+        return say("need_street" if awaiting == "line1" and state["address"].get("line1") else f"need_{awaiting}", lang)
     if awaiting == "other_address":
         return say("other_address", lang)
-    if awaiting == "city":
-        return say("pincode_city", lang, pincode=state["address"]["pincode"], city=order.city)
     if awaiting == "stop":
         return say("opt_out_hint", lang)
     if state["booked"]:
-        return say("already_booked", lang, when=when(date.fromisoformat(state["booked"]["date"]), state["booked"]["slot"], lang))
+        return say("already_booked", lang, when=_booked_for(state, lang))
     return _ask(order, lang, rules)
 
 
 def _merge(state: dict, u: Understanding) -> bool:
     """Add what the customer said to the decision. True if it changed anything."""
     before = (state["day"], state["slot"], dict(state["address"]), state["prepaid"], state["rto"])
+    if u.leave_with:
+        state["leave_with"] = u.leave_with
+        if _wishes_somebody(u):  # the days when they are not at home are possible again
+            state["refused"] = [what for what in state.get("refused", ()) if what in u.refused]
     if u.rto:
         state.update(day=None, slot=None, address={}, prepaid=False, rto=True)
     else:
         if u.day:
+            if (booked := state["booked"]) and not u.slot and state["day"] and state["day"] != str(u.day) == booked["date"]:
+                state["slot"] = booked["slot"]  # "no, keep Tuesday": as booked, and not at the time we proposed for another day
             state["day"] = u.day.isoformat()
         if u.slot or (u.same_time and state["booked"]):
             state["slot"] = u.slot or state["booked"]["slot"]
@@ -563,8 +658,8 @@ def _add_address(state: dict, new: dict[str, str]) -> None:
     old = state["address"]
     if state["awaiting"] == "other_address" and "line1" in new:
         old = {}  # another place, so not with the landmark of the first one
-    if UNIT.fullmatch(old.get("line1", "")) and "line1" in new and not any(c.isdigit() for c in new["line1"]):
-        new = {**new, "line1": f"{old['line1']}, {new['line1']}"}  # "Flat 302", and then "Tulsi Road"
+    if UNIT.fullmatch(old.get("line1", "")) and "line1" in new and not names_a_house(new["line1"]):
+        new = {**new, "line1": f"{old['line1']}, {new['line1']}"}  # "Flat 302", and then "3rd Main, Tulsi Road"
     state["address"] = {**old, **new}
 
 
@@ -610,7 +705,7 @@ def _next(order: Order, state: dict, lang: str, is_serviceable: Callable[[str], 
             _clear(state)
             return Step([_done_reattempt(state, lang, rules)], status=RESOLVED)
     state["awaiting"] = "confirm"
-    return Step([say("confirm", lang, summary=_summary(order, state, lang, rules))])
+    return Step([_read_out(order, state, lang, rules)])
 
 
 def _address_question(order: Order, state: dict, lang: str, is_serviceable: Callable[[str], bool]) -> str | None:
@@ -633,15 +728,11 @@ def _address_question(order: Order, state: dict, lang: str, is_serviceable: Call
             del address["pincode"]
             state["awaiting"] = "other_address"
             return f"{say('pincode_unserviceable', lang, pincode=pincode)} {say('other_address', lang)}"
-        expected = CITY_PINS.get(order.city)
-        if expected and not pincode.startswith(expected) and state["pin_ok_for_city"] != pincode:
-            state["awaiting"] = "city"
-            return say("pincode_city", lang, pincode=pincode, city=order.city)
     if not address.get("line1") and (saved := state.get("saved_address")):
         address.update({**saved, **address})  # "sorry, the pincode is 411021", after we saved the rest
     if not address.get("line1") or UNIT.fullmatch(address["line1"]):
         state["awaiting"] = "line1"  # never the street on file without asking: that may be what is wrong
-        return say("need_line1", lang)
+        return say("need_street" if address.get("line1") else "need_line1", lang)
     for part in ("landmark", "pincode"):
         if not address.get(part):
             state["awaiting"] = part
@@ -654,8 +745,9 @@ def _time_question(state: dict, lang: str) -> str | None:
     if booked and state["slot"] and not state["day"] and state["awaiting"] != "day" and \
             state["slot"] in dates.open_slots(date.fromisoformat(booked["date"])):
         state["day"] = booked["date"]  # "make it morning": the same day, which they still have to confirm
-    if booked and state["day"] == booked["date"] and not state["slot"] and not (state["address"] or state["prepaid"]):
-        state["slot"] = booked["slot"]  # "are you coming tomorrow?": yes, as booked
+    if booked and state["day"] and not state["slot"] and state["awaiting"] != "slot" and \
+            booked["slot"] in _times_left(state, date.fromisoformat(state["day"])):
+        state["slot"] = booked["slot"]  # "are you coming tomorrow?": yes, as booked. "Make it Thursday": at the same time
     if not state["day"]:
         if not state["slot"] and (state["address"] or state["prepaid"]):
             return None  # fix that first; the day is asked afterwards
@@ -731,6 +823,15 @@ def _ask_slot(state: dict, lang: str, is_over: bool = False) -> str:
     return say(key, lang, day=day_name(day, lang), slots=" / ".join(SLOT[lang][s] for s in slots))
 
 
+def _read_out(order: Order, state: dict, lang: str, rules: Rules) -> str:
+    """What we are about to write, for their yes. A pincode of another city may be a slip, or the place they moved to: we say so."""
+    question = say("confirm", lang, summary=_summary(order, state, lang, rules))
+    pincode = state["address"].get("pincode")
+    if not pincode or pincode.startswith(CITY_PINS.get(order.city, "")):
+        return question
+    return f"{say('pincode_city', lang, pincode=pincode, city=order.city)} {question}"
+
+
 def _summary(order: Order, state: dict, lang: str, rules: Rules) -> str:
     if state["rto"]:
         return say("part_rto" if "rto" in rules.actions else "part_rto_without_rto", lang)
@@ -754,8 +855,15 @@ def _writes(order: Order, state: dict) -> list[tuple[str, dict[str, Any]]]:
     if state["prepaid"]:
         writes.append(("prepaid", {"mode": "prepaid"}))
     if state["day"]:
-        writes.append(("reattempt", {"date": state["day"], "slot": state["slot"], "note": "Confirmed by customer on chat"}))
+        writes.append(("reattempt", {"date": state["day"], "slot": state["slot"], "note": _note(state)}))
     return writes
+
+
+def _note(state: dict) -> str:
+    """For the courier, in the TMS. In our own words, because what the customer wrote may hold a name or a number."""
+    where = state.get("leave_with")
+    wish = "" if not where else ". Asks to give it to nobody else" if where == NOBODY_ELSE else f". Asks to leave it {where}"
+    return f"Confirmed by customer on chat{wish}"
 
 
 def suggestions(order: Order, state: dict, status: str, lang: str, rules: Rules = STANDARD) -> list[str]:
@@ -767,8 +875,6 @@ def suggestions(order: Order, state: dict, status: str, lang: str, rules: Rules 
     soon = [when(d, s, lang) for d in days[:2] for s in ("morning", "evening") if s in _times_left(state, d)][:3]
     if awaiting == "confirm":
         return [button("yes"), button("change")]
-    if awaiting == "city":
-        return [button("yes")]
     if awaiting == "what":
         return [button(part) for part in ((["day", "time"] if state["day"] else []) + (["unit", "landmark", "pincode"] if state["address"] else []))]
     if awaiting == "stop":

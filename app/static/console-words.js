@@ -15,6 +15,7 @@ const EVENT = {
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
   PARCEL_OUT_FOR_DELIVERY: "Out for delivery", PARCEL_DELIVERED: "Delivered", PARCEL_FAILED_AGAIN: "Delivery failed again", PARCEL_RETURNED: "Went back to the brand",
   DELIVERY_FAILED_AGAIN: "Delivery failed again", DESK_ASSIGNED: "Case given", SUSPICIOUS_MESSAGE: "Suspicious message",
+  WISH_FOR_THE_COURIER: "Who should take the parcel", ABOUT_THE_COURIER: "What they say about the courier",
   TMS_CHANGE_NOT_SENT: "Not changed: the parcel is closed in the TMS",
   BOOKING_MOVED: "Moved by somebody else in the TMS", BOOKING_CANCELLED: "Cancelled by somebody else in the TMS", BOOKING_RETURNED: "Returned by somebody else in the TMS",
   INCIDENT_REPORTED: "Something went wrong, reported",
@@ -32,7 +33,7 @@ const SAID = { our_write: "confirmed by the TMS", polling: "the TMS said so when
 const RESOLUTION = { booked: "Booked again", returned: "Sent back", informed: "Question answered", brand_takes_over: "The brand takes over", not_reached: "Could not be reached", duplicate: "Same case twice", other: "Another way" };
 const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", prepaid: "Switch to online payment", rto: "Return the order", opt_out: "Record the opt-out" };
 const WHY = {
-  no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", not_understood: "Not understood three times", claim: "Says it is paid, delivered, or not them",
+  no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", complaint: "Complained about the courier", damaged: "Parcel is damaged", not_understood: "Not understood three times", claim: "Says it is paid, delivered, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
   tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", paused: "The agent was paused", messages: "Wants fewer messages", no_consent: "No consent for WhatsApp, phone them", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
 };

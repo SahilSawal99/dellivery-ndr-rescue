@@ -135,9 +135,20 @@ def test_a_guess_does_not_put_a_booked_delivery_in_doubt(text):
     assert "send the order back" not in " ".join(step.replies) and state["booked"] and not state["rto"]
 
 
-def test_an_address_is_not_taken_for_something_else():
+@pytest.mark.parametrize("place", [
+    "Hub Mall", "city pride", "LIC building", "sarojini market", "bus stop", "Block C, Janakpuri", "yellow house after the bridge",
+    "the white building with a red gate", "petrol pump ke aage left side", "bus stand pakkathu theru", "Andheri East Marol Naka",
+    "ask anyone for Sharma ji's house", "मंदिर के पीछे वाला घर", "கோயிலுக்கு பின்னாடி இருக்க வீடு"])
+def test_an_address_is_not_taken_for_something_else(place):
     order, state = replace(ORDER, reason="ADDRESS_ISSUE"), agent.new_state() | {"awaiting": "start"}
-    assert handle(order, state, "my wife bought the same thing already so no use now")[0].reading is None
+    step = handle(order, state, place)[0]
+    assert step.reading is None and step.status == "waiting" and not state["rto"]
+
+
+def test_who_has_to_send_an_address_may_write_something_else_too():
+    order, state = replace(ORDER, reason="ADDRESS_ISSUE"), agent.new_state() | {"awaiting": "start"}
+    step = handle(order, state, "my wife bought the same thing already so no use now")[0]
+    assert step.reading.intent == "return" and state["awaiting"] == "confirm" and not step.writes  # asked, and not done
 
 
 # -- when it may question the rules -------------------------------------------------------------------------
