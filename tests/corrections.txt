@@ -178,6 +178,144 @@ flat 18 | flat 18 rose villa baner road | = | =
 flat 18, not 8 | flat 18 rose villa baner road | = | =
 rose garden, not rose villa | flat 8 rose garden baner road | = | =
 
+# Only the street, the building or the area is wrong: the rest stays.
+[Flat 8, Rose Villa, Baner Road, near SBI, 411045]
+the street is Hill Road | Flat 8, Rose Villa, Hill Road | = | =
+street name is Hill Road, not Baner Road | Flat 8, Rose Villa, Hill Road | = | =
+No, the road is Hill Road | Flat 8, Rose Villa, Hill Road | = | =
+sorry the building name is Lotus Heights | Flat 8, Lotus Heights, Baner Road | = | =
+society ka naam Lotus Heights hai | Flat 8, Lotus Heights, Baner Road | = | =
+building ka naam galat hai, Lotus Heights hai | Flat 8, Lotus Heights, Baner Road | = | =
+road ka naam Hill Road hai | Flat 8, Rose Villa, Hill Road | = | =
+change Baner Road to Hill Road | Flat 8, Rose Villa, Hill Road | = | =
+please change Rose Villa to Lotus Heights | Flat 8, Lotus Heights, Baner Road | = | =
+replace Rose Villa with Lotus Heights | Flat 8, Lotus Heights, Baner Road | = | =
+Rose Villa ko Lotus Heights kar do | Flat 8, Lotus Heights, Baner Road | = | =
+Rose Villa ki jagah Lotus Heights likho | Flat 8, Lotus Heights, Baner Road | = | =
+Baner Road ke badle Hill Road | Flat 8, Rose Villa, Hill Road | = | =
+instead of Rose Villa write Lotus Heights | Flat 8, Lotus Heights, Baner Road | = | =
+it should be Lotus Heights instead of Rose Villa | Flat 8, Lotus Heights, Baner Road | = | =
+change 8 to 18 | Flat 18, Rose Villa, Baner Road | = | =
+flat 8 ko 18 kar do | Flat 18, Rose Villa, Baner Road | = | =
+8 ki jagah 18 | Flat 18, Rose Villa, Baner Road | = | =
+change the flat number to 18 | Flat 18, Rose Villa, Baner Road | = | =
+flat number ko 18 kar do | Flat 18, Rose Villa, Baner Road | = | =
+building name is Sunrise | Flat 8, Sunrise, Baner Road | = | =
+the society is Sunrise Enclave | Flat 8, Sunrise Enclave, Baner Road | = | =
+फ्लैट 8 की जगह 18 | Flat 18, Rose Villa, Baner Road | = | =
+Rose Villa ku badhila Lotus Heights podunga | Flat 8, Lotus Heights, Baner Road | = | =
+the road is dug up | = | = | =
+the building is old | = | = | =
+gali patli hai | = | = | =
+the street is narrow, come by bike | = | = | =
+the building is easy to find | = | = | =
+road is under construction | = | = | =
+the area is safe | = | = | =
+the building name is correct | = | = | =
+street is right, but flat is 18 | Flat 18, Rose Villa, Baner Road | = | =
+building sahi hai par flat 18 hai | Flat 18, Rose Villa, Baner Road | = | =
+road is Hill Road and flat number is 18 | Flat 18, Rose Villa, Hill Road | = | =
+building name is Lotus Heights and flat 18 | Flat 18, Lotus Heights, Baner Road | = | =
+
+[Flat 12, Lake View Apartments, Koregaon Park Road, near SBI, 411045]
+building ka naam Lake Side Apartments hai | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+it's Lake Side, not Lake View | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+the street name is North Main Road | Flat 12, Lake View Apartments, North Main Road | = | =
+the street name is wrong. It should be North Main Road | Flat 12, Lake View Apartments, North Main Road | = | =
+please correct the building name to Lake Side Apartments | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+can you change the street to North Main Road | Flat 12, Lake View Apartments, North Main Road | = | =
+you wrote Lake View, it is Lake Side | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+society name should be Lake Side Apartments | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+make the road North Main Road | Flat 12, Lake View Apartments, North Main Road | = | =
+building: Lake Side Apartments | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+sab sahi hai bas building ka naam Lake Side Apartments hai | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+everything is right but the street is North Main Road | Flat 12, Lake View Apartments, North Main Road | = | =
+building ka naam badal do, Lake Side Apartments | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+road galat hai, North Main Road hai | Flat 12, Lake View Apartments, North Main Road | = | =
+Lake View nahi Lake Side likhiye | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+Koregaon Park Road ko North Main Road se badal do | Flat 12, Lake View Apartments, North Main Road | = | =
+12 ki jagah 21 karo | Flat 21, Lake View Apartments, Koregaon Park Road | = | =
+instead of 12 put 21 | Flat 21, Lake View Apartments, Koregaon Park Road | = | =
+flat should be changed to 21 | Flat 21, Lake View Apartments, Koregaon Park Road | = | =
+building name Lake Side podunga | Flat 12, Lake Side, Koregaon Park Road | = | =
+theru peyar North Main Road | Flat 12, Lake View Apartments, North Main Road | = | =
+building peru Lake Side Apartments | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+Lake View illa, Lake Side | Flat 12, Lake Side Apartments, Koregaon Park Road | = | =
+lift is not working in the building | = | = | =
+the society has two gates | = | = | =
+building ka guard parcel le lega | = | = | =
+road pe kaam chal raha hai | = | = | =
+the road is closed for repair, come from the back side | = | = | =
+is the building name right? | = | = | =
+
+[A-7, Green Meadows, Link Road, Malad, near SBI, 411045]
+No, Tilak Road | A-7, Green Meadows, Tilak Road, Malad | = | =
+wrong street. Tilak Road | A-7, Green Meadows, Tilak Road, Malad | = | =
+you got the building wrong, it's Blue Meadows | A-7, Blue Meadows, Link Road, Malad | = | =
+Blue Meadows please, not Green Meadows | A-7, Blue Meadows, Link Road, Malad | = | =
+small correction, the building name is Blue Meadows | A-7, Blue Meadows, Link Road, Malad | = | =
+there is a mistake in the street name, it's Tilak Road | A-7, Green Meadows, Tilak Road, Malad | = | =
+Malad nahi, Kandivali | A-7, Green Meadows, Link Road, Kandivali | = | =
+area Malad West hai | A-7, Green Meadows, Link Road, Malad West | = | =
+it should say Malad West | A-7, Green Meadows, Link Road, Malad West | = | =
+house number is A-17 and road is Tilak Road | A-17, Green Meadows, Tilak Road, Malad | = | =
+A-17 hai, A-7 nahi | A-17, Green Meadows, Link Road, Malad | = | =
+wing B hai | B-7, Green Meadows, Link Road, Malad | = | =
+add 3rd floor | A-7, 3rd floor, Green Meadows, Link Road, Malad | = | =
+
+[flat 5, sai krupa, station road, near SBI, 411045]
+road ka naam tilak road hai | flat 5, sai krupa, tilak road | = | =
+building name is om sadan | flat 5, om sadan, station road | = | =
+sai krupa ki jagah om sadan | flat 5, om sadan, station road | = | =
+tilak road, not station road | flat 5, sai krupa, tilak road | = | =
+it's tilak road | flat 5, sai krupa, tilak road | = | =
+tilak road hai bhai | flat 5, sai krupa, tilak road | = | =
+society is om sadan not sai krupa | flat 5, om sadan, station road | = | =
+the lane is very small | = | = | =
+street light is not there | = | = | =
+building ke neeche shop hai | = | = | =
+
+[मकान 12, लेक व्यू अपार्टमेंट, गांधी रोड, near SBI, 411045]
+बिल्डिंग का नाम सनशाइन टावर है | मकान 12, सनशाइन टावर, गांधी रोड | = | =
+गांधी रोड नहीं, नेहरू रोड | मकान 12, लेक व्यू अपार्टमेंट, नेहरू रोड | = | =
+गली का नाम गलत है, नेहरू रोड है | मकान 12, लेक व्यू अपार्टमेंट, नेहरू रोड | = | =
+12 की जगह 21 कर दीजिए | मकान 21, लेक व्यू अपार्टमेंट, गांधी रोड | = | =
+गली बहुत पतली है | = | = | =
+
+[फ्लैट 3, गोकुल धाम, स्टेशन रोड, near SBI, 411045]
+सड़क का नाम तिलक रोड है | फ्लैट 3, गोकुल धाम, तिलक रोड | = | =
+गोकुल धाम नहीं, वृंदावन धाम | फ्लैट 3, वृंदावन धाम, स्टेशन रोड | = | =
+सब सही है बस बिल्डिंग का नाम वृंदावन धाम है | फ्लैट 3, वृंदावन धाम, स्टेशन रोड | = | =
+स्टेशन रोड के बदले तिलक रोड लिखिए | फ्लैट 3, गोकुल धाम, तिलक रोड | = | =
+तिलक रोड | फ्लैट 3, गोकुल धाम, तिलक रोड | = | =
+
+[மனை 12, லேக் வியூ அபார்ட்மெண்ட், காந்தி சாலை, near SBI, 411045]
+பில்டிங் பேர் சன்ஷைன் டவர் | மனை 12, சன்ஷைன் டவர், காந்தி சாலை | = | =
+காந்தி சாலை இல்ல, நேரு சாலை | மனை 12, லேக் வியூ அபார்ட்மெண்ட், நேரு சாலை | = | =
+தெரு பெயர் தப்பு, நேரு சாலை | மனை 12, லேக் வியூ அபார்ட்மெண்ட், நேரு சாலை | = | =
+12க்கு பதிலா 21 போடுங்க | மனை 21, லேக் வியூ அபார்ட்மெண்ட், காந்தி சாலை | = | =
+
+[Flat 3, Gokulam Illam, Station Road, near SBI, 411045]
+theru per Thilagar Theru | Flat 3, Gokulam Illam, Thilagar Theru | = | =
+ellam seri aana theru peyar Thilagar Theru | Flat 3, Gokulam Illam, Thilagar Theru | = | =
+Station Road illa Thilagar Theru | Flat 3, Gokulam Illam, Thilagar Theru | = | =
+Thilagar Theru dhaan | Flat 3, Gokulam Illam, Thilagar Theru | = | =
+
+[फ्लैट 8, रोज़ विला, बानेर रोड, near SBI, 411045]
+सोसाइटी का नाम लोटस हाइट्स है | फ्लैट 8, लोटस हाइट्स, बानेर रोड | = | =
+रोड का नाम हिल रोड है | फ्लैट 8, रोज़ विला, हिल रोड | = | =
+रोज़ विला की जगह लोटस हाइट्स लिखो | फ्लैट 8, लोटस हाइट्स, बानेर रोड | = | =
+
+[பிளாட் 8, ரோஸ் வில்லா, பானர் ரோடு, near SBI, 411045]
+தெரு பெயர் ஹில் ரோடு | பிளாட் 8, ரோஸ் வில்லா, ஹில் ரோடு | = | =
+பில்டிங் பெயர் லோட்டஸ் டவர் | பிளாட் 8, லோட்டஸ் டவர், பானர் ரோடு | = | =
+ரோஸ் வில்லாக்கு பதிலா லோட்டஸ் டவர் | பிளாட் 8, லோட்டஸ் டவர், பானர் ரோடு | = | =
+
+[பிளாட் 3, கோகுலம் இல்லம், ஸ்டேஷன் ரோடு, near SBI, 411045]
+ரோடு பெயர் திலகர் ரோடு | பிளாட் 3, கோகுலம் இல்லம், திலகர் ரோடு | = | =
+திலகர் ரோடு | பிளாட் 3, கோகுலம் இல்லம், திலகர் ரோடு | = | =
+எல்லாம் சரி, ஆனா தெரு பெயர் திலகர் தெரு | பிளாட் 3, கோகுலம் இல்லம், திலகர் தெரு | = | =
+
 [no correction]
 evening, not morning
 tomorrow, not today

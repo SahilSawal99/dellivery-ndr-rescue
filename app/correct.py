@@ -6,33 +6,35 @@ address.find_address(), and the customer sees the whole address again before any
 """
 import re
 
-from .address import HOME_IS_NEAR, LANDMARK, best_pincode, has_time, is_talk, tidy
+from .address import A_KIND, CALLED, HOME_IS_NEAR, KINDS, LANDMARK, ONLY_THIS, best_pincode, has_time, is_talk, says_a_name, tidy
 from .numerals import dates_in
 
 _NAME = "flat|house|door|plot|shop|room|makan|ghar|apartment|apt|unit|फ्लैट|मकान|घर|दुकान|வீட்டு|வீடு|கதவு|பிளாட்|ப்ளாட்"
 _NO = r"numbers?|nambar|no\.?|num|नंबर|नम्बर|எண்|நம்பர்"
 _LABEL = rf"(?:(?:{_NAME})(?: (?:ka|का))?(?: (?:{_NO}))?|(?:{_NO}))"
 _NUMBER = r"(?:[a-z]{1,2}[ -]?)?\d{1,5}(?: ?[a-z](?![a-z]))?(?:[/-][a-z0-9]{1,4}){0,2}"
-_IS = r"(?:(?:is|are|hai|h|to|ko|should be|must be|will be|has to be|hona chahiye)(?![a-z])|(?:है|को)(?![\u0900-\u0963])|=|:|-)"  # and not the "H" of "Hope Farm"
+_IS = r"(?:(?:(?:(?:should|must|has to|needs to) be )?(?:changed|corrected|updated) to|is|are|hai|h|to|ko|should be|must be|will be|has to be|hona chahiye)(?![a-z])|(?:है|को)(?![\u0900-\u0963])|=|:|-)"  # and not the "H" of "Hope Farm"
 _LANDMARK = r"(?:(?:nearest|near ?by|closest|main) )?(?:land ?mark|लैंडमार्क|அடையாளம்|லேண்ட்மார்க்)(?: (?:ka naam|name|का नाम))?"
 _WRONG = r"(?:is |was |are )?(?:wrong|incorrect|not (?:right|correct)|galat|thappu|tappu|गलत|ग़लत|தப்பு|தவறு)(?: (?:written|likha|likhi|लिखा|लिखी))?(?: (?:hai|h|है))?"
 _CHANGE = r"(?:badal(?:na)?|change|badlo|बदल(?:ना)?|चेंज|மாத்துங்க|மாற்றவும்)(?: (?:do|dijiye|karo|kar do|hai|दो|दीजिए|करो|है))*"
 _NOT = r"(?:not|instead of|rather than)"                                            # "18, not 8": the wrong one follows
-_NAHI = r"(?:nahi+n?|nahin|nhi|illai?|नहीं|இல்லை|இல்ல)(?: (?:hai|h|है))?"  # "8 nahi, 18": the wrong one comes first
+_NAHI = (r"(?:(?:nahi+n?|nahin|nhi|illai?|नहीं|இல்லை|இல்ல)(?: (?:hai|h|है))?|(?:ki|ke) (?:jagah|badle)(?: (?:pe|par|me|mein))?|(?:की जगह|के बदले)(?: (?:पर|में))?|(?:k?ku )?badh?ila(?:ga)?|(?:க்கு )?பதிலா\S*)"
+         r"(?![a-z\u0900-\u0963])")  # "8 nahi, 18", "8 ki jagah 18": the wrong one comes first
 
 LEAD = re.compile(
     r"^(?:(?:aama|aamam|seri|aana|ஆம்|ஆமா|ஆமாம்|சரி|no|nope|nahi+n?|nahin|nhi|sorry|actually|oh|wait|ok|okay|yes(?! bank)|haan|ji|please|pls|plz|kindly|but|lekin|and|aur|bas|sirf|just|only|small|one|correction|mistake|typo|"
-    r"it'?s|it is|this is|that is|that'?s|its|is|the|my|our|ye|yeh|to|change|correct|update|edit|make|make it|should be|it should be|it|here|"
+    r"it'?s|it is|this is|that is|that'?s|its|is|the|my|our|ye|yeh|to|change|correct|update|edit|make|make it|(?:it )?should (?:be|say|read)|it|here|add|include|mention|write|put|"
     r"(?:building|society|apartments?|complex|tower|road|street|area|colony|locality)(?: (?:ka )?(?:name|naam))?(?= (?:is|hai|should be|:))|(?:building|society|road|street) (?:ka )?(?:name|naam)(?=[\s:,-]+\S)|"
     r"नहीं|सॉरी|जी|हाँ|हां|बस|सिर्फ|लेकिन|और|यह|ये|मेरा|इल्लै|இல்லை|இல்ல|சாரி|ஆனா|அது|இது|மற்றும்|என்)(?:[\s:,-]+|$))+", re.I)
 TAIL = re.compile(
-    r"(?:(?:^|\s+)(?:is right|is correct|sahi|also|too|bhi|भी|सही|hai|h|है|please|pls|plz|only|instead|karo|kar do|kar dijiye|kardo|kijiye|karna|hoga|likho|rakho|sir|ji|bhai|thanks|thank you|dhaan|than|pannunga|maathunga|mathunga|"
-    r"करो|कर दो|कर दीजिए|कीजिए|होगा|लिखो|जी|தான்|மட்டும்|மாத்துங்க|மாத்திடுங்க|மாற்றவும்|மாற்றுங்கள்|போடுங்க))+$", re.I)
+    r"(?:(?:^|\s+)(?:is right|is correct|sahi|also|too|bhi|भी|सही|hai|h|है|please|pls|plz|only|instead|karo|kar do|kar dijiye|kardo|kijiye|karna|hoga|likho|rakho|sir|ji|bhai|thanks|thank you|dhaan|than|pannunga|maathunga|mathunga|podunga|podu|ezhudhunga|"
+    r"likhiye|likhna|(?:se )?badal (?:do|dijiye|dena)|daa?lo|rakhiye|rakhna|kar dena|kar dijiyega|chahiye|"
+    r"करो|कर दो|कर दीजिए|कीजिए|होगा|लिखो|लिखिए|(?:से )?बदल दो|(?:से )?बदल दीजिए|चाहिए|जी|தான்|மட்டும்|மாத்துங்க|மாத்திடுங்க|மாற்றவும்|மாற்றுங்கள்|போடுங்க))+$", re.I)
 REST_IS_RIGHT = re.compile(
     r"^(?:every ?thing|all|the rest|rest|others?|baa?ki|sab|sab ?kuch|बाकी|सब|सब कुछ|எல்லாம்|மத்தது)(?: (?:else|other|is|are|looks|sab|सब|sahi|theek|thik|correct|right|fine|ok|okay|good|hai|h|सही|ठीक|है|சரி|சரியா|இருக்கு|உள்ளது|எல்லாம்))*"
     r"(?:[ ,]*(?:except|except for|but|only|just|bas|sirf|lekin|par|बस|सिर्फ|लेकिन|पर|ஆனா))?(?:\s+|$)", re.I)
 # A new part begins at a comma or full stop, and at "and" only before a detail: "Bread and Butter Cafe" is one landmark.
-PARTS = re.compile(rf"\s*[,.;!।\n]+\s*|\s+(?:and|aur|और|மற்றும்|but|lekin|लेकिन)\s+(?=(?:the |my )?(?:{_LABEL}|{_LANDMARK}|pin|पिन|பின்|near|floor)(?![a-z]))", re.I)
+PARTS = re.compile(rf"\s*[,.;!।\n]+\s*|\s+(?:and|aur|और|மற்றும்|but|lekin|par|magar|aana|aanal|लेकिन|पर|मगर|ஆனா|ஆனால்)\s+(?=(?:the |my )?(?:(?:{_LABEL}|{_LANDMARK}|pin|पिन|பின்|near|floor)(?![a-z])|(?:{'|'.join(KINDS.values())}) (?:name|naam|ka naam|is|hai|should|का नाम|है|பெயர்|பேர்)))", re.I)
 UNIT = re.compile(rf"^(?:(?P<label>{_LABEL})(?:\s*{_IS})*\s*)?(?P<number>{_NUMBER})$", re.I)
 FLOOR = re.compile(r"(?:\d{1,2}(?:st|nd|rd|th)|ground|first|second|third|fourth|fifth|sixth|top) floor|\d{1,2}(?:வது|ஆவது) (?:மாடி|தளம்)|(?:ग्राउंड|पहली|दूसरी|तीसरी|चौथी|पाँचवीं|\d{1,2}वीं) (?:फ्लोर|मंज़?िल)", re.I)
 WING = re.compile(r"(?:(?:wing|block|tower)[ -](?P<a>[a-z])|(?P<b>[a-z])[ -](?:wing|block|tower))", re.I)
@@ -41,7 +43,10 @@ IS_LABEL, IS_LANDMARK = re.compile(rf"{_LABEL}", re.I), re.compile(_LANDMARK, re
 IS_WRONG = re.compile(rf"^(?P<what>.+?)\s+(?:{_WRONG}|{_CHANGE})$", re.I)
 WROTE = re.compile(r"^(?:(?:you|i|we) (?:have )?(?:wrote|written|typed|put|said|got|noted)|(?:galti|bhool) se|गलती से)\s+(?P<wrong>.+?)(?: (?:likha|likh diya|likh diya tha|likha tha|लिखा|लिख दिया)(?: (?:hai|है))?)?$", re.I)
 NOT_THAT = re.compile(rf"^(?P<right>.*?)\s*(?<![a-z]){_NOT}\s+(?P<wrong>.+)$", re.I)
-THAT_NAHI = re.compile(rf"^(?P<wrong>.+?)\s+{_NAHI}(?:\s+(?P<right>.+))?$", re.I)
+# "Change 8 to 18", "Baner Road ko Hill Road kar do"
+A_TO_B = re.compile(r"^(?:(?:please|pls|kindly|just|can you|could you) )*(?:change|replace|correct|update|edit) (?:the )?(?P<wrong>.+?) (?:to|with|as|by|into) (?P<right>.+)$|"
+                    r"^(?P<wrong2>.+?) (?:ko|को) (?P<right2>.+?) (?:(?:se|से) )?(?:kar|karo|kardo|bana|banao|likh|likho|badal|badlo|change|कर|करो|बना|लिख|लिखो|बदल)(?: (?:do|dijiye|dena|karo|kar do|दो|दीजिए|देना|करो))?$", re.I)
+THAT_NAHI = re.compile(rf"^(?P<wrong>.+?)(?:க்கு)?\s+{_NAHI}(?:\s+(?P<right>.+))?$", re.I)
 SAYS_RIGHT = re.compile(r"^(?:is |are )?(?:also |all )?(?:correct|right|same|fine|ok|okay|good|sahi|theek|thik|wahi|सही|ठीक|वही|சரி\S*|அதே)(?:\s|$)|^(?:wrong|incorrect|galat|गलत|தப்பு)", re.I)
 
 
@@ -73,6 +78,9 @@ def _swap(old: str, wrong: str, right: str) -> str | None:
     have, look_for = _words(old), [m.group().lower() for m in _words(wrong)]
     names = [m.group().lower() for m in have]
     first = next((n for n in range(len(have)) if names[n:n + len(look_for)] == look_for), None) if look_for else None
+    whole_part = [n for n in range(len(have)) if names[n:n + len(look_for)] == look_for and (n == 0 or "," in old[have[n - 1].end():have[n].start()])
+                  and old[have[n + len(look_for) - 1].end():][:1] in ("", ",")] if look_for else []
+    first = whole_part[0] if whole_part else first  # "Baner Road, Baner": the second, if they mean "Baner"
     if first is None:
         if len(look_for) == 1:  # the 204 in "B-204"
             for n, name in enumerate(names):
@@ -117,6 +125,42 @@ def _with_wing(line1: str, letter: str) -> str | None:
     return line1[:m.start()] + letter + line1[m.end():] if m else None
 
 
+def _with_name(line1: str, kind: str, name: str) -> str:
+    """Another street, building or area in this address: only that part of it changes."""
+    parts = line1.split(", ")
+    first = next((n for n, part in enumerate(parts) if re.search(r"\d", part)), -1)  # where the house number is
+    at = next((n for n, part in enumerate(parts) if CALLED[kind].search(part.lower())), None)
+    rest = [n for n in range(first + 1, len(parts)) if not any(words.search(parts[n].lower()) for words in CALLED.values())]
+    if at is None and kind == "building" and len(parts) - first > 2 and rest[:1] == [first + 1]:
+        at = first + 1  # "Flat 8, Rose Garden, Baner Road"
+    if at is None and kind == "area" and rest and rest[-1] == len(parts) - 1 > first + 1:
+        at = rest[-1]  # "Flat 8, Baner Road, Baner"
+    if at is None:
+        at = first + 1 if kind == "building" else len(parts) if kind == "area" else \
+            max((n for n, part in enumerate(parts) if n == first or CALLED["building"].search(part.lower())), default=len(parts) - 1) + 1
+        return ", ".join([*parts[:at], name, *parts[at:]])
+    number = re.match(r"(?:\S+ ){0,2}?\S*\d(?!\d*(?:st|nd|rd|th)(?![a-z]))\S* (?=\D+$)", parts[at])
+    return ", ".join([*parts[:at], f"{number.group() if number else ''}{name}", *parts[at + 1:]])
+
+
+def in_this_address(line1: str, said: str) -> str:
+    """"Hill Road", after we read out "Flat 8, Rose Villa, Baner Road": the flat stays, and so does the building."""
+    for part in said.split(", "):
+        kind = next((kind for kind, words in CALLED.items() if words.search(part.lower())), None)
+        if FLOOR.fullmatch(part):
+            line1 = _with_floor(line1, part)
+        elif part.lower() not in line1.lower().split(", "):
+            line1 = _with_name(line1, kind or "area", part)
+    return line1
+
+
+def _named(part: str) -> tuple[str, str] | None:
+    """("street", "Hill Road") for "road ka naam Hill Road likhiye", ("street", "") for "the road is dug up"."""
+    in_capitals = bool(re.search(r"\S [A-Z][a-z]", part))
+    named = says_a_name(TAIL.sub("", part), in_capitals)
+    return named if named and named[1] else says_a_name(part, in_capitals)
+
+
 def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
     """What `part` changes, if all of it is one detail: a house number, a floor, a wing or a landmark."""
     line1, value = address["line1"], _value(part)
@@ -126,6 +170,8 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
         return {} if said_nothing else {"landmark": place}
     if m := HOME_IS_NEAR.fullmatch(part.strip()):
         return {"landmark": tidy(m[1])}
+    if (named := _named(part)) and named[1] and not WING.fullmatch(value):
+        return {"line1": _with_name(line1, *named)}
     if any(m := pattern.fullmatch(value) for pattern in LANDMARK):
         return {"landmark": tidy(m[1])}
     if m := UNIT.match(value):
@@ -136,7 +182,19 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
         return {"line1": _with_floor(line1, value)}
     elif (m := WING.fullmatch(value)) and (new := _with_wing(line1, (m["a"] or m["b"]).upper())):
         return {"line1": new}
+    more = {word.group().lower() for word in _words(value)}
+    for part in line1.split(", "):  # "it should say Malad West", and we had "Malad"
+        if {word.group().lower() for word in _words(part)} < more and len(more) < 5 and value.lower().startswith(part.lower()) and not re.search(r"\d", part):
+            return {"line1": ", ".join(value if p == part else p for p in line1.split(", "))}
     return {}
+
+
+def _calls_wrong(part: str) -> str:
+    """"building" in "you got the building wrong" and "there is a mistake in the building name"."""
+    at = A_KIND.search(part)
+    if not at or not re.search(rf"{_WRONG}|{_CHANGE}|mistake|error|galti|गलती|தப்பு", part, re.I):
+        return ""
+    return at.group() if is_talk(ONLY_THIS.sub(" ", f"{part[:at.start()]} {part[at.end():]}".lower())) else ""
 
 
 # What they can call wrong without saying what is right: "the landmark is wrong", "time badalna hai", or just "pincode".
@@ -218,16 +276,23 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
             if k is not None and (IS_LABEL.fullmatch(label) or IS_LANDMARK.fullmatch(label)):
                 fix(_detail(now, label, parts[k]), n, k)
                 continue
+        if kind := _calls_wrong(part):
+            k = neighbour(n)  # "the building name is wrong, it's Lotus Heights"
+            if k is not None and (named := _named(f"{kind}: {_value(parts[k])}")) and named[1]:
+                fix({"line1": _with_name(now["line1"], *named)}, n, k)
+                continue
         if IS_LABEL.fullmatch(said) or IS_LANDMARK.fullmatch(said):  # "all is right except the flat number, it's 18"
             if n + 1 < len(parts):
                 fix(_detail(now, said, parts[n + 1]), n, n + 1)
             continue
-        m = IS_WRONG.match(said) or WROTE.match(said) or NOT_THAT.match(part) or THAT_NAHI.match(LEAD.sub("", part))
+        m = A_TO_B.match(part.strip()) or IS_WRONG.match(said) or WROTE.match(said) or NOT_THAT.match(part) or THAT_NAHI.match(LEAD.sub("", part))
         if not m or not said:
             continue
-        both, k = {"right": "", **{"wrong" if name == "what" else name: words or "" for name, words in m.groupdict().items()}}, None
+        both, k = {"right": ""}, None
+        for name, words in m.groupdict().items():
+            both["wrong" if name == "what" else name.rstrip("2")] = words or both.get(name.rstrip("2"), "")
         wrong, right = both["wrong"], both["right"]
-        if m.re is NOT_THAT and (turn := re.split(r"\s+(?:but|it'?s|it is|should be)\s+", wrong, maxsplit=1))[1:]:
+        if m.re is NOT_THAT and (turn := re.split(r"\s+(?:but|it'?s|it is|should be|(?:please )?(?:write|put|use|make it|type|enter|say))\s+", wrong, maxsplit=1))[1:]:
             wrong, right = turn  # "not 8 but 18"
         if not _value(right):
             k = neighbour(n)
@@ -254,7 +319,8 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
         # No "not this but that": then every part has to be a detail, or only talk. "Flat 18, Rose Garden" is an address of its own.
         label = "Flat" if asked_number else ""
         details = {n: change for n, part in enumerate(parts) if (change := _detail(now, label, part))}
-        if any(_value(part) and n not in details and not (is_talk(part.lower()) or is_talk(_value(part).lower()) or has_time(part.lower()))
+        if any(_value(part) and n not in details and not (
+                is_talk(part.lower()) or is_talk(_value(part).lower()) or has_time(part.lower()) or (_named(part) or ("", " "))[1] == "")
                for n, part in enumerate(parts)):
             return {}, text
         for n in details:

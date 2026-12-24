@@ -89,6 +89,19 @@ def test_no_long_message_keeps_the_server_busy(words):
     assert time.perf_counter() - started < 0.5  # one early version needed minutes for "12 12 12 ..."
 
 
+@pytest.mark.parametrize("words", [
+    "it is ", "yes it is ", "yes my father ", "the street is ", "the building name is ", "change 8 to 18 ", "not 8 but ",
+    "orchid greens, ", "orchid greens flat ", "society gate ", "ghar ka naam ", "मकान का नाम ", "வீட்டு பேர் ",
+    "flat 8, ", "8 ki jagah ", "so the address is ", "mat aana "])
+def test_nor_does_one_that_answers_a_summary(words):
+    order = Order(brand="Plum", item="Kurta", amount=399, reason="ADDRESS_ISSUE", remark="", city="Pune", line1="x", name="Asha")
+    known = {"line1": "Flat 8, Rose Villa, Baner Road", "landmark": "Orchid Hotel", "pincode": "411045"}
+    state = {**agent.new_state(), "awaiting": "confirm", "asked_address": True, "address": known}
+    started = time.perf_counter()
+    agent.handle(order, state, (words * 1000)[:999] + "~", "en", lambda pincode: True)
+    assert time.perf_counter() - started < 1
+
+
 @pytest.mark.parametrize("asked", ["are you coming tomorrow?", "kal aa rahe ho na?", "can you come tomorrow?", "कल आ रहे हैं ना?"])
 def test_the_booked_day_asked_again_repeats_the_booking(tmp_path, asked):
     chat = Chat(tmp_path)

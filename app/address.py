@@ -34,6 +34,9 @@ MOVED = re.compile(
     rf"(?<![a-z])(?:(?:naan|naanga|ippo|ippodhu) )+(?:[a-z]+ ){{0,3}}?(?:maari[td]\w+|iruk+[eo]\w+){_ON}|"
     rf"(?:(?:நான்|நாங்க|நாங்கள்|இப்போ|இப்போது) )+(?:[^\s.,]+ ){{0,3}}?(?:மாறிட்|மாறிவிட்|இருக்கே|இருக்கோ|வசிக்){_ON}", re.I)
 
+# "Send it to the office", "mummy ke ghar pe": somewhere else, so nothing of the address we had belongs to it.
+ANOTHER_PLACE = rx(rf"office|shop|store|dukaa?n|work ?place|factory|clinic|hostel|college|{_FAMILY}(?:'?s)?|mummy|papa|didi|bhaiya ke|dost|padosi|neighbou?rs?|instead(?! of)|somewhere else|kahin aur|akka|anna|appa|amma",
+                   "ऑफिस|ऑफ़िस|दफ़्तर|दफ्तर|दुकान|मम्मी|पापा|दीदी|दोस्त|पड़ोसी|ஆபீஸ்|ஆஃபீஸ்|அலுவலக|கடைக்கு|அக்கா|அம்மா|அப்பா|நண்பர்")
 NO_OTHER_ADDRESS = rx(r"only (?:\w+ )?(?:address|one|place)|no (?:other|another|different) (?:address|place)|(?:do not|don'?t|dont) have (?:any |an )?(?:other|another)|"
                        r"(?:aur|dusra|doosra|dusri) (?:\w+ )?(?:\w+ )?nah?i?n?|yahi (?:ek |ek hi )?(?:address|pata)|vera (?:address )?illa",
                        r"(?:दूसरा|और|अन्य) (?:\S+ ){0,2}नहीं|यही (?:एक )?पता|வே(?:று|ற) (?:\S+ )?இல்ல|இது(?: மட்டும்|தான்| ஒண்ணு)")
@@ -44,22 +47,26 @@ _STARTS, _ENDS = r"(?<![^\W\d_])(?<![\u0900-\u0963\u0B80-\u0BFF])", r"(?![^\W\d_
 
 ADDRESS_WORD = rx(r"address|pata|flat|house|plot|door|shop|h\.? ?no|nagar|road|street|colony|apartments?|sector|lane|society|"
                    r"cross|layout|block|tower|building|gali|mohalla|village|enclave|residency|extension|floor|landmark|pin ?code|pin|"
-                   r"wing|c/o|care of|phase|chowk|peth|heights|villa|marg|vihar|bha[vw]an|ni[vw]as|complex|plaza|chawl|hostel|estate|bungalow|quarters",
-                   r"पता|मकान|फ्लैट|नगर|रोड|गली|कॉलोनी|पिन|लैंडमार्क|मंज़?िल|फ्लोर|अपार्टमेंट|बिल्डिंग|सोसा[इय]टी|முகவரி|வீட்டு எண்|தெரு|நகர்|பின்\s?கோடு|சாலை|மாடி|தளம்|அபார்ட்மெ[\u0B80-\u0BFF]*|பிளாட்")
+                   r"wing|c/o|care of|theru|teru|salai|veedhi|phase|chowk|peth|heights|villa|marg|vihar|bha[vw]an|ni[vw]as|complex|plaza|chawl|hostel|estate|bungalow|quarters",
+                   r"पता|मकान|फ्लैट|नगर|रोड|गली|कॉलोनी|पिन|लैंडमार्क|मंज़?िल|फ्लोर|अपार्टमेंट|बिल्डिंग|सोसा[इय]टी|முகவரி|வீட்டு எண்|தெரு|நகர்|பின்\s?கோடு|சாலை|மாடி|தளம்|அபார்ட்மெ[\u0B80-\u0BFF]*|பிளாட்|ரோடு|காலனி|அபார்ட்மெண்ட்|டவர்|வில்லா")
 PIN_LABEL = r"(?:pin ?code|pin|पिन ?कोड|पिन|பின் ?கோடு|பின்)"
 PIN = re.compile(rf"{PIN_LABEL}\s*(?:is|hai|no\.?|number|है|:|-|=)*\s*(\d[\d ]{{1,8}}\d)|(?<![\d-])(\d{{3}} \d{{3}}|\d{{4,8}})(?![\d-])", re.I)
-SENTENCE = re.compile(r"(?<=[^\W\d_]{3})[.!?]+\s+|(?<=\b(?:do|ho|me|hu|lo|go|it|is|us|ok|wo|vo|he))[.!?]+\s+|(?<=\bh)[!?]+\s+|(?<=[\u0900-\u0D7F])[.!?]+\s*|[।\n]+")
+SENTENCE = re.compile(r"(?<=[^\W\d_]{3})[.!?]+\s+|(?<=\b(?:do|ho|me|hu|lo|go|it|is|us|ok|wo|vo|he|up|on|in|am|pe|se))[.!?]+\s+|(?<=\bh)[!?]+\s+|(?<=[\u0900-\u0D7F])[.!?]+\s*|[।\n]+")
 COMPLAINT = rx(r"wrong|galat|incorrect|missing|not (?:right|correct)|(?:sahi|theek) nah?i?n?|nah?i?n? mil\w*|incomplete|adhura|went|chala gaya|poi?yittaa?r?\w*",
                 "गलत|ग़लत|अधूरा|सही नहीं|चला गया|தவறு|தவறான|சரியில்லை|போயிட்ட|போய்ட்ட|போய்விட்ட")
 COURTESY = re.compile(r"(?:thanks?|thank you|please|ok|okay|hai|hi|hello|dhanyavad|shukriya|है|धन्यवाद|நன்றி)?")
 # "Rose Villa, MG Road" has no number but is an address; "the address is wrong" is not.
-STREET = rx(r"road|rd|street|st|nagar|colony|apartments?|sector|lane|society|cross|layout|enclave|residency|villa|marg|vihar|gali|mohalla|salai|theru",
-             "रोड|मार्ग|गली|कॉलोनी|नगर|मोहल्ला|अपार्टमेंट|தெரு|நகர்|சாலை")
+STREET = rx(r"road|rd|street|st|nagar|colony|apartments?|sector|lane|society|cross|layout|enclave|residency|villa|marg|vihar|gali|mohalla|salai|theru|teru|veedhi",
+             "रोड|मार्ग|गली|कॉलोनी|नगर|मोहल्ला|अपार्टमेंट|தெரு|நகர்|சாலை|ரோடு|காலனி|அபார்ட்மெண்ட்|டவர்|வில்லா")
 UNIT = re.compile(r"(?:(?:flat|house|h|door|d|plot|shop|room|makan|ghar|फ्लैट|मकान|வீட்டு|கதவு)\.? ?)?(?:(?:no|number|num|नंबर|நம்பர்|எண்)\.? ?)?[a-z]?[ -]?\d+[ -]?[a-z]?(?:[/-]\d+[a-z]?){0,3}", re.I)
 # "Sorry, I typed 5 digits" and "I called 3 times" have a number in them, but no address.
 NOT_ADDRESS = rx(r"digits?|typ(?:o|ed|ing)|miss(?:ed|ing)|mistake\w*|extra|zyada|jyada|ch+h?u?t\w* ga?y\w*|(?:lag|reh|rah) ga?y\w*|call(?:s|ed|ing)?|phone[ds]?|times|"
                   r"hours?|minutes?|mins?|ghant[ea]|baa?r|wait\w*|paid|rupees|rs\.? ?\d+|percent|order(?:s|ed)?|nobody|no one",
                   "अंक|ज़्यादा|ज्यादा|छूट गय|रह गय|गलती|कॉल|फ़ोन|फोन|घंटे|मिनट|बार |இலக்க|தப்பா|விட்டு போச்|கால் |போன் |தடவை|மணி நேர")
+# "The society gate is closed at night", "gali patli hai": how it is there, and not where.
+HOW_IT_IS = rx(r"(?:is|are|was|were) (?:not|no|very|so|too|always|still)|has (?:no|a|an|two|many)|nah?i?n? (?:hai|hota|hoti|aat[aei]|milt[aei])|chal rah[aei]|closed|locked|(?:is|are|stays?|remains?|keep|kept) open|under construction|(?:not|stopped) working|broken|narrow|blocked|flooded|dug(?: up)?|dark|easy to|hard to|difficult to|"
+               r"band (?:hai|h|re?ht[aei]|raht[aei]|ho\w*|kar\w*)|khul[aei] (?:hai|h|re?ht[aei]|raht[aei])|patl[aei]|sankr[aei]|toot[aei]|khud[aei]|kharab|moodi\w*",
+               "बंद (?:है|रहत|हो|कर)|खुल[ाीे] (?:है|रहत)|पतली|संकरी|टूटी|खराब|ख़राब|மூடி|குறுகலா|சின்ன சந்து")
 LEAD_IN = re.compile(
     r"^\s*(?:(?:(?:my|the|new|old|main|our)(?! (?:road|rd|street|colony|nagar|residency|enclave|apartments?|society|towers?|heights|villa|market|bazaa?r|chowk|layout|lane|cross|park|town|city|plaza|complex|gardens?|estate|area)(?![a-z]))|"
     r"yes|ok|sorry|no(?!\.? ?\d)|haan|nahi|please|pls|plz|kindly|note|sir|and|mera|hamara|full|correct|complete|sahi|naya|poora|pura|(?:address|pata|ye|yeh|naya) h(?= ?[-:,])|likho|likhiye|likhna|note kar\w*|"
@@ -71,9 +78,9 @@ LEAD_IN = re.compile(
 # The end of an address that somebody wrote into a sentence: "... Wakad is my address", "... me rehta hu", "... pe bhej do".
 TAIL = re.compile(
     r"[\s,.;:-]*" + _STARTS + r"(?:(?:(?:this|that|it|ye|yeh|yahi|यह|ये|यही|இது|இதுதான்|idhu|is|hai|mera|my|our|the|hamara|naya|new|sahi|correct|right|full|complete|poora|en|enga|मेरा|हमारा|नया|सही|पूरा|என்|எங்க) ?)*" + _STARTS + r"(?:address|pata|पता|एड्रेस|முகவரி|அட்ரஸ்)(?: (?:hai|h|है))?|"
-    r"(?:(?:mein|me|pe|par|में|पर) )?(?:reh?t[aie]|raht[aie]|रहता|रहती|रहते) (?:hu|hun|hoon|hai|hain|h|हूँ|हूं|हैं|है)|(?:la|le|லே?) (?:iruk+\w*|இருக்[\u0B80-\u0BFF]*)|"
-    r"(?:(?:mein|me|pe|par|ko|yahan|yahin|yaha|idhar|isi|is|hi|पर|में|पे|यहाँ|यहां|यहीं) )*(?:(?:bhej|dena|de|la|aa|deliver)(?:o|na|iye|ein|en|na|ana|ao|do)?|भेज[\u0900-\u0963]*|दे|ला|आ|डिलीवर)(?: (?:do|dijiye|dena|jao|jana|jaiye|karo|kar|karna|kariye|दो|दें|दीजिए|दीजिये|देना|जाओ|जाइए|कर|करो|करना))*|"
-    r"(?:ku |க்கு )?(?:anup+u\w*|அனுப்பு[\u0B80-\u0BFF]*|கொண்டு வாங்க|vaanga|வாங்க|k[ou]d+unga|குடுங்க|கொடுங்க|கொடுங்கள்)|only|itself|please|pls|plz|thanks|thank you|sir|ji|bhai|madam|and|aur|और)[\s,.!]*$", re.I)
+    r"(?:(?:mein|me|pe|par|में|पर) )?(?:reh?t[aie]|raht[aie]|रहता|रहती|रहते) (?:hu|hun|hoon|hai|hain|h|हूँ|हूं|हैं|है)|(?:mein|me|में) (?:hai|hain|h|है|हैं)|(?:la|le|லே?) (?:iruk+\w*|இருக்[\u0B80-\u0BFF]*)|"
+    r"(?:(?:mein|me|pe|par|ko|yahan|yahin|yaha|idhar|isi|is|hi|पर|में|पे|यहाँ|यहां|यहीं) )*(?:(?:bhej|dena|de|la|aa|deliver)(?:o|na|iye|ein|en|na|ana|ao|do)?|भेज[\u0900-\u0963]*|दे|ला|आ|डिलीवर)(?: (?:do|dijiye|dena|jao|jana|jaiye|karo|kar|karna|kariye|hai|h|hoga|दो|दें|दीजिए|दीजिये|देना|जाओ|जाइए|कर|करो|करना|है|होगा))*|"
+    r"(?:ku |க்கு )?(?:anup+u\w*|அனுப்பு[\u0B80-\u0BFF]*|கொண்டு வாங்க|vaanga|வாங்க|k[ou]d+unga|குடுங்க|கொடுங்க|கொடுங்கள்)|only|itself|please|pls|plz|thanks|thank you|sir|ji|bhai|madam|and|aur|और|dhaan|dhan|தான்|hi|ही)[\s,.!]*$", re.I)
 _UNIT_NO = r"(?:[a-z]{1,2}[ -]?)?\d{1,5}[a-z]{0,2}(?:[/-][a-z0-9]{1,5}){0,3}"
 _LABEL = _STARTS + r"(?:flat|house|door|plot|shop|room|makan|ghar|फ्लैट|मकान|घर|प्लॉट|दुकान|கதவு|வீட்டு|வீடு|பிளாட்|ஃப்ளாட்|ஃபிளாட்)"
 _NUMBER = r"(?:(?:ka|का) )?(?:number|no\.?|num|nambar|नंबर|नम्बर|எண்|நம்பர்)"
@@ -84,8 +91,8 @@ NUMBER_IS = re.compile(rf"({_LABEL}) ?{_NUMBER} ?(?:is(?![a-z])|hai(?![a-z])|h(?
 # "Ghar ka number 88 hai, gali number 2": the house is 88.
 NUMBER_THEN_IS = re.compile(rf"({_LABEL}) (?:{_NUMBER} )?({_UNIT_NO}) (?:hai|he|h|है)(?=\s*(?:[,.;।\n]|$))", re.I)
 # "The boy could not find it because the lane has two names" is a story about the address.
-STORY = rx(r"because|as the|since the|couldn'?t|could not|didn'?t|did not|doesn'?t|does not|wasn'?t|isn'?t|has|have|had|was|were|find|found|confus\w*|kyu?n?ki|isliye|gaya|gaye|gayi|tha|thi|raha|rahe",
-            "क्योंकि|इसलिए|गया|गए|गये|था|थी|थे|रहा|रहे|ஏன்னா|ஏனென்றால்|கண்டுபிடிக்க|தெரியல|போனா")
+STORY = rx(r"because|as the|since the|looking for|dhoo?nd\w*|theditt?\w*|thedin\w*|couldn'?t|could not|didn'?t|did not|doesn'?t|does not|wasn'?t|isn'?t|has|have|had|was|were|find|found|confus\w*|kyu?n?ki|isliye|gaya|gaye|gayi|tha|thi|raha|rahe",
+            "क्योंकि|इसलिए|गया|गए|गये|था|थी|थे|रहा|रहे|ढू[ँं]ढ|தேடி|ஏன்னா|ஏனென்றால்|கண்டுபிடிக்க|தெரியல|போனா")
 # Whoever says "I", "please" or "call" in a part without a number is talking, and not writing an address.
 TALKING = rx(r"i|you|me|he|she|they|we|will|please|pls|plz|call|ring|come|send|deliver|bring|can|could|thanks?|mujhe|aap|bhej\w*|dena|aana|aao|kar(?:o|na|iye)|yahan|yahin|here",
               "मुझे|मैं|आप|भेज|दीजिए|यहाँ|यहां|यहीं|நான்|என்ன|அனுப்ப|வாங்க|இங்க")
@@ -156,7 +163,7 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
     for pattern in LANDMARK:
         if m := pattern.search(text):
             landmark, talk = part_talk(m[1])
-            if landmark := tidy(landmark):
+            if (landmark := tidy(landmark)) and not (ONLY_A_HOME.fullmatch(landmark) or A_KIND.fullmatch(landmark)):  # "there is a shop below the building"
                 found["landmark"] = landmark
                 text = f"{text[:m.start()]}, {talk}{text[m.end():]}" if talk else text[:m.start()] + text[m.end():]
                 break
@@ -167,10 +174,14 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
     text = AT_NUMBER.sub(lambda m: m.group() if m[1] and (has_time(m[1].lower()) or is_talk(m[1].lower())) else "", text)
     pieces: list[tuple[str, str, str]] = []  # (as they wrote it, what of it may be the address, the talk around that)
     chosen: list[int] = []                   # the ones that belong to the address
+    after_a_stop: set[int] = set()           # the first of a new sentence
+    in_capitals = bool(re.search(r"(?<=[\w,.:\n] )[A-Z][a-z]", text))  # "Orchid Greens", and not "sorry for the trouble"
     for n_part, part in enumerate(text.split(CUT)):
         complete = n_part and any(re.search(r"\d", pieces[n][1]) for n in chosen)  # and now comes what they wrote after the pincode
-        for sentence in SENTENCE.split(part):
+        for stop, sentence in zip(["", *SENTENCE.findall(part)], SENTENCE.split(part), strict=True):
             first = len(pieces)
+            if stop.strip():
+                after_a_stop.add(first)
             for piece in (sentence.split(",") if sentence else []):
                 before, colon, after = piece.partition(":")
                 if colon and not re.search(r"\d", before):  # "Tomorrow evening to my new place: 21 Hill Road"
@@ -180,9 +191,16 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
                 pieces.append((piece, street, talk))
                 if COURTESY.fullmatch(piece.lower().strip(" .!-")) or not WORDS.search(street):
                     continue  # this "ok" may be the yes we are waiting for
+                if (said := says_a_name(street, in_capitals)) and not re.search(r"\d", street):
+                    street = said[1]  # "the building name is Rose Villa"
+                    pieces[-1] = (piece, street, talk if street else piece)
+                    if not street:
+                        continue  # "the road is dug up"
                 low = street.lower()
+                if ONLY_A_HOME.fullmatch(LEAD_IN.sub("", low).strip(" .!-")):
+                    continue  # "new house, flat 8": the address is what follows
                 digits, named, has_day = re.search(r"\d", low), ADDRESS_WORD.search(low), has_time(low)
-                if COMPLAINT.search(low) and not digits or NOT_ADDRESS.search(low) and not named:
+                if COMPLAINT.search(low) and not digits or NOT_ADDRESS.search(low) and not named or HOW_IT_IS.search(low) and not digits:
                     continue
                 if has_day:
                     digits = re.search(r"\d", A_DATE.sub(" ", CLOCK.sub(" ", low)))  # "on Friday after 5" has no house number
@@ -193,10 +211,14 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
             if chosen and chosen[-1] >= first and not any(re.search(r"\d", pieces[n][1]) for n in chosen):
                 low = LEAD_IN.sub("", sentence).lower()
                 if expected and STREET.search(low) and len(WORDS.findall(low)) > 1 and not (
-                        COMPLAINT.search(low) or NOT_ADDRESS.search(low) or QUESTION.search(low) or NEW_ADDRESS.search(low) or STORY.search(low)):
+                        COMPLAINT.search(low) or NOT_ADDRESS.search(low) or HOW_IT_IS.search(low) or QUESTION.search(low) or NEW_ADDRESS.search(low) or STORY.search(low)):
                     chosen = [n for n in range(first, len(pieces)) if WORDS.search(pieces[n][1]) and not has_time(pieces[n][1].lower())]
                 else:
                     chosen = []  # "The address is wrong." mentions an address but is not one
+    chosen = _after_the_story(pieces, chosen)
+    while chosen and chosen[0] and chosen[0] not in after_a_stop and len(chosen) < 9 and (name := _name_of_a_building(pieces[chosen[0] - 1], in_capitals)):
+        chosen.insert(0, chosen[0] - 1)
+        pieces[chosen[0]] = (name, name, "")
     other = [talk if n in chosen else piece for n, (piece, _, talk) in enumerate(pieces)]
     line1 = ", ".join(pieces[n][1].strip() for n in chosen)
     line1, corrected = NOT_THIS.subn(", ", LEAD_IN.sub("", line1))
@@ -211,6 +233,117 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
     if (re.search(r"\d", line1) or chosen) and re.search(r"[^\W\d_]", line1):
         found["line1"] = line1
     return found, ", ".join(piece.strip() for piece in other if piece.strip())
+
+
+FULL_ADDRESS = rx(r"(?:full|complete|whole|entire|correct|right|exact|proper|actual|new|poora|pura|sahi|naya|muzhu|sariyana|pudhu) (?:delivery )?(?:address|pata)|"
+                   r"it (?:should|must|has to|is supposed to) be|now (?:we|i)(?:'re|'m)?|(?:we|i) (?:are |am )?now|(?:ab|abhi) (?:hum|ham|main?)|ippo(?:dhu)? naa?n(?:ga)?",
+                   "(?:पूरा|सही|नया) (?:पता|एड्रेस)|(?:अब|अभी) (?:हम|मैं)|(?:முழு|சரியான|புது|புதிய) (?:முகவரி|அட்ரஸ்)|இப்போ(?:து)? நா(?:ங்க|ன்)")
+# "He rang at flat 12 but my flat is 22": what counts is the second one.
+BUT = re.compile(r"^(?P<told>.*\d.*?)(?:(?<![a-z])(?:but|lekin|magar|whereas|jabki|aana|aanal)(?![a-z])|लेकिन|मगर|जबकि|ஆனா(?:ல்)?(?![\u0B80-\u0BFF]))\s+(?P<right>.*\d.*)$", re.I)
+
+
+def _after_the_story(pieces: list[tuple[str, str, str]], chosen: list[int]) -> list[int]:
+    """"He was looking for number 40 but we are at 14. So the full address is 14, Hill Road": without what they tell first."""
+    numbers = [n for n in chosen if re.search(r"\d", pieces[n][1])]
+    if numbers and (m := BUT.match(pieces[numbers[-1]][1])):
+        last = numbers[-1]
+        pieces[last] = (pieces[last][0], m["right"], f"{m['told']} {pieces[last][2]}")
+        return [n for n in chosen if n >= last]
+    start = next((n for n in numbers[:0:-1] if FULL_ADDRESS.search(f"{'' if pieces[n - 1][1] else pieces[n - 1][0]} {pieces[n][0]}".lower())), None)
+    if start is None and (told := [n for n in numbers if STORY.search(LEAD_IN.sub("", pieces[n][1]).lower())]):
+        start = next((n for n in numbers if n > told[-1]), None)
+    return chosen if start is None else [n for n in chosen if n >= start]
+
+
+# What stands right before the house number is the name of a building, unless one of these words is in it.
+NO_BUILDING = set("""
+    a an all also am and any are as at back be been below but by can could day did do does down each every for from full get give given go got had has have he her here his how i if in info into is it its just know last let like
+    live lives long look made make many me mine more most much must need never new next no nor not now of off old on once one only or other our out over own per please ready right same say see send she should so some soon still such sure
+    take tell than that the their them then there these they thing this those time to told too two until up us use very was way we well were what when where which while who why will wish with would yes yet you your
+    actually again already alone always apology apologies attention bad because before after between boss
+    january february march april may june july august september october november december big small narrow wide closed open blocked broken locked dug damaged flooded far gated safe dark clean dirty buddy call called cash change changed check clear cod complete contact correct customer dear delivery deliver delivered delivery details detail
+    different done driver email emergency exact exactly extra final first follows following friend glad good got great guy guys hearing hey hi hold home said says house husband information kindly listen locality location madam mail main mam message mistake
+    mobile mom mother dad father sister brother wife son daughter uncle aunty family parents name named noted number office okay online oops order parcel package paid payment people perfect permanent person phone pin pincode place prepaid problem
+    quick quickly read really receive received redirect reference regards residence respected resident rider sec second shipment shipping shop sir sis someone sorry support team temporary thanks thing trouble try typo understood upi urgent urgently
+    wait waiting wanted week welcome wise work working worry worries write writing wrong yours fyi btw asap important confused confusion inconvenience mention mentioned noted previous earlier security guard watchman neighbour neighbor
+    aap aapka aapko abhi achha acha accha agar andar apna apne apni are arre arey aur baad baar baat bahar bas bata batana batao batata batati bataya bhabhi bhai bhaiya bhejo bhi bhool bol bolo call chahiye correct dekh dekhiye dekho dena
+    dhanyavad dhyan didi diya dobara dost dubara dukaan dusra doosra ek ekdum fir galat galti gaya gayi ghar haan hai hain ham hamara hamare hamari ho hoga hu hum idhar isi jaldi jara zara jaruri zaroori zaruri ji kaam kal kar karna karo karta
+    ke khud ki kindly kijiye kiya ko koi kripya kya le lekin likh likhna likho lijiye lo log maaf mai main makan mera mere meri mujhe mummy nah nahi naya naye nayi niche neeche note number office papa pata pehle pehla phir phone please poora
+    poori pura puri purana purani raha rahi rehta rehte sab saab sahab sahi samajh se shukriya sir suniye suno sun taaki tak tension theek thik thoda to toh turant udhar wahan wala wale wali wo woh yaar yaad yahan ye yeh zyada
+    akka amma anna anga appa avasaram correct dhan dhaan enga ennoda enoda idhu inga inge innum ippo irukku kelunga konjam mannichidunga mannikkavum marubadiyum meendum nalla naan naanga nandri paarunga paaru pannunga pathukonga podunga pottuten
+    badalna badla badli badal shift shifted moved maaritom maaritten maarittom maarittom mathanum maathanum बदलना बदला बदल बदली शिफ्ट மாறிட்டோம் மாறிட்டேன் மாறிவிட்டோம் மாத்தணும் மாற்றணும்
+    ezhudhikonga ezhuthikonga mannikkanum moodi irukkum irukku irukum irukken iruken periya chinna
+    kisi kisko sabko sabhi patli patla choti chhoti chota chhota badi bada band khula khuli tooti toota pooch puch sakte sakta milega milti rakho rakhna
+    romba sari seri sariya solren sollren solluren soldren solren sollunga thambi thappa thappu thirumba udane unga veedu veetu venum
+    अगर अच्छा अपना अपने अपनी अब अभी अरे अर्जेंट आप आपका आपको और एक ऑफिस कर करो का कि की कीजिए कीजिएगा कृपया के को कोई क्या गया गलत गलती घर जगह जरा जरूरी जल्दी जी डिटेल डिटेल्स तक तो था थी थे थैंक्यू दीजिए दीदी दुकान दूसरा दे देखिए देखो देना दो
+    दोबारा धन्यवाद ध्यान नंबर नम्बर नया नई नये नहीं ना नाम नीचे नोट पता पर पहले पार्सल पुराना पूरा पूरी फिर फोन बता बताता बताती बार बाहर भाई भी भूल भेज मकान मम्मी माफ माफ़ मुझे में मेरा मेरी मेरे मैं यह यहाँ यहां यार याद ये रहा रही रहे लिख लिखिए लिखो लीजिए ले लेकिन लो
+    वहाँ वहां वाला वाली वाले वो शुक्रिया सब समझ सर सही साहब सुनिए सुनो से हम हमारा हमारी हमारे हाँ हां ही हूँ हूं है हैं हो
+    அக்கா அங்க அங்கே அண்ணா அது அப்பா அம்மா அவசரம் அவசரமா ஆபீஸ் ஆம் ஆமா ஆமாம் ஆனா ஆனால் இங்க இங்கே இது இதோ இப்போ இப்போது இருக்கு என் என்ன என்னோட எங்க எங்கள் எண் எழுதிக்கோங்க எனக்கு ஒரு கீழே கேளுங்க கொஞ்சம் கொஞ்சம் சரி சரியான சார் சொல்றேன் சொல்கிறேன் தப்பா தப்பு தம்பி தயவுசெய்து திரும்ப
+    நம்பர் நல்லா நன்றி நான் நாங்க நாங்கள் நீங்க நோட் பண்ணிக்கோங்க பண்ணுங்க பாருங்க பார்சல் புது புதிய பெயர் போன் போட்டுட்டேன் மறுபடியும் மன்னிக்கவும் மன்னிச்சிடுங்க மீண்டும் முகவரி முழு ரொம்ப வணக்கம் விவரம் வீடு வீட்டு வேணும் வேற வேறு""".split())
+_HOME = r"(?:(?:rented|rental|own|kiraye ka|kiraye ki) )?(?:house|home|flat|place|building|society|apartments?|office|shop|ghar|makan|dukaan|घर|मकान|फ्लैट|बिल्डिंग|सोसाइटी|ऑफिस|दुकान|வீடு|வீட்டு|வீட்டுக்கு|ஆபீஸ்)"
+_NEW = r"(?:my|our|the|a|new|old|other|another|mera|mere|hamara|hamare|naya|naye|nayi|dusra|doosra|मेरा|मेरे|हमारा|हमारे|नया|नए|नये|दूसरा|என்|எங்க|எங்கள்|புது|புதிய)"
+ONLY_A_HOME = re.compile(rf"(?:{_NEW} )*{_HOME}(?: (?:is|hai|h|है|hain|இது|இதுதான்))?", re.I)
+MY_HOME = re.compile(rf"^(?:(?:{_NEW} )*{_HOME}|(?:my|our|mera|hamara) )(?: (?:is|in|at|on))*(?=\s\S)\s*", re.I)
+# "The building name is Rose Villa", "road ka naam Hill Road hai". "The road is dug up" names nothing.
+KINDS = {
+    "street": r"street|road|gali|galli|lane|theru|teru|salai|saalai|veedhi|गली|सड़क|रोड|தெரு|ரோடு|சாலை",
+    "building": r"building|bldg|society|apartments?|complex|tower|kattidam|बिल्डिंग|सोसा[इय]टी|अपार्टमेंट|कॉम्प्लेक्स|பில்டிங்|அபார்ட்மெண்ட்|சொசைட்டி|கட்டிடம்",
+    "area": r"area|colony|locality|layout|mohalla|इलाका|कॉलोनी|मोहल्ला|ஏரியா|பகுதி|காலனி"}
+A_NAME = re.compile(
+    r"^(?:(?:no|sorry|actually|oh|ok|okay|yes|haan|but|and|aur|please|pls|the|my|our|new|correct|right|mera|hamara|naya|sahi|जी|हाँ|और|मेरा|हमारा|सही|नया|ஆனா|என்|எங்க|எங்கள்|சரியான)[\s,]+)*"
+    rf"(?:{'|'.join(f'(?P<{kind}>{words})' for kind, words in KINDS.items())})(?P<name>(?: (?:ka|का))? (?:name|naam|peyar|peya?ru?|peru|per|नाम)| பெயர்| பேர்| பேரு)?"
+    r"\s*(?P<says>(?:(?:is|hai|to|ko|should be|will be|has to be|must be)(?![a-z])|है|को|:|=)\s*)*(?P<value>.+?)(?P<hai> (?:hai|h|he|hain|tha|thi|है|हैं|था|थी))?$", re.I)
+A_KIND = re.compile(rf"{_STARTS}(?:{'|'.join(KINDS.values())}){_ENDS}", re.I)
+CALLED = {  # what their names end in
+    "street": rx(r"road|rd|street|st|lane|marg|galli|gali|cross|main|salai|theru", "रोड|मार्ग|गली|தெரு|சாலை|ரோடு"),
+    "building": rx(r"villa|apartments?|apts?|residency|towers?|heights|society|enclave|complex|house|ni[vw]as|bha[vw]an|kunj|plaza|chawl|gardens?|sadan|mansion|palace|arcade|homes|greens|estate|building",
+                   "विला|अपार्टमेंट|टावर|हाइट्स|सोसा[इय]टी|निवास|भवन|कुंज|सदन|बिल्डिंग|வில்லா|அபார்ட்மெண்ட்|டவர்|இல்லம்|பில்டிங்"),
+    "area": rx(r"nagar|colony|layout|vihar|sector|phase|park|puram?|pet|mohalla", "नगर|कॉलोनी|विहार|सेक्टर|मोहल्ला|நகர்|காலனி|புரம்|பேட்டை")}
+NAMED = re.compile(r"(?:^|\s)(?:in|at|to|is|called|named)\s+((?:The )?[A-Z][\w'.]*(?:\s(?:of |and )?[A-Z][\w'.]*){0,3})$")
+SMALL = {"of", "the", "and", "by", "at", "on", "n"}  # in a name with capitals: "House of Lords"
+I_AM = re.compile(r"(?<![a-z])(?:(?:i am|i'?m|im|myself)(?! (?:in|at|on|from)(?![a-z]))|(?:my |the )?name(?: is)?|(?:mera |mere )?naam|en peyar)(?![a-z])|नाम|பெயர்|பேர்", re.I)
+
+
+def _is_a_name(name: str, in_capitals: bool) -> bool:
+    words, low = WORDS.findall(name), name.lower()
+    if not 1 <= len(words) <= 4 or not any(len(word) > 2 for word in words) or has_time(low) or is_talk(low):
+        return False
+    if any(pattern.search(low) for pattern in (COMPLAINT, NOT_ADDRESS, HOW_IT_IS, STORY, TALKING, QUESTION, NEW_ADDRESS)):
+        return False
+    plain = sum(word.lower() in NO_BUILDING for word in words)
+    if in_capitals and re.search("[a-z]", low):
+        return plain < len(words) and all(word[0].isupper() or word in SMALL for word in words)
+    return not plain
+
+
+def _name_of_a_building(piece: tuple[str, str, str], in_capitals: bool) -> str:
+    """"Orchid Greens" in "we stay at Orchid Greens" and "mai Orchid Greens me rehta hu", or "" if they only talk there."""
+    name = tidy(MY_HOME.sub("", LEAD_IN.sub("", piece[1])))
+    if in_capitals and (m := NAMED.search(name)):
+        name = m[1]
+    return name if _is_a_name(name, in_capitals) and not (re.search(r"\d", name) or I_AM.search(piece[1])) else ""
+
+
+# "Everything is right but", "sab sahi hai bas", "can you change": it comes before the part that they mean.
+ONLY_THIS = rx(r"(?:every ?thing|all|rest|else|other|others|sab|sab ?kuch|baa?ki|ellam|ellaam|but|only|just|bas|sirf|except|lekin|par|magar|aana|and|aur|also|change|correct|update|edit|replace|make|fix|write|there is|there'?s|"
+               r"a|an|the|small|little|one|mistake|error|thing|wrong|right|sahi|theek|galat|chota|chhota|sa|in|mein|me|address|pata|name|naam|you|your|got|have|has|written|typed|maathunga|mathunga)",
+               "सब|कुछ|बाकी|बाक़ी|बस|सिर्फ|लेकिन|मगर|पर|और|बदल|सही|ठीक|गलत|पता|पते|में|नाम|எல்லாம்|மட்டும்|ஆனா|மற்றது|சரி|முகவரி|பெயர்|பேர்|தப்பு|தவறு")
+
+
+def says_a_name(part: str, in_capitals: bool = True) -> tuple[str, str] | None:
+    """("street", "Hill Road") for "the street is Hill Road", ("street", "") for "the road is dug up", None if it says neither."""
+    part = part.strip(" ,.:-")
+    if (at := A_KIND.search(part)) and is_talk(ONLY_THIS.sub(" ", part[:at.start()].lower())):
+        part = part[at.start():]  # "everything is right but the street is Hill Road"
+    if not (m := A_NAME.match(part)):
+        return None
+    kind, name = next(kind for kind in KINDS if m[kind]), tidy(re.sub(r"^(?:the|my) (?=\S)", "", m["value"], flags=re.I))
+    low = name.lower()
+    if len(WORDS.findall(name)) < 6 and CALLED[kind].search(low) and not (STORY.search(low) or HOW_IT_IS.search(low) or COMPLAINT.search(low)):
+        return kind, name  # also "make the road Hill Road"
+    if not (m["name"] or m["says"] or m["hai"]):
+        return None
+    return kind, name if _is_a_name(name, in_capitals) else ""
 
 
 # "Can you drop it at 9", "mera naya pata likh lo - 88": the words right before the number that no street or house is called.

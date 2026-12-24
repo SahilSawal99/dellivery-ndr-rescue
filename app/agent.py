@@ -17,7 +17,7 @@ from datetime import date
 from typing import Any
 
 from . import dates, knowledge, own_reader
-from .address import MOVED, UNIT, house_number, may_hold_address, names_a_house
+from .address import ADDRESS_WORD, ANOTHER_PLACE, MOVED, NEW_ADDRESS, UNIT, house_number, may_hold_address, names_a_house
 from .agreed import (
     AT_THE_DOOR,
     NEVER_ORDERED,
@@ -32,7 +32,7 @@ from .agreed import (
     WITH_RETURN,
 )
 from .brands import ACTIONS, STANDARD, Answer, Rules
-from .correct import corrected, named_details, named_place
+from .correct import corrected, in_this_address, named_details, named_place
 from .guard import is_trick
 from .leave_with import IS_THERE, NOBODY_ELSE, SOMEBODY
 from .masking import is_private, mask, mask_names
@@ -134,6 +134,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     u = understand(text, brand=order.brand, city=order.city, expects_address=expects_address)
     if text != wrote:
         u.language, u.keeps_order = detect_language(wrote), u.keeps_order or bool(explains)
+    if "line1" in u.address:
+        u.address = {**u.address, "line1": _without_their_name(order, u.address["line1"])}
     if asks_address and not (u.stop or UNIT.fullmatch(u.address.get("line1", ""))) and (number := house_number(text)):
         _add_house_number(state, u, number)
     if u.complains or u.denies:
@@ -198,6 +200,15 @@ def _in_full(state: dict, text: str) -> str:
     return in_full(text, state["awaiting"], days, slots)
 
 
+def _without_their_name(order: Order, line1: str) -> str:
+    """"Asha Rao, flat 8, Baner Road": the courier has the name already."""
+    first, _, street = line1.partition(", ")
+    words = [word for word in first.lower().replace(".", " ").split() if word not in ("mr", "mrs", "ms", "miss", "dr", "shri", "smt")]
+    own = [name for name in (order.name.lower(), order.surname.lower()) if name]
+    is_theirs = own and words[:1] == own[:1] and (words == own if len(own) > 1 else len(words) < 3) and not ADDRESS_WORD.search(first.lower())
+    return street if street and is_theirs else line1
+
+
 def _add_house_number(state: dict, u: Understanding, number: str) -> None:
     """"It's 45/2", when we had asked for the address or for more of it."""
     street = state["address"].get("line1", "")
@@ -219,7 +230,13 @@ def _with_corrections(order: Order, state: dict, text: str, u: Understanding) ->
     known = state["address"] if state["address"].get("line1") else state.get("saved_address") or {}
     fixed, rest = corrected(text, known, asked_number=state["awaiting"] == "unit")
     if not fixed:
-        return u
+        street = u.address.get("line1", "")
+        had = known.get("line1", "")
+        elsewhere = state["awaiting"] == "other_address" or NEW_ADDRESS.search(text.lower()) or ANOTHER_PLACE.search(text.lower())
+        if elsewhere or not street or names_a_house(street) or not names_a_house(had) or UNIT.fullmatch(had):
+            return u
+        fixed = {**u.address, "line1": in_this_address(had, street)}  # "Hill Road" alone: the house number stays
+        return replace(u, address={**({} if state["address"] else known), **fixed})
     address = {**({} if state["address"] else known), **fixed}
     return replace(understand(rest, brand=order.brand, city=order.city), language=u.language, address=address,
                    no=False, new_address=False, wants_change=False)
