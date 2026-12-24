@@ -4,7 +4,7 @@
 
 An agent that chats with customers whose delivery failed, fixes the problem in English, Hinglish, Hindi or Tamil, and writes the result to the Dellivery TMS without ever double-booking.
 
-**Live:** https://dellivery-ndr-rescue-ilg3.onrender.com (console password: `ndr-desk-demo`)
+**Live:** https://dellivery-ndr-rescue-ilg3.onrender.com. The front page tells the story in 3D, and you can answer the agent there without signing in. The console's password is `ndr-desk-demo`.
 
 Built for India AI Open, Round 2 (Forward Deployed Engineer).
 Read [docs/discovery.md](docs/discovery.md) for the problem, [ARCHITECTURE.md](ARCHITECTURE.md) for the design, and [docs/ai-agent-standards.md](docs/ai-agent-standards.md) for how it compares with OpenAI's guide to building agents.
@@ -21,7 +21,7 @@ set -a; source .env; set +a
 uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000/console. **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link. Those chats are under **Tests**.
+Open http://localhost:8000 for the front page, or http://localhost:8000/console for the desk. In the console, **Try as a customer** creates a failed delivery in the sandbox and gives you the customer's chat link. Those chats are under **Tests**.
 
 The console has three views. **Sample** is two weeks of made-up customers, so that you see a desk at work; it is there only with the demo password. **Pilot** is the sandbox's own customers. They are not real people, so nobody there ever answers. **Tests** is what you and the automated tests do.
 
@@ -31,6 +31,7 @@ Settings are listed in [.env.example](.env.example).
 
 | Page | Login |
 |---|---|
+| Front page, `/` | None. What you type is answered by the real agent; nothing is stored, and no parcel is changed |
 | Ops console, `/console` | Password `ndr-desk-demo` (no username) |
 | Customer chat, `/chat#<key>` | None. Create a link with **Try as a customer** in the console. It works for 7 days |
 
@@ -61,7 +62,7 @@ python -m evals.restore_drill                                # the database is l
 
 | Check | Result (22 to 24 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 2,001 passed |
+| Unit tests, on SQLite and on PostgreSQL | 2,019 passed |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
 | **128 held-out messages**, rules alone, then with our own reader. At first sight 82.8% and 89.8%; [what changed](docs/ai-evaluation.md) | 87.5%, then **94.5%** right; wrong action offered 2.3%; nothing written unasked |
@@ -121,7 +122,8 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M6 | Safety: masking, no promises, STOP | Done. STOP ends every chat with that phone number. The customer's name, phone and address are hidden from the AI, and a message that may hold an address, a spoken number, someone's name, an illness or orders to a machine is not sent to it. TMS keys are stored encrypted. [What this cannot catch](ARCHITECTURE.md#the-ai-that-reads-unclear-messages) |
 | | Our own small reader for messages the rules cannot understand | Done, and **on** on the live site. No key, no cost, and no message leaves the server |
 | | AI model for the same messages | Built, and measured with a Claude agent in place of the model. **Off on the live site** until a key with credit is set; `/ready` says which. Our own reader then steps in only when the model gives no answer |
-| | Polling the NDR feed, customer web chat | Done |
+| | Polling the NDR feed, customer web chat | Done. When the TMS has confirmed a booking, a ticket with the day appears above the chat, and only then |
+| | Front page with a 3D scene, where a visitor can answer the agent | Done. It is off in production. Without WebGL it shows a picture, and with "reduce motion" nothing moves by itself |
 | | WhatsApp: signed webhooks, templates, buttons, delivery states, STOP | Built, and tested against a pretend WhatsApp only. **Off on the live site:** it needs Dellivery's verified business account. [Switching it on](docs/whatsapp.md) |
 | | Contacted within 30 minutes, measured from the failed attempt | Done, on the dashboard. The sandbox's old failures from before we started are left out |
 | | Alerts to the team's chat | Built: each problem is told once, and once more when it is over. Off until `ALERT_URL` is set |
@@ -184,3 +186,4 @@ It is ready to be tried. Before a small pilot with real customers, the blocked p
 | 23 Dec 2026 | Claude Code (Claude Opus) | Made it safe for several servers: locks, claims and rate limits in the database, encrypted TMS keys, clearing up of lost writes, webhooks, parcel outcomes, desk owners and lateness, roles and an audit log, monitoring, and the restore drill. The made-up customers in **Sample** were written by a script ([evals/make_sample.py](evals/make_sample.py)); the agent's answers to them are its own |
 | 24 Dec 2026 | Claude Code (Claude Opus) | Better understanding: agents wrote 5,943 more example messages, others a new blind test of 200 messages and 80 conversations. Hindi and Tamil are now also compared by sound, and our reader may question a rule. WhatsApp, tested against a pretend one; address and payment changes for the desk; the 30-minute figure; alerts. The new tests also showed that together they kept over 100 database connections open, which is fixed |
 | 24 Dec 2026 | Claude Code (Claude Opus) | Readiness for a pilot: chat links that end, full deletion, one owner for each case with notes, urgency and results, who said each status and when, limits on retries, a mode for production, the pilot run, 128 held-out messages, and the reports. The checks found four faults, all fixed: "message mat bhejo" counted as a return, "make it morning" asked for the day again, an older version did not start after a rollback, and a login refused by the TMS counted as "no" |
+| 24 Dec 2026 | Claude Code (Claude Opus) | The front page: the 3D scene, built in code from simple shapes and drawn by [three.js](https://threejs.org) (not our work; [MIT licence](app/static/three-license.txt)), the box to answer the agent, the ticket in the customer's chat, and quiet motion in the console. Trying it in a browser showed that a visitor's yes got a green tick although nothing had been booked; the tick is gone |

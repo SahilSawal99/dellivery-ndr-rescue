@@ -41,6 +41,7 @@ All in `test_links_and_deletion`. Whoever has the link can still read and answer
 
 | | Done? | |
 |---|---|---|
+| The front page's try-out can do no harm | Yes | It stores nothing, calls neither the TMS nor an AI, takes 30 messages a minute from one address, and does not exist in production (`test_front_page`) |
 | Production does not start with the demo's settings | Yes | With `APP_ENV=production`: a shared password, a weak secret, open test hooks, made-up data, SQLite. CI starts the container both ways |
 | Everyone has their own login and role | Yes | `OPS_USERS`; the role is checked on the server (`test_desk_work`) |
 | Who did what is kept | Yes | The audit log. Notes and messages are not copied into it |
