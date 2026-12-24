@@ -13,6 +13,7 @@
   <script src="/static/console-words.js" defer></script>
   <script src="/static/console-core.js" defer></script>
   <script src="/static/console-dashboard.js" defer></script>
+  <script src="/static/console-charts.js" defer></script>
   <script src="/static/console-brands.js" defer></script>
   <script src="/static/console-system.js" defer></script>
   <script src="/static/console-queue.js" defer></script>
@@ -73,6 +74,34 @@
         <span id="days-about" class="soft small"></span>
       </form>
       <section id="cards" class="cards" aria-label="Main figures"><p class="wait">Loading...</p></section>
+      <section id="stands-out" class="card" hidden><h2>What stands out</h2><div id="found" class="found-list"></div></section>
+      <div class="explore">
+        <div class="charts">
+          <section class="card">
+            <div class="card-head"><h2 id="days-title">Cases by day</h2><p class="soft small">Click a day or a colour, here or in any chart, to see its cases.</p><div class="switch" role="group" aria-label="Draw the days as"><button data-scale="count" aria-pressed="true">Cases</button><button data-scale="share" aria-pressed="false">Share</button></div></div>
+            <div id="day-legend"></div>
+            <div id="by-day" class="plot"><p class="wait">Loading...</p></div>
+            <details class="as-table"><summary>As a table</summary><div id="by-day-table" class="scroll" tabindex="0" role="region" aria-label="Cases by day, as a table"></div></details>
+          </section>
+          <div class="two even">
+            <section class="card"><h2>How fast they answer</h2><p class="soft small">Time from our first message to their first answer</p><div id="replies" class="plot bars"><p class="wait">Loading...</p></div>
+              <details class="as-table"><summary>As a table</summary><div id="replies-table" class="scroll" tabindex="0" role="region" aria-label="How fast they answer, as a table"></div></details></section>
+            <section class="card"><h2>When they first answer</h2><p class="soft small">Day and hour in India</p><div id="times"><p class="wait">Loading...</p></div>
+              <details class="as-table"><summary>As a table</summary><div id="times-table" class="scroll" tabindex="0" role="region" aria-label="When they first answer, as a table"></div></details></section>
+          </div>
+          <section class="card">
+            <div class="card-head"><h2>Results by</h2><div id="split" class="switch" role="group" aria-label="Split the results by">
+              <button data-split="reason" aria-pressed="true">Reason</button><button data-split="language" aria-pressed="false">Language</button><button data-split="brand" aria-pressed="false">Brand</button><button data-split="city" aria-pressed="false">City</button><button data-split="pincode" aria-pressed="false">Pincode</button></div></div>
+            <div id="by-group"></div>
+            <div id="matrix" class="scroll" tabindex="0" role="region" aria-label="Results table"><p class="wait">Loading...</p></div>
+          </section>
+        </div>
+        <section id="cases" class="card cases" aria-label="Cases in short">
+          <div class="card-head"><h2>Cases in short</h2><span id="cases-count" class="soft small" role="status"></span></div>
+          <div id="chips" class="chips" hidden></div>
+          <div id="cases-list" class="cases-list"><p class="wait">Loading...</p></div>
+        </section>
+      </div>
       <div class="two">
         <section class="card"><h2>From first message to delivery</h2><div id="funnel" class="funnel"><p class="wait">Loading...</p></div></section>
         <section class="card"><h2>Latest activity</h2><div id="activity"><p class="wait">Loading...</p></div></section>
@@ -83,12 +112,8 @@
       </div>
       <section class="card"><h2>The agent alone, and with a person</h2><div id="helped" class="scroll" tabindex="0" role="region" aria-label="The agent alone, and with a person"><p class="wait">Loading...</p></div></section>
       <section class="card"><h2>All figures, and how we know them</h2><div id="figures" class="scroll" tabindex="0" role="region" aria-label="All figures"><p class="wait">Loading...</p></div></section>
-      <section class="card">
-        <div class="card-head"><h2>Results by</h2><div id="split" class="switch" role="group" aria-label="Split the results by">
-          <button data-split="reason" aria-pressed="true">Reason</button><button data-split="language" aria-pressed="false">Language</button><button data-split="brand" aria-pressed="false">Brand</button><button data-split="city" aria-pressed="false">City</button><button data-split="pincode" aria-pressed="false">Pincode</button></div></div>
-        <div id="matrix" class="scroll" tabindex="0" role="region" aria-label="Results table"><p class="wait">Loading...</p></div>
-      </section>
     </main>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
     <main id="brands" class="dashboard" hidden>
       <div class="title"><h1>Brands</h1><button id="add-brand" class="main" hidden>Add a brand</button></div>
       <p class="soft">How the agent speaks for each brand, what it may do without a person, and what it may tell customers. A change counts from the customer's next message.</p>

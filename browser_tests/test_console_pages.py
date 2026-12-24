@@ -97,6 +97,109 @@ def test_results_by_city(desk, sign_in):
     expect(page.locator("#matrix")).to_contain_text("does not tell us which courier")
 
 
+# -- the charts, and the cases behind them ------------------------------------------------------
+
+def cases(page):
+    return page.locator("#cases-list .case")
+
+
+def test_a_click_on_a_chart_shows_its_cases_and_a_second_click_all_again(desk, sign_in):
+    page = sign_in(desk)
+    expect(cases(page)).to_have_count(4)
+    expect(cases(page).first).to_contain_text("Plum")  # they wait for a person, so they come first
+    expect(cases(page).first).to_contain_text("It waits for a person, because they asked for one.")
+    legend = page.locator("#day-legend")
+    for name, count in {"Delivered": 1, "Booked": 1, "Still open": 2}.items():
+        part = legend.get_by_role("button", name=name)
+        expect(part).to_have_text(f"{name}{count}")
+        part.click()
+        expect(cases(page)).to_have_count(count)
+        expect(page.locator("#chips")).to_have_text(f"Now: {name}")
+        part.click()
+        expect(cases(page)).to_have_count(4)
+    expect(page.locator("#chips")).to_be_hidden()
+
+
+def test_picks_have_to_fit_together_and_each_can_be_taken_away(desk, sign_in):
+    page = sign_in(desk)
+    page.get_by_role("group", name="Split the results by").get_by_role("button", name="Brand").click()
+    plum = page.locator('#by-group [data-value="Plum"]')
+    expect(plum).to_have_accessible_name("Plum: 2 cases. delivered 1, still open 1")
+    plum.locator(".name").click()
+    expect(cases(page)).to_have_count(2)
+    plum.locator('[data-stage="delivered"]').click()
+    expect(cases(page)).to_have_count(1)
+    expect(cases(page)).to_contain_text("The parcel was delivered on")
+    page.locator("#chips").get_by_role("button", name="Brand: Plum").click()
+    expect(page.locator("#chips .chip")).to_have_text(["Now: Delivered"])
+    page.locator("#day-legend").get_by_role("button", name="Booked").click()
+    page.locator('#by-group [data-value="Plum"] .name').click()
+    expect(page.locator("#cases-list")).to_contain_text("No case fits all of these")
+    page.get_by_role("button", name="Clear all").click()
+    expect(cases(page)).to_have_count(4)
+
+
+def test_a_case_in_short_opens_its_conversation_with_the_same_words(desk, sign_in):
+    page = sign_in(desk)
+    told = cases(page).first.locator(".story").inner_text()
+    cases(page).first.click()
+    expect(page.locator("#talk h2")).to_be_visible()
+    expect(page.locator("#side .story")).to_have_text(told)
+    expect(page.locator("#side .next")).to_contain_text("Take it over and write to them.")
+    page.go_back()
+    expect(cases(page)).to_have_count(4)
+
+
+def test_the_charts_work_with_the_keyboard_and_say_their_numbers(desk, sign_in):
+    page = sign_in(desk)
+    page.get_by_role("group", name="Split the results by").get_by_role("button", name="Brand").focus()
+    page.keyboard.press("Enter")
+    for _ in range(3):  # City, Pincode, and then the chart as one stop
+        page.keyboard.press("Tab")
+    first = page.locator("#by-group [data-by]").first
+    expect(first).to_be_focused()
+    expect(page.get_by_role("tooltip")).to_contain_text("Cases2")
+    page.keyboard.press("ArrowDown")
+    expect(page.locator("#by-group [data-by]").nth(1)).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("tooltip")).to_be_hidden()
+    page.keyboard.press("Enter")
+    expect(cases(page)).to_have_count(2)
+    expect(page.locator("#by-group [data-by]").nth(1)).to_be_focused()  # also after the page was drawn again
+    page.clock.run_for(5000)
+    expect(page.locator("#by-group [data-by]").nth(1)).to_have_attribute("aria-pressed", "true")
+
+
+def test_the_days_as_shares_and_every_chart_as_a_table(desk, sign_in):
+    page = sign_in(desk)
+    expect(page.locator("#by-day .axis")).to_have_text("01234")
+    page.get_by_role("button", name="Share", exact=True).click()
+    expect(page.locator("#by-day .axis")).to_contain_text("100%")
+    for table in ("by-day", "replies", "times"):
+        page.locator("details", has=page.locator(f"#{table}-table")).locator("summary").click()
+        expect(page.locator(f"#{table}-table table")).to_be_visible()
+    expect(page.locator("#replies-table tbody tr").first).to_have_text("Within 5 minutes375%")
+    expect(page.locator("#stands-out")).to_be_hidden()  # four customers prove nothing
+
+
+def test_another_view_forgets_the_picks_and_an_empty_one_says_so(desk, sign_in):
+    page = sign_in(desk)
+    page.locator("#day-legend").get_by_role("button", name="Delivered").click()
+    page.get_by_role("button", name="Tests").click()
+    expect(page.locator("#cases-list")).to_contain_text("No cases yet")
+    expect(page.locator("#by-day")).to_contain_text("Nothing to draw yet.")
+    expect(page.locator("#chips")).to_be_hidden()
+
+
+def test_on_a_phone_a_click_brings_the_cases_into_view(desk, sign_in):
+    page = sign_in(desk, width=390, height=844)
+    expect(page.locator("#cases")).not_to_be_in_viewport()
+    page.locator("#day-legend").get_by_role("button", name="Delivered").click()
+    expect(cases(page)).to_have_count(1)
+    expect(cases(page)).to_be_in_viewport()
+    assert page.evaluate("document.querySelector('#dashboard').scrollWidth <= document.querySelector('#dashboard').clientWidth")
+
+
 # -- the list -------------------------------------------------------------------------------
 
 def test_searching_and_filtering_the_queue(desk, sign_in):

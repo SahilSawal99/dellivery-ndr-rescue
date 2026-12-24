@@ -104,7 +104,7 @@ async function sendMessage(event) {
 }
 
 function drawSide(c) {
-  draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.changes, c.language, c.outcome, c.assigned_to, c.forgotten, c.priority, c.resolution, c.notes, me.role], () => {
+  draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.changes, c.language, c.outcome, c.assigned_to, c.forgotten, c.priority, c.resolution, c.notes, c.story, me.role], () => {
     const mine = may("agent") && c.source !== "demo";
     const changes = c.changes.filter((change) => change.what !== "opt_out" || change.state !== "CONFIRMED");
     const online = !c.done.includes("prepaid") && c.may.includes("prepaid");
@@ -127,6 +127,9 @@ function drawSide(c) {
     const note = $("note")?.value || "";
     const noting = running.get(c.id) === "note" ? "" : note;
     return [
+      el("h3", { text: "In short" }),
+      el("p", { class: "story", text: c.story.text }),
+      el("p", { class: "next", text: c.story.next }),
       el("h3", { text: "Shipment" }),
       el("dl", { class: "facts" }, ...Object.entries(facts).filter(([, v]) => v).flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])),
       c.pending_writes.length && el("p", { class: "notice", text: "Waiting for the TMS to confirm a change. It is retried automatically. You can book again once it is confirmed." }),

@@ -57,7 +57,7 @@ function drawHelped({ agent_alone: alone, with_a_person: helped, median_hours: m
   el("p", { class: "soft small below", text: median === null ? "Nothing is delivered yet, so there is no time to delivery." : `From the failed attempt to the real delivery: typically ${hours(median)}, on average ${hours(average)}. A person gets the harder cases, so the two rows are not a contest.` })]);
 }
 
-function drawDashboard({ metrics: m, groups, activity, now }) {
+function drawDashboard({ metrics: m, groups, activity, now, charts }) {
   drawWaiting(now.needs_desk);
   drawNow(now);
   drawHelped(m.recovery);
@@ -91,7 +91,8 @@ function drawDashboard({ metrics: m, groups, activity, now }) {
   const booked = [...Object.entries(still), ["returned", bookings - Object.values(still).reduce((sum, count) => sum + count, 0)]];
   draw($("outcomes"), m.outcomes, () => bookings ? [...steps(booked.map(([name, count]) => [OUTCOME[name], count, `${count} of ${bookings} bookings`]), bookings),
     note("As the TMS last told us. We ask from the booked day on.")] : [el("p", { class: "soft", text: "Nothing is booked yet." })]);
-  draw($("reasons"), m.desk, () => m.desk.cases ? [...steps(Object.entries(m.desk.reasons).slice(0, 5).map(([name, count]) => [label(WHY, name), count, `${count} of ${m.desk.cases} cases`]), m.desk.cases),
+  draw($("reasons"), m.desk, () => m.desk.cases ? [el("div", { class: "funnel wide marks" }, ...Object.entries(m.desk.reasons).slice(0, 5).map(([name, count]) => el("button", { class: "step", "data-by": "why", "data-value": name, "data-key": `why-${name}`, "aria-pressed": "false",
+    title: `${count} of ${m.desk.cases} cases. Click to see them`, onclick: () => pick({ why: name }) }, el("span", { text: label(WHY, name) }), bar(share(count, m.desk.cases)), el("b", { text: count })))),
     note(`${Math.round(m.desk.on_time_percent)}% reached a person within ${m.desk.sla_minutes} minutes${m.desk.median_wait_minutes === null ? "" : `, typically after ${duration(m.desk.median_wait_minutes)}`}.`),
     Object.keys(m.desk.resolutions).length && note(`How people ended them: ${Object.entries(m.desk.resolutions).map(([name, count]) => `${label(RESOLUTION, name).toLowerCase()} ${count}`).join(", ")}.`)] : [el("p", { class: "soft", text: "No case has come to the desk yet." })]);
 
@@ -101,7 +102,8 @@ function drawDashboard({ metrics: m, groups, activity, now }) {
     el("time", { class: "soft small", datetime: a.at, text: ago(a.at) }))) : [el("p", { class: "soft", text: "Nothing has happened yet." })]);
 
   drawFigures(m);
-  drawMatrix(groups);
+  drawMatrix(groups, charts && charts.groups); // an older copy kept in this tab has no charts
+  if (charts) drawCharts(charts);
 }
 
 // Every figure with how we know it, so that nobody takes an estimate or a booking for a delivery.
@@ -128,15 +130,16 @@ function drawFigures(m) {
     ].map(([name, value, how]) => el("tr", {}, el("th", { scope: "row", text: name }), el("td", { class: "number", text: value }), el("td", { class: "soft", text: how })))))]);
 }
 
-function drawMatrix(groups) {
-  drawMatrix.groups = groups;
+function drawMatrix(groups, stages) {
+  Object.assign(drawMatrix, { groups, stages });
   const by = view.split;
+  if (stages) drawGroups(groups[by], stages[by], by);
   const names = { reason: REASON, language: LANGUAGE }[by] || {};
   const title = { reason: "Why it failed", language: "Language", brand: "Brand", city: "City", pincode: "Pincode" }[by];
-  const part = (row, key) => el("td", {}, el("div", { class: "part", title: `${row[key]} of ${row.customers} customers` }, bar(share(row[key], row.customers)), el("span", { text: `${share(row[key], row.customers)}%` })));
+  const part = (row, key) => el("td", { class: "number", title: `${row[key]} of ${row.customers} customers`, text: `${share(row[key], row.customers)}%` });
   draw($("matrix"), [by, groups[by]], () => groups[by].length ? [el("table", {},
     el("thead", {}, el("tr", {}, ...[title, "Customers", "Replied", "Booked", "Delivered", "Sent back", by === "reason" && "What the agent does"]
-      .filter(Boolean).map((text, n) => el("th", { scope: "col", class: n === 1 || n === 5 ? "number" : "", text })))),
+      .filter(Boolean).map((text, n) => el("th", { scope: "col", class: n && n < 6 ? "number" : "", text })))),
     el("tbody", {}, ...groups[by].map((row) => el("tr", {}, el("th", { scope: "row", text: label(names, row.name) }), el("td", { class: "number", text: row.customers }), part(row, "replied"), part(row, "rescued"), part(row, "delivered"),
       el("td", { class: "number", text: row.returned }), by === "reason" && el("td", { class: "soft", text: DOES[row.name] || "" }))))),
       (by === "city" || by === "pincode") && el("p", { class: "soft small below", text: "The 12 with the most customers. The TMS does not tell us which courier had the parcel, so there is no such table." })]

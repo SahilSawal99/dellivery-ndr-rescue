@@ -22,6 +22,11 @@ const EVENT = {
   TMS_RTO_GIVEN_UP: "Return not confirmed, given up", TMS_OPT_OUT_GIVEN_UP: "Opt-out not confirmed in the TMS, given up",
 };
 const OUTCOME = { booked: "Booked", out_for_delivery: "Out for delivery", delivered: "Delivered", failed_again: "Failed again", returned: "Went back" };
+// The charts. STAGES is the order in every bar, and the server's (charts.py).
+const STAGES = ["delivered", "booked", "returned", "open", "ended"];
+const STAGE = { delivered: "Delivered", booked: "Booked", returned: "Sent back", open: "Still open", ended: "Ended, no delivery" };
+const REPLY = { 5: ["5 min", "Within 5 minutes"], 15: ["15 min", "5 to 15 minutes"], 60: ["1 h", "15 minutes to 1 hour"], 180: ["3 h", "1 to 3 hours"], 720: ["12 h", "3 to 12 hours"], later: ["Later", "After more than 12 hours"], never: ["None", "No answer yet"] };
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SAID = { our_write: "confirmed by the TMS", polling: "the TMS said so when we asked", webhook: "the TMS said so after its webhook" };
 const RESOLUTION = { booked: "Booked again", returned: "Sent back", informed: "Question answered", brand_takes_over: "The brand takes over", not_reached: "Could not be reached", duplicate: "Same case twice", other: "Another way" };
 const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", prepaid: "Switch to online payment", rto: "Return the order", opt_out: "Record the opt-out" };

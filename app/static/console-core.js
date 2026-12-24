@@ -1,6 +1,6 @@
 // What every page of the console needs: who is signed in, what is shown, loading and drawing.
 const PAGE = 100;
-const view = { limit: PAGE, page: "", split: "reason", source: "pilot", status: "", id: undefined, frame: "", choosing: false };
+const view = { limit: PAGE, page: "", split: "reason", source: "pilot", status: "", id: undefined, frame: "", choosing: false, scale: "count", picks: {}, cases: 20 };
 let me = { role: "viewer", people: [], may_delete: false };
 const RANK = { viewer: 0, agent: 1, admin: 2 };
 const may = (role) => RANK[me.role] >= RANK[role];
@@ -106,7 +106,7 @@ function showPaused(paused) {
 // Nothing of the last person stays on the page for the next one.
 function forgetPage() {
   me = { role: "viewer", people: [], may_delete: false };
-  Object.assign(view, { source: "pilot", status: "", chosen: false, choosing: false });
+  Object.assign(view, { source: "pilot", status: "", chosen: false, choosing: false, picks: {}, cases: 20 });
   clearFilters();
   chosenMany.clear();
   document.querySelectorAll("[data-version]").forEach((node) => { node.replaceChildren(); delete node.dataset.version; });
@@ -129,8 +129,10 @@ function signedIn(who) {
 async function load() {
   if (view.page === "dashboard") {
     const { source } = view, chosen = chosenDays();
-    const dashboard = await api(`/api/ops/dashboard?${new URLSearchParams({ source, ...chosen })}`);
-    return () => { kept.set("dashboard", { source, chosen, dashboard }); drawDashboard(dashboard); };
+    const query = new URLSearchParams({ source, ...chosen, limit: view.cases });
+    Object.entries(view.picks).forEach(([by, value]) => query.append("pick", `${by}:${value}`));
+    const [dashboard, cases] = await Promise.all([api(`/api/ops/dashboard?${new URLSearchParams({ source, ...chosen })}`), api(`/api/ops/cases?${query}`)]);
+    return () => { kept.set("dashboard", { source, chosen, dashboard }); drawDashboard(dashboard); drawCases(cases); };
   }
   if (view.page === "brands") {
     const brands = await api("/api/ops/brands");

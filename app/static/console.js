@@ -35,11 +35,13 @@ function chooseSource(source) {
   kept.set("source", source);
   view.status = "";
   view.limit = PAGE;
+  view.picks = {};
   $("console").classList.add("loading");
   if (view.id) location.hash = "conversations"; else refresh();
 }
 document.querySelectorAll("[data-source]").forEach((button) => button.addEventListener("click", () => chooseSource(button.dataset.source)));
-document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups); }));
+document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups, drawMatrix.stages); }));
+document.querySelectorAll("[data-scale]").forEach((button) => button.addEventListener("click", () => { choose("scale", button.dataset.scale); if (drawCharts.last) drawCharts(drawCharts.last); }));
 FILTERS.forEach((f) => $(f).addEventListener("change", () => { markFilters(); reload(); }));
 $("clear").addEventListener("click", () => { clearFilters(); reload(); $("search").focus(); });
 $("choose-many").addEventListener("click", () => chooseMany(!view.choosing));
