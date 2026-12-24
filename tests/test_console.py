@@ -412,6 +412,10 @@ def test_a_reload_loads_nothing_twice(web, address):
 
 
 def test_the_page_and_its_script_name_the_same_things():
-    page, script = ((main.STATIC / name).read_text(encoding="utf-8") for name in ("console.html", "console.js"))
+    page = (main.STATIC / "console.html").read_text(encoding="utf-8")
+    scripts = re.findall(r'src="/static/(console[\w-]*\.js)"', page)
+    assert sorted(scripts) == sorted(f.name for f in main.STATIC.glob("console*.js"))  # each part is loaded, and once
+    assert scripts[-1] == "console.js"  # it starts the page, so everything else has to be there
+    script = "\n".join((main.STATIC / name).read_text(encoding="utf-8") for name in scripts)
     there = set(re.findall(r'\bid="([\w-]+)"', page)) | set(re.findall(r'\bid: "([\w-]+)"', script))
     assert set(re.findall(r'\$\("([\w-]+)"\)', script)) <= there
