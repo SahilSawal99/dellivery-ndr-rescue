@@ -41,6 +41,7 @@ from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
 from .short_answers import a_day_that_suits, in_full
 from .understand import Understanding, detect_language, only_a_time, understand, without_explanation
+from .when import NO_HURRY
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
 NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
@@ -145,6 +146,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         u.asks_to_stop = False  # "छोड़ो"
         if u.leaves_it == "all" and awaiting not in (None, "start", "stop") and not state["rto"]:
             u.rto = False  # "not needed", and we had asked about a change
+    if u.not_needed and awaiting in ("line1", "unit", "landmark", "pincode"):
+        u.rto, u.no, u.besides_yes = False, True, set()  # no landmark, not no parcel
     if u.leave_with and u.leave_with == state.get("leave_with"):
         u.leave_with = ""  # they have heard what we can and cannot do about that
     if u.about_call and state["rto"]:
@@ -292,7 +295,7 @@ def doubtful(text: str, u: Understanding) -> bool:
     if not u.unknown or u.stop or u.address or u.pays_cash or u.already_paid or u.already_has or u.wrong_number or u.complains or u.damaged:
         return False
     if (u.keeps_order or u.wants_it or u.wants_change or u.leaves_it or u.no_changes or u.no_other_address or u.none_of_them
-            or (u.refused and u.any_time) or (u.rto and u.yes)):
+            or (u.refused and u.any_time) or (u.rto and u.yes) or NO_HURRY.search(text.lower())):
         return False  # "don't cancel", "change it", "yes, send it back": no reader knows better than the plain words
     if u.rto and (NEVER_ORDERED.search(text.lower()) or any(
             part.rto and part.unknown <= PLAIN_RETURN for part in map(understand, re.split(r"[.!?।\n]+", text)))):

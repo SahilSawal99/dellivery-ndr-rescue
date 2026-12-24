@@ -73,6 +73,7 @@ class Understanding:
     hour: str = ""                       # "named", or "odd" if no part of the day covers it: "after 8", "raat 10 baje"
     keeps_order: bool = False            # "don't cancel", or the AI read that they still want it
     wants_it: bool = False               # "I still want the parcel"
+    not_needed: bool = False             # "not needed", and nothing else
     day: date | None = None
     slot: str | None = None
     maybe_day: date | None = None        # a day in a question that may be about something else: "will it rain tomorrow?"
@@ -223,6 +224,17 @@ RTO_STRONG = rx(
     r"(?:idhu |ithu |adhu )?en(?:noda|nudaiya)? (?:order|parcel) illa\w*|en+(?:oda|udaiya)dh?u illa\w*|(?:edhuvum|ethuvum|onnum|order) (?:\w+ )?(?:podala|pannala|podave ?illa|pannave ?illa|vaangala)|thiru?p+i (?:anup+[iu]\w*|edu\w*)",
     r"मेरा (?:ऑर्डर |पार्सल )?नहीं है|என் (?:ஆர்டர்|பார்சல்) இல்ல|(?:என்னுடையது|என்னோடது|என்னுது|எங்களுடையது|எங்களோடது|எங்களுது) இல்ல|म[ंँ]ग(?:व)?ा(?:या|ई|यी) (?:ही |तो |भी )?नहीं|ऑर्डर (?:ही )?नहीं|आर्डर (?:ही )?नहीं|(?:ऑर्डर|आर्डर) (?:तो )?(?:मैंने|मैने|हमने) (?:तो )?नहीं (?:किया|दिया|मंगाया|मंगवाया)|(?:ऑर्डर|आर्डर) किया (?:ही |तो )?नहीं|नहीं मंगवाया|नहीं मंगाया|नहीं मँगवाया|रद्द|कैंसिल|कैंसल|लौटा|"
     r"ஆர்டர் செய்யவில்லை|ஆர்டர் பண்ணல|ஆர்டர் பண்ணவில்லை|ஆர்டர் (?:பண்ணவே|செய்யவே|போடவே) ?இல்ல(?!ன)|ஆர்டர் போடல|(?<![\u0B80-\u0BFF])ரத்து|கேன்சல்|ரிட்டர்ன்|திருப்பி அனுப்ப|திரும்ப எடுத்து|(?:எதுவும்|எதுவுமே|எதையும்|ஒண்ணும்) (?:\S+ )?வாங்க(?:ல|வில்ல|வே இல்ல)")
+# "I don't need it any more", and nothing else in that part of the message: "call karne ki zaroorat nahi" is about a call.
+_SO = (r"(?:(?:no|sorry|ok|okay|yes|haa?n?|ji|nahi|bhai|bhaiya|sir|madam|now|ab|abhi|ippo|ippa|ini|inime+l?|mujhe|muje|mereko|hame|hume|hamko|humko|humein|enak+u|engaluk+u|it|its|it's|this|that|"
+       r"isk[iao]|usk[iao]|is|us|ye|yeh|idh?u|ithu|adh?u|athu|indha|intha|order|parcel|product|saa?maa?n|cheez|ki|koi|to|toh) )*")
+_SO_INDIC = ("(?:(?:जी|हाँ|हां|नहीं|भाई|भैया|सर|मैडम|अब|अभी|मुझे|मुझको|हमें|हमको|इसकी|इसका|उसकी|यह|ये|इस|उस|ऑर्डर|पार्सल|सामान|चीज़|चीज|की|कोई|तो|"
+             "இல்ல|இல்லை|ஆமா|ஆமாம்|ஆம்|சரி|சாரி|இப்ப|இப்போ|இப்போது|இனி|இனிமே|இனிமேல்|எனக்கு|எங்களுக்கு|இது|அது|இந்த|அந்த|ஆர்டர்|பார்சல்|பொருள்),? )*")
+_ANY_MORE = r"(?: (?:hai|h|rahi|now|ab|any ?more|any longer|at all|sir|ji|bhai|yaar|thanks|thank you|nga|ippo|pa))*"
+_CLAUSE = r"(?:^\s*|(?<=[.,!?;।])\s*)"
+NOT_NEEDED = re.compile(
+    rf"{_CLAUSE}{_SO}(?:not (?:needed|required|necessary)|no need(?: (?:of|for) (?:it|this|that|the (?:order|parcel)))?|"
+    rf"(?:zaroorat|zarurat|jarurat|jaroorat|zaroorath) (?:hi |bhi |to |toh )?(?:nah?i?n?|nhi)|th?ev+a[iy]? ?(?:y?il+a[i]?|pada(?:la|lai|dh?u|adh?u)))(?![a-z]){_ANY_MORE}(?=\s*(?:$|[.,!?;।]))|"
+    rf"{_CLAUSE}{_SO_INDIC}(?:(?:ज़रूरत|जरूरत) (?:ही |भी |तो )?(?:नहीं|नही)(?: (?:है|रही|अब))*|தேவை ?(?:யில்லை|யில்ல|இல்லை|இல்ல|ப்படாது|ப்படல|ப்படலை|ப்படவில்லை)(?:ங்க|ப்பா|மா)?)(?=\s*(?:$|[.,!?;।]))")
 # These also appear next to a day: "nahi chahiye kal", "kal wapas bhejo" (= send it again).
 RTO_WEAK = rx(
     r"(?:do not|don'?t|no longer|not) (?:want|need)(?! to)(?: it| this| the| them| anymore)*|(?:not|no longer) interested|(?:will not|won'?t|not going to) (?:accept|take|receive) (?:it|this|(?:the|your) (?:parcel|order))(?! (?:if|unless|until|till|without|before))|"
@@ -398,7 +410,7 @@ def _change_of_mind(u: Understanding, low: str) -> None:
         u.prepaid, u.pays_cash = not u.already_paid, False
     elif u.prepaid and CASH.search(later):
         u.prepaid, u.pays_cash = False, True
-    back = bool(RTO_STRONG.search(later) or RTO_WEAK.search(later)) and not NOT_RTO.search(later)
+    back = bool(RTO_STRONG.search(later) or RTO_WEAK.search(later) or NOT_NEEDED.search(later)) and not NOT_RTO.search(later)
     timed = bool(find_day(later) or find_slot(later))
     if back and not timed and u.rto:
         u.day = u.slot = None
@@ -533,7 +545,10 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     if not_now:
         without = LATER_THAN_NOW.sub(" ", without)  # "don't bring it now"
     kept, without = without, LEAVES_IT.sub(" ", NOT_CHANGE.sub(" ", without))  # nor is "cancel the change"
-    u.rto = not u.stop and bool(RTO_STRONG.search(without) or (RTO_WEAK.search(without) and not (u.day or u.slot or u.address or kept != without)))
+    if NOT_NEEDED.fullmatch(without.strip(" .,!")):
+        u.not_needed = True  # what? agent.py knows what we had asked
+    u.rto = not u.stop and bool(RTO_STRONG.search(without) or (
+        (RTO_WEAK.search(without) or NOT_NEEDED.search(without)) and not (u.day or u.slot or u.address or kept != without)))
     u.wrong_number = u.wrong_number and not (u.rto and A_GUESS.search(low))
     u.wants_it = bool(WANTS_IT.search(without) or NOT_LATE.search(low)) and not (u.rto or u.stop)  # "der mat karo": they want it, and soon
     u.keeps_order = u.keeps_order or (never_refused and not u.rto)

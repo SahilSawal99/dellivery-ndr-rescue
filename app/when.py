@@ -59,7 +59,7 @@ _IT_WAS = re.compile(r"\s*(?:\S+ ){0,2}?(?:(?:aaya|aaye|aayi|aya|aye|ayi|mila|mi
 ANY_TIME = rx(r"any ?time|any ?day|any other (?:day|time)(?= (?:is |are |will be |would be )?(?:fine|ok|okay|good|works?|suits?|will do|possible))|whenever|asap|as soon as possible|immediately|right away|"
                r"jaldi|kabhi bhi|(?:koi|kis+i) bhi (?:din|time|waqt|samay)|turant|(?:ep+o|ep+a|(?:endha|entha) (?:naal|neram)) ?(?:ve+n(?:um?n?)?a+lum|vendumana+lum)|(?:endha|entha) naal+um",
                "कभी भी|(?:कोई|किसी) भी (?:दिन|समय|टाइम|वक़्त|वक्त)|जल्दी|तुरंत|(?:எப்போது|எப்போ|எப்ப|எந்த நாள்|எந்த நேரம்) ?(?:வேண்டுமானாலும்|வேணும்னாலும்|வேணாலும்|வேண்ணாலும்)|எந்த (?:நாளும்|நேரமும்)|சீக்கிரம்|உடனே")
-NO_HURRY = rx(r"(?:no|not (?:in )?a(?:ny)?) (?:hurry|rush)|not (?:urgent|immediately|right away)|jaldi (?:\w+ )?(?:mat|nah?i?n?)|(?:mat|na) jaldi|(?:do not|don'?t) (?:\w+ ){1,3}(?:immediately|right away|so soon)", "जल्दी (?:मत|नहीं)|அவசரம் இல்ல")
+NO_HURRY = rx(r"(?:no|not (?:in )?a(?:ny)?|no need (?:to|for)(?: any| a)?) (?:hurry|rush)|not (?:urgent|immediately|right away)|jaldi (?:\w+ ){0,3}?(?:mat|nah?i?n?)|avasaram (?:onnum |edhuvum )?ill?[ae][i]?|(?:mat|na) jaldi|(?:do not|don'?t) (?:\w+ ){1,3}(?:immediately|right away|so soon)", "जल्दी (?:की (?:कोई )?(?:ज़रूरत|जरूरत) )?(?:मत|नहीं)|அவசரம் (?:ஒண்ணும் |எதுவும் )?இல்ல")
 # "Send it now", "abhi bhej do": the first time we have. Not "I'm busy now", nor "don't come now".
 _NOW = rx(r"(?:send|resend|deliver|redeliver|bring|come|drop|try|attempt|want|need)(?: (?:it|this|that|him|them|over|by|back|again|down|here|the \w+|my \w+|to \w+|please|once|more))* (?:right )?now|"
           r"now(?: (?:you|he|they|please|pls|can|could|u))* (?:send|deliver|bring|come|drop)|"

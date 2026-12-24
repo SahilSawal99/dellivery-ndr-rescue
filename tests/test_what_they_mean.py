@@ -72,6 +72,26 @@ def test_do_not_send_it_back_is_the_opposite_of_send_it_back(reason):
         assert not asks.says(text).writes and asks.state["rto"], text
 
 
+@pytest.mark.parametrize("reason", ["CUSTOMER_REFUSED", "CUSTOMER_NOT_REACHABLE", "COD_NOT_READY"])
+def test_i_do_not_need_it_any_more_is_about_the_order_unless_they_name_something_else(reason):
+    for text in messages("I do not need it any more", 20):
+        asks = Asks(reason)
+        assert not asks.says(text).writes and asks.state["rto"], text
+        assert asks.says("yes").writes[0][0] == "rto", text
+    for text in messages("no need of something else", 12):
+        asks = Asks("CUSTOMER_NOT_REACHABLE")
+        assert not asks.says(text).writes and not asks.state["rto"], text
+
+
+@pytest.mark.parametrize("text", ["not needed", "no need", "zaroorat nahi", "ज़रूरत नहीं है", "தேவையில்லை", "theva illa"])
+def test_not_needed_is_about_the_landmark_if_we_had_asked_for_one(text):
+    asks = Asks("ADDRESS_ISSUE")
+    asks.says("14, Gandhi Street")
+    assert asks.state["awaiting"] == "landmark"
+    asks.says(text)
+    assert asks.state["awaiting"] == "pincode" and not asks.state["rto"]
+
+
 @pytest.mark.parametrize("name, online, at_least", [("I pay cash after all", False, 30), ("still no cash", True, 14)])
 def test_cash_or_online_is_what_they_said_last(name, online, at_least):
     asks, wrong = Asks("COD_NOT_READY"), []
