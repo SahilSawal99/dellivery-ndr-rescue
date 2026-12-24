@@ -324,3 +324,48 @@ def test_every_step_of_a_booking_is_in_the_records(chat):
     news(chat)
     assert [e for e in events(chat) if "REATTEMPT" in e or "BOOKING" in e] == ["DESK_ASKED_FOR_REATTEMPT", "TMS_REATTEMPT_OK", "BOOKING_CANCELLED"]
     assert [(a["who"], a["action"]) for a in desk.audit_log()][::-1] == [("asha", "DESK_TOOK_OVER"), ("asha", "REATTEMPT_ASKED")]
+
+
+# -- a parcel that is closed. The real TMS accepts a booking for one (evals/tms_contract.py) ---------
+
+@pytest.mark.parametrize("status, now", [("RTO_CONFIRMED", "returned"), ("DELIVERED", "delivered")])
+def test_a_parcel_that_was_closed_meanwhile_is_not_booked(chat, status, now):
+    chat.says("tomorrow evening")
+    chat.shipment["status"] = status
+    said = chat.says("yes")
+    assert "booked" not in said and "person" in said
+    assert chat.booked is None and chat.count("REATTEMPT_SCHEDULED") == 0
+    assert not [path for method, path in chat.tms.requests if method == "POST"], "nothing was sent"
+    assert saved(chat).status == "needs_desk" and saved(chat).desk_reason == "changed_elsewhere" and saved(chat).outcome == now
+    assert states(chat) == ["FAILED"] and "TMS_CHANGE_NOT_SENT" in events(chat)
+
+
+def test_the_desk_cannot_book_it_either(chat):
+    desk = Desk(chat.service)
+    desk.take_over(chat.id)
+    chat.shipment["status"] = "RTO_CONFIRMED"
+    with pytest.raises(NotAllowed, match="returned already"):
+        desk.act(chat.id, "reattempt", day=dates.bookable_days()[1], slot="evening")
+    assert chat.count("REATTEMPT_SCHEDULED") == 0
+
+
+def test_a_return_of_a_returned_parcel_is_simply_done(chat):
+    chat.says("cancel the order")
+    chat.shipment["status"] = "RTO_CONFIRMED"
+    chat.says("yes")
+    assert states(chat) == ["CONFIRMED"] and saved(chat).status == "resolved"
+
+
+def test_a_tms_that_cannot_be_read_leaves_the_change_saved_and_unsent(chat):
+    said = book(chat, faults=["500"] * 7)  # every try to look at the parcel
+    assert "not confirmed yet" in said and chat.booked is None
+    assert not [path for method, path in chat.tms.requests if method == "POST"]
+    chat.service.finish_pending_writes()
+    assert chat.count("REATTEMPT_SCHEDULED") == 1 and states(chat) == ["CONFIRMED"]
+
+
+def test_a_parcel_closed_while_the_change_waited_is_not_booked_later(chat):
+    book(chat, faults=["500"] * 7)
+    chat.shipment["status"] = "RTO_CONFIRMED"
+    chat.service.finish_pending_writes()
+    assert chat.count("REATTEMPT_SCHEDULED") == 0 and states(chat) == ["FAILED"] and saved(chat).outcome == "returned"

@@ -209,6 +209,8 @@ class Desk(Charts, BrandDesk):
                     self.service._say(s, c, " ".join(done(order, r, c.language, rules) for r in results))  # so the customer knows it too
             elif result.outcome == "unknown":
                 raise NotAllowed("The TMS did not confirm it. It will be retried automatically; do not book it again.")
+            elif result.code == "PARCEL_CLOSED":
+                raise NotAllowed(f"The TMS says this parcel was {result.response['parcel']} already, so nothing was changed.")
             else:
                 raise NotAllowed(f"The TMS refused it ({result.code}).")
 

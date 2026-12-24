@@ -703,6 +703,11 @@ def _done_reattempt(state: dict, lang: str, rules: Rules) -> str:
 def _rejected(state: dict, lang: str, r: WriteResult, said: list[str]) -> Step:
     if r.code == "OPTED_OUT":
         return Step(status=OPTED_OUT)  # say nothing at all
+    if r.code == "PARCEL_CLOSED":  # delivered or on its way back since we last heard. A person tells them, and knows why
+        hand_over(state)
+        if r.response["parcel"] == "returned":
+            state.update(booked=None, done=sorted({*state["done"], "rto"}))
+        return Step([" ".join(said + [say("to_desk", lang)])], status=NEEDS_DESK, note=f"changed in the TMS: the parcel was {r.response['parcel']}")
     if r.code in ("BAD_DATE", "BAD_SLOT"):
         state.update(day=None, slot=None, awaiting="day", address={}, prepaid=False)
         return Step([" ".join(said + [say("need_day", lang, days=_days(lang))])])

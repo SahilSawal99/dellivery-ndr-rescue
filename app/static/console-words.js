@@ -15,6 +15,7 @@ const EVENT = {
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
   PARCEL_OUT_FOR_DELIVERY: "Out for delivery", PARCEL_DELIVERED: "Delivered", PARCEL_FAILED_AGAIN: "Delivery failed again", PARCEL_RETURNED: "Went back to the brand",
   DELIVERY_FAILED_AGAIN: "Delivery failed again", DESK_ASSIGNED: "Case given", SUSPICIOUS_MESSAGE: "Suspicious message",
+  TMS_CHANGE_NOT_SENT: "Not changed: the parcel is closed in the TMS",
   BOOKING_MOVED: "Moved by somebody else in the TMS", BOOKING_CANCELLED: "Cancelled by somebody else in the TMS", BOOKING_RETURNED: "Returned by somebody else in the TMS",
   INCIDENT_REPORTED: "Something went wrong, reported",
   PARCEL_STATUS_UNKNOWN: "The TMS reports a status we do not know", PRIORITY_RAISED: "Marked urgent", PRIORITY_LOWERED: "No longer urgent",

@@ -4,7 +4,7 @@ An in-memory TMS that behaves like the sandbox, faults included.
 The rules were copied from what the real sandbox was seen to do, e.g. a reused
 idempotency key returns the first result even if the body changed, and a
 booking is accepted after an RTO. `faults` is a list consumed one per request:
-"500" (nothing applied), "lost" (applied, then the response is lost), "429".
+"500" (nothing applied), "lost" (a change was applied, then the response is lost), "429".
 """
 import json
 import re
@@ -49,7 +49,8 @@ class FakeTms:
 
     def _handle(self, request: httpx.Request) -> httpx.Response:
         self.requests.append((request.method, request.url.path))
-        fault = self.faults.pop(0) if self.faults else None
+        reads = request.method == "GET" and self.faults[:1] == ["lost"]  # a read applies nothing, so "lost" waits for the next change
+        fault = self.faults.pop(0) if self.faults and not reads else None
         if fault == "500":
             return httpx.Response(500, json={"error": {"code": "INTERNAL"}})
         if fault == "429":

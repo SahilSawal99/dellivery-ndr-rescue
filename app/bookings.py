@@ -7,7 +7,7 @@ from sqlalchemy import func, select, update
 
 from . import agent, dates
 from .agent import NEEDS_DESK, RESOLVED, WAITING, Order, WriteResult
-from .core import BOOKED, BY_WRITE, RETURNED, SHOWN_AS, Core, _said_at
+from .core import BOOKED, BY_POLLING, BY_WRITE, DELIVERED, RETURNED, SHOWN_AS, TMS_STATUS, Core, _said_at
 from .db import (
     Conversation,
     TmsWrite,
@@ -110,6 +110,8 @@ class Bookings(Core):
 
     def _send_all(self, c: Conversation, rows: list[TmsWrite]) -> list[WriteResult]:
         results = []
+        if over := self._over(c, rows):
+            return over
         for row in rows:
             self.locks.check(c.id)
             with self.db.session() as s:  # before it is sent: after a crash we must know that it may have arrived
@@ -123,6 +125,32 @@ class Bookings(Core):
             if result.outcome != "ok":
                 break
         return results
+
+    def _over(self, c: Conversation, rows: list[TmsWrite]) -> list[WriteResult]:
+        """
+        Is there still a parcel to change? The TMS takes a booking for one that is already going back
+        (evals/tms_contract.py), and the customer would wait for nothing. So before a change is sent for
+        the first time, look. A TMS that cannot be read cannot be written to either: the change stays saved.
+        """
+        new = [row for row in rows if row.action != "opt_out" and row.tried_at is None]
+        if not new or len(new) < len(rows):  # one that may have arrived is settled first, with its own key
+            return []
+        try:
+            shipment = self._tms_of(c).get_shipment(c.awb)
+        except TmsUnavailable as exc:
+            return [self._not_confirmed(new[0], str(exc), sent=False)]
+        except TmsRejected:
+            return []  # the change will hear the same, and says it better
+        status = str(shipment.get("status") or "")
+        now, wishes_return = TMS_STATUS.get(status), all(row.action == "rto" for row in new)
+        if now != DELIVERED and (now != RETURNED or wishes_return):
+            return []
+        with self.db.session() as s:
+            s.execute(update(TmsWrite).where(TmsWrite.id.in_([row.id for row in new])).values(status="rejected", problem="PARCEL_CLOSED"))
+            said_at = _said_at(shipment, *SHOWN_AS[now])
+            self._event(s, c, "TMS_CHANGE_NOT_SENT", now, BY_POLLING, said_at)
+            self._set_outcome(s, s.get(Conversation, c.id), now, BY_POLLING, said_at)
+        return [WriteResult(new[-1].action, "rejected", new[-1].payload, {"parcel": now}, "PARCEL_CLOSED")]
 
     @staticmethod
     def _writes_of(s, conversation_id: str, *status: str) -> list[TmsWrite]:
@@ -163,11 +191,11 @@ class Bookings(Core):
             self._event(s, c, f"TMS_{row.action.upper()}_{result.outcome.upper()}", detail or result.code, BY_WRITE, said_at)
         return result
 
-    def _not_confirmed(self, row: TmsWrite, problem: str) -> WriteResult:
+    def _not_confirmed(self, row: TmsWrite, problem: str, sent: bool = True) -> WriteResult:
         log.warning("TMS write %s for %s not confirmed: %s", row.action, row.awb, problem)
         with self.db.session() as s:
             s.execute(update(TmsWrite).where(TmsWrite.id == row.id).values(
-                attempts=TmsWrite.attempts + 1, problem=problem[:60], tried_at=self._now()))
+                attempts=TmsWrite.attempts + 1, problem=problem[:60], **({"tried_at": self._now()} if sent else {})))
         return WriteResult(row.action, "unknown", row.payload)  # stays pending
 
     @staticmethod
