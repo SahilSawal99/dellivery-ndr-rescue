@@ -3,10 +3,11 @@ import logging
 import re
 from datetime import timedelta
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import and_, case, func, or_, select
 
-from . import dates
-from .core import BOOKED, BY_POLLING, BY_WEBHOOK, FAILED_AGAIN, ON_ITS_WAY, SAMPLE, SHOWN_AS, TMS_STATUS, Core, NotFound, _said_at
+from . import agent, dates
+from .agent import HUMAN, NEEDS_DESK, OPTED_OUT
+from .core import BOOKED, BY_POLLING, BY_WEBHOOK, FAILED_AGAIN, ON_ITS_WAY, RETURNED, SAMPLE, SHOWN_AS, TMS_STATUS, Core, NotFound, _said_at
 from .db import (
     Conversation,
     WebhookEvent,
@@ -17,7 +18,7 @@ from .tms import TmsRejected, TmsUnavailable
 from .webhooks import News
 
 log = logging.getLogger(__name__)
-OUTCOME_EVERY, OUTCOME_DAYS, OUTCOMES_A_RUN = timedelta(minutes=30), 10, 3
+OUTCOME_EVERY, BEFORE_EVERY, OUTCOME_DAYS, OUTCOMES_A_RUN = timedelta(minutes=30), timedelta(hours=6), 10, 3
 NEWS_AGE, NEWS_TRIES = timedelta(seconds=10), 5
 
 
@@ -34,17 +35,74 @@ class Outcomes(Core):
             if c.forgotten:
                 return
             shipment = self._tms_of(c).get_shipment(c.awb)
+            if self._changed_elsewhere(c, shipment):
+                self._accept_change(conversation_id, source)
+                return
             told = re.sub(r"[^A-Z0-9_]", "_", str(shipment.get("status") or "NONE").upper())[:40]
             outcome = TMS_STATUS.get(told, "")
             if outcome == FAILED_AGAIN and not self._failed_after_booking(shipment):
                 outcome = ""  # the failure that we wrote to them about
             with self.db.session() as s:
                 c = s.get(Conversation, conversation_id)
+                if shipment.get("opted_out") and c.status != OPTED_OUT:
+                    self._stopped_elsewhere(s, c)
                 if told not in TMS_STATUS and told != c.tms_status:
                     log.warning("the TMS has a status we do not know: %s", told)
                     self._event(s, c, "PARCEL_STATUS_UNKNOWN", told, source, _said_at(shipment, told))
                 c.tms_status = told
                 self._set_outcome(s, c, outcome, source, _said_at(shipment, *SHOWN_AS.get(outcome, ())))
+
+    def _changed_elsewhere(self, c: Conversation, shipment: dict) -> str:
+        """What somebody did to our booking in the TMS, past us: "moved", "cancelled", "returned", or nothing."""
+        booked, now, status = c.state["booked"], shipment.get("next_attempt"), shipment.get("status")
+        if status == "RTO_CONFIRMED" and "rto" not in c.state["done"]:
+            return "returned"
+        if not booked:
+            return ""
+        if status == "REATTEMPT_SCHEDULED" and now and any(now.get(part) != booked[part] for part in ("date", "slot")):
+            return "moved"
+        return "cancelled" if status == "NDR" and not now and not self._failed_after_booking(shipment) else ""
+
+    def _accept_change(self, conversation_id: str, source: str) -> None:
+        """
+        The TMS is right, whatever we told the customer. They must not go on seeing a booking that is gone,
+        so our own copy is corrected and a person hears of it.
+
+        Asked again while nobody else works on this conversation: the first answer may be older than a
+        booking that we made a moment ago. And a change of ours that waits for its answer is settled first.
+        """
+        with self._lock(conversation_id, patience=5):
+            with self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+                if self._writes_of(s, c.id, "pending"):
+                    return
+            shipment = self._tms_of(c).get_shipment(c.awb)
+            change = self._changed_elsewhere(c, shipment)
+            if not change:
+                return
+            with self.db.session() as s:
+                c = s.get(Conversation, conversation_id)
+                self.locks.check(c.id, s)
+                before, now = c.state["booked"], shipment.get("next_attempt") if change == "moved" else None
+                for write in self._writes_of(s, c.id, "ok"):
+                    if write.action == "reattempt":
+                        write.status = "cancelled"  # no booking of ours any more, and its key is used up
+                done = {*c.state["done"]} - {"reattempt"} | {"moved": {"reattempt"}, "returned": {"rto"}}.get(change, set())
+                kept = {key: c.state[key] for key in ("saved_address",) if key in c.state}
+                c.state = {**agent.new_state(), **kept, "done": sorted(done), "booked": now and {"date": now["date"], "slot": now["slot"]}}
+                words = lambda slot: f"{slot['date']} {slot['slot']}" if slot else "nothing"
+                # From the booked day on a return is how the delivery ended, and nothing was undone.
+                ended = change == "returned" and (before is None or before["date"] <= dates.today().isoformat())
+                self._event(s, c, "PARCEL_RETURNED" if ended else f"BOOKING_{change.upper()}", f"was {words(before)}" + (f", now {words(now)}" if now else ""), source,
+                            _said_at(shipment, *{"returned": ("RTO_CONFIRMED",), "moved": ("REATTEMPT_SCHEDULED",)}.get(change, ())))
+                c.tms_status, c.outcome_checked_at = str(shipment.get("status"))[:40], self._now()
+                c.outcome, c.outcome_at = {"moved": BOOKED, "returned": RETURNED}.get(change, ""), self._now()
+                if change == "cancelled":
+                    c.resolved_at = None  # what we had solved is open again
+                if shipment.get("opted_out") and c.status != OPTED_OUT:
+                    self._stopped_elsewhere(s, c)
+                elif not ended and c.status not in (OPTED_OUT, HUMAN, NEEDS_DESK):
+                    self.to_desk(s, c, f"changed in the TMS: the booking was {change}")
 
     @staticmethod
     def _failed_after_booking(shipment: dict) -> bool:
@@ -52,16 +110,23 @@ class Outcomes(Core):
         return "REATTEMPT_SCHEDULED" in events and "DELIVERY_FAILED" in events[events.index("REATTEMPT_SCHEDULED"):]
 
     def check_outcomes(self) -> int:
-        """From the booked day on, ask what happened: a few parcels a minute, each every half hour, for ten days."""
-        booked_for = Conversation.state["booked"]["date"].as_string()
+        """
+        Ask what became of our bookings, a few parcels a minute. From the booked day on each is asked
+        about every half hour, for ten days. Before that day every six hours: somebody may have
+        moved or cancelled it, and the TMS does not promise to tell us.
+        """
+        booked_for, today, asked = Conversation.state["booked"]["date"].as_string(), dates.today().isoformat(), Conversation.outcome_checked_at
         with self.db.session() as s:
             ids = s.scalars(select(Conversation.id).where(
                 Conversation.source == "pilot", Conversation.outcome.in_((BOOKED, ON_ITS_WAY)), Conversation.credential_id.is_not(None),
-                booked_for <= dates.today().isoformat(), booked_for >= (dates.today() - timedelta(days=OUTCOME_DAYS)).isoformat(),
-                or_(Conversation.outcome_checked_at.is_(None), Conversation.outcome_checked_at < self._now() - OUTCOME_EVERY),
-            ).order_by(Conversation.outcome_checked_at).limit(OUTCOMES_A_RUN)).all()
+                booked_for >= (dates.today() - timedelta(days=OUTCOME_DAYS)).isoformat(),
+                or_(asked.is_(None), asked < self._now() - BEFORE_EVERY, and_(booked_for <= today, asked < self._now() - OUTCOME_EVERY)),
+            ).order_by(case((booked_for <= today, 0), else_=1), asked).limit(OUTCOMES_A_RUN)).all()
         for conversation_id in ids:
-            self._look_up_outcome(conversation_id, BY_POLLING)
+            try:
+                self._look_up_outcome(conversation_id, BY_POLLING)
+            except Busy:
+                continue  # somebody is writing in this chat; next time
         return len(ids)
 
     # -- news from the TMS (webhooks.py) -------------------------------------------------

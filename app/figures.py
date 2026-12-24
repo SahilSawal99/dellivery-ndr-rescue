@@ -80,7 +80,7 @@ class Figures(DeskCore):
                 "messages_sent": sent, "handed_to_desk": desk_cases, "ai_readings": ai_readings,
                 "agent_resolved": by_agent, "agent_resolved_percent": share(by_agent), "handed_to_desk_percent": share(desk_cases),
                 "returned_percent": share(len(returned)), "reattempts_booked": len(did("reattempt")),
-                "tms_writes": {name: writes.get(name, 0) for name in ("ok", "pending", "rejected", "expired", "dead")},
+                "tms_writes": {name: writes.get(name, 0) for name in ("ok", "pending", "rejected", "expired", "dead", "cancelled")},
                 "whatsapp": {"messages": on_whatsapp, "failed": undelivered},
                 "ai_cost_usd": {"total": round(ai_cost, 6), "per_conversation": round(ai_cost / len(contacted), 6) if contacted else None},
                 "basis": BASIS,

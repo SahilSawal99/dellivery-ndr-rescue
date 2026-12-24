@@ -14,6 +14,7 @@ const EVENT = {
   CONVERSATION_WAITING: "Conversation reopened", CONVERSATION_OPTED_OUT: "Customer opted out",
   PARCEL_OUT_FOR_DELIVERY: "Out for delivery", PARCEL_DELIVERED: "Delivered", PARCEL_FAILED_AGAIN: "Delivery failed again", PARCEL_RETURNED: "Went back to the brand",
   DELIVERY_FAILED_AGAIN: "Delivery failed again", DESK_ASSIGNED: "Case given", SUSPICIOUS_MESSAGE: "Suspicious message",
+  BOOKING_MOVED: "Moved by somebody else in the TMS", BOOKING_CANCELLED: "Cancelled by somebody else in the TMS", BOOKING_RETURNED: "Returned by somebody else in the TMS",
   PARCEL_STATUS_UNKNOWN: "The TMS reports a status we do not know", PRIORITY_RAISED: "Marked urgent", PRIORITY_LOWERED: "No longer urgent",
   TMS_REATTEMPT_GIVEN_UP: "Booking not confirmed, given up", TMS_ADDRESS_GIVEN_UP: "Address change not confirmed, given up", TMS_PREPAID_GIVEN_UP: "Payment change not confirmed, given up",
   TMS_RTO_GIVEN_UP: "Return not confirmed, given up", TMS_OPT_OUT_GIVEN_UP: "Opt-out not confirmed in the TMS, given up",
@@ -25,7 +26,7 @@ const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", p
 const WHY = {
   no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", not_understood: "Not understood three times", claim: "Says it is paid, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
-  tms_down: "The TMS did not answer", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
+  tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
 };
 const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",

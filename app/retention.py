@@ -50,10 +50,7 @@ class Retention(Core):
                     known = [c.state["booked"], *({"date": w.payload["date"], "slot": w.payload["slot"]} for w in waiting if w.action == "reattempt")]
                     sent_back = returned and "rto" not in c.state["done"] and all(w.action != "rto" for w in waiting)
                     if shipment.get("opted_out"):
-                        c.status, c.updated_at, c.desk_since = OPTED_OUT, self._now(), None
-                        self._event(s, c, "CONVERSATION_OPTED_OUT", "the TMS says so")
-                        if c.source == "pilot":
-                            self._stop_other_chats(s, c)
+                        self._stopped_elsewhere(s, c)
                         found["stopped"] += 1
                     elif sent_back or (booked and booked not in known):
                         # What was open in the backup is history: neither a yes nor a saved write may bring it back.

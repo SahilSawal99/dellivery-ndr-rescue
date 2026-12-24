@@ -58,9 +58,14 @@ class Client:
                                   timeout=httpx.Timeout(15, connect=5), transport=transport)
         self._watch = watch
 
-    def send(self, phone: str, content: dict[str, Any]) -> str:
-        """Returns WhatsApp's id for the message. "Accepted" is not "delivered": that comes later, by webhook."""
+    def send(self, phone: str, content: dict[str, Any], reference: str = "") -> str:
+        """
+        Returns WhatsApp's id for the message. "Accepted" is not "delivered": that comes later, by webhook.
+        Meta repeats our `reference` in that news, so a message whose answer was lost can still be recognised.
+        """
         body = {"messaging_product": "whatsapp", "recipient_type": "individual", "to": f"+{digits(phone)}", **content}
+        if reference:
+            body["biz_opaque_callback_data"] = reference
         started = datetime.now(UTC)
         spent = lambda: (datetime.now(UTC) - started).total_seconds() * 1000
         try:
@@ -160,6 +165,7 @@ class Status:
     status: str  # sent, delivered, read, failed
     user: str
     code: int = 0
+    reference: str = ""  # what we gave the message when we sent it
 
 
 def is_signed(secret: str, body: bytes, header: str) -> bool:
@@ -209,7 +215,8 @@ def _status(s: dict[str, Any]) -> Status | None:
     if s["status"] not in ("sent", "delivered", "read", "failed"):
         return None
     errors = s.get("errors") or [{}]
-    return Status(s["id"], s["status"], str(s.get("recipient_user_id") or ""), int(errors[0].get("code") or 0))
+    return Status(s["id"], s["status"], str(s.get("recipient_user_id") or ""), int(errors[0].get("code") or 0),
+                  str(s.get("biz_opaque_callback_data") or ""))
 
 
 if __name__ == "__main__":

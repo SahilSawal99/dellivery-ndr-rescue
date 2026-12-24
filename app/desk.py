@@ -8,6 +8,7 @@ from sqlalchemy import case, func, select
 
 from . import agent, dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
+from .bookings import state_of
 from .brand_desk import BrandDesk
 from .brands import one_line
 from .db import AuditLog, Conversation, Incoming, Message, Note, TmsWrite, WebhookEvent, utc
@@ -60,13 +61,17 @@ class Desk(Figures, BrandDesk):
             c = self._get(s, conversation_id)
             messages = s.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id)).all()
             notes = s.scalars(select(Note).where(Note.conversation_id == c.id).order_by(Note.id)).all()
-            pending = s.scalars(select(TmsWrite.action).where(TmsWrite.conversation_id == c.id, TmsWrite.status == "pending")).all()
+            writes = s.scalars(select(TmsWrite).where(TmsWrite.conversation_id == c.id).order_by(TmsWrite.id)).all()
             order, source = Order(**c.order), c.source
             rules, new = self.service.rules(s, order), c.state.get("saved_address") or {}
             detail = {**self._summary(c), "order": c.order, "may": list(rules.actions),
                       "new_address": ", ".join(filter(None, (new.get(part) for part in ("line1", "landmark", "pincode")))),
                       "suggestions": suggestions(order, c.state, c.status, c.language, rules),
-                      "pending_writes": list(pending), "tms_status": c.tms_status,
+                      "pending_writes": [w.action for w in writes if w.status == "pending"],
+                      "changes": [{"what": w.action, "state": state_of(w), "tries": w.attempts, "problem": w.problem, "key": w.idempotency_key,
+                                   "wish": f"{w.payload['date']} {w.payload['slot']}" if w.action == "reattempt" else "",
+                                   "asked_at": iso(w.created_at), "tried_at": iso(w.tried_at) if w.tried_at else None} for w in writes],
+                      "tms_status": c.tms_status,
                       "notes": [{"id": n.id, "who": n.who, "text": n.text, "at": iso(n.at)} for n in notes],
                       "messages": [{"id": m.id, "sender": m.sender, "text": m.text, "at": iso(m.at), "delivery": m.delivery}
                                    for m in messages],
@@ -271,7 +276,9 @@ class Desk(Figures, BrandDesk):
                     "WhatsApp messages from customers that have waited too long":
                         older(Incoming, Incoming.status == "new", Incoming.at < now - SLOW["incoming"]),
                     "WhatsApp messages to customers that have waited too long":
-                        older(Message, Message.delivery == "new", Message.at < now - SLOW["outgoing"])}
+                        older(Message, Message.delivery == "new", Message.at < now - SLOW["outgoing"]),
+                    "WhatsApp messages of the last day that nobody has confirmed":
+                        older(Message, Message.delivery == "unknown", Message.at < now - SLOW["outgoing"], Message.at > now - timedelta(days=1))}
             late = s.scalar(select(func.count(Conversation.id)).where(
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
                 Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us

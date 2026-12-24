@@ -173,6 +173,13 @@ class Core:
             self._event(s, other, "CONVERSATION_OPTED_OUT", "STOP in another chat")
             s.add(TmsWrite(conversation_id=other.id, awb=other.awb, action="opt_out", payload={}, created_at=self._now()))
 
+    def _stopped_elsewhere(self, s, c: Conversation) -> None:
+        """They told the brand or the courier to stop, and the TMS knows it. That counts for us too."""
+        c.status, c.updated_at, c.desk_since = OPTED_OUT, self._now(), None
+        self._event(s, c, "CONVERSATION_OPTED_OUT", "the TMS says so")
+        if c.source == "pilot":
+            self._stop_other_chats(s, c)
+
     def _set_outcome(self, s, c: Conversation, outcome: str, source: str = "", said_at: datetime | None = None) -> None:
         c.outcome_checked_at = self._now()
         if outcome and outcome != c.outcome:

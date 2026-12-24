@@ -465,3 +465,51 @@ def test_a_message_we_cannot_work_on_goes_to_a_person_with_its_words(line, monke
     c = line.get(chat)
     assert (c.status, c.desk_reason, c.priority) == ("needs_desk", "unanswered", "high")
     assert [m.text for m in line.messages() if m.sender == "customer"] == ["tomorrow evening"]
+
+
+# -- what became of a message whose answer was lost -------------------------------------------------
+
+@pytest.mark.parametrize("status", ["sent", "delivered", "read"])
+def test_an_unclear_message_is_cleared_up_by_metas_news(line, status):
+    line.phone.faults = ["lost"]
+    line.fails()
+    assert line.messages()[0].delivery == "unknown" and line.messages()[0].wamid is None
+    line.post(line.phone.reports(line.phone.sent[0], status))
+    first = line.messages()[0]
+    assert first.delivery == status and first.wamid == line.phone.sent[0]["id"] and len(line.phone.sent) == 1
+
+
+def test_an_unclear_message_that_failed_goes_to_a_person(line):
+    line.phone.faults = ["lost"]
+    chat = line.fails()
+    line.post(line.phone.reports(line.phone.sent[0], "failed", 131026))
+    assert line.messages()[0].delivery == "failed" and line.get(chat).status == "needs_desk"
+
+
+@pytest.mark.parametrize(("status", "code", "becomes"), [("delivered", 0, "delivered"), ("failed", 131026, "failed")])
+def test_news_that_is_faster_than_the_answer_is_not_lost(line, monkeypatch, status, code, becomes):
+    client, real = line.channel._client, line.channel._client.send
+
+    def send(*args):
+        found = real(*args)
+        line.post(line.phone.reports(line.phone.sent[-1], status, code))  # Meta's webhook overtakes its own answer
+        return found
+    monkeypatch.setattr(client, "send", send)
+    chat = line.fails()
+    assert line.messages()[0].delivery == becomes and line.get(chat).status == ("needs_desk" if code else "waiting")
+
+
+@pytest.mark.parametrize("reference", ["1", "1.", "1.0000000000000000", "999999999999.x", "x", "-1.0", ""])
+def test_a_reference_that_is_not_ours_matches_nothing(line, reference):
+    line.phone.faults = ["lost"]
+    line.fails()
+    line.post(line.phone.reports({**line.phone.sent[0], "reference": reference}, "delivered"))
+    assert line.messages()[0].delivery == "unknown"
+
+
+def test_the_desk_is_told_of_messages_that_stay_unclear(line, monkeypatch):
+    line.phone.faults = ["lost"]
+    line.fails()
+    assert not any("nobody has confirmed" in text for text in line.desk.system()["alerts"])
+    set_time(monkeypatch, 2026, 12, 21, 10, 20)
+    assert any("nobody has confirmed: 1" in text for text in line.desk.system()["alerts"])

@@ -54,7 +54,8 @@ class FakeWhatsApp:
         if body["type"] != "template" and not self._open(to):
             return _error(400, whatsapp.WINDOW_CLOSED)
         self._count += 1
-        message = {"id": f"wamid.out{self._count}", "to": to, "text": text, "type": body["type"], "buttons": buttons}
+        message = {"id": f"wamid.out{self._count}", "to": to, "text": text, "type": body["type"], "buttons": buttons,
+                   "reference": body.get("biz_opaque_callback_data")}
         self.sent.append(message)
         if fault == "lost":
             raise httpx.ReadTimeout("the answer was lost", request=request)
@@ -107,6 +108,8 @@ class FakeWhatsApp:
 
     def reports(self, message: dict, status: str, code: int = 0, user: str = "") -> tuple[bytes, dict[str, str]]:
         report = {"id": message["id"], "status": status, "timestamp": "1", "recipient_id": message["to"]}
+        if message.get("reference"):
+            report["biz_opaque_callback_data"] = message["reference"]
         if code:
             report["errors"] = [{"code": code, "title": "no"}]
         if user:

@@ -86,7 +86,7 @@ def test_a_real_refusal_stays_one(chat):
 def test_a_booking_is_only_a_booking(chat):
     book(chat)
     assert (chat.status, outcome(chat)) == ("resolved", "booked")
-    assert chat.service.check_outcomes() == 0  # its day has not come, so the TMS is not asked
+    assert chat.service.check_outcomes() == 0  # its day has not come, and we have just heard from the TMS
 
 
 @pytest.mark.parametrize("status, expected", [

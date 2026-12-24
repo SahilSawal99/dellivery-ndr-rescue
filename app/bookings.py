@@ -19,12 +19,28 @@ from .tms import TmsClient, TmsRejected, TmsUnavailable
 log = logging.getLogger(__name__)
 # A write that is not confirmed: tried on every run at first, then slowly, and after a day a person decides (Desk.dead_letters).
 QUICK_TRIES, SLOWLY, GIVE_UP = 10, timedelta(minutes=10), timedelta(hours=24)
+# What became of a change, in words that say what we really know. Worked out from what is stored, never set by hand.
+REQUESTED, PROCESSING, CONFIRMED, FAILED, NEEDS_HUMAN, REPLACED, CANCELLED = STATES = (
+    "REQUESTED",  # saved, and not sent yet
+    "PROCESSING",  # sent, and the TMS has not said what became of it
+    "CONFIRMED",  # the TMS accepted it. Not a delivery
+    "FAILED",  # the TMS refused it, or its time was over
+    "NEEDS_HUMAN",  # a day without an answer: a person decides
+    "REPLACED",  # the customer chose something else before it was confirmed
+    "CANCELLED",  # it was confirmed, and somebody undid it in the TMS
+)
 SEND_ORDER = ("opt_out", "address", "prepaid", "reattempt", "rto")  # a booking to the wrong address would only fail again
 
 
 def _decision(payload: dict) -> dict:
     """What was decided, without the remark about who decided it."""
     return {k: v for k, v in payload.items() if k not in ("note", "reason")}
+
+
+def state_of(row: TmsWrite) -> str:
+    if row.status == "pending":
+        return PROCESSING if row.tried_at or row.attempts else REQUESTED
+    return {"ok": CONFIRMED, "rejected": FAILED, "expired": FAILED, "dead": NEEDS_HUMAN, "replaced": REPLACED, "cancelled": CANCELLED}[row.status]
 
 
 class Bookings(Core):
@@ -46,7 +62,9 @@ class Bookings(Core):
         again: we may have crashed, or lost the response, after the TMS did it.
         That is what keeps one booking one booking.
         """
+        undone = self._undone(c, writes)
         with self.db.session() as s:
+            s.execute(update(TmsWrite).where(TmsWrite.id.in_(undone)).values(status="cancelled"))
             last = {w.action: w for w in self._writes_of(s, c.id, "pending", "ok", "dead")}  # given up is still not known to have failed
             unfinished = {a: w for a, w in last.items() if w.status != "ok" and a != "opt_out"}
             rows = []
@@ -71,10 +89,31 @@ class Bookings(Core):
             s.add_all(rows)
         return self._send_all(c, rows)
 
+    def _undone(self, c: Conversation, writes: list[tuple[str, dict]]) -> list[int]:
+        """
+        Changes that the TMS had confirmed and that somebody has undone there since. Asked for
+        again they need a new key: the old one would only repeat the old answer, and we would
+        tell the customer about a booking that does not exist.
+        """
+        with self.db.session() as s:
+            last = {w.action: w for w in self._writes_of(s, c.id, "pending", "ok", "dead")}
+        found = []
+        for action, payload in writes:
+            old = last.get(action)
+            if old and old.status == "ok" and _decision(old.payload) == _decision(payload):
+                try:
+                    if self._already_done(c, old) is None:
+                        found.append(old.id)
+                except (TmsRejected, TmsUnavailable):
+                    pass  # not known, so nothing changes: the same key is the safe choice
+        return found
+
     def _send_all(self, c: Conversation, rows: list[TmsWrite]) -> list[WriteResult]:
         results = []
         for row in rows:
             self.locks.check(c.id)
+            with self.db.session() as s:  # before it is sent: after a crash we must know that it may have arrived
+                s.execute(update(TmsWrite).where(TmsWrite.id == row.id, TmsWrite.status == "pending").values(tried_at=self._now()))
             result = self._send(c, row)
             results.append(result)
             if result.outcome == "rejected":

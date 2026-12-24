@@ -5,11 +5,13 @@ In:   a webhook is stored first and answered at once. Then `work` hands each mes
       to the same Service.receive that the web chat uses. A copy is stored once.
 Out:  Service writes its messages to the database as always. `send_waiting` sends the
       ones that wait. A message is claimed before it is sent, and one whose answer got
-      lost is never sent twice, because Meta has no key that would stop a copy.
+      lost is never sent twice, because Meta has no key that would stop a copy. It carries
+      a reference of ours, so Meta's later news still tells us what became of it.
 
 The customer's number is not stored. It is known from the message they just sent, and
 otherwise the TMS is asked for it.
 """
+import hmac
 import logging
 import threading
 from collections import OrderedDict
@@ -78,6 +80,8 @@ class WhatsApp:
         """Store what a signed webhook says. Returns how much of it was new."""
         new = 0
         for item in whatsapp.read(body, self._phone_id):
+            if isinstance(item, whatsapp.Status):
+                self._recognise(item)
             if isinstance(item, whatsapp.Status) and item.status != "failed":
                 self._note(item)
                 continue
@@ -92,6 +96,17 @@ class WhatsApp:
                 stored = upsert(s, Incoming).values(**row, status="new", attempts=0).on_conflict_do_nothing().returning(Incoming.id)
                 new += s.execute(stored).first() is not None
         return new
+
+    def _recognise(self, item: whatsapp.Status) -> None:
+        """
+        News of a message whose id we do not have: the answer to our sending was lost, or it is slower
+        than this news. Our own reference says which one it is. From here on Meta's id finds it.
+        """
+        number = item.reference.partition(".")[0]
+        if number.isdecimal() and len(number) < 10 and hmac.compare_digest(item.reference.encode(), _reference(int(number)).encode()):
+            with self.db.session() as s:
+                ours = (Message.id == int(number), Message.wamid.is_(None), Message.delivery.in_(("sending", "unknown")))
+                s.execute(update(Message).where(*ours).values(wamid=item.id))
 
     def _note(self, item: whatsapp.Status) -> None:
         with self.db.session() as s:
@@ -214,7 +229,7 @@ class WhatsApp:
             self.remember(phone)
         result, wamid, code = "sent", None, 0
         try:
-            wamid = self._client.send(phone, content)
+            wamid = self._client.send(phone, content, _reference(message_id))
         except whatsapp.Unknown as exc:
             log.warning("WhatsApp did not say whether a message was sent: %s", exc)
             result = "unknown"
@@ -253,6 +268,11 @@ class WhatsApp:
             self.service._event(s, c, "WHATSAPP_FAILED", why)
             if c.status == WAITING:
                 self.service.to_desk(s, c, f"WhatsApp: {why}")
+
+
+def _reference(message_id: int) -> str:
+    """Our number for a message, sealed: another server with the same phone number could have a message with this number too."""
+    return f"{message_id}.{hash_user(f'message {message_id}')[:16]}"
 
 
 def make(service: Service, client: whatsapp.Client, phone_id: str, may_write_to: str) -> WhatsApp:
