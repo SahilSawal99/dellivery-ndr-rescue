@@ -47,11 +47,15 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 
 **When something went wrong with a customer**, choose **Something went wrong** in their conversation. These incidents stop the agent by themselves: a booking they did not want, a parcel booked twice, somebody saw data that was not theirs, something nobody had allowed, a wrong message or one after STOP, and a TMS or WhatsApp that did not do what it had confirmed. A complaint does not.
 
+**The server also stops it by itself** when `AUTO_STOP` is on (always in production, not in the public demo): more than half of the calls to the TMS or WhatsApp failed in the last hour, 3 changes given up in a day, or 3 customers' messages that could not be answered. **System** says which. It looks every 10 minutes. After somebody let the agent go on, it waits an hour before it may stop it again.
+
 To go on, an admin closes each serious incident with what was found, then chooses **Let the agent go on**. In **Tests**, incidents are only written down and stop nothing.
 
 ## Alerts in the team's chat
 
 Make an "incoming webhook" in Slack, Google Chat or another chat that accepts `{"text": "..."}`, and set `ALERT_URL` to its address. Every 10 minutes the server looks for trouble: the TMS or WhatsApp failing often, changes stuck for an hour, customers waiting too long for a person. Each is told **once**, and once more when it is over. The audit log keeps both. Nothing about a customer is in them.
+
+Every morning from 9, yesterday's figures of the pilot go there too: new, contacted, booked, delivered, failed again, returned, to a person, STOP, incidents, and how often the TMS and WhatsApp failed.
 
 The address is a secret: whoever has it can write in your chat. And a server that is down cannot send an alert, so keep the uptime check as well.
 
@@ -86,7 +90,7 @@ A test fails if the examples have changed and the reader was not trained again.
 
 `OPS_PASSWORD` is the shared login, with an admin's rights except deleting. With real customers, leave it empty. When somebody leaves, take them out of `OPS_USERS`: the restart signs them out. When a computer is lost, end that person's sessions at once under **System**, **Team**.
 
-**A code from the phone:** `python -m app.auth fatima` prints a line for `OPS_TOTP` and one for an authenticator app. After a restart, fatima needs both the password and the code. Each code counts once. If the phone is lost, make a new secret. Give Render, Neon and GitHub access to two people at most, with two-step login.
+**A code from the phone:** `python -m app.auth fatima` prints a line for `OPS_TOTP` and one for an authenticator app. After a restart, fatima needs both the password and the code. Each code counts once. If the phone is lost, make a new secret. **In production every admin needs one**, or the server does not start. Give Render, Neon and GitHub access to two people at most, with two-step login.
 
 ## Cases for a person
 
@@ -116,6 +120,7 @@ After **Take over**, the desk can book a day, return the order, correct the addr
 | Messages, name, address, the TMS key of a chat | `RETENTION_DAYS` (90) after the last activity | Deleted. Reason, times and outcome stay, so the figures do not change |
 | Phone number | Never stored, only a keyed hash | |
 | STOP | For ever, as that hash | |
+| Consent to WhatsApp | Until the customer takes it back or is deleted, as that hash, with place and day | Deleted |
 | Webhooks | 90 days, only the parcel's number | Deleted |
 | WhatsApp messages in our inbox | `QUEUE_RETENTION_DAYS` (10). The text goes as soon as it is answered | Deleted |
 | A customer's chat link | `CHAT_LINK_DAYS` (7), or until **End all links** | Opens nothing |
@@ -141,18 +146,24 @@ If a **TMS key** itself leaked, ask the TMS team for a new one and change `TMS_A
 
 ## Backups
 
-Neon's free plan can go back 6 hours. That is enough for this demo, not for real customers. For those, every night from a machine that is not the server:
+Neon's free plan can go back 6 hours. That is enough for this demo, not for real customers. For those, every night, from a machine that is **not** the server and in another account than the database:
 
 ```bash
-pg_dump --format=custom --no-owner --dbname "$DATABASE_URL" | age -r "$BACKUP_KEY" > ndr-$(date +%F).dump.age
+# once: openssl rand -base64 32      This is BACKUP_KEY. Without it no backup opens. Keep a copy in the password manager
+30 21 * * *  cd /srv/ndr && set -a && . ./backup.env && set +a && .venv/bin/python -m app.backup      # 3 at night in India, on a clock in UTC
 ```
 
-Keep 30 days, encrypted ([age](https://github.com/FiloSottile/age)), in another account than the database. Not set up for the demo.
+`backup.env` holds `DATABASE_URL`, `BACKUP_KEY`, `BACKUP_DIR`, `BACKUP_KEEP_DAYS` (30) and `ALERT_URL`, and is readable for that user only. The machine needs `pg_dump` of the server's version or newer.
+
+- **What it does:** saves the database, encrypts it, reads the file back from the disk, opens it, and looks whether every table is in it. Only then does it count, and only then are backups older than `BACKUP_KEEP_DAYS` deleted.
+- **When it fails:** it ends with an error, tells the team's chat, and deletes nothing. If the machine itself is down, the server notices: in production, **System** and the team's chat say so when no backup was made for a day and a half.
+- **Where they are:** copy `BACKUP_DIR` to a second place that the machine cannot delete from. The files are encrypted, but the key must not lie beside them.
+- **Not set up for the demo**, and no machine has run it at night yet.
 
 ### When the database is lost
 
 1. **Stop the server** (Render, **Suspend**). It must not write to anybody yet.
-2. Restore into a new, empty database: `pg_restore --no-owner --exit-on-error --dbname "$NEW_DATABASE_URL" ndr.dump`
+2. Open the newest backup, with `BACKUP_KEY` set: `python -m app.backup open ndr-….backup > ndr.dump`. Restore it into a new, empty database: `pg_restore --no-owner --exit-on-error --dbname "$NEW_DATABASE_URL" ndr.dump`. Then delete `ndr.dump`: it is not encrypted.
 3. Set `DATABASE_URL` to the new one. `APP_SECRET` and `CREDENTIAL_KEYS` must be the old ones.
 4. **`python -m app.after_restore 14`**, with the server's settings. The backup does not know the last bookings and STOPs, but the TMS does. This asks it about every chat of the last 14 days. It takes about 2 seconds for each. If it says that some got no answer, run it again.
 5. Delete again whoever asked to be deleted since the backup.
@@ -160,7 +171,7 @@ Keep 30 days, encrypted ([age](https://github.com/FiloSottile/age)), in another 
 
 What is still lost: the messages since the backup, changes to brands, and part of a STOP: if that chat began after the backup, the TMS remembers it for that parcel only, not for the customer's other parcels.
 
-`python -m evals.restore_drill` does all this with a throwaway database and checks the result. It runs on every push.
+`python -m evals.restore_drill` does all this with a throwaway database, from the backup command to the restored server, and checks the result. **Do it by hand every three months** with the newest real backup, into an empty database that you delete afterwards: a backup nobody has restored is a hope. It runs on every push.
 
 ## Changing the tables
 

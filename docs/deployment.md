@@ -15,7 +15,9 @@ The main ones. [.env.example](../.env.example) explains **every** setting, and a
 | `OPS_PASSWORD` | `ndr-desk-demo`, the public demo login in the README |
 | `OPS_USERS`, `RETENTION_DAYS` | Optional. A login for each person, and when old personal data is deleted; see [operations.md](operations.md) |
 | `CREDENTIAL_KEYS` | Optional for a demo, needed for real customers: locks the stored TMS keys. See [operations.md](operations.md#the-keys-that-lock-the-tms-keys) |
-| `OPS_TOTP` | Optional, recommended for every admin in production: a one-time code from their phone. `python -m app.auth fatima` makes the secret |
+| `OPS_TOTP` | A one-time code from the phone. Production does not start without it for every admin. `python -m app.auth fatima` makes the secret |
+| `AUTO_STOP` | On by itself in production: the server pauses the agent when the TMS or WhatsApp breaks down. See [operations.md](operations.md#stopping-the-agent) |
+| `BACKUP_...` | Only on the machine that makes the backups. See [operations.md](operations.md#backups) |
 | `PILOT_BRAND`, `PILOT_BASELINE_PERCENT` | Only for a pilot with real customers; see [pilot-readiness.md](pilot-readiness.md#how-we-would-start) |
 | `TMS_WEBHOOK_SECRET` | Only when the TMS can sign its webhooks |
 | `DESK_SLA_MINUTES`, `SAMPLE_DATA` | Optional. When a waiting case is late, and the made-up customers of the demo |
@@ -35,10 +37,25 @@ The public demo runs with `APP_ENV=demo`: a shared password that everybody may k
 | `DATABASE_URL` is PostgreSQL, `TMS_BASE_URL` begins with `https://` | |
 | `APP_SECRET` has 32 or more characters, and `CREDENTIAL_KEYS` is set | They sign the logins and lock the TMS keys |
 | `OPS_USERS` names each person, and `OPS_PASSWORD` is empty | So that it is known who did what |
+| `OPS_TOTP` has a secret for every admin, and nobody has the demo's password | So that a stolen password alone opens nothing |
+| `WHATSAPP_CONSENT_REQUIRED` is on, if WhatsApp is | Nobody is written to who has not agreed |
 | `SAMPLE_DATA` is off | |
 | `EVAL_HOOKS_ENABLED` is off | Anybody could start chats. `EVAL_HOOKS_IN_PRODUCTION=true` allows it on purpose |
 
 There is no `/docs` page in production, and nobody can create test deliveries. If `APP_ENV` is not set, PostgreSQL means production, unless the password is the public one.
+
+It starts, but **contacts nobody** until the list under **System** is complete: [the nine points](pilot-readiness.md#before-the-first-real-customer).
+
+## Setting up production
+
+**Not done yet.** Nobody has used this blueprint.
+
+1. Create a new PostgreSQL database, in another project than the demo's. Never copy the demo's data into it.
+2. In Render: **New**, **Blueprint**, this repository, and `render.production.yaml` as the file. It needs a paid plan: a free server sleeps.
+3. Render asks for each secret. [.env.example](../.env.example) says how to make each. Keep `APP_SECRET`, `CREDENTIAL_KEYS` and `BACKUP_KEY` in the password manager.
+4. If the server does not start, its log names the setting that is not safe.
+5. Set up [the nightly backup](operations.md#backups), restore one into an empty database, and let a service outside of Render ask `/ready` every few minutes. The uptime check of this repository looks at the demo only, every 3 hours.
+6. New versions do not go live by themselves here. Look at them on the demo first, make a backup, then choose **Manual Deploy**.
 
 ## Render and Neon (what we use: no card needed)
 

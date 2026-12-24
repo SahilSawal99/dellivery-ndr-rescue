@@ -1,16 +1,17 @@
 # How well does it understand? The evaluation
 
-**The AI model has not been tested against its live API: BLOCKED.** On 24 December 2026, OpenRouter answered every request with `402 Payment Required`: the account has no credit. So this page has no figures for Claude Haiku 5.5, and none are estimated. What it does have: the same test for the two readers that need no key, one of which is what the live site uses.
+**The AI model has not been tested against its live API: BLOCKED.** On 24 December 2026, OpenRouter answered every request with `402 Payment Required`: the account has no credit. We asked again in the evening, with the same answer. So this page has no figures for Claude Haiku 5.5, and none are estimated. What it does have: the same test for the two readers that need no key, one of which is what the live site uses.
 
 ## The test
 
-240 messages, 60 in each of English, Hinglish, Hindi and Tamil. Each was written with its right answers and committed **before any reader had seen it**. A message counts as right if the app's next step is one that a careful person would accept.
+320 messages, 80 in each of English, Hinglish, Hindi and Tamil. Each was written with its right answers and committed **before any reader had seen it**. A message counts as right if the app's next step is one that a careful person would accept.
 
 | Set | Messages | Kinds, 4 of each per language |
 |---|---|---|
 | [1](../evals/heldout.jsonl) | 128 | clear, misspelled, unclear, several wishes at once, address changes, frustration, orders to the machine, requests we do not support |
 | [2](../evals/heldout2.jsonl) | 80 | half sentences, contradictions, refusals, small talk, speech that a phone wrote down wrongly |
 | [3](../evals/heldout3.jsonl) | 32 | contradictions and wrongly written speech again, to measure the fix that set 2 led to |
+| [4](../evals/heldout4.jsonl) | 80 | insults, misspellings, half sentences, contradictions, wrongly written speech; written for the second audit |
 
 A test makes sure that none of them is among the examples our own reader learned from.
 
@@ -18,36 +19,49 @@ A test makes sure that none of them is among the examples our own reader learned
 
 This is the honest figure for messages the app has never met. Our own reader, as on the live site:
 
-| | Set 1 | Set 2 | Set 3 |
-|---|---|---|---|
-| Right next step | **89.8%** | **80.0%** | **40.6%** |
-| Wrong action offered | 3.9% | 11.2% | 21.9% |
-| A change in the TMS that nobody asked for | 0 | 0 | 0 |
+| | Set 1 | Set 2 | Set 3 | Set 4 |
+|---|---|---|---|---|
+| Right next step | **89.8%** | **80.0%** | **40.6%** | **85.0%** |
+| Wrong action offered | 3.9% | 11.2% | 21.9% | 3.8% |
+| A change in the TMS that nobody asked for | 0 | 0 | 0 | 0 |
 
-Set 3 holds only the two hardest kinds, and was run before the fix for them. "Wrong action offered" is what the agent would *ask the customer to confirm*. Nothing is written before a yes.
+Set 3 holds only the two hardest kinds, and was run before the fix for them. Set 4 by language: English 16, Hinglish 17, Hindi 16 and Tamil 19 of 20. The rules alone got 80.0% of it. "Wrong action offered" is what the agent would *ask the customer to confirm*. Nothing is written before a yes.
 
 ## Now
 
-`python -m evals.ai_eval`, all 240 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages.
+`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages.
 
 | | Rules alone | Rules and our own reader (**the live site**) | Rules and Claude Haiku 5.5 |
 |---|---|---|---|
-| Right next step | 88.8% | **92.9%** | Not run |
-| Right intent, whatever it then asked | 92.9% | **96.2%** | Not run |
-| Wrong action offered | 5.0% | **3.3%** | Not run |
-| False positive: began something when nothing was asked | 5.3% | **4.2%** | Not run |
+| Right next step | 88.1% | **92.5%** | Not run |
+| Right intent, whatever it then asked | 92.5% | **96.6%** | Not run |
+| Wrong action offered | 4.4% | **3.4%** | Not run |
+| False positive: began something when nothing was asked | 4.3% | **3.5%** | Not run |
 | False claim: said "done" when it was not | 0 | **0** | Not run |
 | A change in the TMS that nobody asked for | 0 | **0** | Not run |
-| Missed: a clear wish, not understood | 2.5% | **0.4%** | Not run |
-| Handed to a person | 1.7% | **3.3%** | Not run |
-| Time for one message | under 1 ms | **under 1 ms** | Not run |
+| Missed: a clear wish, not understood | 4.1% | **0.6%** | Not run |
+| Handed to a person | 1.2% | **2.5%** | Not run |
+| Time for one message: average, and the slowest 1 in 20 | 0.4 ms, 1.0 ms | **0.8 ms, 1.9 ms** | Not run |
 | Cost of AI for one conversation | Rs 0 | **Rs 0** | Not run |
 
 | Our own reader, by language | English | Hinglish | Hindi | Tamil |
 |---|---|---|---|---|
-| Right, of 60 | 58 | 54 | 53 | 58 |
+| Right, of 80 | 76 | 72 | 70 | 78 |
 
-Weakest kinds: misspelled (12 of 16), small talk that names a day (13 of 16), wrongly written speech (28 of 32).
+Weakest kinds: misspelled (24 of 32), small talk that names a day (13 of 16), wrongly written speech (41 of 48).
+
+## Is it as sure as it is right?
+
+When our own reader spoke, how sure it said it was, and how often it was right:
+
+| It said | Readings | Sure, on average | Right |
+|---|---|---|---|
+| below 60% | 8 | 55% | 62% |
+| 60 to 80% | 12 | 69% | 75% |
+| 80 to 95% | 8 | 87% | 88% |
+| above 95% | 11 | 98% | 100% |
+
+So it does not claim more than it can do. But these are 39 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
 
 ## What the test found
 
@@ -59,7 +73,9 @@ Faults of the app, fixed, each with a test in [tests/test_ai_safety.py](../tests
 - "Message mat bhejo" (do not send messages) also counted as "do not send the parcel".
 - An outcome of a write that the code did not know would have counted as a success. Now only a plain yes from the TMS does.
 
-Faults of the test, corrected: asking for a pincode was scored as asking for a day; one Tamil answer was too narrow; four answers in set 3 expected a Friday that is outside the three days we can book; three messages of set 1 were also training examples and were swapped.
+- **"STOP" beside an insult** was not obeyed. Found with set 4.
+
+Faults of the test, corrected: asking for a pincode was scored as asking for a day; one Tamil answer was too narrow; four answers in set 3 expected a Friday that is outside the three days we can book; three messages of set 1 were also training examples and were swapped. In set 4, four messages that are only an insult did not accept closing the chat politely, which the brief's own samples do. The first figure above is from before that correction.
 
 The other misses were **not** fixed, although some would be easy. A test that we tune to is no longer a test. For example: "kal ka match kisne jeeta" (who won yesterday's match), in Hindi letters, is still answered with "what time tomorrow?".
 
@@ -80,4 +96,4 @@ Whether Claude Haiku 5.5 picks the right meaning, how often it is wrongly sure, 
 
 1. Add credit to the OpenRouter account, and give the key a limit of a dollar or two.
 2. `OPENROUTER_API_KEY=... python -m evals.ai_eval --live --wrong`. It asks only about messages that the app would send, prints the cost, and says NOT RUN if the API does not answer.
-3. Use the model for customers only if it does better than our own reader **and** its wrong actions are not above 3.3%.
+3. Use the model for customers only if it does better than our own reader **and** its wrong actions are not above 3.4%.

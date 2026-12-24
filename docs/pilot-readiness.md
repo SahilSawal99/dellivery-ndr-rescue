@@ -2,7 +2,9 @@
 
 24 December 2026. For Dellivery: Ritu (operations), Karan (TMS) and Fatima (legal).
 
-**Not yet.** The software does its part: a failed delivery becomes a conversation, a clear yes becomes exactly one booking, and nothing is called delivered before the TMS says so. But three things it depends on have never been tried for real, and they need an account or a decision that this project cannot make. That all tests pass does not change this.
+**Blocked: external dependencies required.**
+
+**Not yet.** The software does its part: a failed delivery becomes a conversation, a clear yes becomes exactly one booking, and nothing is called delivered before the TMS says so. But WhatsApp, the production TMS and a real delivery have never been tried, and they need an account or a decision that this project cannot make. That all tests pass does not change this. The gaps, one by one: [the second audit](audit.md#second-audit-what-works-only-with-a-pretend-service).
 
 ## The result
 
@@ -10,16 +12,19 @@
 |---|---|
 | AI model tested against live API | **BLOCKED** |
 | WhatsApp real integration | **BLOCKED** |
-| TMS integration | **PASS** with the sandbox. The production TMS was never tried |
+| TMS integration | **PASS** with the real sandbox, 17 of 17 contract checks. The production TMS: **BLOCKED** |
+| Consent before WhatsApp | **PASS**. Somebody has to enter the customers' yes; the TMS does not send it |
 | Customer deletion | **PASS** |
 | Chat-link security | **PASS** |
 | Delivery verification | **BLOCKED**. Tested with fixtures only |
 | Multi-server reliability | **PASS**, with three servers and a pretend TMS |
-| Security checks | **PASS** for the automatic ones. An outside test is **missing** |
+| Security checks | **PASS** for the automatic ones. An outside test: **BLOCKED** |
+| Backups | **PARTIAL**. The command and the restore are tested on every push. No machine runs it at night yet |
+| Production server | **BLOCKED**. The blueprint is there and was never used |
 | Desk's work in a real browser | **PASS**, Chromium, with a pretend TMS |
 | Somebody else changes our booking in the TMS | **PASS** with a pretend TMS. The sandbox cannot show it |
 | Regression tests | **PASS** |
-| Production pilot readiness | **NOT READY** |
+| A pilot with real customers | **BLOCKED**, by the points below |
 
 ## What is blocked, and who can clear it
 
@@ -35,9 +40,13 @@
 2. Legal's answer on WhatsApp, and on the AI provider if it is used.
 3. A second server and database for production. The public demo must never see real customers. [The checklist](security-and-privacy.md#before-the-first-real-customer).
 4. Somebody who speaks Hindi, and somebody who speaks Tamil, reads our messages. An AI wrote them.
-5. Nightly backups. The free database can go back only 6 hours.
-6. A security test by an outside firm. [What it should try](security-and-privacy.md#what-an-outside-tester-should-try).
+5. [Nightly backups](operations.md#backups) on a machine that is not the server. The free database can go back only 6 hours.
+6. A security test by an outside firm. [The brief for it](penetration-test.md).
 7. **Today's figure:** of 100 failed parcels, how many are delivered in the end without the agent? Nobody has given it to us, and without it no pilot can show that the agent helps.
+
+8. The brand's list of customers who agreed to WhatsApp, with where and when.
+
+**The production server checks what it can by itself.** Under **System**, "Before a real pilot can start" lists nine points: its own server, the production TMS, WhatsApp, consent, one brand, today's figure, a limit, the automatic stop, and alerts. Until all are there, it contacts nobody. It cannot see points 2, 4 and 6: those stay with you.
 
 ## How we would start
 
@@ -59,6 +68,10 @@ Watch for a week, on **System**, under **The pilot with real customers**:
 | Contacted within 30 minutes | Fewer than 9 in 10 |
 | Really delivered, of those contacted | It is no better than today's figure |
 
+**It stops by itself** (`AUTO_STOP`, always on in the production blueprint) when, in the last hour, more than half of at least 20 calls to the TMS or of 5 to WhatsApp failed, when 3 changes were given up in a day, or when 3 customers' messages could not be answered. A serious incident stops it too. Only a person lets it go on.
+
+**Every morning** at 9, yesterday's figures go to the team's chat. **System** shows them day by day.
+
 **To stop at once:** **System**, then **Pause the agent**. No restart is needed. [What stops and what goes on](operations.md#stopping-the-agent). It goes on only after an admin has written down what was found about each serious incident.
 
 ## Seen on the live site, 24 December 2026
@@ -68,7 +81,7 @@ The version of commit `9854255`, after all checks on GitHub had passed:
 - **The live check with the real sandbox: 8 of 8, three times in a row.** The run before those three stopped with one "502 Bad Gateway" from Render, seconds after the new version had gone live. We think that was the switch between versions: it did not come back, 60 of 60 health checks answered, and the server uses 119 MB of its 512. We cannot see Render's side, so this is not proven. A customer's page asks again after such an error and never claims that something was booked.
 - **In a browser:** a customer booked, changed the time, said yes, and asked for a person. The desk took the case, wrote a note, ended it with a result, and ended the link. The customer's page then said that the link had ended.
 
-**The version after the audit** (commit with "44 tests in a real browser", the same day): the live check again 8 of 8, and `evals.pilot --sandbox` 4 of 4. In a browser: the dashboard with what waits now, a customer who pressed **Talk to a person** and came to the desk as urgent, and the public login, which was refused when it tried to pause the agent.
+**The version after the first audit** (the same day): the live check again 8 of 8, and `evals.pilot --sandbox` 4 of 4. In a browser: the dashboard with what waits now, a customer who pressed **Talk to a person** and came to the desk as urgent, and the public login, which was refused when it tried to pause the agent.
 
 ## The evidence
 

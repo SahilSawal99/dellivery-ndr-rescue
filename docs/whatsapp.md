@@ -2,12 +2,12 @@
 
 The agent can talk to customers on WhatsApp, through Meta's Cloud API. The same rules answer there as in the web chat.
 
-**It has never talked to the real WhatsApp, and no test here has used Meta.** It was written from Meta's documentation and tested against a pretend one ([fake_whatsapp.py](../evals/fake_whatsapp.py), [test_whatsapp.py](../tests/test_whatsapp.py)). Start with your own phone (step 6) before any customer.
+**It has never talked to the real WhatsApp, and no test here has used Meta.** It was written from Meta's documentation and tested against a pretend one ([fake_whatsapp.py](../evals/fake_whatsapp.py), [test_whatsapp.py](../tests/test_whatsapp.py)) and the examples in that documentation ([test_contracts.py](../tests/test_contracts.py)). Start with your own phone (step 6) before any customer.
 
 ## What Dellivery has to do first
 
 1. **A verified business account** at Meta, with a phone number that is not used in the WhatsApp app. Verification takes days, so start early.
-2. **The customers' consent.** Meta wants people to have agreed to messages from this business. Each brand's checkout has to ask for it. This app cannot check it.
+2. **The customers' consent.** Meta wants people to have agreed to messages from this business. Each brand's checkout has to ask for it. The TMS does not tell us who agreed, so somebody enters it here (step 6).
 3. **Approved templates.** Outside 24 hours after a customer's last message, WhatsApp accepts only texts it has approved. That includes our first message to everyone. `python -m app.whatsapp` prints all of them, in the form Meta asks for. Meta decides, and may ask for changes.
 
 ## Setting it up
@@ -22,12 +22,14 @@ The agent can talk to customers on WhatsApp, through Meta's Cloud API. The same 
 | `WHATSAPP_VERIFY_TOKEN` | Any long random text. You type the same one in step 5 |
 | `WHATSAPP_TO` | Who may be written to: numbers with country code, separated by commas, or `everyone`. **Empty means nobody.** The sandbox's made-up numbers may belong to real people |
 
+| `WHATSAPP_CONSENT_REQUIRED` | `true`, also when it is not set. Only people whose yes is recorded are written to. Production does not start without it |
+
 5. In Meta's app, set the webhook to `https://YOUR-URL/api/webhooks/whatsapp` with that verify token, and subscribe to `messages`.
-6. Put only **your own number** in `WHATSAPP_TO`. A new failed delivery with that number now arrives on your phone. Answer it, book a day, then write STOP. In the console the messages should say "arrived" or "read".
+6. Put only **your own number** in `WHATSAPP_TO`, and record its consent: **System**, **Record consents**, with where and on which day the person agreed. Up to 500 numbers at once, for admins, and not for the public demo login. A new failed delivery with that number now arrives on your phone. Answer it, book a day, then write STOP. In the console the messages should say "arrived" or "read".
 7. `python -m evals.whatsapp_live --server https://YOUR-URL` asks Meta about the number and the templates, and checks that your server takes only signed webhooks. It lists what is left to check by hand. Without the settings it says **BLOCKED**.
 8. Only then `everyone`.
 
-A customer whose number is not in `WHATSAPP_TO` gets the web chat, as before.
+A customer whose number is not in `WHATSAPP_TO` gets the web chat, as before. One without a recorded yes gets nothing: the desk has the case, and can phone.
 
 ## What it does
 
@@ -45,6 +47,8 @@ A customer whose number is not in `WHATSAPP_TO` gets the web chat, as before.
 | The server dies between two steps | The message and our answer are saved together, so it is either answered once or worked on again |
 | A message fails again and again | The desk gets it, with the customer's words |
 | STOP | Nothing more is sent to that number, for any parcel |
+
+A consent is kept as a hash of the number, with its place and day. It can be taken back in the same window, and is deleted with the customer. STOP is stronger than any consent.
 
 The customer's number is not stored. It comes with their message, and otherwise from the TMS.
 

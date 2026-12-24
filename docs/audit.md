@@ -45,7 +45,7 @@ Risk is the risk of breaking something that works. High means many callers.
 | 10 | The pincode is not stored | `Service.start` drops it | Keep it in `order`, delete it with the address | Low | Deletion removes it | Done. Older parcels have none |
 | 11 | Courier filter and rescue rate by courier are not possible | The TMS names no courier in any of the 2,000 events | **Blocked**: needs the field from Dellivery. Not invented | none | none | **Still blocked** |
 | 12 | A stolen cookie works for up to 12 hours, also after signing out | `Auth.who` only checks the signature | Keep ended sessions, "sign out everywhere" | Medium | Old cookie refused, colleague not affected | Fixed: `sessions.py`, `test_security` |
-| 13 | No second factor at sign-in | `auth.py` | One-time codes (RFC 6238), optional for each person | Medium | RFC's own examples, no code used twice | Done, and optional: `OPS_TOTP` |
+| 13 | No second factor at sign-in | `auth.py` | One-time codes (RFC 6238), optional for each person | Medium | RFC's own examples, no code used twice | Done: `OPS_TOTP`. Since the second audit, production does not start without it for every admin |
 | 14 | Cases are assigned one by one. No search by phone. "Late" is shown, the time left is not | `Desk.assign`, `Desk.conversations`, `caseTag` | Bulk assign, search by a full number through its hash, a countdown | Low | Limits, roles, no number in a log or address | Done |
 | 15 | The dashboard hides what is waiting now | Four cards, all about results | A row of eight figures for now | Low | Each figure | Done |
 | 16 | A customer has no button for a person, and no sign that a message arrived | `chat.js` | Both | Low | Browser | Done |
@@ -55,7 +55,7 @@ Risk is the risk of breaking something that works. High means many callers.
 | 20 | On shutdown the background jobs are cut off, and database connections stay open | `lifespan` sets a flag and leaves | Wait for the current job, then close | Low | Shutdown during a job | Fixed: 15 seconds to finish |
 | 21 | A database that hangs holds a request without an end | `Database` sets no time limit | Limits for connecting and for a statement | Medium | PostgreSQL | Fixed: 10 seconds to connect, 30 for a statement |
 | 22 | An unexpected error is logged, but raises no alert | `log_and_catch` | Count them, alert | Low | An error becomes an alert | Done |
-| 23 | No browser test runs in CI | `checks.yml` | A small suite with a real browser | Low | Itself | Done: 44 tests in Chromium |
+| 23 | No browser test runs in CI | `checks.yml` | A small suite with a real browser | Low | Itself | Done: `browser_tests`, in Chromium |
 | 24 | No API document, and two documents name code that has moved | `docs/` | Write it, correct them | none | A test compares it with the routes | Done: [api.md](api.md), `test_docs` |
 
 Found on the way, and not in this list: an outcome that the code did not know counted as a success (`agent.finish`), and a correction in the same message did not count for paying and returning ("I'll pay online, no, leave it cash"). Both are fixed, with tests.
@@ -77,3 +77,38 @@ Found on the way, and not in this list: an outcome that the code did not know co
 | A courier name in the TMS | Results by courier |
 | An independent security test | Real customers' data |
 | Real customers who agreed to it | Every business figure |
+
+# Second audit: what works only with a pretend service
+
+24 December 2026, evening, from commit `b5afbb9`. The question was no longer "does the code work" but "what has met the real thing".
+
+**Baseline:** 2,490 tests on SQLite and 2,491 on PostgreSQL, 51 in a browser, 8 of 8 conversations on the live site with the real TMS sandbox.
+
+**PASS**: seen working against the real thing, or it needs nothing from outside. **PARTIAL**: works, but part of it was never seen for real. **BLOCKED**: needs an account or a decision that this project cannot make. **FAIL**: missing or wrong.
+
+| Area | Before | After | What was missing, and what came of it |
+|---|---|---|---|
+| TMS sandbox | PARTIAL | **PASS** | No test asked the real sandbox what our pretend one assumes. Now `evals.tms_contract` does: 17 of 17. It showed that the TMS **accepts a booking for a parcel that is already going back**. Now we look at the parcel first and send nothing |
+| Production TMS | BLOCKED | BLOCKED | No access. Its status words and its signature are unknown |
+| WhatsApp, the code | PARTIAL | PARTIAL | Checked against the examples in Meta's own documentation (`tests/meta_examples.json`), no longer only against our reading of it |
+| WhatsApp, for real | BLOCKED | BLOCKED | No business account. Nothing was ever sent |
+| Consent to WhatsApp | **FAIL** | **PASS** | Nothing recorded it. Now nobody is written to without a recorded yes, its place and its day |
+| Our own reader | PASS | PASS | 80 new messages, 85.0% right at first sight. New: how sure it is against how often it is right. "STOP" beside an insult was not obeyed; fixed |
+| The AI model | BLOCKED | BLOCKED | Asked again: `402 Payment Required` |
+| The desk | PARTIAL | **PASS** | More than 1,000 cases could not be reached. Now page by page. Every address is checked for its role on the server |
+| Second step at sign-in | PARTIAL | **PASS** | It was optional. Production now needs it for every admin, and refuses the demo's password |
+| Backups | **FAIL** | PARTIAL | Only a line in a document. Now a command that encrypts, reads back and checks each one, an alert when there is none, and a restore from it on every push. Nobody runs it each night yet: no production server exists |
+| Figures | PARTIAL | **PASS** | How often the TMS and WhatsApp fail was not a figure. A booking is not a delivery anywhere |
+| Pilot rules | PARTIAL | **PASS** | They were text. Now the server contacts nobody until its list is complete, stops by itself, and reports each morning |
+| Production server | PARTIAL | BLOCKED | A blueprint of its own, `render.production.yaml`, never used. It needs a paid plan, a new database and the production TMS |
+| Outside security test | BLOCKED | BLOCKED | [The brief for it](penetration-test.md) is written |
+
+## Works only with a pretend service
+
+- Every WhatsApp message: templates, buttons, states, limits, lost answers, STOP from a phone
+- "Out for delivery", "delivered" and "failed again", so also every delivered rescue, time to delivery and cost per delivery
+- Somebody moving or cancelling our booking in the TMS
+- A lost answer, a slow or a broken TMS. The sandbox cannot be told to fail
+- The AI model through OpenRouter
+- The browser tests, the load test and three servers at once: they would break the sandbox's limit of 30 requests a minute
+- Alerts and the daily report: no team chat is connected

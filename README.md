@@ -9,7 +9,7 @@ An agent that chats with customers whose delivery failed, fixes the problem in E
 Built for India AI Open, Round 2 (Forward Deployed Engineer).
 Read [docs/discovery.md](docs/discovery.md) for the problem, [ARCHITECTURE.md](ARCHITECTURE.md) for the design, [docs/api.md](docs/api.md) for the addresses, [docs/metrics.md](docs/metrics.md) for what each figure means, and [docs/ai-agent-standards.md](docs/ai-agent-standards.md) for how it compares with OpenAI's guide to building agents.
 
-**Is it ready for real customers? Not yet.** [docs/pilot-readiness.md](docs/pilot-readiness.md) says what is proven, what is blocked, and by whom. The evidence: [AI evaluation](docs/ai-evaluation.md), [what was tested against real services](docs/integration-tests.md), [security and privacy](docs/security-and-privacy.md).
+**Is it ready for real customers? Not yet: blocked, external dependencies required.** WhatsApp, the production TMS and a real delivery were never tried. [docs/pilot-readiness.md](docs/pilot-readiness.md) says what is proven, what is blocked, and by whom. The evidence: [AI evaluation](docs/ai-evaluation.md), [what was tested against real services](docs/integration-tests.md), [security and privacy](docs/security-and-privacy.md).
 
 ## Run it
 
@@ -41,7 +41,7 @@ This password is public on purpose, so that anyone can review the project. It op
 
 ```bash
 pytest                                                       # unit and integration tests, no network
-pytest browser_tests                                         # 51 in a real browser. First: pip install -r requirements-browser.txt && playwright install chromium
+pytest browser_tests                                         # in a real browser. First: pip install -r requirements-browser.txt && playwright install chromium
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
 python -m evals.fresh                                        # 240 conversations by independent testers
@@ -53,7 +53,8 @@ python -m evals.load_test 100 3                               # 100 customers at
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
 python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
 python -m evals.pilot --sandbox                              # the same flow with the real sandbox, as far as the booking
-python -m evals.ai_eval                                      # 240 held-out messages, without and with our own reader; --live adds the AI model
+python -m evals.ai_eval                                      # 320 held-out messages, without and with our own reader; --live adds the AI model
+python -m evals.tms_contract                                 # does the real sandbox do what our pretend TMS does? Needs TMS_API_KEY
 python -m evals.whatsapp_live                                # the real WhatsApp. BLOCKED without credentials
 
 # These two need TEST_DATABASE_URL, an empty throwaway PostgreSQL database:
@@ -63,14 +64,15 @@ python -m evals.restore_drill                                # the database is l
 
 | Check | Result (22 to 24 Dec 2026) |
 |---|---|
-| Unit and integration tests, on SQLite and on PostgreSQL | 2,490 passed on SQLite (one more needs PostgreSQL), 2,491 on PostgreSQL |
-| The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 44 passed |
+| Unit and integration tests, on SQLite and on PostgreSQL | 2,644 passed on SQLite (one more needs PostgreSQL), 2,645 on PostgreSQL |
+| The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
-| **240 held-out messages at first sight**, in three sets, each harder than the one before; [the whole report](docs/ai-evaluation.md) | **89.8%, 80.0%, 40.6%** right. Nothing written unasked |
-| The same 240 after the fixes: rules alone, then with our own reader | 88.8%, then **92.9%** right; wrong action offered 3.3%; nothing written unasked |
+| **The real TMS sandbox against what our pretend one assumes** | 17 of 17 |
+| **320 held-out messages at first sight**, in four sets; [the whole report](docs/ai-evaluation.md) | **89.8%, 80.0%, 40.6%, 85.0%** right. Nothing written unasked |
+| The same 320 after the fixes: rules alone, then with our own reader | 88.1%, then **92.5%** right; wrong action offered 3.4%; nothing written unasked |
 | Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
-| Database restored from a backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
+| Database restored from an encrypted backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
 | 300 sample conversations | 300 correct |
 | The same, with a third of TMS requests failing | 300 correct, no double booking |
 | Real TMS sandbox, 8 conversations on the live site | 8 correct |
@@ -134,11 +136,15 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | | Customer's chat link | Done: a random key, stored as a hash, for 7 days; the desk can end it |
 | | Deleting a customer | Done: after 90 days by itself, or at once by an admin |
 | | A change the TMS does not confirm for 24 hours | Done: the desk gets the case, and can try again with the same key |
-| | Somebody moves, cancels or returns our booking in the TMS | Done: the customer no longer sees the old day, and the desk gets the case. Tested with a pretend TMS, because the sandbox cannot do it |
-| | Stopping the agent without a restart; serious incidents stop it by themselves | Done, under **System**. The public login cannot do it |
-| | Signing out ends the session on the server; a one-time code from the phone | Done. The code is optional, for people with their own login |
+| | Somebody moves, cancels or returns our booking in the TMS | Done: the customer no longer sees the old day, and the desk gets the case. Tested with a pretend TMS, because the sandbox cannot do it. A parcel returned or delivered meanwhile is never booked |
+| | Stopping the agent without a restart; serious incidents, or a broken TMS or WhatsApp, stop it by themselves | Done, under **System**. The public login cannot do it |
+| | Consent to WhatsApp: recorded with place and day, taken back, and needed before the first message | Done. The brand has to supply it |
+| | A production server contacts nobody until nine points are there | Done; the list is under **System** |
+| | The pilot day by day, and yesterday's figures in the team's chat each morning | Done. No chat is connected to the demo |
+| | Encrypted, checked backups, and an alert when there is none | The command is done, and restored from on every push. **No machine runs it at night yet** |
+| | Signing out ends the session on the server; a one-time code from the phone | Done. In production every admin needs the code |
 | | Results by courier | **Blocked**: the TMS does not say which courier had the parcel |
-| | A mode for production that refuses unsafe settings | Done: `APP_ENV=production`. The live demo is `demo` |
+| | A mode for production that refuses unsafe settings | Done: `APP_ENV=production`, with [a blueprint](render.production.yaml). The live demo is `demo`; **no production server has run yet** |
 | | What became of each parcel: booked, out for delivery, delivered, failed again, sent back | Done, with who told us and when; apart from the state of the chat. **"Out for delivery" and "delivered" are our guess of the TMS's words:** the sandbox never shows them |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
 | G2 | Settings per brand: tone, languages, what the agent may do, and the brand's own business rules | Done; the **Brands** page in the console, where brands are also added and removed. A rule can be tried before it is saved, and the system prompt can be read there. To see it, edit Wakefit (the sandbox's test brand), then use **Try as a customer** |
@@ -150,10 +156,10 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 
 It is ready to be tried. Before a small pilot with real customers, the blocked points in [the readiness report](docs/pilot-readiness.md) have to be cleared:
 
-- **Free hosting.** One small server, though more can run beside it. No backups beyond 6 hours until a nightly one is set up ([how](docs/operations.md#backups)), and when the whole server stops, only an email says so, up to three hours later.
+- **Free hosting.** One small server, though more can run beside it. No backups beyond 6 hours until a machine runs the nightly one ([how](docs/operations.md#backups)), and when the whole server stops, only an email says so, up to three hours later.
 - **WhatsApp has never been tried for real.** It is built from Meta's documentation and needs their approval first. Until then customers get a web link, which many will not open from a stranger.
 - **No proven delivery yet.** The console counts a delivery only when the TMS reports one, and the sandbox never does. A booking is called a booking.
-- **No security test by an outsider.** Claude wrote the code, wrote the attacks in the tests, and reviewed both.
+- **No security test by an outsider.** Claude wrote the code, wrote the attacks in the tests, and reviewed both. [The brief for a real one](docs/penetration-test.md) is ready.
 - **Never seen from outside:** a webhook that the real TMS signed, and the AI model's own "how sure am I".
 - **No real customer has written to it.** Every message in these tests was written by an AI, and no fluent speaker has read the Hindi and Tamil.
 
@@ -198,3 +204,4 @@ It is ready to be tried. Before a small pilot with real customers, the blocked p
 | 24 Dec 2026 | Claude Code (Claude Opus) | An audit of the whole project first ([24 findings](docs/audit.md)), then the work: large files split without changing an address, bookings that somebody changes in the TMS, sessions and one-time codes, the pause and incidents, figures by day, brand and place, 112 more held-out messages, 44 tests in a real browser, and these documents. The new messages showed that "I'll pay online, no, leave it cash" was offered online payment; the audit, that a customer still saw "booked" after somebody had cancelled it in the TMS. Both are fixed |
 | 24 Dec 2026 | Claude Code (Claude Opus) | New colours and a more real 3D scene. The blue of the painted house in the scene is now the colour of the whole app, with marigold for what needs notice; a script measured every text on the console and the front page at 4.5:1 or better, in both themes. The scene's surfaces, light and shapes were written again. The first version stopped the page for 1.4 seconds while it was built; it is now built in pieces, the longest 0.17 seconds |
 | 24 Dec 2026 | Claude Code (Claude Opus) | The charts on the dashboard and the case summaries. The summaries use no AI model: they are put together from what is stored, so they cannot invent anything. A test compares every number in every chart with the list it opens |
+| 24 Dec 2026 | Claude Code (Claude Opus) | [A second audit](docs/audit.md#second-audit-what-works-only-with-a-pretend-service): what has met the real thing, and what has not. Then the gaps that need nobody else: contract checks against the real TMS sandbox, 80 new messages for the evaluation, consent before WhatsApp, an automatic stop, the nine points before a pilot, backups that are checked, and the brief for a security firm. The sandbox showed that a booking for a parcel on its way back is accepted; we now look first |
