@@ -138,7 +138,9 @@ It is tested against a pretend WhatsApp and the examples in Meta's documentation
 
 ## When the rules do not understand
 
-The rules read every message first. Only when they find nothing to act on, and there are words they do not know, does the agent look further:
+The rules read every message first. They have to tell apart what looks alike: "can you come tomorrow?" is a wish, "don't come tomorrow" is not, and in "I was at my shop" the shop is no new address. A customer who already has the parcel goes to a person and is never offered a return.
+
+Only when the rules find nothing to act on, and there are words they do not know, does the agent look further:
 
 | Asked in this order | What it is | Leaves the server? |
 |---|---|---|
@@ -148,7 +150,7 @@ The rules read every message first. Only when they find nothing to act on, and t
 
 Our own reader is also asked when the rules did find something but other words are left over. "Tomorrow is my cousin's wedding" has a day in it and is no wish for that day. Only when the reader is at least 60% sure of something else does its reading count. STOP, addresses, payments already made and wrong numbers are never put in doubt.
 
-While the customer is giving an address, neither reader is asked. Business rules are skipped only while we wait for the street or the landmark, where any words may be the answer. After a booking, our own reader may not suggest a return or online payment: a guess must not put a booked delivery in doubt. How well each one does is in [the README](README.md#test-it).
+While the customer is giving an address, neither reader is asked. Business rules are skipped only while we wait for the street or the landmark, where any words may be the answer. After a booking, our own reader may not suggest a return or online payment: a guess must not put a booked delivery in doubt. How well each one does: [every check](docs/testing.md#single-messages).
 
 ## The AI that reads unclear messages
 
@@ -188,10 +190,10 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 | Choice | Why | The price |
 |---|---|---|
 | Rules first. A reader only gets what they cannot understand, and never decides | Most messages get the same answer every time, at once, free, and never leave the server | More than one way to understand a message, so more to test. With an AI model, an unclear one takes a second or more longer |
-| Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 84 of 120 hard messages, against 103 with one. Real customers' words will differ from the examples |
+| Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 87 of 120 hard messages, against 106 with one. Real customers' words will differ from the examples |
 | Locks and limits in PostgreSQL, no Redis | One service less to run, secure and pay for | A few more small queries for each message: several milliseconds |
 | Webhooks are only a hint | A forged or repeated one can do no harm | One more request to the TMS for each |
-| Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 142 of 349 in our test |
+| Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 143 of 351 in our test |
 | Fixed reply texts | It cannot promise a refund, because no such sentence exists | Less natural than generated text |
 | Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
 | Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |

@@ -29,26 +29,26 @@ Set 3 holds only the two hardest kinds, and was run before the fix for them. Set
 
 ## Now
 
-`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages.
+`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages. The last rise, from 92.5% to 94.1%, came from rules written for [other conversations](testing.md#whole-conversations), but we read every answer that changed.
 
 | | Rules alone | Rules and our own reader (**the live site**) | Rules and Claude Haiku 5.5 |
 |---|---|---|---|
-| Right next step | 88.1% | **92.5%** | Not run |
-| Right intent, whatever it then asked | 92.5% | **96.6%** | Not run |
-| Wrong action offered | 4.4% | **3.4%** | Not run |
-| False positive: began something when nothing was asked | 4.3% | **3.5%** | Not run |
+| Right next step | 91.2% | **94.1%** | Not run |
+| Right intent, whatever it then asked | 94.7% | **97.2%** | Not run |
+| Wrong action offered | 2.5% | **2.8%** | Not run |
+| False positive: began something when nothing was asked | 2.6% | **2.6%** | Not run |
 | False claim: said "done" when it was not | 0 | **0** | Not run |
 | A change in the TMS that nobody asked for | 0 | **0** | Not run |
-| Missed: a clear wish, not understood | 4.1% | **0.6%** | Not run |
+| Missed: a clear wish, not understood | 3.4% | **0.3%** | Not run |
 | Handed to a person | 1.2% | **2.5%** | Not run |
-| Time for one message: average, and the slowest 1 in 20 | 0.4 ms, 1.0 ms | **0.8 ms, 1.9 ms** | Not run |
+| Time for one message: average, and the slowest 1 in 20 | 0.5 ms, 0.9 ms | **0.7 ms, 1.2 ms** | Not run |
 | Cost of AI for one conversation | Rs 0 | **Rs 0** | Not run |
 
 | Our own reader, by language | English | Hinglish | Hindi | Tamil |
 |---|---|---|---|---|
-| Right, of 80 | 76 | 72 | 70 | 78 |
+| Right, of 80 | 76 | 75 | 72 | 78 |
 
-Weakest kinds: misspelled (24 of 32), small talk that names a day (13 of 16), wrongly written speech (41 of 48).
+Weakest kinds: misspelled (27 of 32), small talk that names a day (14 of 16), wrongly written speech (42 of 48). The reader finds more, and is sometimes wrong where the rules had only said that they did not understand: that is why it offers slightly more wrong actions than the rules alone.
 
 ## Is it as sure as it is right?
 
@@ -57,11 +57,11 @@ When our own reader spoke, how sure it said it was, and how often it was right:
 | It said | Readings | Sure, on average | Right |
 |---|---|---|---|
 | below 60% | 8 | 55% | 62% |
-| 60 to 80% | 12 | 69% | 75% |
-| 80 to 95% | 8 | 87% | 88% |
-| above 95% | 11 | 98% | 100% |
+| 60 to 80% | 10 | 69% | 90% |
+| 80 to 95% | 6 | 88% | 83% |
+| above 95% | 7 | 97% | 100% |
 
-So it does not claim more than it can do. But these are 39 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
+So it does not claim much more than it can do. But these are 31 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
 
 ## What the test found
 
@@ -88,7 +88,7 @@ The other misses were **not** fixed, although some would be easy. A test that we
 
 ## How much to trust it
 
-Claude wrote these messages, their right answers and the app. Real customers will be harder. In whole conversations written by testers that had not seen the code, [three in four ended right at first sight](../README.md#test-it), and that is the better guess for a pilot.
+Claude wrote these messages, their right answers and the app. Real customers will be harder. In whole conversations written by testers that had not seen the code, [three in four ended right at first sight](testing.md#whole-conversations), and that is the better guess for a pilot.
 
 ## What only a live run can show
 
@@ -96,4 +96,4 @@ Whether Claude Haiku 5.5 picks the right meaning, how often it is wrongly sure, 
 
 1. Add credit to the OpenRouter account, and give the key a limit of a dollar or two.
 2. `OPENROUTER_API_KEY=... python -m evals.ai_eval --live --wrong`. It asks only about messages that the app would send, prints the cost, and says NOT RUN if the API does not answer.
-3. Use the model for customers only if it does better than our own reader **and** its wrong actions are not above 3.4%.
+3. Use the model for customers only if it does better than our own reader **and** its wrong actions are not above 2.8%.

@@ -1,0 +1,98 @@
+# Every check, and its result
+
+Each figure comes from the command beside it, run on 24 December 2026. Who wrote the messages matters as much as the result, so that is said too.
+
+## The commands
+
+```bash
+pytest                                                       # unit and integration tests, no network
+pytest browser_tests                                         # in a real browser. First: pip install -r requirements-browser.txt && playwright install chromium
+python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples of the brief
+python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
+python -m evals.fresh                                        # 240 conversations by independent testers. --faults here too
+python -m evals.review                                       # 154 conversations of our own review. --faults here too
+python -m evals.ai_eval                                      # 320 held-out messages, without and with our own reader; --live adds the AI model
+python -m evals.unclear                                      # 120 unclear messages, with every reader we have
+python -m evals.unseen                                       # 400 more, and 351 questions about a brand's rules
+python -m evals.by_language                                  # each language by itself; fails below its floor
+python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
+python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
+python -m evals.load_test 100 3                              # 100 customers at once, the TMS taking 3 seconds
+python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
+python -m evals.pilot --sandbox                              # the pilot run with the real sandbox, as far as the booking
+python -m evals.tms_contract                                 # does the real sandbox do what our pretend TMS does? Needs TMS_API_KEY
+python -m evals.whatsapp_live                                # the real WhatsApp. BLOCKED without credentials
+
+# These two need TEST_DATABASE_URL, an empty throwaway PostgreSQL database:
+python -m evals.cluster                                      # three servers, lost answers, one server killed
+python -m evals.restore_drill                                # the database is lost and comes back from a backup
+```
+
+Every push runs the tests on both databases and in a browser, the pilot run, the languages, the held-out messages, the migrations, the load test, three servers at once, the restore, a container start, proof that production refuses the demo's settings, and scans for secrets and known vulnerabilities ([checks.yml](../.github/workflows/checks.yml)).
+
+## Does the machinery hold?
+
+| Check | Result |
+|---|---|
+| Unit and integration tests | 3,541 passed on SQLite (one more needs PostgreSQL), 3,542 on PostgreSQL |
+| The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
+| **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
+| The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
+| **The real TMS sandbox against what our pretend one assumes** | 17 of 17 |
+| 8 conversations on the live site, with the real sandbox | 8 right |
+| A real webhook from the TMS, on the live site | Arrived within 20 seconds of a new failed delivery, and was accepted |
+| Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
+| Database restored from an encrypted backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
+| 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 6.6 s, for a look at the parcel and the booking; health check in under 0.1 s |
+
+The last row leaves out the TMS's limit of 30 requests a minute. With it, 100 customers on one key are a queue: in our simulation 37 were booked in their first answer, the others first heard "not confirmed yet", and all were booked, once, within four minutes.
+
+## Whole conversations
+
+A conversation counts as right only if the TMS's own record is right at the end.
+
+| Written by | Conversations | **Right at first sight** | Now |
+|---|---|---|---|
+| The brief: its 300 samples | 300 | No first sight: they were read while writing the rules | 300, also with a third of the TMS's answers failing |
+| Testers that had not seen our code | 80 | **69** | 239 of the 240, also with a failing TMS |
+| The same, stricter | 80 | **59** | |
+| The same, after more training | 80 | **74** | |
+| The AI agent that wrote the code, reviewing it | 82 | **70** | 81 |
+| The same agent: 72 on the faults of that review, sealed until the fixes were done | 72 | **68**. The code before the fixes: 32 | 72 |
+
+**So expect something like three in four real conversations to end right without help, not all of them.** Every miss was then fixed and kept as a test, so the last column says only that nothing got worse.
+
+A miss usually costs one more question or a hand-over, because nothing is written without a yes. But 7 of the first 160 did worse: the customer said yes to a summary that was wrong, and it was saved, mostly extra words in the address. That is why addresses had a review of their own.
+
+One conversation of the review is counted as a miss on purpose: "leave it with the security guard" goes to a person, because the brief says nothing about guards.
+
+## Single messages
+
+| Messages | Rules alone | With our own reader, **as on the live site** |
+|---|---|---|
+| 320 held-out ones **at first sight**, in four sets | | **89.8%, 80.0%, 40.6%, 85.0%** right. Nothing written unasked. [The whole report](ai-evaluation.md) |
+| The same 320 now | 91.2% | **94.1%**; wrong action offered 2.8% |
+| 120 unclear ones, worded to be hard | 31 right | **87 right** |
+| 400 more of that kind | 150 right | **348 right** |
+| 200 of those at first sight | | **151**, and **158** after more training. The rest came from fixes made after reading the misses |
+| 351 questions about ten made-up brand rules | The right rule for 200, a wrong one for 8, none for 143 | |
+
+Read by a Claude agent in place of the AI model, 106 of the 120 came out right. **The AI model the app is set to use (Claude Haiku 5.5) is not measured yet:** the API answers "402 Payment Required", because the account has no credit.
+
+## Each language by itself
+
+The floors in CI stop a change that helps one and hurts another:
+
+| | English | Hinglish | Hindi | Tamil |
+|---|---|---|---|---|
+| The testers' 240 conversations, after the fixes | 60 of 60 | 60 of 60 | 60 of 60 | 59 of 60 |
+| 400 hard messages, meaning understood | 84 of 100 | 91 of 100 | 85 of 100 | 88 of 100 |
+| 120 unclear messages, right next step | 18 of 30 | 24 of 30 | 23 of 30 | 22 of 30 |
+| Our reader spoke, and was wrong | 4 of 59 | 7 of 79 | 7 of 74 | 1 of 74 |
+| A second booking, or a change after one unclear message | 0 | 0 | 0 | 0 |
+
+## How far to trust this
+
+- **AI agents wrote every message.** Real customers will be harder, and no fluent speaker has read the Hindi and Tamil.
+- **Our own reader** learned from 13,692 made-up messages, and none from these tests. Claude agents wrote the examples and Claude wrote the tests, so they sound alike. The honest gain of its last training is small: 151 to 158 of 200. [How it works](ai-agent-standards.md#our-own-small-reader).
+- **The Claude agent** that stood in for the AI model got exactly what the app would send, and neither the right answers nor our code. But it is a larger model than the app's, so the app's model would score lower.

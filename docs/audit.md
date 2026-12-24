@@ -112,3 +112,19 @@ Found on the way, and not in this list: an outcome that the code did not know co
 - The AI model through OpenRouter
 - The browser tests, the load test and three servers at once: they would break the sandbox's limit of 30 requests a minute
 - Alerts and the daily report: no team chat is connected
+
+# Third look: the finished product
+
+The evening of 24 December, on the live version `6c47e3a`, with 82 new conversations. 70 were right ([testing.md](testing.md#whole-conversations)). The other 12 and the rest of the review showed:
+
+| | Gap | Now |
+|---|---|---|
+| 1 | "Can you come tomorrow?" was not taken as a wish | Fixed, in four languages |
+| 2 | "I was at my shop, come tomorrow evening": the shop became the address | Fixed. Looking for more of the kind also showed that "don't come tomorrow" was offered tomorrow |
+| 3 | Addresses were saved with words that do not belong to them | Fixed for all 72 in our list ([tests/everyday_addresses.txt](../tests/everyday_addresses.txt)). Real ones will be stranger |
+| 4 | "I already got this parcel" was offered a return | Fixed: a person gets the case |
+| 5 | No AI language model on the live site | **Open:** the account has no credit |
+| 6 | At the TMS's limit one answer took 52 seconds | Better: on a busy key we ask less, and spread the last requests of a minute. More than 30 a minute is still a queue |
+| 7 | The uptime check came after 5 to 9 hours, and the documents promised 3 | The documents say what happens, and we ask GitHub for every hour. A real pilot needs a monitor outside of GitHub |
+| 8 | A README of 4,900 words | 1,500, and the details have their own pages |
+| 9 | WhatsApp, the production TMS and a real delivery were never tried | **Open:** it needs Dellivery and Meta |

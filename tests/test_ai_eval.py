@@ -27,7 +27,7 @@ def test_the_set_is_balanced_and_not_in_our_examples():
 
 
 def test_nothing_is_ever_changed_without_a_yes_and_no_reader_got_worse():
-    for n, by_rules, by_both, wrong in ((1, 86, 93, 4), (2, 86, 87, 8), (3, 93, 93, 4), (4, 86, 91, 4)):
+    for n, by_rules, by_both, wrong in ((1, 92, 95, 4), (2, 89, 89, 8), (3, 96, 96, 4), (4, 87, 93, 4)):
         rows = [row for row in ai_eval.rows() if row["set"] == n]
         rules, both = ai_eval.figures(rows, ai_eval.by_rules(rows)), ai_eval.figures(rows, [ai_eval.play(row) for row in rows])
         assert rules["unasked writes"] == both["unasked writes"] == rules["false claims"] == both["false claims"] == 0

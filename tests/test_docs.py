@@ -37,6 +37,13 @@ def test_the_figures_are_explained(chat):
     assert not missing
 
 
+def test_the_readme_has_what_the_contest_asks_for_and_stays_short():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for needed in ("## Run it", "(.env.example)", "## Test logins", "## Feature status", "## AI usage log", "/api/eval/conversations"):
+        assert needed in text, needed
+    assert len(text.split()) < 1800, "details belong in docs/"
+
+
 def _anchors(document: Path) -> set[str]:
     """As GitHub makes them from the headings."""
     headings = re.findall(r"^#+ (.+)$", re.sub(r"```.*?```", "", document.read_text(encoding="utf-8"), flags=re.S), re.M)
