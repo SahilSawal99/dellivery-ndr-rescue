@@ -180,6 +180,85 @@ haan us samay theek rahega
 ஆம், அந்த நாள் சரி
 aama, veetla iruppen
 aama vaanga
+# the same in more words
+ஆமா, அதே நாள் வந்துடுங்க
+ஆமாம், நான் வீட்டிலேயே இருப்பேன்
+ஆம், அன்று மாலை வீட்டில் தான் இருப்போம்
+சரிங்க, அன்னைக்கு வாங்க
+ஆமா சரிதான், மறக்காம வாங்க
+ஆம் ஐயா, மிகச் சரி
+ஆமாங்க, அதுதான் வேணும்
+சரியா சொன்னீங்க, அப்படியே பண்ணிடுங்க
+ஆமா, எங்க அம்மா வீட்ல இருப்பாங்க, அவங்ககிட்ட குடுங்க
+ஆம், எனக்கு வசதியான நேரம் தான்
+ஆமா, கண்டிப்பா வாங்க, காத்துட்டு இருப்பேன்
+ஓகே சூப்பர், வந்துடுங்க
+ஆமா பா, சரி
+ஆம், தவறாமல் வாருங்கள்
+seringa, annaiku vaanga
+aama, veetla dhaan irupen
+aamanga, adhe dhaan
+aama kandippa, wait panren
+seri, marakaama vaanga
+aama super, vandhudunga
+ama correct dhan, amma irupanga
+ஆம், அந்த நேரத்தில் கணவர் வீட்டில் இருப்பார்
+சரி சார், வரும்போது போன் பண்ணுங்க
+ஆமா, எனக்கு அந்த டைம் ஓகே
+ஆம், எந்த பிரச்சனையும் இல்லை, வாருங்கள்
+சரி, நாங்க ரெடியா இருப்போம்
+ஆமா, பணம் ரெடியா வச்சிருக்கேன்
+கண்டிப்பா, அன்னைக்கு லீவு தான்
+aama, naan kaathutu irupen
+seri sir, varum podhu call pannunga
+aamam, andha time enaku ok
+ok pa, ready ah iruppom
+seri, amma kitta kudunga
+yes, my mother will be at home, give it to her
+haan, mummy ghar pe hongi, unko de dena
+हाँ, मम्मी घर पर होंगी, उनको दे देना
+yes, the same day please
+haan bhai, bhoolna mat
+yes, don't forget to come
+yes, come without fail
+haan, zaroor aana
+हाँ, ज़रूर आना
+yes that is a convenient time
+haan, mere liye theek time hai
+yes sir, very correct
+yes, I am waiting
+yes, my husband can receive it then
+sure, please call when you are near
+yes, no problem at all, come
+yes, I have kept the cash ready
+yes, that's my day off
+haan ji, us time sab ghar pe honge
+haan, aane se pehle call kar lena
+haan, paise ready hain
+theek hai, koi dikkat nahi
+जी, उस दिन छुट्टी है मेरी
+हाँ, आने से पहले फोन कर लीजिएगा
+हाँ जी, पैसे तैयार हैं
+ठीक है, कोई दिक्कत नहीं
+yes, you can come then, somebody is always at home
+yes, that evening is good for us
+ok, I'll make sure someone is there
+yes, ring me ten minutes before
+yes, I took leave that day
+sure, no issues from my side
+haan, us din main ghar par hi milunga
+haan, bas time pe aa jana
+haan sir, papa le lenge parcel
+बिल्कुल, उस दिन मैं खाली हूँ
+हाँ, पापा ले लेंगे
+ठीक है भैया, टाइम पर आ जाना
+हाँ, दस मिनट पहले कॉल कर देना
+ஆமா, அப்பா வாங்கிப்பாங்க
+சரி, அந்த நேரம் எனக்கு வசதி
+ஆம், பத்து நிமிஷம் முன்னாடி கால் பண்ணுங்க
+aama, appa vaangipaanga
+seri anna, time ku vandhudunga
+kandippa, naanga veetla iruppom
 
 [address]
 Yes, that's the right address
@@ -213,6 +292,39 @@ haan yahi sahi pata hai
 ஆம், முகவரி சரியாக உள்ளது
 ஆமா, இதுதான் என் புது முகவரி
 aama address correct
+# the same in more words
+ஆம், இந்த முகவரிக்கே அனுப்புங்கள்
+ஆமா, புது வீடு அதுதான்
+சரியான முகவரி தான், மாத்திடுங்க
+ஆம், இதுவே சரியான விலாசம்
+ஆமா, நீங்க எழுதினது கரெக்ட்
+aama, idhu dhaan en pudhu veedu
+aama neenga ezhudhinadhu correct
+ஆமா, இந்த வீட்டுக்கே கொண்டு வாங்க
+சரிதான், இதே அட்ரஸ்க்கு அனுப்பிடுங்க
+ஆம், இப்போது நாங்கள் இங்கே தான் வசிக்கிறோம்
+ஆமா, நம்பர் எல்லாம் சரியா இருக்கு
+aama, inga dhaan irukkom
+seri, indha address ke anupunga
+yes, send it to this address
+yes, that is our new house
+haan, wahi hamara naya ghar hai
+haan aapne sahi likha hai
+yes, what you wrote is correct
+yes, we live here now
+yes, you can bring it here
+haan, ab hum yahin rehte hain
+haan, isi address pe laana
+हाँ, अब हम यहीं रहते हैं
+जी, इसी पते पर लाइए
+yes, every detail is right now
+haan, yahi mera naya address hai
+haan ji, ab sab theek likha hai
+हाँ, यही हमारा नया घर है
+जी हाँ, अब सब ठीक लिखा है
+ஆமா, இதுதான் எங்க புது வீடு
+சரி, இப்போ எல்லாம் சரியா இருக்கு
+aama, idhudhaan enga puthu veedu
 
 [pay]
 Yes, please switch to online payment
@@ -244,6 +356,27 @@ haan abhi pay karta hu
 ஆமா, ஆன்லைன்லயே கட்டுறேன்
 ஆம், பேமெண்ட் லிங்க் அனுப்புங்கள்
 aama link anuppunga
+# the same in more words
+ஆம், லிங்க் அனுப்புங்கள், கட்டிவிடுகிறேன்
+சரி, ஜிபேல அனுப்பிடுறேன்
+aama, gpay la kattidren
+seri link anupunga, pay panniduren
+சரி, உடனே கட்டிடுறோம்
+ஆம், ஆன்லைனில் செலுத்திவிடுகிறேன்
+aama, online la pay pandren
+ok link vandha udane kattiduren
+yes, I will pay right now
+yes, send the link, I will pay
+haan link bhejo, abhi kar deta hu
+haan gpay se bhej deta hu
+yes, UPI is better for me
+yes, will do it as soon as the link comes
+haan, upi theek rahega
+हाँ, यूपीआई से कर दूँगा
+yes, I'd rather pay by phone
+yes, please send me the payment link on this number
+ஆமா, லிங்க் அனுப்புனா உடனே கட்டுறேன்
+seri, gpay panren
 
 [rto]
 Yes, please cancel it
@@ -281,3 +414,29 @@ haan return process kar do
 ஆமா, திருப்பி எடுத்துக்கோங்க
 aama cancel pannunga
 aama thiruppi anuppunga
+# the same in more words
+ஆமா, திருப்பி எடுத்துட்டு போங்க
+ஆம், எங்களுக்கு வேண்டாம்
+ஆமா வேண்டாம், ரத்து பண்ணிடுங்க
+ஆம், திரும்ப அனுப்பிவிடுங்கள்
+சரி, வாபஸ் எடுத்துக்கோங்க
+aama venam, thirupi eduthukonga
+aama cancel pannidunga
+ஆமா, எனக்கு தேவையில்லை, திருப்பி அனுப்புங்க
+ஆம், ஆர்டரை ரத்து செய்யவும்
+சரி, கடைக்கே அனுப்பிடுங்க
+aama, theva illa, cancel pannunga
+seri return eduthutu ponga
+yes, we do not want it
+haan, hame nahi chahiye
+haan wapas le jao
+yes, send it back to them
+yes, I bought another one already
+haan, bhej do wapas unko
+हाँ, वापस भेज दीजिए उनको
+yes, I don't need it now, please take it
+yes, return it to the company
+haan, ab zaroorat nahi, le jao
+हाँ, अब ज़रूरत नहीं, ले जाइए
+ஆமா, இப்ப தேவை இல்ல, எடுத்துட்டு போங்க
+aama, ippo venam, thirupi anupidunga

@@ -120,6 +120,13 @@ aama yosichu solren
 aama oru nimisham
 aama ketutu solren
 seri aprom solren
+# every known message with a yes before it: these had passed for one while the list of harmless words was too long
+yes will let you know
+ok will confirm
+haan baat karna hai
+yes within the week
+yes I was sleeping
+yes some other time
 
 [day]
 yes by evening
@@ -220,6 +227,39 @@ aama office ku vaanga
 aama cancel pannunga
 aama neram maathunga
 aama lateaa vaanga
+# a yes, and then something else
+ஆமாங்க, வியாழன் வாங்க, வீட்ல இருப்போம்
+ஆமா, ஆனா காலைல வாங்க
+ஆம், ஆனால் நான் வீட்டில் இருக்க மாட்டேன்
+சரி, ஆனா வேற நாள் வேணும்
+aama, aana veetla irukka maaten
+seri, aana vera naal vaanga
+ஆமா, வெளியூர் போறேன்
+yes, Thursday works, we will all be home
+yes but make it morning
+yes, if my brother is home
+haan par subah aana
+haan, agar baarish na ho
+हाँ, लेकिन सुबह आइए
+yes, I am leaving town
+yes, that evening is good but not for me
+ok but my father will not take it
+haan, us din main ghar par nahi milunga
+haan, papa nahi lenge
+हाँ, उस दिन मैं खाली नहीं हूँ
+हाँ, पापा नहीं लेंगे
+ஆமா, அப்பா வாங்க மாட்டாங்க
+சரி, அந்த நேரம் வசதி இல்ல
+aama, appa vaanga maattaanga
+seri, time illa
+yes come now
+yes send it now
+yes deliver it right now please
+yes to my office
+haan wahan ghar khali rahega
+yes, call me first
+yes on the weekend
+haan sasural bhej do
 
 [address]
 yes but flat 303
@@ -272,6 +312,22 @@ haan dusra address
 aama pazhaya address
 aama pincode thappu
 aama vera address
+# a yes, and then something else
+ஆமா, ஆனா பின்கோடு தப்பு
+சரி, ஆனா நம்பர் 41
+yes but the flat number is 41
+haan bas pincode galat hai
+हाँ, बस नंबर 41 है
+yes, it is the correct flat but the wrong street
+haan, yahi purana address hai
+ஆமா, இது பழைய வீடு
+aama, idhu pazhaya veedu
+yes to the old address
+haan wahi address
+हाँ, वही पता
+ஆமா, அதே முகவரி
+aama, athe mugavari
+yes my number is 9876543210
 
 [pay]
 yes pay at home
@@ -321,6 +377,20 @@ haan aane pe dunga
 aama cash kudukiren
 aama veetla kudukiren
 aama vandha udane kudukiren
+# a yes, and then something else
+ஆமா, ஆனா பணமா தான் தருவேன்
+சரி, கேஷ் தான் ஓகே
+yes, but I want to pay cash
+haan, cash hi dunga
+yes, I'd rather pay in cash
+haan, main cash hi de deta hu
+ஆமா, பணமா கொடுத்துடுறேன்
+seri, cash dhaan tharuven
+yes once I get the parcel I will pay
+aama, ippove vaanga
+ஆமா, இப்பவே கொண்டு வாங்க
+ஆமா, வீட்ல கட்டிடுறேன்
+haan, cash ready hai
 
 [rto]
 yes i want it
@@ -378,3 +448,13 @@ aama venum
 aama en order dhaan
 aama kondu vaanga
 aama cancel pannadheenga
+# a yes, and then something else
+ஆமா, ஆனா திருப்பி அனுப்பாதீங்க
+சரி, வேண்டாம் ரத்து பண்ணாதீங்க
+yes, but not now
+haan, par wapas mat bhejna
+yes, I need it now, please bring it
+haan, ab zaroorat hai, le aao
+ஆமா, அப்படியே இருக்கட்டும்
+haan, aane se pehle call karna
+yes, call me before you come

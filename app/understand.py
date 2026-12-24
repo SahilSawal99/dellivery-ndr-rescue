@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from .address import ADDRESS_WORD, NEW_ADDRESS, NO_OTHER_ADDRESS, find_address, has_time
-from .agreed import ADDRESS_RIGHT, PLAIN_DELIVERY, besides_yes, more_than_yes
+from .agreed import ADDRESS_RIGHT, PLAIN_DELIVERY, SAYS_NO, besides_yes, more_than_yes
 from .explains import AND_SO, COMPLAINS, DAMAGED, DENIES, OTHERS_NO, TURNED_AWAY, without_explanation, without_what_happened
 from .leave_with import IS_THERE, NOBODY_ELSE, about_a_call, leave_with
 from .numerals import plain_numbers
@@ -69,6 +69,7 @@ class Understanding:
     off_topic: bool = False              # a question about something else
     yes: bool = False
     no: bool = False
+    yes_first: bool = False             # a yes is the first thing they say, and nothing in the message says no or "but"
     besides_yes: set[str] = field(default_factory=set)  # words that are neither a yes, nor polite, nor a day or time
     hour: str = ""                       # "named", or "odd" if no part of the day covers it: "after 8", "raat 10 baje"
     keeps_order: bool = False            # "don't cancel", or the AI read that they still want it
@@ -357,8 +358,8 @@ NO_CHANGES = rx(
 NOTHING = re.compile(r"(?:no |nah?i?n? )?(?:nothing(?: else)?|none|kuch (?:bhi )?nah?i?n?|(?:edh?uvum|onnum|onnume) (?:illai?|vendam))|(?:नहीं )?कुछ (?:भी )?नहीं|(?:எதுவும்|ஒண்ணும்|ஒன்றும்|ஒன்னும்) (?:இல்லை|இல்ல|வேண்டாம்)")
 NO = rx(r"no|nope|nah?i?n?|naa|wrong|galat|incorrect|not (?:right|correct|ok|okay|good)|vendam|illai", "👎|❌|नहीं|गलत|ग़लत|இல்ல(?!ையா|யா)|தவறு|வேண்டாம்")
 YES = rx(r"y|yes+|yeah|yep|yup|ya|ok|okay|okey|k|correct|right|sure|confirm(?:ed)?|haa?n?|hanji|haanji|ji|sahi|theek|thik|"
-          r"done|fine|absolutely|definitely|of course|great|go ahead|go for it|spot on|lock it in|100 ?percent|perfect|aama|aamam|seri|sari|please do",
-          r"(?<![\u0900-\u097F])(?:हाँ|हां|जी(?![\u0900-\u097F]))|सही|ठीक|ओके|बिल्कुल|बेशक|இதுதான்|(?:இது|அதே) தான்|அதேதான்|பண்ணிடுங்க|ஆம்|ஆமா|சரி|கரெக்ட்|ஓகே|👍|👌|✅")  # "कहाँ" (where) is not a yes
+          r"done|fine|absolutely|definitely|of course|great|go ahead|go for it|spot on|lock it in|100 ?percent|perfect|a+ma+(?:m|nga|mnga|pa|ma)?|seri(?:nga|pa|ma)?|sari(?:nga|pa|ma)?|kandip+a+(?:ga)?|nicha?yama+|please do",
+          r"(?<![\u0900-\u097F])(?:हाँ|हां|जी(?![\u0900-\u097F]))|सही|ठीक|ओके|बिल्कुल|बेशक|இதுதான்|(?:இது|அதே) தான்|அதேதான்|பண்ணிடுங்க|ஆம்|ஆமா|சரி|கரெக்ட்|ஓகே|கண்டிப்பா|நிச்சயமா|👍|👌|✅")  # "कहाँ" (where) is not a yes
 
 ALSO_YES = re.compile(r"(?:(?:that ?i?s |sounds |looks |all )?(?:good|alright|cool|nice)|bilkul|pakka|ya+|yahi|यही|chaleg[ai]|got it|fine with me|चलेगा)(?: (?:hai|h|है|sir|bro|bhai|thanks|thank you|ji))*")
 
@@ -573,6 +574,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))
     u.keeps_order = u.keeps_order or u.wants_it or u.leave_with not in ("", IS_THERE) or bool(u.about_call)
     u.besides_yes = more_than_yes(without_changes) if u.yes or without_changes != answer else besides_yes(answer)
+    u.yes_first = u.yes and bool(YES.match(answer.strip(" ,.!-"))) and not (SAYS_NO.search(answer) or QUESTION.search(low))
     besides_no = besides_yes(re.sub(rf"(?:{NO.pattern})[\u0B80-\u0BFF]*", " ", LATER_THAN_NOW.sub(" ", answer)))
     u.unknown = set() if asks_for_time or asks_if_it_came else {word for word in besides_no - HELLO if re.search(r"[^\W\d_]", word)}
     if (u.puzzling or (happened and not u.rto)) and (left := without_explanation(low)) != low and not besides_yes(left) - HELLO - AND_SO - PLAIN_DELIVERY:

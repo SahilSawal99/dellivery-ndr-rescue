@@ -20,6 +20,7 @@ from . import dates, knowledge, own_reader
 from .address import ADDRESS_WORD, ANOTHER_PLACE, MOVED, NEW_ADDRESS, UNIT, house_number, may_hold_address, names_a_house
 from .agreed import (
     AT_THE_DOOR,
+    BESIDE_A_YES,
     NEVER_ORDERED,
     ONLINE,
     PAYS,
@@ -30,6 +31,7 @@ from .agreed import (
     WITH_DELIVERY,
     WITH_ONLINE,
     WITH_RETURN,
+    fits,
 )
 from .brands import ACTIONS, STANDARD, Answer, Rules
 from .correct import corrected, in_this_address, named_details, named_place
@@ -166,7 +168,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         u.stop = True  # "band karo", in answer to "Reply STOP to stop these messages"
     clear = state["awaiting"] == "confirm" and u.yes and _clear_yes(state, u)
     if clear:  # "yes, please update the address, and thanks for your help" asks for no other address, and for no person
-        u = replace(u, wants_human=False, wants_change=False, new_address=False, new_time=False, new_slot=False)
+        u = replace(u, wants_human=False, wants_change=False, new_address=False, new_time=False, new_slot=False,
+                    any_time=u.any_time and not state["prepaid"])  # "yes, I'll pay right away"
     elif awaiting not in ("address", "line1", "unit", "landmark", "other_address") and not (u.stop or u.pays_cash or u.prepaid or u.no_other_address):
         if parts := named_details(text, after_yes=u.yes) - ({"number"} if not state["address"] else set()):  # that may be their phone number
             u = replace(u, wrong_parts=parts, address={}, new_address=False, new_time=False, new_slot=False)  # "the landmark is wrong"
@@ -544,11 +547,14 @@ def _clear_yes(state: dict, u: Understanding) -> bool:
     """A yes and nothing else. "Yes, I won't be home" has a yes in it, but must not book."""
     if u.refused or u.hour == "odd" or _wishes_somebody(u):
         return False  # "yes, before Wednesday", "yes, after 8", "yes, leave it with the guard": first they hear what we can do
-    extra = set(u.besides_yes)
+    said = set(u.besides_yes)
+    kinds = ["return" if state["rto"] else "online" if state["prepaid"] else "home", *(["address"] if state["address"] else [])]
+    extra = {word for word in said if not any(fits(kind, word) for kind in kinds)}
     if state["rto"]:
-        extra -= WITH_RETURN if extra & SENDS_BACK else set()  # "yes, it is my order" sends nothing back
-    elif state["prepaid"] and extra & (PAYS | ONLINE):
-        extra -= WITH_DELIVERY - AT_THE_DOOR  # "yes, pay at home" is cash
+        extra -= WITH_RETURN if said & SENDS_BACK else set()  # "yes, it is my order" sends nothing back
+    elif state["prepaid"]:
+        pays = said & (PAYS | ONLINE) or any(fits("online", word) for word in said)
+        extra -= WITH_DELIVERY - AT_THE_DOOR if pays else WITH_DELIVERY  # "yes, pay at home" is cash
     else:
         extra -= WITH_DELIVERY
     if state["prepaid"]:
@@ -559,7 +565,11 @@ def _clear_yes(state: dict, u: Understanding) -> bool:
         extra -= SAME_ADDRESS  # "yes, same address": the one we have
     if state["day"]:
         extra.discard(str(date.fromisoformat(state["day"]).day))
-    return not extra
+    if not extra or not u.yes_first or state["rto"] or state["prepaid"]:
+        return not extra
+    says_more = (u.wants_human, u.complains, u.damaged, u.about, u.asks_something, u.asks_discount, u.new_address, u.new_time, u.new_slot,
+                 u.wrong_parts, u.leave_with, u.any_time, u.rto, u.prepaid, u.already_paid, u.already_has)
+    return not any(says_more) and len(extra) < 9 and extra <= BESIDE_A_YES  # "yes, my father will take it, somebody is always there"
 
 
 def _confirmed(order: Order, state: dict, lang: str, rules: Rules) -> Step:

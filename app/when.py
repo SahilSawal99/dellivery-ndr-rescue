@@ -219,8 +219,8 @@ def _pick(found: list[tuple[int, int, object]], text: str, refused: set[str] | N
 
 # "I'm not busy tomorrow", "kal aana bhoolna mat", "why not tomorrow?", "kal nahi aa sakte kya?": there is a "no" in it, and it means the opposite.
 NO_PROBLEM = rx(r"no (?:problem|issues?|worries)(?: at all)?|not (?:a|any|an) (?:problem|issue)|(?:koi baat|(?:koi )?(?:dikkat|problem|issue|pareshani|tension|mushkil)) nah?i?n?(?: (?:hai|hogi|hoga))?|"
-                 r"(?:prach+an[ae]i?|problem|kashtam) (?:onnum |edh?uvum )?illai?|parava+[iy]*l+ai?",
-                 "(?:कोई बात|(?:कोई )?(?:दिक्कत|परेशानी|समस्या|मुश्किल|टेंशन)) नहीं(?: (?:है|होगी|होगा))?|பரவாயில்ல(?:ை)?|(?:பிரச்சனை|பிரச்சினை|கஷ்டம்) ?(?:எதுவும் |ஒன்னும் )?இல்ல(?:ை)?")
+                 r"(?:(?:endh?a|entha) )?(?:pira?ch+an[ae]i?|prach+an[ae]i?|problem|kashtam)(?:yum|um)? (?:onnum |edh?uvum )?illai?|parava+[iy]*l+ai?",
+                 "(?:कोई बात|(?:कोई )?(?:दिक्कत|परेशानी|समस्या|मुश्किल|टेंशन)) नहीं(?: (?:है|होगी|होगा))?|பரவாயில்ல(?:ை)?|(?:எந்த(?:வித)? )?(?:பிரச்சனை|பிரச்சினை|ப்ராப்ளம்|பிராப்ளம்|கஷ்டம்)(?:யும்|மும்)? ?(?:எதுவும் |ஒன்னும் )?இல்ல(?:ை)?")
 NOT_BUSY = rx(r"(?:not|won'?t be|will not be|isn'?t|aren'?t|ain'?t) (?:busy|away|out|unavailable|travell?ing|going (?:anywhere|out))(?! (?:for|of))|no (?:work|plans?|meetings?|office|exams?|class(?:es)?|college)|nothing (?:on|planned|else|to do)|"
                r"(?:koi )?(?:kaam|office|exam|meeting|class|velai?) (?:nah?i?n?(?: hai)?|illai?)|kah(?:i|in|een) nah?i?n? ja\w*(?: (?:raha|rahi|rahe))?(?: (?:hu|hun|hoon|hoo|hai|hain))?|(?:busy|bahar|baahar) nah?i?n?(?: (?:hu|hun|hoon|hoo|hai|hain|rahunga|rahungi|rahenge|jana|jaana))?|busy illai?",
                "(?:कोई )?(?:काम|ऑफिस|मीटिंग|परीक्षा) नहीं(?: है)?|कहीं नहीं जा\\S*(?: (?:रहा|रही|रहे))?(?: (?:हूँ|हूं|हैं))?|(?:எந்த )?வேலை(?:யும்)? ?இல்ல(?:ை)?|(?:व्यस्त|बिज़ी|बिजी|बाहर) नहीं(?: (?:हूँ|हूं|हैं|रहूँगा|रहूंगा|रहूँगी|रहूंगी|रहेंगे|जाना))?|(?:பிஸி|பிசி) ?இல்ல(?:ை)?")
