@@ -95,7 +95,7 @@ python -m evals.live_check http://localhost:8000                         # a run
 
 ## Where AI is used, and why there
 
-1. **Rules read every message first** ([understand.py](app/understand.py)). A day, a time, an address, a yes or a no: rules answer at once, for free, and the same way every time. They also know when they do not understand.
+1. **Rules read every message first** ([understand.py](app/understand.py), and [when.py](app/when.py) for days and times). A day, a time, an address, a yes or a no: rules answer at once, for free, and the same way every time. They also know when they do not understand.
 2. **Then the brand's own answers** ([knowledge.py](app/knowledge.py)), for questions the brand has answered on the Brands page.
 3. **Then a reader.** Our own small model ([own_reader.py](app/own_reader.py)), trained for this project, runs inside the server and is what the live site uses. With a key that has credit, Claude Haiku 5.5 is asked first ([reader.py](app/reader.py)). It sees no name, phone or address. A reader picks a meaning from a fixed list and says how sure it is.
 4. **No AI writes a reply, says yes, or stops messages.** Replies are fixed sentences, so none can promise a refund. A reading never counts as a yes, so it cannot change anything in the TMS. A test tries every answer a reader can give at every stage.

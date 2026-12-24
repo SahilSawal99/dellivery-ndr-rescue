@@ -14,7 +14,7 @@ flowchart LR
     rules --> service[service.py<br/>one message, one answer]
     links[links.py<br/>who may open a chat] --> service
     service --> agent[agent.py<br/>what to do]
-    agent --> understand[understand.py<br/>what did they say?]
+    agent --> understand[understand.py, when.py<br/>what did they say?]
     agent -. "only if unclear" .-> knowledge[knowledge.py<br/>the brand's own rules]
     knowledge -. "no rule fits" .-> reader[reader.py<br/>asks an AI model,<br/>if there is a key]
     reader -. "no answer" .-> own[own_reader.py<br/>our own small reader]
@@ -42,7 +42,7 @@ The front page (`app/static/home.*`) is there only outside production. Its 3D sc
 |---|---|
 | Puts the parts together, starts and stops | `main.py`, `background.py` (what runs by itself), `config.py` (settings, and what production refuses) |
 | Every address, who may use it, and limits | `api/`: one file for each group of addresses, `site.py` for "who is asking", `guard.py` around every request. [All addresses](docs/api.md) |
-| Understands and decides. No network, no database | `understand.py`, `agent.py`, `replies.py`, `dates.py`, `knowledge.py`, `nearby.py`, `own_reader.py`, `reader.py`, `guard.py` |
+| Understands and decides. No network, no database | `understand.py` with `when.py` (days and times) and `words.py`, `agent.py`, `replies.py`, `dates.py`, `knowledge.py`, `nearby.py`, `own_reader.py`, `reader.py`, `guard.py` |
 | Conversations | `service.py` is built from four parts: `core.py` (locks, writing things down), `bookings.py` (changes in the TMS), `outcomes.py` (what became of the parcel), `retention.py` (forgetting) |
 | The desk | `desk.py` is built from `desk_core.py`, `figures.py` and `charts.py` ([what each means](docs/metrics.md)) and `brand_desk.py`. `summary.py` tells a case in a few sentences, from stored facts and without AI. Beside it: `pilot.py`, `escalation.py`, `consent.py`, `daily.py`, `auth.py`, `sessions.py` |
 | Outside services | `tms.py`, `webhooks.py`, `whatsapp.py`, `channel.py` |

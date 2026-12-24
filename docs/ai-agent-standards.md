@@ -9,7 +9,7 @@ One thing first: **no language model runs on the live site today**, because the 
 | Step | In this project | Left out, and why |
 |---|---|---|
 | **1. An agent builder** | The **Brands** page. The desk writes a brand's business rules and notes; one template turns them into the system prompt, which can be read and tried before saving | No AI writes the prompts. A person at the brand has to answer for them |
-| **2. One job for each part** | Understanding (`understand.py`, `reader.py`), deciding (`agent.py`) and speaking (`replies.py`) are separate | No second AI for the wording: replies are fixed sentences |
+| **2. One job for each part** | Understanding (`understand.py`, `when.py`, `reader.py`), deciding (`agent.py`) and speaking (`replies.py`) are separate | No second AI for the wording: replies are fixed sentences |
 | **3. Discovery first** | [discovery.md](discovery.md) was written from the client's file and calls before the code | |
 | **4. Let AI check AI** | A separate Claude agent read 84 unclear messages with the new prompt, without the answers. The app's own code scored it: 102 of 120, against 101 with the prompt before | It is a check we run by hand, not a loop that rewrites the prompt. Such a loop would fit the prompt to our tests |
 | **5. Knowledge in layers** | First the brand's own rules, then seven fixed facts about the service, then "I did not understand" and a person | No web search. A page on the web is not the brand's promise |
