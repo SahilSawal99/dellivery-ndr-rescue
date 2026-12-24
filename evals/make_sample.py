@@ -119,9 +119,9 @@ class Case:
         self.language = pick({"hi": 28, "hinglish": 27, "en": 30, "ta": 15})
         self.reason, self.brand = pick(REASONS), rng.choice(list(ORDERS))
         self.item, amount = rng.choice(ORDERS[self.brand])
-        self.fake = FakeTms()
+        self.fake, city = FakeTms(), rng.choice(CITIES[self.language])
         self.awb = self.fake.add(f"SAMPLE{100000 + 7919 * n % 900000}", self.reason, {"hinglish": "hi"}.get(self.language, self.language),
-                                 rng.choice(CITIES[self.language]), "111111", rng.choice(REMARKS[self.reason]), self.brand)
+                                 city, ADDRESSES[city][2], rng.choice(REMARKS[self.reason]), self.brand)
         ndr = self.fake.ndrs[self.awb]
         self.city = ndr["address"]["city"]
         ndr["address"]["line1"] = ADDRESSES[self.city][0].split(", ", 1)[1]

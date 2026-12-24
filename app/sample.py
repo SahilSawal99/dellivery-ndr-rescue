@@ -51,11 +51,12 @@ class Samples:
         """Bring the last 14 days up to this moment. Returns how many customers were written, and how many removed."""
         wanted = {row["id"]: row for row in self._wanted(dates.now())}
         with self._db.session() as s:
-            there = {c.id: c for c in s.execute(select(Conversation.id, Conversation.outcome, Conversation.updated_at, Conversation.failed_at).where(
-                Conversation.source == SAMPLE))}
+            there = {c.id: c for c in s.execute(select(
+                Conversation.id, Conversation.outcome, Conversation.updated_at, Conversation.failed_at,
+                Conversation.order["pincode"].as_string().label("pincode")).where(Conversation.source == SAMPLE))}
             new = [row for key, row in wanted.items() if key not in there or row["outcome"] != there[key].outcome
                    or row["updated_at"] - utc(there[key].updated_at) > OPEN_FOR
-                   or there[key].failed_at is None]  # written by a version that did not know this yet
+                   or there[key].failed_at is None or not there[key].pincode]  # written by a version that did not know this yet
             gone = [key for key in there if key not in wanted]
             self._delete(s, gone + [row["id"] for row in new if row["id"] in there])
             if new:

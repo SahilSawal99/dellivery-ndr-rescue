@@ -65,6 +65,16 @@ def test_a_second_look_writes_only_what_changed(chat, monkeypatch):
     assert chat.samples.refresh()[1] > 7  # the oldest day is gone
 
 
+def test_each_has_a_pincode_also_if_an_older_version_wrote_them(chat):
+    chat.samples.refresh()
+    places = [group["name"] for group in chat.desk.dashboard("demo")["groups"]["pincode"]]
+    assert len(places) > 5 and all(re.fullmatch(r"\d{6}", place) for place in places)
+    with chat.service.db.session() as s:
+        for c in s.scalars(select(Conversation).where(Conversation.source == "demo").limit(3)):
+            c.order = {key: value for key, value in c.order.items() if key != "pincode"}
+    assert chat.samples.refresh() == (3, 0) and chat.samples.refresh() == (0, 0)
+
+
 def test_they_are_never_mixed_up_with_real_customers(chat):
     before = [chat.desk.metrics(), chat.desk.metrics("test"), chat.desk.brands()]
     chat.samples.refresh()
