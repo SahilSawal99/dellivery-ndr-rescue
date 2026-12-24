@@ -129,7 +129,8 @@ class Figures(DeskCore):
         count = lambda condition: func.count(case((condition, 1)))
         with self.db.session() as s:
             row = s.execute(select(
-                count(open_).label("pending"), count(and_(c.status == NEEDS_DESK, c.priority == HIGH)).label("urgent"),
+                count(open_).label("pending"), count(c.status == NEEDS_DESK).label("needs_desk"),
+                count(and_(c.status == NEEDS_DESK, c.priority == HIGH)).label("urgent"),
                 count(self._at_risk()).label("at_risk"), count(c.customer_replied_at.is_not(None)).label("replied"),
                 count(c.status == WAITING).label("with_agent"), count(c.status.in_((NEEDS_DESK, HUMAN))).label("with_people"),
                 count(c.outcome == "booked").label("booked"), count(c.outcome == DELIVERED).label("delivered"),

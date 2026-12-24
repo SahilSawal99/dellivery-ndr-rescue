@@ -57,6 +57,8 @@ class Desk(Figures, BrandDesk):
             query = query.where(Conversation.customer_replied_at.is_not(None))
         if only == "open":
             query = query.where(Conversation.status.in_((WAITING, NEEDS_DESK, HUMAN)))
+        if only == "people":
+            query = query.where(Conversation.status.in_((NEEDS_DESK, HUMAN)))
         if outcome:
             query = query.where(Conversation.outcome == outcome)
         waits, first = Conversation.status == NEEDS_DESK, Conversation.priority == HIGH

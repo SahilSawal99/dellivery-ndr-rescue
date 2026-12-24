@@ -41,6 +41,7 @@ async function api(path, body, headers = {}) {
     error.status = response.status;
     error.confirm = data.confirm;
     error.owner = data.owner;
+    error.code = data.code;
     throw error;
   }
   return data;

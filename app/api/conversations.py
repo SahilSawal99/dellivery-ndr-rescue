@@ -12,7 +12,7 @@ from .site import Site
 
 log = logging.getLogger(__name__)
 Word = Annotated[str, Query(max_length=200, pattern=NO_NUL)]
-Only = Literal["", "mine", "late", "risk", "urgent", "replied", "open"]
+Only = Literal["", "mine", "late", "risk", "urgent", "replied", "open", "people"]
 Outcome = Literal["", "booked", "out_for_delivery", "delivered", "failed_again", "returned"]
 
 

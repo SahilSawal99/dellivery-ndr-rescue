@@ -21,7 +21,8 @@ def routes(site: Site) -> APIRouter:
         if booked:
             booked = {**booked, "when": when(Date.fromisoformat(booked["date"]), booked["slot"], c["language"])}
         return {"brand": c["brand"], "booked": booked, "item": c["order"]["item"], "amount": c["order"]["amount"], "language": c["language"],
-                "closed": c["status"] == "opted_out" or c["source"] == SAMPLE, "with_person": c["status"] == "human", "suggestions": c["suggestions"],
+                "closed": c["status"] == "opted_out" or c["source"] == SAMPLE, "with_person": c["status"] == "human",
+                "asked_for_person": c["status"] == "needs_desk", "suggestions": c["suggestions"],
                 "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 
     @api.post("/api/chat/messages")

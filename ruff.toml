@@ -14,6 +14,6 @@ ignore = [
 "app/replies.py" = ["E501"]  # sentences
 "app/understand.py" = ["E501"]  # word lists
 "tests/test_wording.py" = ["E501"]
-"tests/*" = ["S", "B018"]
+"{tests,browser_tests}/*" = ["S", "B018"]
 "evals/make_sample.py" = ["E501"]  # what customers write
 "evals/*" = ["S"]

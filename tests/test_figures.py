@@ -96,14 +96,15 @@ def test_what_waits_now(chat, monkeypatch):
     more(chat, "B1", "tomorrow evening")
     more(chat, "B2", "tomorrow evening", "yes")
     now = lambda: Desk(chat.service).dashboard("pilot", "", MONDAY - timedelta(days=9), MONDAY - timedelta(days=8))["now"]  # the days do not matter
-    assert now() == {"pending": 2, "urgent": 1, "at_risk": 0, "replied": 3, "with_agent": 1, "with_people": 1, "booked": 1, "delivered": 0}
+    assert now() == {"pending": 2, "needs_desk": 1, "urgent": 1, "at_risk": 0, "replied": 3, "with_agent": 1, "with_people": 1,
+                     "booked": 1, "delivered": 0}
     set_time(monkeypatch, 2026, 12, 21, 10, 46)
     assert now()["at_risk"] == 1
     Desk(chat.service).take_over(chat.id, "asha")
     assert (now()["at_risk"], now()["urgent"], now()["with_people"]) == (0, 0, 1)
 
 
-@pytest.mark.parametrize(("only", "expected"), [("open", 2), ("urgent", 1), ("risk", 1), ("late", 0), ("replied", 3)])
+@pytest.mark.parametrize(("only", "expected"), [("open", 2), ("urgent", 1), ("risk", 1), ("late", 0), ("replied", 3), ("people", 1)])
 def test_each_figure_opens_its_own_list(chat, monkeypatch, only, expected):
     chat.says("I want to talk to a person")
     more(chat, "B1", "tomorrow evening")

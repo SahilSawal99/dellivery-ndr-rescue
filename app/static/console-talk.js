@@ -53,6 +53,7 @@ function drawTalk(c) {
       el("header", {},
         el("button", { class: "plain back", "aria-label": "Back to the list", onclick: () => { location.hash = "conversations"; } }, icon("back")),
         el("div", {}, el("h2", { text: c.name || "Customer" }), el("p", { class: "soft small" }, el("span", { class: `slip ${c.status}`, text: label(STATUS, c.status) }), el("span", { class: "code", text: c.awb }), c.channel === "whatsapp" && el("span", { text: "on WhatsApp" }))),
+        el("span", { id: "time-left" }),
         ours && doer("hand-back", "Hand back", "Handing back...", { title: "Let the agent continue", onclick: () => act("hand-back", "hand-back", {}, "The agent has the conversation again.") }),
         !madeUp && c.channel === "web" && !c.forgotten && may("agent") && el("button", { class: "plain", title: "The customer's link", "aria-label": "The customer's link", onclick: () => customerLink(c.id) }, icon("open")),
         el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
@@ -62,6 +63,8 @@ function drawTalk(c) {
         !madeUp && may("agent") && c.status !== "opted_out" && !c.forgotten && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: takeOver }))));
   }
   drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => [{ agent: "Agent", desk: "Desk" }[m.from], SENT[m.delivery]].filter(Boolean).join(", "));
+  const minutes = minutesLate(c);
+  $("time-left").replaceChildren(...(minutes === null ? [] : [caseTag(c)])); // how long they still wait in time, also while you read
   drawSide(c);
   showRunning();
 }
@@ -101,8 +104,9 @@ async function sendMessage(event) {
 }
 
 function drawSide(c) {
-  draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.language, c.outcome, c.assigned_to, c.forgotten, c.priority, c.resolution, c.notes, me.role], () => {
+  draw($("side"), [c.id, c.status, c.booked, c.done, c.timeline.length, c.pending_writes, c.changes, c.language, c.outcome, c.assigned_to, c.forgotten, c.priority, c.resolution, c.notes, me.role], () => {
     const mine = may("agent") && c.source !== "demo";
+    const changes = c.changes.filter((change) => change.what !== "opt_out" || change.state !== "CONFIRMED");
     const online = !c.done.includes("prepaid") && c.may.includes("prepaid");
     const facts = { AWB: c.awb, Reason: label(REASON, c.reason), "Courier said": c.order.remark, Brand: c.brand, Item: c.order.item, "To collect": `${rupees(c.order.amount)} in cash`,
       City: c.order.city, Language: label(LANGUAGE, c.language), Address: c.done.includes("address") && c.new_address, "Next attempt": c.booked ? slotText(c.booked.date, c.booked.slot) : "Not booked",
@@ -126,6 +130,12 @@ function drawSide(c) {
       el("h3", { text: "Shipment" }),
       el("dl", { class: "facts" }, ...Object.entries(facts).filter(([, v]) => v).flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])),
       c.pending_writes.length && el("p", { class: "notice", text: "Waiting for the TMS to confirm a change. It is retried automatically. You can book again once it is confirmed." }),
+      changes.length && el("h3", { text: "Changes in the TMS" }),
+      changes.length && el("ol", { class: "changes" }, ...changes.map((change) => el("li", {},
+        el("span", { class: `slip ${change.state.toLowerCase()}`, text: CHANGE[change.state] }), el("strong", { text: label(WRITE, change.what) }),
+        el("div", { class: "small soft", text: [change.wish && detail(change.wish), `asked ${dayLabel(change.asked_at).toLowerCase()} ${clock(change.asked_at)}`, change.tries > 1 && `${change.tries} tries`, change.problem].filter(Boolean).join(", ") }),
+        el("div", { class: "small soft code", title: "The same key goes with every try, so the TMS can never do this twice", text: change.key })))),
+      c.booked && c.outcome === "booked" && el("p", { class: "soft small", text: "Booked is not delivered: we ask the TMS from the booked day on." }),
       forDesk && el("h3", { text: "Whose case" }),
       forDesk && el("select", { id: "assigned", "data-key": "assigned", "aria-label": "Whose case", disabled: mine ? null : "", onchange: () => act("assign", "assign", { to: $("assigned").value }, "Saved.") },
         ...["", ...who].map((name) => el("option", { value: name, text: name || "Nobody yet", selected: name === c.assigned_to ? "" : null }))),
@@ -145,6 +155,7 @@ function drawSide(c) {
       mine && !c.forgotten && el("form", { class: "noting", onsubmit: async (event) => { event.preventDefault(); const text = $("note").value.trim(); if (text && !await act("note", "notes", { text }, "Note saved.") && $("note")) $("note").value = ""; } },
         el("textarea", { id: "note", "data-key": "note", rows: "2", maxlength: "1000", "aria-label": "Note for colleagues", placeholder: "The customer never sees this", text: noting }),
         doer("note", "Add note", "Saving...", {})),
+      may("agent") && c.source !== "demo" && el("button", { "data-key": "incident", text: "Something went wrong", title: "Report a wrong booking, a wrong message or a complaint", onclick: () => reportIncident(c) }),
       el("h3", { text: "Timeline" }),
       el("ol", { class: "route" }, ...c.timeline.map((e) => el("li", { class: mood(e.event) }, document.createTextNode(label(EVENT, e.event)),
         el("div", { class: "small soft", text: [`${dayLabel(e.at)} ${clock(e.at)}`, detail(e.detail), SAID[e.source], e.said_at && `it happened ${dayLabel(e.said_at).toLowerCase()} ${clock(e.said_at)}`].filter(Boolean).join(", ") })))),
@@ -153,6 +164,31 @@ function drawSide(c) {
       } }),
     ];
   });
+}
+
+// The kinds come from the server. A serious one in the pilot stops the agent for everybody, so the dialog says so first.
+async function reportIncident(c) {
+  $("incident-form").reset();
+  $("incident-error").textContent = "";
+  $("incident-kind").replaceChildren();
+  $("incident-about").textContent = c.source === "pilot" ? "Anything but a complaint pauses the agent for every customer, until an admin has looked into it." : "A test conversation: it is written down, and nothing is stopped.";
+  $("incident-dialog").showModal();
+  $("incident-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const ready = busy($("incident-save"), "Reporting...");
+    try {
+      const talk = await api(`/api/ops/conversations/${c.id}/incident`, { kind: $("incident-kind").value, note: $("incident-note").value });
+      $("incident-dialog").close();
+      toast(talk.paused ? "Reported. The agent is paused." : "Reported.");
+      if (view.id === c.id) drawTalk(talk);
+      know(await api("/api/ops/me"));
+    } catch (error) { if (error.status === 401) { $("incident-dialog").close(); failed(error); } else $("incident-error").textContent = error.message; }
+    ready();
+  };
+  try {
+    const { incidents } = await api("/api/ops/pilot");
+    $("incident-kind").replaceChildren(...Object.entries(incidents.kinds).map(([value, text]) => el("option", { value, text })));
+  } catch (error) { $("incident-error").textContent = error.message; }
 }
 
 // A link is shown once, when it is made: the server keeps only a hash of its key.

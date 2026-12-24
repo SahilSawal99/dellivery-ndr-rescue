@@ -16,13 +16,53 @@ function bar(percent) {
 }
 const share = (part, whole) => whole ? Math.round((100 * part) / whole) : 0;
 
-function drawWaiting(m) {
-  $("waiting").textContent = m.status.needs_desk;
-  $("waiting").hidden = !m.status.needs_desk;
+function drawWaiting(count) {
+  $("waiting").textContent = count;
+  $("waiting").hidden = !count;
 }
 
-function drawDashboard({ metrics: m, groups, activity }) {
-  drawWaiting(m);
+// -- which results: a brand, and days ----
+
+const isoDay = (daysAgo = 0) => new Date(Date.now() - daysAgo * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+function chosenDays() {
+  const range = $("day-range").value, chosen = {};
+  if ($("day-brand").value) chosen.brand = $("day-brand").value;
+  if (range === "own") Object.assign(chosen, $("since").value && { since: $("since").value }, $("until").value && { until: $("until").value });
+  else if (range) chosen.since = isoDay(Number(range) - 1);
+  return chosen;
+}
+
+function openList(list) { // the conversations behind a figure
+  clearFilters();
+  view.status = list.status || "";
+  Object.entries(list).forEach(([name, value]) => { if (name !== "status") $(name).value = value; });
+  $("brand").value = $("day-brand").value;
+  view.limit = PAGE;
+  markFilters();
+  location.hash = "conversations";
+}
+
+function drawNow(now) {
+  draw($("now"), now, () => NOW.map(({ key, name, about, list, alert }) => el("button", { class: alert && now[key] ? "urgent" : "", title: about, "data-key": `now-${key}`, onclick: () => openList(list) },
+    el("b", { text: now[key] }), el("span", { text: name }))));
+}
+
+function drawHelped({ agent_alone: alone, with_a_person: helped, median_hours: median, average_hours: average }) {
+  const row = (name, g) => el("tr", {}, el("th", { scope: "row", text: name }), el("td", { class: "number", text: g.customers }), ...["booked", "delivered"].map((key) =>
+    el("td", {}, el("div", { class: "part", title: `${g[key]} of ${g.customers} customers` }, bar(share(g[key], g.customers)), el("span", { text: `${share(g[key], g.customers)}%` })))));
+  const hours = (h) => h >= 48 ? `${(h / 24).toFixed(1)} days` : `${h} hours`;
+  draw($("helped"), [alone, helped, median, average], () => [el("table", {}, el("thead", {}, el("tr", {}, ...["Who had the case", "Customers", "Booked", "Delivered"].map((text, n) => el("th", { scope: "col", class: n === 1 ? "number" : "", text })))),
+    el("tbody", {}, row("The agent alone", alone), row("A person helped", helped))),
+  el("p", { class: "soft small below", text: median === null ? "Nothing is delivered yet, so there is no time to delivery." : `From the failed attempt to the real delivery: typically ${hours(median)}, on average ${hours(average)}. A person gets the harder cases, so the two rows are not a contest.` })]);
+}
+
+function drawDashboard({ metrics: m, groups, activity, now }) {
+  drawWaiting(now.needs_desk);
+  drawNow(now);
+  drawHelped(m.recovery);
+  fillBrands($("day-brand"), groups.brand.map((g) => g.name));
+  $("days-about").textContent = $("day-range").value ? "By the day the failed delivery reached us, in India." : "";
   $("made-up").hidden = view.source !== "demo";
   $("dashboard-about").textContent = { demo: "Two weeks at a made-up desk. The answers are the agent's own; the customers and what became of the parcels are invented.",
     test: "Conversations started from “Try as a customer” and by automated tests.",
@@ -35,7 +75,7 @@ function drawDashboard({ metrics: m, groups, activity }) {
   draw($("cards"), m, () => [
     card("Delivered", m.delivered, m.delivered ? `${Math.round(m.delivered_percent)}% of the customers contacted` : "The TMS has not reported one yet", { title: "The TMS says the parcel arrived. Only this is a real rescue: a booking can still fail." }),
     card("Booked again", m.rescued, `${Math.round(m.rescued_percent)}% of the customers contacted`, { title: "The TMS accepted a new day. Not all of these parcels will arrive." }),
-    card("Needs a person", m.status.needs_desk, late ? `${late} waiting over ${m.desk.sla_minutes} min` : m.status.needs_desk ? "All in time" : "Nobody is waiting", { kind: m.status.needs_desk ? "urgent" : "", onclick: () => { view.status = "needs_desk"; location.hash = "conversations"; } }),
+    card("Needs a person", m.status.needs_desk, late ? `${late} waiting over ${m.desk.sla_minutes} min` : m.status.needs_desk ? "All in time" : "Nobody is waiting", { kind: m.status.needs_desk ? "urgent" : "", onclick: () => openList({ status: "needs_desk" }) }),
     m.cost_per_delivered !== null ? card("Cost per delivery", money(m.cost_per_delivered), `${money(m.cost.running / m.delivered)} without desk time`, { title: costs }) :
     card("Cost per booking", perBooking === null ? "–" : money(perBooking), perBooking === null ? "Nothing booked yet" : `${money(withDesk)} with desk time`, { title: costs }),
   ]);
@@ -91,12 +131,14 @@ function drawFigures(m) {
 function drawMatrix(groups) {
   drawMatrix.groups = groups;
   const by = view.split;
-  const names = { reason: REASON, language: LANGUAGE, brand: {} }[by];
+  const names = { reason: REASON, language: LANGUAGE }[by] || {};
+  const title = { reason: "Why it failed", language: "Language", brand: "Brand", city: "City", pincode: "Pincode" }[by];
   const part = (row, key) => el("td", {}, el("div", { class: "part", title: `${row[key]} of ${row.customers} customers` }, bar(share(row[key], row.customers)), el("span", { text: `${share(row[key], row.customers)}%` })));
   draw($("matrix"), [by, groups[by]], () => groups[by].length ? [el("table", {},
-    el("thead", {}, el("tr", {}, ...[{ reason: "Why it failed", language: "Language", brand: "Brand" }[by], "Customers", "Replied", "Booked", "Delivered", "Sent back", by === "reason" && "What the agent does"]
+    el("thead", {}, el("tr", {}, ...[title, "Customers", "Replied", "Booked", "Delivered", "Sent back", by === "reason" && "What the agent does"]
       .filter(Boolean).map((text, n) => el("th", { scope: "col", class: n === 1 || n === 5 ? "number" : "", text })))),
     el("tbody", {}, ...groups[by].map((row) => el("tr", {}, el("th", { scope: "row", text: label(names, row.name) }), el("td", { class: "number", text: row.customers }), part(row, "replied"), part(row, "rescued"), part(row, "delivered"),
-      el("td", { class: "number", text: row.returned }), by === "reason" && el("td", { class: "soft", text: DOES[row.name] || "" })))))]
+      el("td", { class: "number", text: row.returned }), by === "reason" && el("td", { class: "soft", text: DOES[row.name] || "" }))))),
+      (by === "city" || by === "pincode") && el("p", { class: "soft small below", text: "The 12 with the most customers. The TMS does not tell us which courier had the parcel, so there is no such table." })]
     : [el("p", { class: "soft", text: "No customers yet." })]);
 }

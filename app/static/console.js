@@ -12,13 +12,17 @@ $("sign-in").addEventListener("submit", async (event) => {
   $("sign-in-error").textContent = "";
   const ready = busy($("sign-in").querySelector(".main"), "Signing in...");
   try {
-    await api("/api/ops/sign-in", { name: $("name").value, password: $("password").value });
-    $("password").value = "";
+    await api("/api/ops/sign-in", { name: $("name").value, password: $("password").value, code: $("code").value });
+    $("password").value = $("code").value = "";
     signedIn(await api("/api/ops/me"));
-  } catch (error) { $("sign-in-error").textContent = error.message; $("password").select(); }
+  } catch (error) {
+    $("sign-in-error").textContent = error.message;
+    if (error.code) $("code").hidden = $("code-label").hidden = false; // the password was right, and this login needs a second proof
+    $(error.code ? "code" : "password").select();
+  }
   ready();
 });
-$("sign-out").addEventListener("click", () => api("/api/ops/sign-out", {}).then(signedOut, failed));
+$("sign-out").addEventListener("click", () => api("/api/ops/sign-out", {}).then(() => signedOut(), failed));
 function choose(kind, value) { // the pressed button in a group
   view[kind] = value;
   document.querySelectorAll(`[data-${kind}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[kind] === value)));
@@ -26,6 +30,8 @@ function choose(kind, value) { // the pressed button in a group
 function chooseSource(source) {
   view.chosen = true;
   choose("source", source);
+  view.choosing = false;
+  chosenMany.clear();
   kept.set("source", source);
   view.status = "";
   view.limit = PAGE;
@@ -34,9 +40,15 @@ function chooseSource(source) {
 }
 document.querySelectorAll("[data-source]").forEach((button) => button.addEventListener("click", () => chooseSource(button.dataset.source)));
 document.querySelectorAll("[data-split]").forEach((button) => button.addEventListener("click", () => { choose("split", button.dataset.split); if (drawMatrix.groups) drawMatrix(drawMatrix.groups); }));
-document.querySelectorAll("[data-only]").forEach((button) => button.addEventListener("click", () => { choose("only", button.dataset.only); reload(); }));
-FILTERS.forEach((f) => $(f).addEventListener("change", () => { $(f).classList.toggle("on", Boolean($(f).value)); reload(); }));
-$("search").addEventListener("input", () => { clearTimeout(refresh.typing); refresh.typing = setTimeout(reload, 250); });
+FILTERS.forEach((f) => $(f).addEventListener("change", () => { markFilters(); reload(); }));
+$("clear").addEventListener("click", () => { clearFilters(); reload(); $("search").focus(); });
+$("choose-many").addEventListener("click", () => chooseMany(!view.choosing));
+$("many").addEventListener("submit", giveMany);
+["day-brand", "day-range", "since", "until"].forEach((id) => $(id).addEventListener("change", () => { $("own-days").hidden = $("day-range").value !== "own"; reload(); }));
+$("days").addEventListener("submit", (event) => event.preventDefault());
+$("incident-cancel").addEventListener("click", () => $("incident-dialog").close());
+$("write-cancel").addEventListener("click", () => $("write-dialog").close());
+$("search").addEventListener("input", () => { markFilters(); clearTimeout(refresh.typing); refresh.typing = setTimeout(reload, 250); });
 $("list").addEventListener("keydown", (event) => { // arrow keys walk the list
   const next = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[event.key];
   const row = next && document.activeElement[next];
@@ -74,7 +86,7 @@ $("test-form").addEventListener("submit", async (event) => {
     $("test-link").focus();
     choose("source", "test");
     view.status = "";
-    choose("only", "");
+    clearFilters();
     location.hash = id;
   } catch (error) { $("test-error").textContent = error.message; }
   clearTimeout(slow);
@@ -84,6 +96,9 @@ $("test-form").addEventListener("submit", async (event) => {
 
 fill($("reason"), "All reasons", REASON);
 fill($("language"), "All languages", LANGUAGE);
+fill($("only"), "All cases", ONLY);
+fill($("outcome"), "Any parcel state", OUTCOME);
+fill($("day-range"), "All days", DAYS);
 fill($("test-brand"), "Any brand", {});
 $("test-reason").replaceChildren(...Object.entries(REASON).map(([value, text]) => el("option", { value, text })));
 $("toast").addEventListener("click", () => { $("toast").hidden = true; });

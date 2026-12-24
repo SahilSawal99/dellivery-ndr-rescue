@@ -57,3 +57,87 @@ $("audit-more").addEventListener("click", async () => {
   } catch (error) { failed(error); }
   ready();
 });
+
+// -- the pilot, and who may sign in ----
+
+// Ask for a text before something is done with it. Gives the text, or nothing if they changed their mind.
+function write(title, about, labelText, yes, danger = false) {
+  $("write-form").reset();
+  $("write-title").textContent = title;
+  $("write-about").textContent = about;
+  $("write-label").textContent = labelText;
+  $("write-save").textContent = yes;
+  $("write-save").classList.toggle("danger", danger);
+  $("write-dialog").showModal();
+  return new Promise((done) => {
+    let text = "";
+    $("write-form").onsubmit = (event) => { event.preventDefault(); text = $("write-text").value.trim(); $("write-dialog").close(); };
+    $("write-dialog").addEventListener("close", () => done(text), { once: true });
+  });
+}
+
+async function pause(paused) {
+  const reason = paused ? await write("Pause the agent?", "It writes to nobody by itself until you let it go on. Customers who write are passed to a person. STOP still counts.", "Why", "Pause", true) : "";
+  if (paused ? !reason : !await ask("Let the agent go on?", "It contacts customers again from the next minute.", "Go on")) return;
+  const ready = busy($("pause"), "Saving...");
+  try {
+    showPaused((await api("/api/ops/automation", { paused, reason })).paused);
+    toast(paused ? "The agent is paused." : "The agent works again.");
+  } catch (error) { failed(error); }
+  ready();
+  refresh();
+}
+
+async function closeIncident(incident) {
+  const finding = await write("Close this incident", "Somebody has to be able to read later what it was.", "What you found out, and what was done", "Close it");
+  if (!finding) return;
+  try {
+    await api(`/api/ops/incidents/${incident.id}/close`, { finding });
+    toast("Closed.");
+  } catch (error) { failed(error); }
+  refresh();
+}
+
+function drawPilot(pilot) {
+  const { incidents } = pilot;
+  showPaused(pilot.paused);
+  $("pause").hidden = !may("admin");
+  $("pause").disabled = !me.may_pause;
+  $("pause").title = me.may_pause ? "" : "The public demo login may not pause the agent.";
+  $("pause").textContent = pilot.paused ? "Let the agent go on" : "Pause the agent";
+  $("pause").onclick = () => pause(!pilot.paused);
+  const percent = (value) => value === null ? "–" : `${value}%`;
+  const better = pilot.better_by === null ? "Not known yet" : `${pilot.better_by > 0 ? "+" : ""}${pilot.better_by} points`;
+  draw($("pilot"), [pilot, me.role, me.may_pause], () => [
+    el("dl", { class: "facts across" }, ...[["Brand", pilot.brand || "All of them"], ["Customers contacted", pilot.contacted], ["Most customers it may contact", pilot.most_customers ?? "No limit"],
+      ["Delivered in the end", percent(pilot.delivered_percent)], ["Before the pilot", pilot.baseline_percent === null ? "Not entered" : percent(pilot.baseline_percent)], ["Difference", better],
+      ["Typical time to delivery", pilot.median_hours_to_delivery === null ? "–" : `${pilot.median_hours_to_delivery} hours`], ["Handed to a person", percent(pilot.handed_to_desk_percent)],
+      ["Cost per delivery", pilot.cost_per_delivered === null ? "–" : money(pilot.cost_per_delivered)], ["Wrong actions reported", pilot.wrong_actions], ["Complaints", pilot.complaints]]
+      .flatMap(([name, value]) => [el("dt", { text: name }), el("dd", { text: value })])),
+    el("p", { class: "soft small below", text: pilot.contacted && !pilot.known_results ? "The TMS sandbox has no real customers, so these figures say nothing about a real pilot yet." : "Only what the TMS reported counts as delivered. The pilot never grows by itself." }),
+    incidents.latest.length && el("table", {}, el("thead", {}, el("tr", {}, ...["Incident", "Parcel", "Reported", "Found out", ""].map((text) => el("th", { scope: "col", text })))),
+      el("tbody", {}, ...incidents.latest.map((i) => el("tr", {}, el("th", { scope: "row", class: "wraps", text: incidents.kinds[i.kind] }), el("td", {}, el("a", { href: `#${i.conversation_id}`, class: "code", text: i.awb })),
+        el("td", { class: "soft", text: `${dayLabel(i.at)}, ${clock(i.at)}, by ${i.by}${i.note ? `: ${i.note}` : ""}` }), el("td", { class: "soft", text: i.closed_at ? `${i.finding} (${i.closed_by})` : i.stopped ? "Open. It paused the agent" : "Open" }),
+        el("td", {}, !i.closed_at && me.may_pause && el("button", { text: "Close", "data-key": `close-${i.id}`, onclick: () => closeIncident(i) })))))),
+  ]);
+}
+
+async function endSessions(name, button) {
+  const mine = name === me.name;
+  if (!await ask(mine ? "Sign out everywhere?" : `Sign ${name} out everywhere?`, mine ? "You are signed out here too, and on every other computer." : `${name} has to sign in again on every computer.`, "Sign out", true)) return;
+  const ready = busy(button, "Ending...");
+  try {
+    await api("/api/ops/sign-out-everywhere", { name });
+    if (mine) return signedOut("You are signed out everywhere.");
+    toast(`${name} is signed out everywhere.`);
+  } catch (error) { failed(error); }
+  ready();
+}
+
+function drawTeam() {
+  const named = me.people.filter((name) => name !== "shared login");
+  draw($("team-table"), [me.people, me.workers, me.role, me.name, me.may_pause], () => named.length ? [el("table", {}, el("tbody", {}, ...named.map((name) => el("tr", {},
+    el("th", { scope: "row", text: name === me.name ? `${name} (you)` : name }), el("td", { class: "soft", text: (me.workers || []).includes(name) ? "Works on cases" : "May only look" }),
+    el("td", {}, (name === me.name || may("admin")) && el("div", { class: "row-buttons" }, el("button", { text: "Sign out everywhere", "data-key": `out-${name}`, "aria-label": `Sign ${name} out everywhere`, onclick: (event) => endSessions(name, event.currentTarget) })))))))]
+    : [el("p", { class: "soft", text: "No names are set up: everybody uses the shared login." })]);
+}

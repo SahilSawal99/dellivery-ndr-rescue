@@ -16,6 +16,7 @@ const EVENT = {
   PARCEL_OUT_FOR_DELIVERY: "Out for delivery", PARCEL_DELIVERED: "Delivered", PARCEL_FAILED_AGAIN: "Delivery failed again", PARCEL_RETURNED: "Went back to the brand",
   DELIVERY_FAILED_AGAIN: "Delivery failed again", DESK_ASSIGNED: "Case given", SUSPICIOUS_MESSAGE: "Suspicious message",
   BOOKING_MOVED: "Moved by somebody else in the TMS", BOOKING_CANCELLED: "Cancelled by somebody else in the TMS", BOOKING_RETURNED: "Returned by somebody else in the TMS",
+  INCIDENT_REPORTED: "Something went wrong, reported",
   PARCEL_STATUS_UNKNOWN: "The TMS reports a status we do not know", PRIORITY_RAISED: "Marked urgent", PRIORITY_LOWERED: "No longer urgent",
   TMS_REATTEMPT_GIVEN_UP: "Booking not confirmed, given up", TMS_ADDRESS_GIVEN_UP: "Address change not confirmed, given up", TMS_PREPAID_GIVEN_UP: "Payment change not confirmed, given up",
   TMS_RTO_GIVEN_UP: "Return not confirmed, given up", TMS_OPT_OUT_GIVEN_UP: "Opt-out not confirmed in the TMS, given up",
@@ -27,7 +28,7 @@ const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", p
 const WHY = {
   no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", not_understood: "Not understood three times", claim: "Says it is paid, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
-  tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
+  tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", paused: "The agent was paused", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
 };
 const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",
@@ -35,8 +36,23 @@ const AUDIT = {
   ADDRESS_ASKED: "Changed an address", ONLINE_PAYMENT_ASKED: "Asked for online payment", ALERT: "Alert sent", ALERT_OVER: "Alert over",
   REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", CHAT_LINK_MADE: "Made a chat link", CHAT_LINKS_REVOKED: "Ended chat links", KEYS_ROTATED: "Locked the TMS keys anew",
   NOTE_ADDED: "Wrote a note", PRIORITY_CHANGED: "Changed the urgency", TRIED_AGAIN: "Tried again", SET_ASIDE: "Set aside",
+  AGENT_PAUSED: "Paused the agent", AGENT_RESUMED: "Let the agent go on", INCIDENT_REPORTED: "Reported an incident", INCIDENT_CLOSED: "Closed an incident", SESSIONS_ENDED: "Signed out everywhere",
 };
-const FILTERS = ["reason", "language", "brand"];
+const FILTERS = ["reason", "language", "brand", "only", "outcome"];
+// What the desk looks at first. Each figure opens the list of exactly these cases.
+const NOW = [
+  { key: "pending", name: "Open cases", about: "Not settled yet, with the agent or with a person", list: { only: "open" } },
+  { key: "urgent", name: "Urgent", about: "Marked urgent, and nobody has taken them", list: { only: "urgent" }, alert: true },
+  { key: "at_risk", name: "Late or soon late", about: "Three quarters of the time to answer is over", list: { only: "risk" }, alert: true },
+  { key: "replied", name: "Customers replied", about: "They wrote at least once", list: { only: "replied" } },
+  { key: "with_agent", name: "With the agent", about: "The agent is talking with them", list: { status: "waiting" } },
+  { key: "with_people", name: "With people", about: "Waiting for a person, or a person has them", list: { only: "people" } },
+  { key: "booked", name: "Booked, not delivered yet", about: "The TMS has the booking. That is not a delivery", list: { outcome: "booked" } },
+  { key: "delivered", name: "Delivered", about: "The TMS said so", list: { outcome: "delivered" } },
+];
+const ONLY = { mine: "My cases", urgent: "Urgent", risk: "Late or soon late", late: "Late", people: "With people", replied: "Customer replied", open: "Not settled yet" };
+const DAYS = { 1: "Today", 7: "Last 7 days", 30: "Last 30 days", own: "Choose days..." };
+const CHANGE = { REQUESTED: "Waiting to be sent", PROCESSING: "Sent, not confirmed yet", CONFIRMED: "Confirmed by the TMS", FAILED: "Refused or too late", NEEDS_HUMAN: "No answer: a person decides", REPLACED: "Replaced by a later wish", CANCELLED: "Undone in the TMS" };
 const PAGES = { dashboard: "Dashboard", conversations: "Conversations", brands: "Brands", system: "System" };
 const TONE = { friendly: "Friendly", formal: "Formal" };
 const MAY = {

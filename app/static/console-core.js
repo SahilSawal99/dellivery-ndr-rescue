@@ -1,6 +1,6 @@
 // What every page of the console needs: who is signed in, what is shown, loading and drawing.
 const PAGE = 100;
-const view = { limit: PAGE, page: "", split: "reason", source: "pilot", status: "", only: "", id: undefined, frame: "" };
+const view = { limit: PAGE, page: "", split: "reason", source: "pilot", status: "", id: undefined, frame: "", choosing: false };
 let me = { role: "viewer", people: [], may_delete: false };
 const RANK = { viewer: 0, agent: 1, admin: 2 };
 const may = (role) => RANK[me.role] >= RANK[role];
@@ -49,8 +49,10 @@ function ask(title, text, yes, danger) {
   return new Promise((done) => $("ask").addEventListener("close", () => done($("ask").returnValue === "yes"), { once: true }));
 }
 
+const ENDED = "Your session has ended. Sign in again, and you are back where you were.";
+
 function failed(error) {
-  if (error.status === 401) signedOut();
+  if (error.status === 401) signedOut(ENDED);
   else toast(error.offline ? "The connection broke before an answer came. Check here whether it was done before you try again." : error.message, "bad");
 }
 
@@ -71,12 +73,15 @@ async function start() {
   }
 }
 
-async function signedOut() {
+async function signedOut(why = "") {
   kept.clear();
   forgetPage();
   $("splash").hidden = $("console").hidden = true;
   $("gate").hidden = false;
+  $("code").hidden = $("code-label").hidden = true;
+  $("code").value = "";
   $("password").focus();
+  if (why) $("sign-in-error").textContent = why;
   const { demo_password: demo, names } = await api("/api/ops/sign-in").catch(() => ({}));
   $("name").hidden = $("name-label").hidden = !names;
   $("hint").hidden = !demo;
@@ -89,12 +94,21 @@ function know(who) {
   document.querySelector('[data-source="demo"]').hidden = !me.sample;
   $("new-test").hidden = !may("agent") || me.can_try === false;
   $("add-brand").hidden = !may("admin");
+  showPaused(who.paused);
+}
+
+// Everybody has to see at once that the agent writes to nobody.
+function showPaused(paused) {
+  $("paused").hidden = !paused;
+  if (paused) $("paused").textContent = `The agent is paused since ${dayLabel(paused.at).toLowerCase()} ${clock(paused.at)}: ${paused.reason} (${paused.by}). It writes to nobody. Customers who write are passed to a person.`;
 }
 
 // Nothing of the last person stays on the page for the next one.
 function forgetPage() {
   me = { role: "viewer", people: [], may_delete: false };
-  Object.assign(view, { source: "pilot", status: "", only: "", chosen: false });
+  Object.assign(view, { source: "pilot", status: "", chosen: false, choosing: false });
+  clearFilters();
+  chosenMany.clear();
   document.querySelectorAll("[data-version]").forEach((node) => { node.replaceChildren(); delete node.dataset.version; });
   running.clear();
   drafts.clear();
@@ -113,26 +127,25 @@ function signedIn(who) {
 
 // Reads what the open page needs, and returns the function that shows it.
 async function load() {
-  const metrics = () => api(`/api/ops/metrics?source=${view.source}`);
   if (view.page === "dashboard") {
-    const { source } = view;
-    const dashboard = await api(`/api/ops/dashboard?source=${source}`);
-    return () => { kept.set("dashboard", { source, dashboard }); drawDashboard(dashboard); };
+    const { source } = view, chosen = chosenDays();
+    const dashboard = await api(`/api/ops/dashboard?${new URLSearchParams({ source, ...chosen })}`);
+    return () => { kept.set("dashboard", { source, chosen, dashboard }); drawDashboard(dashboard); };
   }
   if (view.page === "brands") {
     const brands = await api("/api/ops/brands");
     return () => { kept.set("brands", brands); drawBrands(brands); };
   }
   if (view.page === "system") {
-    const [system, audit, givenUp] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit"), api("/api/ops/given-up")]);
-    return () => { drawSystem(system, audit); drawGivenUp(givenUp); };
+    const [system, audit, givenUp, pilot] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit"), api("/api/ops/given-up"), api("/api/ops/pilot")]);
+    return () => { drawSystem(system, audit); drawGivenUp(givenUp); drawPilot(pilot); drawTeam(); };
   }
-  const query = new URLSearchParams({ source: view.source, status: view.status, search: $("search").value, only: view.only, limit: view.limit });
+  const query = new URLSearchParams({ source: view.source, status: view.status, search: await searchWords(), limit: view.limit });
   FILTERS.forEach((f) => query.set(f, $(f).value));
-  const [list, m, talk] = await Promise.all([api(`/api/ops/conversations?${query}`), metrics(),
+  const [list, m, talk] = await Promise.all([api(`/api/ops/conversations?${query}`), api(`/api/ops/metrics?source=${view.source}`),
     view.id && api(`/api/ops/conversations/${view.id}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
   return () => {
-    drawWaiting(m);
+    drawWaiting(m.status.needs_desk);
     drawTabs(m);
     drawList(list);
     if (talk === "gone") { location.hash = "conversations"; toast("That conversation no longer exists.", "bad"); } else if (talk) drawTalk(talk);
@@ -156,14 +169,14 @@ async function refresh(byTimer = false) {
   }
   refresh.running = false;
   $("console").classList.remove("loading");
-  if (lost?.status === 401) return signedOut();
+  if (lost?.status === 401) return signedOut(ENDED);
   online(lost);
 }
 
 // The last picture of this page, until the new one is here.
 function showKept() {
   const dashboard = view.page === "dashboard" && kept.get("dashboard");
-  if (dashboard && dashboard.source === view.source) drawDashboard(dashboard.dashboard);
+  if (dashboard && dashboard.source === view.source && JSON.stringify(dashboard.chosen) === JSON.stringify(chosenDays())) drawDashboard(dashboard.dashboard);
   const brands = view.page === "brands" && kept.get("brands");
   if (brands) drawBrands(brands);
 }

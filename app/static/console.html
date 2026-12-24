@@ -31,6 +31,8 @@
       <input id="name" autocomplete="username" autocapitalize="none" maxlength="30" hidden>
       <label for="password">Password</label>
       <input id="password" type="password" autocomplete="current-password" required>
+      <label id="code-label" for="code" hidden>Code from your phone</label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" title="6 digits" hidden>
       <button class="main">Sign in</button>
       <p id="sign-in-error" class="error" role="alert"></p>
       <p id="hint" class="hint" hidden></p>
@@ -38,6 +40,7 @@
   </main>
 
   <p id="lost" class="lost" role="status" hidden></p>
+  <p id="paused" class="lost" role="status" hidden></p>
   <div id="console" class="console" hidden>
     <header class="nav">
       <div class="brand"><img src="/static/icon.svg" alt="" width="34" height="34"><div><strong>NDR desk</strong><span>Dellivery</span></div></div>
@@ -62,6 +65,13 @@
     <main id="dashboard" class="dashboard" hidden>
       <div class="title"><h1>Dashboard</h1><span id="made-up" class="slip" hidden>Made-up customers</span></div>
       <p id="dashboard-about" class="soft"></p>
+      <section id="now" class="now" aria-label="Right now"><p class="wait">Loading...</p></section>
+      <form id="days" class="days" aria-label="Which results">
+        <label for="day-brand">Results for</label><select id="day-brand"></select>
+        <select id="day-range" aria-label="Which days"></select>
+        <span id="own-days" hidden><input id="since" type="date" aria-label="From"> to <input id="until" type="date" aria-label="Until, included"></span>
+        <span id="days-about" class="soft small"></span>
+      </form>
       <section id="cards" class="cards" aria-label="Main figures"><p class="wait">Loading...</p></section>
       <div class="two">
         <section class="card"><h2>From first message to delivery</h2><div id="funnel" class="funnel"><p class="wait">Loading...</p></div></section>
@@ -71,10 +81,11 @@
         <section class="card"><h2>Where the booked parcels are</h2><div id="outcomes" class="funnel wide"><p class="wait">Loading...</p></div></section>
         <section class="card"><h2>Why customers needed a person</h2><div id="reasons" class="funnel wide"><p class="wait">Loading...</p></div></section>
       </div>
+      <section class="card"><h2>The agent alone, and with a person</h2><div id="helped" class="scroll" tabindex="0" role="region" aria-label="The agent alone, and with a person"><p class="wait">Loading...</p></div></section>
       <section class="card"><h2>All figures, and how we know them</h2><div id="figures" class="scroll" tabindex="0" role="region" aria-label="All figures"><p class="wait">Loading...</p></div></section>
       <section class="card">
         <div class="card-head"><h2>Results by</h2><div id="split" class="switch" role="group" aria-label="Split the results by">
-          <button data-split="reason" aria-pressed="true">Reason</button><button data-split="language" aria-pressed="false">Language</button><button data-split="brand" aria-pressed="false">Brand</button></div></div>
+          <button data-split="reason" aria-pressed="true">Reason</button><button data-split="language" aria-pressed="false">Language</button><button data-split="brand" aria-pressed="false">Brand</button><button data-split="city" aria-pressed="false">City</button><button data-split="pincode" aria-pressed="false">Pincode</button></div></div>
         <div id="matrix" class="scroll" tabindex="0" role="region" aria-label="Results table"><p class="wait">Loading...</p></div>
       </section>
     </main>
@@ -90,18 +101,24 @@
       <p class="soft">Is everything we depend on well, and does anything wait? The last 24 hours.</p>
       <div id="alert-list" role="status"></div>
       <section id="health" class="cards" aria-label="Health"><p class="wait">Loading...</p></section>
+      <section id="pilot-card" class="card"><div class="card-head"><h2>The pilot with real customers</h2><button id="pause" hidden></button></div><div id="pilot"><p class="wait">Loading...</p></div></section>
       <section id="given-up" class="card" hidden><h2>Given up, for a person to decide</h2><p class="soft small">Tried many times without an answer. A change keeps its key, so trying again can never do it twice.</p><div id="given-up-table" class="scroll" tabindex="0" role="region" aria-label="Given up"></div></section>
+      <section id="team" class="card"><h2>Team</h2><p class="soft small">Who may sign in and what they may do is set on the server, in OPS_USERS. Here you can end their sessions, for example after a computer is lost.</p><div id="team-table" class="scroll" tabindex="0" role="region" aria-label="Team"></div></section>
       <section id="audit" class="card" hidden><h2>Audit log</h2><p class="soft small">Who did what. It never holds what a customer said.</p><div id="audit-table" class="scroll" tabindex="0" role="region" aria-label="Audit log"></div><button id="audit-more" hidden>Show older entries</button></section>
     </main>
     <main id="conversations" class="panes" hidden>
       <section class="queue" aria-label="Conversations">
         <div id="tabs" class="tabs" role="group" aria-label="Status"></div>
         <div class="filters">
-          <input id="search" type="search" placeholder="Search by AWB or name" aria-label="Search by AWB or name">
+          <input id="search" type="search" placeholder="AWB, name or full phone number" aria-label="Search by AWB, name or full phone number" maxlength="100">
           <select id="reason" aria-label="Reason"></select>
           <select id="language" aria-label="Language"></select>
           <select id="brand" aria-label="Brand"></select>
-          <div id="only" class="switch" role="group" aria-label="Whose cases"><button data-only="" aria-pressed="true">Everyone's</button><button data-only="mine" aria-pressed="false">Mine</button><button data-only="late" aria-pressed="false">Late</button></div>
+          <select id="only" aria-label="Which cases"></select>
+          <select id="outcome" aria-label="Where the parcel is"></select>
+          <button id="clear" class="link" disabled>Clear filters</button>
+          <button id="choose-many" aria-pressed="false" hidden>Give several cases to somebody</button>
+          <form id="many" class="many" hidden><span id="many-count" role="status"></span><select id="many-to" aria-label="Give them to"></select><button id="many-give" class="main" disabled>Give</button></form>
         </div>
         <div id="list" class="list"><div class="nothing"><p class="wait">Loading...</p></div></div>
       </section>
@@ -152,6 +169,30 @@
       <input id="address-pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" title="6 digits" autocomplete="off" required>
       <p id="address-error" class="error" role="alert"></p>
       <div class="buttons"><button type="button" id="address-cancel">Cancel</button><button id="address-save" class="main">Change address</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="incident-dialog" aria-labelledby="incident-title">
+    <form id="incident-form">
+      <h2 id="incident-title">Report what went wrong</h2>
+      <p id="incident-about" class="soft"></p>
+      <label for="incident-kind">What happened</label>
+      <select id="incident-kind" required></select>
+      <label for="incident-note">Details for colleagues</label>
+      <textarea id="incident-note" rows="3" maxlength="1000"></textarea>
+      <p id="incident-error" class="error" role="alert"></p>
+      <div class="buttons"><button type="button" id="incident-cancel">Cancel</button><button id="incident-save" class="main danger">Report</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="write-dialog" aria-labelledby="write-title">
+    <form id="write-form">
+      <h2 id="write-title"></h2>
+      <p id="write-about" class="soft"></p>
+      <label for="write-text" id="write-label"></label>
+      <textarea id="write-text" rows="3" maxlength="200" required></textarea>
+      <p id="write-error" class="error" role="alert"></p>
+      <div class="buttons"><button type="button" id="write-cancel">Cancel</button><button id="write-save" class="main"></button></div>
     </form>
   </dialog>
 
