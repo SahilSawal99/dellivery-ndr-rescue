@@ -1,12 +1,12 @@
-/* The front page. Colours and buttons come from style.css; the light theme is a clear morning, the dark one an evening. */
-.home { --sky: linear-gradient(#bfdcea, #e4eff0 46%, #fbeed8 88%); --after: #fbeed8; background: var(--after); font-size: 18px; }
-[data-theme="dark"] .home { --sky: linear-gradient(#0b1220, #16203a 52%, #3a2a3a 96%); --after: #14131a; }
+/* The front page. Colours and buttons come from style.css; the light theme is an early morning, the dark one the hour after sunset. */
+.home { --sky: linear-gradient(#a9caf8, #dde6fc 42%, #fde3dc 78%, #f6f7fd); --after: #f6f7fd; background: var(--after); font-size: 18px; }
+[data-theme="dark"] .home { --sky: linear-gradient(#080d24, #151f52 50%, #46284f 84%, #0c1022); --after: #0c1022; }
 .home main { position: relative; background: var(--sky) no-repeat; background-size: 100% 100%; }
 .top { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 14px clamp(16px, 4vw, 56px); }
 .top { transition: background .25s; } .top.over { background: var(--after); padding-block: 9px; }
 .top .brand { color: inherit; text-decoration: none; margin-right: auto; padding: 0; } .top .brand span { color: inherit; opacity: .8; }
-.top nav { display: flex; align-items: center; gap: 18px; } .top nav a:not(.button) { color: inherit; font-weight: 560; text-underline-offset: 4px; }
-.top .theme { min-height: 40px; }
+.top nav { display: flex; align-items: center; gap: 8px; } .top nav a:not(.button) { color: inherit; font-weight: 560; text-underline-offset: 4px; padding: 7px 12px; border-radius: 8px; }
+.top .theme { min-height: 40px; } .top :is(nav a:not(.button), .theme) { background: color-mix(in srgb, var(--paper) 70%, transparent); }
 .stage { position: sticky; top: 0; height: 100dvh; margin-bottom: -100dvh; background: var(--sky); }
 .stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; }
 .stage canvas.ready { opacity: 1; }
@@ -20,7 +20,7 @@
 @media (min-width: 900px) { .step:not(.hero) .words { width: min(100%, 430px); } }
 .home .talking h1 { font-size: clamp(27px, 2.9vw, 42px); }
 .words p, .desk-words p { font-size: 20px; line-height: 1.45; text-wrap: pretty; } .home .small { font-size: 16px; }
-.home .soft { color: #4b4a47; } [data-theme="dark"] .home .soft { color: #b9b6c0; }
+.home .soft { color: #434a66; } [data-theme="dark"] .home .soft { color: #bcc3e0; }
 
 /* answer as the customer */
 .try-agent { display: grid; gap: 8px; } .try-agent label { font-weight: 640; }
@@ -30,7 +30,7 @@
 .ideas { display: flex; flex-wrap: wrap; gap: 7px; } .ideas:empty { display: none; }
 .ideas button { min-height: 40px; border-radius: 20px; font-weight: 500; }
 .talked { display: flex; flex-direction: column; gap: 3px; max-height: 250px; overflow-y: auto; }
-.talked .bubble { font-size: 18px; } .talked .bubble:last-child { animation: arrive .35s cubic-bezier(.2, .9, .3, 1.15) both; }
+.talked .bubble { font-size: 18px; } .talked .bubble.right { background: var(--accent); color: var(--on-accent); } .talked .bubble:last-child { animation: arrive .35s cubic-bezier(.2, .9, .3, 1.15) both; }
 .trace { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 16px; margin: 0; padding: 12px 16px; border-radius: 11px; background: color-mix(in srgb, var(--paper) 82%, transparent); font-size: 16.5px; }
 .trace dt { color: var(--soft); } .trace dd { font-weight: 560; }
 
@@ -49,8 +49,8 @@
 .tongues { grid-column: span 7; grid-row: span 2; } .tongues ul { display: grid; gap: 4px; margin: 6px 0; padding: 0; list-style: none; }
 .tongues button { display: block; width: 100%; min-height: 0; padding: 9px 12px; margin-left: -12px; border: 0; background: none; font-size: clamp(23px, 2.7vw, 36px); line-height: 1.25; font-weight: 560; text-align: left; } .tongues button[lang] { font-weight: 400; }
 .tongues button:hover { background: var(--wash); }
-.last { grid-column: 1 / -1; justify-items: start; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.last a:not(.button) { color: inherit; } .last .button.main { background: #1c1a17; border-color: #1c1a17; color: #fff; min-height: 46px; padding-inline: 20px; margin: 4px 0; } .last .button.main:hover { background: #38342e; } .last p { max-width: 62ch; }
+.last { grid-column: 1 / -1; justify-items: start; background: #2440c6; border-color: #2440c6; color: #fff; }
+.last a:not(.button) { color: inherit; } .last .button.main { background: var(--sun); border-color: var(--sun); color: #12162b; min-height: 46px; padding-inline: 20px; margin: 4px 0; } .last .button.main:hover { background: #ffc452; } .last p { max-width: 62ch; }
 
 @media (max-width: 899px) {
   .step, .step.hero { align-items: flex-end; padding: 80px 14px 20px; } .step { min-height: 120dvh; } .step.hero { min-height: 100dvh; }

@@ -2,7 +2,7 @@
 // The first visit follows the device; after that, the visitor's own choice is kept.
 function setTheme(name) {
   document.documentElement.dataset.theme = name;
-  document.querySelector('meta[name="theme-color"]').content = name === "dark" ? "#121212" : "#ffffff";
+  document.querySelector('meta[name="theme-color"]').content = name === "dark" ? "#0c1022" : "#f4f6fb";
   document.querySelectorAll("[data-theme-switch]").forEach((button) => button.setAttribute("aria-pressed", String(name === "dark")));
 }
 const savedTheme = () => { try { return localStorage.getItem("theme"); } catch { return null; } }; // storage can be blocked
