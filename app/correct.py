@@ -2,11 +2,11 @@
 A correction of one detail in an address that we read out: "No, it's flat 18, not 8", "landmark galat hai, SBI ke paas hai".
 
 `corrected()` works what they say into the address we had. It guesses nothing: what it does not understand it leaves to
-understand.find_address(), and the customer sees the whole address again before anything is saved.
+address.find_address(), and the customer sees the whole address again before anything is saved.
 """
 import re
 
-from .understand import LANDMARK, _best_pincode, _has_time, _is_talk, _tidy
+from .address import LANDMARK, best_pincode, has_time, is_talk, tidy
 
 _NAME = "flat|house|door|plot|shop|room|makan|ghar|apartment|apt|unit|फ्लैट|मकान|घर|दुकान|வீட்டு|வீடு|கதவு|பிளாட்|ப்ளாட்"
 _NO = r"numbers?|nambar|no\.?|num|नंबर|नम्बर|எண்|நம்பர்"
@@ -57,8 +57,8 @@ def _place(part: str) -> str:
     part = re.sub(rf"^{_LANDMARK}(?:\s*{_IS})*\s*", "", _value(part), flags=re.I)
     for pattern in LANDMARK:
         if m := pattern.search(part):
-            return _tidy(m[1])
-    return _tidy(_value(part))
+            return tidy(m[1])
+    return tidy(_value(part))
 
 
 def _words(text: str) -> list[re.Match]:
@@ -122,7 +122,7 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
         said_nothing = not place or SAYS_RIGHT.match(place) or IS_LANDMARK.fullmatch(place)
         return {} if said_nothing else {"landmark": place}
     if any(m := pattern.fullmatch(value) for pattern in LANDMARK):
-        return {"landmark": _tidy(m[1])}
+        return {"landmark": tidy(m[1])}
     if m := UNIT.match(value):
         # "It is 18" alone may be a day of the month
         if label or m["label"] or not m["number"].isdigit():
@@ -165,7 +165,7 @@ def named_details(text: str, after_yes: bool = False) -> set[str]:
         if m := IS_WRONG.match(said):
             said = _value(m["what"])
         names = {name for name, pattern in DETAILS.items() if pattern.fullmatch(said) or (name == "all" and pattern.fullmatch(part))}
-        if said and not names and not _is_talk(said.lower()):
+        if said and not names and not is_talk(said.lower()):
             return set()
         if not after_yes or CALLS_IT_WRONG.search(part):
             found |= names
@@ -181,7 +181,7 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
         return {}, text
     now, new = dict(address), {}
     text = re.sub(r"[^\S\n]+", " ", text).strip()
-    if pin := _best_pincode(text):
+    if pin := best_pincode(text):
         digits = re.sub(r"\D", "", pin[1] or pin[2])
         if len(digits) != 6:
             return {}, text
@@ -192,7 +192,7 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
     used: set[int] = set()
 
     def fix(change: dict[str, str], *numbers: int) -> bool:
-        change = {key: _tidy(value) for key, value in change.items()}
+        change = {key: tidy(value) for key, value in change.items()}
         if not change or any(now.get(key, "").lower() == value.lower() for key, value in change.items()):
             return False
         now.update(change)
@@ -249,7 +249,7 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
         # No "not this but that": then every part has to be a detail, or only talk. "Flat 18, Rose Garden" is an address of its own.
         label = "Flat" if asked_number else ""
         details = {n: change for n, part in enumerate(parts) if (change := _detail(now, label, part))}
-        if any(_value(part) and n not in details and not (_is_talk(part.lower()) or _is_talk(_value(part).lower()) or _has_time(part.lower()))
+        if any(_value(part) and n not in details and not (is_talk(part.lower()) or is_talk(_value(part).lower()) or has_time(part.lower()))
                for n, part in enumerate(parts)):
             return {}, text
         for n in details:

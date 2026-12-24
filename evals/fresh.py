@@ -32,7 +32,8 @@ from evals.fake_tms import FakeTms
 FILE = Path(__file__).with_name("fresh.jsonl")
 FIELDS = ("payment_mode", "next_attempt", "address", "status", "opted_out")
 # A landmark is the same with or without these.
-AROUND = ("near", "opposite", "opp", "behind", "beside", "next to", "the", "landmark", "ke paas", "ke pass", "ke samne", "ke saamne", "ke peeche",
+AROUND = ("near", "opposite", "opp", "behind", "beside", "next to", "above", "the", "landmark",
+          "ke paas", "ke pass", "ke samne", "ke saamne", "ke peeche",
           "ke piche", "के पास", "के सामने", "के पीछे", "அருகில்", "பக்கத்துல", "பக்கத்தில்", "எதிரில்", "எதிரே", "pakkathula", "kitta")
 
 

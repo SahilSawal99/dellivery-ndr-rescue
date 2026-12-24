@@ -7,15 +7,13 @@ message always gives the same answer and every rule can be tested. A message
 that is still `puzzling` afterwards may be read by an AI model: reader.py.
 """
 import re
-import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
-from difflib import SequenceMatcher
 
+from .address import ADDRESS_WORD, NEW_ADDRESS, NO_OTHER_ADDRESS, find_address
 from .agreed import ADDRESS_RIGHT, PLAIN_DELIVERY, besides_yes, more_than_yes
 from .when import (
     ANY_TIME,
-    DAY_IN_A_NAME,
     GREETING,
     NEGATION,
     NO_HURRY,
@@ -30,7 +28,7 @@ from .when import (
     plainly,
     without_refused,
 )
-from .words import ABOUT_DELIVERY, FINE, HELLO, NOT_WORDS, PLAIN, SAYS_LATER, WORDS, rx
+from .words import ABOUT_DELIVERY, ASKING, FINE, HELLO, NOT_WORDS, PLAIN, QUESTION, SAYS_LATER, WORDS, fix_typos, normalise, rx
 
 
 @dataclass
@@ -249,23 +247,6 @@ NOT_PREPAID = rx(r"cash (?:mein |me |hi )?(?:pay|de|du|dunga|dungi|denge|hi)(?! 
                   r"(?:कैश|नकद) (?:में |ही )?(?:दूँगा|दूंगा|दूँगी|दूंगी|देंगे|दे दूँ|दे दूं)|(?:கேஷ்|கேஷா|பணமா) (?:கொடு|தர|குடு)|ऑनलाइन (?:\S+ )?(?:नहीं|मत)|ஆன்லைன\S* (?:\S+ )?(?:முடியாது|வேண்டாம்|இல்லை)")
 
 
-# "The address is wrong", "I want to change my address": they have not sent the right one yet, so we ask for it.
-_FAMILY = r"(?:parents?|sister|brother|friend|uncle|aunt\w*|mother|father|mom|dad|son|daughter|cousin|in-?laws?)"
-NEW_ADDRESS = rx(rf"(?:i|we)(?:'ve| have| had)? (?:\w+ )?(?:moved|shifted|relocated)(?! (?:it|the|my|this|your))|(?:moved|shifted|relocated) (?:(?:to|from)(?! (?:the |next |this )?(?:\w+day|tomorrow|tmrw|morning|afternoon|evening|night|kal|parso|\d))|house|home|flat)|(?:ghar|makan|flat|room) (?:\w+ )?(?:badal|shift) (?:li|di|ga|gy|ho|kar|ch)\w*|shift ho ga?y\w*|"
-                  rf"(?:send|deliver|bring|drop|ship)(?: (?:it|this|that|(?:the|my) (?:parcel|order)|parcel|order))?(?: off)? (?:to|at) (?:my |our |the )?(?:(?:office|shop|store|workplace|clinic|hostel|college|factory)|{_FAMILY}'?s?'? (?:place|house|home|flat|address|office|shop))|"
-                  r"(?:change|update|correct|edit|give|send|share|add) (?:you |my |the |an? )?(?:(?:new|different|another|other|correct|right|delivery) )*address|"
-                  r"(?:new|different|another|other|wrong|incorrect|old) address|address (?:is |was |has )?(?:been )?(?:changed?|different|wrong|incorrect|old|not (?:right|correct))|"
-                  r"(?:address|pata) (?:\w+ )?(?:change|badal\w*|galat|alag|naya|purana|missing|incomplete|adhura|tha?ppu|maa?tha?\w*|(?:sahi|theek) nah?i?n?)|(?:naya|dusra|doosra|alag|galat|purana) (?:address|pata)|"
-                  r"(?:house|flat|door|plot|makan|ghar)(?: ka)? (?:number|no\.?|num) (?:\w+ )?(?:missing|wrong|incomplete|galat|tha?ppu|not there|left out|(?:reh|chh?ut) ga?y\w*|nah?i?n?)|(?:forgot|missed) (?:the |my )?(?:house|flat|door) (?:number|no)",
-                  r"(?:घर|मकान|फ्लैट) (?:\S+ )?बदल|शिफ्ट हो ग|வீடு (?:\S+ )?(?:மாறி|மாத்தி|மாற்றி)|"
-                  r"(?:मकान|घर|फ्लैट) (?:का )?न(?:ंब|म्ब)र (?:\S+ )?(?:छूट|गलत|ग़लत|रह गय|नहीं)|வீட்டு (?:நம்பர்|எண்)\S* (?:\S+ )?(?:விட்டு|தப்பு|தப்பா|தவறு|இல்ல)|"
-                  r"அட்ர[ஸெ]\S* (?:\S+ )?(?:மாற்ற|மாத்த|மாறி|தப்பு|தப்பா|தவறு)|पता (?:\S+ )?(?:अधूरा|बदल|गलत|ग़लत|अलग|नया|पुराना|(?:सही|ठीक) नहीं)|(?:नया|दूसरा|अलग|गलत|ग़लत|पुराना) पता|"
-                  r"முகவரி\S* (?:\S+ )?(?:மாற்ற|மாறி|தவறு|தப்பு|பழைய)|(?:புதிய|வேறு|வேற|தவறான|பழைய) முகவரி")
-
-NO_OTHER_ADDRESS = rx(r"only (?:\w+ )?(?:address|one|place)|no (?:other|another|different) (?:address|place)|(?:do not|don'?t|dont) have (?:any |an )?(?:other|another)|"
-                       r"(?:aur|dusra|doosra|dusri) (?:\w+ )?(?:\w+ )?nah?i?n?|yahi (?:ek |ek hi )?(?:address|pata)|vera (?:address )?illa",
-                       r"(?:दूसरा|और|अन्य) (?:\S+ ){0,2}नहीं|यही (?:एक )?पता|வே(?:று|ற) (?:\S+ )?இல்ல|இது(?: மட்டும்|தான்| ஒண்ணு)")
-
 # "Reschedule it", "some other day": they have not said when, so we ask.
 NEW_TIME = rx(r"re-?schedul\w*|postpone\w*|prepone\w*|(?:change|shift|move|edit|update) (?:the |my |this )?(?:delivery |booking )?(?:"
                r"time|timings?|date|day|slot|schedule|booking|delivery(?! (?:boy|guy|man|person|partner|address|charges?|fee)))|"
@@ -306,26 +287,6 @@ TAG = re.compile(r"(?<![a-z])([a-z]*(?:[^k]o|oge|enge|ega|egi|unga|ungi|hai|hain
 TO_US = rx(r"(?:can|could|would|will|shall|may|should) (?:you|u|we|i|someone|somebody)|(?:for|suits?) (?:you|u|your)|you (?:guys|people)|a+o ?ge|a+y?enge|la+o ?ge|la+y?enge|do ?ge|de (?:sakte|sakoge|paoge)|kar ?(?:o ?ge|sakte)|"
             r"(?:vara|kudukka|thara) mudi\w*|varuv?[ie]+nga\w*|(?:will|would|does) (?:\w+ )?(?:do|suit|work)",
             r"आओगे|आ[एये]\S*गे|लाओगे|ला[एये]\S*गे|दोगे|(?:दे|कर|ला) (?:सकते|पाओगे|पाएँगे|पाएंगे)|வரீங்க|வருவீ|வர முடி|கொடுப்பீ|கொடுக்க முடி|தருவீ")
-QUESTION = re.compile(r"\?|(?<![a-z])(?:who|what|which|kaun|kya|kisne)(?![a-z])|कौन|क्या|யார்|என்ன")
-# "Is Wednesday possible?", "कल हो पाएगा?": what people write around a day when they ask whether it suits us. A question with
-# these words only is about the delivery, "aaj match kaun jeeta?" is not. No word that says no, and none that points to a place.
-ASKING = set("""
-    a able about an any anybody anyone are arrange arrive as at attempt be been being best better boy by came can chance chances come coming could courier day deliver delivered deliverable delivering delivery
-    do does doing done drop dropped either else feasible for free from get getting give go going got guy guys have having hello how i if in instead is it its itself just kindly
-    like made make maybe me might more my need of off on one once only open opening or order our over package parcel perhaps person possible possibly possibility problem rather receive redeliver reschedule
-    rider round say schedule scheduled send sending shall should slot slots so some somebody someone something sometime still such suit suitable suits convenient sure swing
-    team that thats the them then they think this time timing to too try trying u ur us visit want way we well were what whats when whether which will willing window with within would ya you your youll yours id ill
-    aa aana aane aaoge aaenge aaega aaegi aayega aayegi aayenge aap aapka aapke aapki aapko aapse ab aur ayega ayegi ayenge bande banda bhej bhejoge bhejenge bhejwa chal chalega chalegi
-    de dega degi denge dene do dobara dobaara doge din fir phir gaadi hi ho hoga hogi hoge honge hone hota hu hum humein hume humko hamein hamare is isko ja jaa jaega jaegi jaayega jaayegi jayega jayegi jayenge jaye
-    ka kab kaisa kaise kar kara karke karo karoge karenge karna karne karwa karva ke ki kisi ko koi kr kya la laa laana laoge laenge layenge le ladka log main me mein mera mere meri mil mile milega milegi milna milne milta milti
-    mujhe mujhko na ne ok pa paa paega paayega paoge paaoge payega payegi paaye paye par pe plan pohoch pahunch pahuch raha rahe rahega rahegi rakh rakho rakhe sakega sakegi sakenge sakta sakte sakti sambhav se tak to toh wala wale waise woh wo ya yeh ye
-    आ आए आएगा आएगी आएँगे आएंगे आओगे आना आने आप आपका आपकी आपके आपको आयेगा आयेंगे आइएगा अगर अब और एक इसे इसको ऑर्डर का कर करके करवा करना करेंगे करोगे की के को कोई किसी कैसा कैसे क्या चल चलेगा चलेगी जा जाएगा जाएगी जाएँगे जाएंगे
-    जायेगा जायेगी जायेंगे डिलीवर डिलीवरी तक तो दिन दे देंगे दोगे देना दो दोबारा दुबारा पर पा पाएगा पाएगी पाएँगे पाएंगे पाओगे पायेगा पायेंगे पहुँच पहुंच पहुँचा पार्सल फिर बार भाई भी भेज भेजना भेजें भेजेंगे भेजोगे दीजिएगा मिल मिले मिलेगा मिलेगी मुझे मुमकिन में मेरा मेरी मेरे या ये यह रह रहा रही रहे रहेगा रहेगी
-    ला लाओगे लोग वाला वाले संभव सम्भव सकता सकती सकते सकेगा सकेंगे समय से हम हमें हमारा हो होगा होगी होगे होंगे ना न
-    அந்த அன்னிக்கு அன்று ஆகுமா ஆகும் ஆர்டர் இருக்குமா இருக்கா இருக்கும் உங்க உங்கள் உங்களால உங்களால் எனக்கு எப்படி ஏதாவது ஒரு ஓகே ஓகேவா ஓகேயா கிடைக்குமா கிடைக்கும் கொடுக்க கொடுக்கலாமா கொடுப்பீங்களா கொண்டு சரியா சரிவருமா செய்ய செய்யலாமா
-    டெலிவரி தர தருவீங்களா தரமுடியுமா திரும்பவும் நான் நாங்க நீங்க நீங்கள் பண்ண பண்ணலாமா பண்ணுவீங்களா பண்ணமுடியுமா பார்சல் மறுபடியும் முடியும் முடியுமா முடியுங்களா யாராவது வர வரலாமா வருமா வருவீங்களா வருவீர்களா வருவாங்களா வர்றீங்களா வரீங்களா வருகிறீர்களா வர்றாங்களா வரமுடியுமா வந்து வந்தா வசதி வசதியா என்ன
-    aaguma aagum enaku enakku eppadi irukka irukkuma irukkum kidaikkuma kidaikkum kidaikuma kidaikum kodukka kudukka kuduka kudupeengala kondu mudiyuma mudiyum mudiyungala naan naanga neenga okva okay okaya okayva ungala ungalala
-    mudiyaatha mudiyatha mudiyaadha mudiyadha முடியாதா panna pannalama pannuveengala pannuvingala pannuvinga sariya seiya tharuveengala thara vaa vandhu vara varalama varamudiyuma varuma varuveengala varuvingala varuveenga varuvinga vareengala varingala varreengala varringala yaaravadhu yaravadhu marubadiyum""".split())
 NOT_YOU = re.compile(r"(?<![a-z])(?:can'?t|won'?t|couldn'?t|wouldn'?t|isn'?t|don'?t)(?= (?:you|u|it|we|i|there|he|they|someone|somebody)(?![a-z])[^?]*\?)")  # "can't it be tomorrow?"
 # "There" in these does not point to another place.
 THERE_IS = re.compile(r"(?<![a-z])(?:(?:is|are|will) there|there (?:is|are|be)|(?:will|ill|would|ll) be (?:there|around|in))(?![a-z])")
@@ -350,184 +311,6 @@ EXPLAINS = re.compile(
     rf"{_CLAUSE}[^.,;:!?।\n]*(?:में|पर|घर|बाहर|व्यस्त|बिज़ी|गया|गई|गयी|गए|गये|हुआ|हुई|हुए|रहा|रही|रहे|नहीं|ताला|बंद|मीटिंग|शादी) (?:था|थी|थे|हूँ|हूं)(?![\u0900-\u0963])(?: (?:भाई|जी|अभी|तो|इसलिए|ना|न|हम|उस (?:समय|वक़्त|वक्त)|तब))*|"
     rf"{_CLAUSE}[^.,;:!?\n]*(?:இருந்தேன்|இருந்தோம்|இருந்தாங்க|போயிருந்தேன்|போயிருந்தோம்|போயிட்டேன்|இருக்கேன்|இருக்கோம்|இருக்கிறேன்|யாரும் இல்ல[\u0B80-\u0BFF]*)(?: (?:அப்போ|அப்ப|அதனால|அதனால்|சார்))*")
 NOT_ABOUT_THEM = rx(r"pais[ae]|rup\w+|money|cash|pa(?:y|id)\w*|kat ga?y\w*|order\w*|mang\w*|dabb?a|box|packet|parcel|address|number|pata", "पैस|रुप|कट गय|ऑर्डर|आर्डर|मंग|मँग|डिब्ब|पैकेट|पार्सल|पता|பணம்|காசு|ஆர்டர்|பார்சல்")
-
-
-# -- address ------------------------------------------------------------------
-
-# Where a word starts and ends, in all four languages. To Python a Hindi or Tamil vowel sign is no letter, so with \b
-# alone "ला" (bring) would be cut off "पटियाला", and "हम" (we) off "हमीरपुर".
-_STARTS, _ENDS = r"(?<![^\W\d_])(?<![\u0900-\u0963\u0B80-\u0BFF])", r"(?![^\W\d_]|[\u0900-\u0963\u0B80-\u0BFF])"
-
-ADDRESS_WORD = rx(r"address|pata|flat|house|plot|door|shop|h\.? ?no|nagar|road|street|colony|apartments?|sector|lane|society|"
-                   r"cross|layout|block|tower|building|gali|mohalla|village|enclave|residency|extension|floor|landmark|pin ?code|pin|"
-                   r"wing|c/o|care of|phase|chowk|peth|heights|villa|marg|vihar|bha[vw]an|ni[vw]as|complex|plaza|chawl|hostel|estate|bungalow|quarters",
-                   r"पता|मकान|फ्लैट|नगर|रोड|गली|कॉलोनी|पिन|लैंडमार्क|முகவரி|வீட்டு எண்|தெரு|நகர்|பின்\s?கோடு|சாலை")
-PIN_LABEL = r"(?:pin ?code|pin|पिन ?कोड|पिन|பின் ?கோடு|பின்)"
-PIN = re.compile(rf"{PIN_LABEL}\s*(?:is|hai|no\.?|number|है|:|-|=)*\s*(\d[\d ]{{1,8}}\d)|(?<![\d-])(\d{{3}} \d{{3}}|\d{{4,8}})(?![\d-])", re.I)
-SENTENCE = re.compile(r"(?<=[^\W\d_]{3})[.!?]+\s+|(?<=\b(?:do|ho|me|hu|lo|go|it|is|us|ok|wo|vo|he))[.!?]+\s+|(?<=\bh)[!?]+\s+|(?<=[\u0900-\u0D7F])[.!?]+\s*|[।\n]+")
-COMPLAINT = rx(r"wrong|galat|incorrect|missing|not (?:right|correct)|(?:sahi|theek) nah?i?n?|nah?i?n? mil\w*|incomplete|adhura|went|chala gaya|poi?yittaa?r?\w*",
-                "गलत|ग़लत|अधूरा|सही नहीं|चला गया|தவறு|தவறான|சரியில்லை|போயிட்ட|போய்ட்ட|போய்விட்ட")
-COURTESY = re.compile(r"(?:thanks?|thank you|please|ok|okay|hai|hi|hello|dhanyavad|shukriya|है|धन्यवाद|நன்றி)?")
-# "Rose Villa, MG Road" has no number but is an address; "the address is wrong" is not.
-STREET = rx(r"road|rd|street|st|nagar|colony|apartments?|sector|lane|society|cross|layout|enclave|residency|villa|marg|vihar|gali|mohalla|salai|theru",
-             "रोड|मार्ग|गली|कॉलोनी|नगर|मोहल्ला|अपार्टमेंट|தெரு|நகர்|சாலை")
-UNIT = re.compile(r"(?:(?:flat|house|h|door|d|plot|shop|room|makan|ghar|फ्लैट|मकान|வீட்டு|கதவு)\.? ?)?(?:(?:no|number|num|नंबर|நம்பர்|எண்)\.? ?)?[a-z]?[ -]?\d+[ -]?[a-z]?(?:/\d+)?", re.I)
-# "Sorry, I typed 5 digits" and "I called 3 times" have a number in them, but no address.
-NOT_ADDRESS = rx(r"digits?|typ(?:o|ed|ing)|miss(?:ed|ing)|mistake\w*|extra|zyada|jyada|ch+h?u?t\w* ga?y\w*|(?:lag|reh|rah) ga?y\w*|call(?:s|ed|ing)?|phone[ds]?|times|"
-                  r"hours?|minutes?|mins?|ghant[ea]|baa?r|wait\w*|paid|rupees|rs\.? ?\d+|percent|order(?:s|ed)?|nobody|no one",
-                  "अंक|ज़्यादा|ज्यादा|छूट गय|रह गय|गलती|कॉल|फ़ोन|फोन|घंटे|मिनट|बार |இலக்க|தப்பா|விட்டு போச்|கால் |போன் |தடவை|மணி நேர")
-LEAD_IN = re.compile(
-    r"^\s*(?:(?:(?:my|the|new|old|main|our)(?! (?:road|rd|street|colony|nagar|residency|enclave|apartments?|society|towers?|heights|villa|market|bazaa?r|chowk|layout|lane|cross|park|town|city|plaza|complex|gardens?|estate|area)(?![a-z]))|"
-    r"yes|ok|sorry|no(?!\.? ?\d)|haan|nahi|please|pls|plz|kindly|note|sir|and|mera|hamara|full|correct|complete|sahi|naya|poora|pura|(?:address|pata|ye|yeh|naya) h(?= ?[-:,])|likho|likhiye|likhna|note kar\w*|"
-    r"address|pata|house no|it|is|its|hai|ye|yeh|should be|wrong|galat|update|change|karn[ai](?: (?:h|hai|tha))?\.?|to|deliver|send|at|i|live|stay|we|am|hum|hi|hello|use|this|bhai|bhaiya|गलत|தவறு|मेरा|नया|सही|पूरा|पता|है|लिखिए|लिखिये|लिखो|लिखें|लिख लीजिए|नोट|यह|என்|புதிய|சரியான|முகவரி|"
-    r"one(?='s| is| hai| ?[:,-])|that|there|here|you|go|are|have|has|been|just|recently|actually|now|shifted|moved|relocated|living|lives|staying|stays|residing|reside|located|so|then|in|for|as|right|current|currently|present|permanent|updated|corrected|parcel|order|bring|drop|come|make|"
-    r"wal[ai]|ghar(?= (?:hai|h|ka (?:address|pata))(?![a-z]))|ka|ko|ab|abhi|mai|reht[aie]|hu|hoon|hain|kal|en|enga|enoda|naan|naanga|idhu|idhuth?aan|idhudhaan|ithu|pudhu|मैं|हम|हमारा|मेरे|मेरी|घर(?= (?:है|का पता))|का|को|अब|ये|हैं|वाला|रहता|रहती|रहते|हूँ|हूं|எங்க|எங்கள்|நான்|நாங்க|வீடு|இது|இதுதான்|இதுதாங்க|புது|அட்ரஸ்)"
-    r"(?:'(?:s|m|re|ve|ll|d))?(?!')" + _ENDS + r"[\s:,\-]*)+", re.I)
-# The end of an address that somebody wrote into a sentence: "... Wakad is my address", "... me rehta hu", "... pe bhej do".
-TAIL = re.compile(
-    r"[\s,.;:-]*" + _STARTS + r"(?:(?:(?:this|that|it|ye|yeh|yahi|यह|ये|यही|இது|இதுதான்|idhu|is|hai|mera|my|our|the|hamara|naya|new|sahi|correct|right|full|complete|poora|en|enga|मेरा|हमारा|नया|सही|पूरा|என்|எங்க) ?)*" + _STARTS + r"(?:address|pata|पता|एड्रेस|முகவரி|அட்ரஸ்)(?: (?:hai|h|है))?|"
-    r"(?:(?:mein|me|pe|par|में|पर) )?(?:reh?t[aie]|raht[aie]|रहता|रहती|रहते) (?:hu|hun|hoon|hai|hain|h|हूँ|हूं|हैं|है)|(?:la|le|லே?) (?:iruk+\w*|இருக்[\u0B80-\u0BFF]*)|"
-    r"(?:(?:mein|me|pe|par|ko|yahan|yahin|yaha|idhar|isi|is|hi|पर|में|पे|यहाँ|यहां|यहीं) )*(?:(?:bhej|dena|de|la|aa|deliver)(?:o|na|iye|ein|en|na|ana|ao|do)?|भेज[\u0900-\u0963]*|दे|ला|आ|डिलीवर)(?: (?:do|dijiye|dena|jao|jana|jaiye|karo|kar|karna|kariye|दो|दें|दीजिए|दीजिये|देना|जाओ|जाइए|कर|करो|करना))*|"
-    r"(?:ku |க்கு )?(?:anup+u\w*|அனுப்பு[\u0B80-\u0BFF]*|கொண்டு வாங்க|vaanga|வாங்க)|only|itself|please|pls|plz|thanks|thank you|sir|ji|bhai|madam|and|aur|और)[\s,.!]*$", re.I)
-_UNIT_NO = r"(?:[a-z]{1,2}[ -]?)?\d{1,5}[a-z]{0,2}(?:[/-][a-z0-9]{1,5}){0,3}"
-# "17/3 not 71/3", and in Hindi the other way round: "71/3 nahi, 17/3".
-NOT_THIS = re.compile(rf"[\s,.]*(?<![a-z])(?:and )?(?:not|instead of|rather than) {_UNIT_NO}(?![\w/-])[\s,.]*|(?<![\w/-]){_UNIT_NO} (?:nahi+n?|nahin|nhi|नहीं|இல்ல|இல்லை|illa|is wrong|galat|wrong)(?: (?:hai|है))?(?![\w])[\s,.]*", re.I)
-TWICE = re.compile(rf"^((?:(?:flat|house|door|plot|shop|ghar|makan) )?(?:ka )?(?:(?:number|no\.?) )?({_UNIT_NO})(?: (?:hai|h|है))?)[\s,.]+(?=(?:flat |house |door |plot |shop )?\2(?![\w/-]))", re.I)
-NUMBER_IS = re.compile(r"(?<![a-z])(flat|house|door|plot|shop|room|makan)(?: ka)? (?:number|no\.?|num) (?:is|hai|h|=)\s*", re.I)
-# Whoever says "I", "please" or "call" in a part without a number is talking, and not writing an address.
-TALKING = rx(r"i|you|me|he|she|they|we|will|please|pls|plz|call|ring|come|send|deliver|bring|can|could|thanks?|mujhe|aap|bhej\w*|dena|aana|aao|kar(?:o|na|iye)|yahan|yahin|here",
-              "मुझे|मैं|आप|भेज|दीजिए|यहाँ|यहां|यहीं|நான்|என்ன|அனுப்ப|வாங்க|இங்க")
-HERE = set("yahan yahin yaha idhar isi here itself hi soon fast jaldi asap kripya यहाँ यहां यहीं इसी इस இங்க inga".split())
-# What stands before "ke paas", from the last comma or full stop. Tried from there only: a long message must not keep the server busy.
-_PLACE = r"(?:^|(?<=[,.;।\n]))([^,.;।\n]+?)"
-LANDMARK = [
-    re.compile(r"(?:landmark|लैंडमार्क|லேண்ட்மார்க்)\s*(?:is|hai|है|:|-)*\s*(?:near\s+)?([^,.;।\n]+)", re.I),
-    re.compile(r"(?<![a-z])near(?: to| by)?\s+([^,.;।\n]+)", re.I),
-    re.compile(r"(?<![a-z])((?:opposite|opp\.?|behind|beside|next to|in front of)\s+[^,.;।\n]+)", re.I),
-    re.compile(_PLACE + r" +ke +(?:paas|pass|pas|samne|saamne|samney|peeche|piche|peechhe|bagal|nazdeek|najdeek|nazdik|najdik|kareeb|karib)(?: mein| me)?(?![a-z])", re.I),
-    re.compile(_PLACE + r"(?: +k?ku|kku)? +(?:pakkathu?la|pakkathil\w*|pakkam|arugil\w*|kitta(?!\s+(?:pes|sol|kel|ket|kek))|[ei]dh?irla|[ei]thiril\w*|[ei]thirla|pinnadi|munnadi)(?![a-z])", re.I),
-    re.compile(_PLACE + r" *के *(?:पास|सामने|पीछे|बगल|नज़दीक|नजदीक|करीब|क़रीब)(?: में)?"),
-    re.compile(_PLACE + r"(?: +க்கு)? *(?:அருகில\S*|அருகே|பக்கத்தில\S*|பக்கத்துல\S*|எதிரில\S*|எதிர்ல\S*|எதிரே|பின்னால்|பின்னாடி|முன்னாடி|கிட்ட(?!\s*(?:பேச|சொல்|கேள்|கேட்|கேக்)))"),
-]
-
-
-_TO = r"(?:[:.]\d\d)?(?: ?(?:to|-|and|se|till|until) ?\d{1,2}(?:[:.]\d\d)?)?"  # "from 9 to 11"
-CLOCK = re.compile(rf"(?<![a-z])(?:after|before|by|around|at|between|from|till|until) \d{{1,2}}{_TO}(?![\d/])|(?<!\d)\d{{1,2}}{_TO} ?(?:am|pm|a\.m|p\.m|baje|bje|o'?clock|बजे|மணி)")
-
-
-def _best_pincode(text: str) -> re.Match | None:
-    """
-    The pincode the customer means. "400012 nahi 400021 hai" is the second.
-    Prefers six digits, then one that was called a pincode, then the last.
-    Four digits alone are a flat number, unless they were called a pincode.
-    """
-    options = []
-    for m in PIN.finditer(text):
-        digits = re.sub(r"\D", "", m[1] or m[2])
-        refused = re.match(r"\s*(?:is wrong|nah?i?n?(?![a-z])|नहीं|இல்லை|இல்ல|அல்ல|illa|galat)", text[m.end():], re.I) \
-            or re.search(r"(?<![a-z])(?:not|instead of|rather than)\s*$", text[:m.start()], re.I)
-        if len(digits) <= 8 and (m[1] or len(digits) >= 5) and not refused:
-            options.append((len(digits) == 6, bool(m[1]), m.start(), m))
-    return max(options, key=lambda o: o[:3])[3] if options else None
-
-
-def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dict[str, str], str]:
-    """Return (what was found of line1 / landmark / pincode, the text that was not address)."""
-    found: dict[str, str] = {}
-    text = re.sub(r"(?<!\d)(?:\+?91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)", " ", text)  # a phone number is not an address
-    if m := _best_pincode(text):
-        found["pincode"] = re.sub(r"\D", "", m[1] or m[2])
-        text = re.sub(r"(\d)(\s*[.!?])(?=\s+[^\W\d_])", "\\1\n", text)  # "..., 500082. Please come on Friday": the address ends there
-        text = PIN.sub(lambda other: "" if re.sub(r"\D", "", other[1] or other[2]) and (other[1] or len(re.sub(r"\D", "", other[2])) >= 5) else other.group(), text)
-    for pattern in LANDMARK:
-        if m := pattern.search(text):
-            landmark = _tidy(m[1])
-            if landmark:
-                found["landmark"] = landmark
-                text = text[:m.start()] + text[m.end():]
-                break
-
-    pieces: list[tuple[str, str, str]] = []  # (as they wrote it, what of it may be the address, the talk around that)
-    chosen: set[int] = set()                 # the ones that belong to the address
-    for sentence in SENTENCE.split(text):
-        first = len(pieces)
-        for piece in (sentence.split(",") if sentence else []):
-            before, colon, after = piece.partition(":")
-            if colon and not re.search(r"\d", before):
-                piece = after  # "Please update: 21 Hill Road"
-            street, talk = _part_talk(piece)
-            pieces.append((piece, street, talk))
-            if COURTESY.fullmatch(piece.lower().strip(" .!-")) or not WORDS.search(street):
-                continue  # this "ok" may be the yes we are waiting for
-            low = street.lower()
-            digits, named, has_day = re.search(r"\d", low), ADDRESS_WORD.search(low), _has_time(low)
-            if COMPLAINT.search(low) and not digits or NOT_ADDRESS.search(low) and not named:
-                continue
-            if has_day:
-                digits = re.search(r"\d", CLOCK.sub(" ", low))  # "on Friday after 5" has no house number
-            # Once an address has started, later parts belong to it: "Flat 302, Shanti Nivas, Andheri".
-            if digits or not has_day and (named or (chosen and not TALKING.search(low))):
-                chosen.add(len(pieces) - 1)
-        if chosen and not any(re.search(r"\d", pieces[n][1]) for n in chosen):
-            low = LEAD_IN.sub("", sentence).lower()
-            if expected and STREET.search(low) and len(WORDS.findall(low)) > 1 and not (
-                    COMPLAINT.search(low) or NOT_ADDRESS.search(low) or QUESTION.search(low) or NEW_ADDRESS.search(low)):
-                chosen = {n for n in range(first, len(pieces)) if WORDS.search(pieces[n][1]) and not _has_time(pieces[n][1].lower())}
-            else:
-                chosen = set()  # "The address is wrong." mentions an address but is not one
-    other = [talk if n in chosen else piece for n, (piece, _, talk) in enumerate(pieces)]
-    line1 = NUMBER_IS.sub(r"\1 ", ", ".join(pieces[n][1].strip() for n in sorted(chosen)))
-    line1, corrected = NOT_THIS.subn(", ", LEAD_IN.sub("", line1))
-    if corrected:
-        line1 = re.sub(r"\s+(?:hai|है)(?=\s*,)", "", TWICE.sub("", LEAD_IN.sub("", line1.strip(" ,."))))
-    line1 = _tidy(line1)
-    if city:
-        line1 = _tidy(re.sub(rf",\s*{re.escape(city)}\s*$", "", line1, flags=re.I))
-    if (re.search(r"\d", line1) or chosen) and re.search(r"[^\W\d_]", line1):
-        found["line1"] = line1
-    return found, ", ".join(piece.strip() for piece in other if piece.strip())
-
-
-def _has_time(text: str) -> bool:
-    text = fix_typos(text)
-    return bool(find_day(text) or find_slot(text))
-
-
-def _part_talk(piece: str) -> tuple[str, str]:
-    """("Baner Road", "tomorrow evening please"): when to come, or what to do, at either end is not part of the address."""
-    piece, talk = " ".join(piece.split()), ""
-    low = DAY_IN_A_NAME.sub(lambda m: "." * len(m.group()), piece.lower())
-    times = sorted((m.start(), m.end()) for rx in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values(), CLOCK) for m in rx.finditer(low))
-    times = times[:6] + times[6:][-6:]  # nobody names more than that
-    if (start := next((start for start, _ in times if _is_talk(low[start:])), None)) is not None:
-        piece, talk = piece[:start], piece[start:]
-    elif (end := next((end for _, end in reversed(times) if _is_talk(low[:end])), None)) is not None:
-        piece, talk = piece[end:], piece[:end]
-    while (shorter := TAIL.sub("", piece)) != piece:
-        piece, talk = shorter, f"{talk} {piece[len(shorter):]}"
-    if not re.search(r"\d", piece) and _is_talk(piece.lower()):
-        piece, talk = "", f"{talk} {piece}"
-    return piece, talk.strip()
-
-
-def _is_talk(text: str) -> bool:
-    """Only words that people write around a day or a wish, and so nothing that belongs to an address."""
-    return not besides_yes(CLOCK.sub(" ", text)) - HELLO - ASKING - PLAIN_DELIVERY - HERE - {"?"}
-
-
-def may_hold_address(text: str) -> bool:
-    """
-    Could this hold an address, or any number? True when in doubt: a street or a
-    house name cannot be masked the way a phone number can.
-    """
-    low = normalise(text).lower()
-    return bool(re.search(r"\d", low) or ADDRESS_WORD.search(low) or any(pattern.search(low) for pattern in LANDMARK))
-
-
-def _tidy(part: str) -> str:
-    part = re.sub(r"\s*,(?:\s*,)*\s*", ", ", re.sub(r"\s+", " ", part))
-    part = re.sub(r"(?:\s+(?:hai|please|pls|है|and|aur|और))+[\s,.]*$", "", part.strip(" ,.;:-"), flags=re.I)
-    return part.strip(" ,.;:-")
 
 
 # -- a change of mind, and words that were split -------------------------------
@@ -598,37 +381,6 @@ def _join(text: str) -> str:
 def offers_money(text: str) -> bool:
     """Does this text mention a discount, refund or free delivery? Used to warn the desk."""
     return bool(DISCOUNT.search(normalise(text).lower()))
-
-
-COMMON = ("tomorrow", "morning", "evening", "afternoon", "address", "pincode", "landmark", "cancel", "discount", "refund",
-          "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
-SHORT = {"mrng": "morning", "mng": "morning", "eve": "evening", "evng": "evening", "aftn": "afternoon", "addr": "address",
-         "msg": "message", "msgs": "messages", "pls": "please", "plz": "please", "ordr": "order", "tmrw": "tomorrow", "tmr": "tomorrow",
-         "kl": "kal", "prso": "parso", "subh": "subah", "sbh": "subah", "suba": "subah", "shm": "shaam", "dophr": "dopahar", "dopehr": "dopahar", "dopahr": "dopahar", "dophar": "dopahar",
-         "hn": "haan", "hnn": "haan", "hnji": "haanji", "skte": "sakte", "skta": "sakta", "skti": "sakti", "ghr": "ghar", "thk": "theek", "bhjo": "bhejo", "bhjdo": "bhej do", "krdo": "kar do"}
-
-
-def fix_typos(text: str) -> str:
-    """Repair the words that matter most: "tomorow evning" -> "tomorrow evening"."""
-    def fix(m: re.Match) -> str:
-        word = m.group()
-        if word in SHORT:
-            return SHORT[word]
-        if len(word) >= 5 and word not in COMMON:
-            for right in COMMON:
-                if word[0] == right[0] and abs(len(word) - len(right)) <= 2 and SequenceMatcher(None, word, right).ratio() >= 0.86:
-                    return right
-        return word
-    return re.sub(r"[a-z]+", fix, text)
-
-
-def normalise(text: str) -> str:
-    text = unicodedata.normalize("NFC", text).replace("’", "'").replace("\u200b", "").replace("\ufeff", "")
-    # Some rules look back over spaces, so a thousand of them in a row would keep the server busy for seconds.
-    text = re.sub(r"\s*\n\s*", "\n", re.sub(r"[^\S\n]+", " ", text))
-    # Hindi and Tamil digits to 0-9.
-    return "".join(str(unicodedata.digit(c)) if c.isdigit() and not c.isascii() and unicodedata.digit(c, -1) >= 0 else c
-                   for c in text).strip()
 
 
 def _stop(low: str) -> tuple[bool, bool]:

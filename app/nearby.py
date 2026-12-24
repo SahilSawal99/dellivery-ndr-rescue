@@ -7,7 +7,7 @@ No AI and no network.
 import re
 from functools import lru_cache
 
-from .understand import normalise
+from .words import normalise
 
 WORD = re.compile(r"[a-z]+|[\u0900-\u0963\u0970-\u097F]+|[\u0B80-\u0BFF]+")
 SAME_SOUND = (("ee", "i"), ("oo", "u"), ("ph", "f"), ("w", "v"), ("z", "j"), ("\u0901", "\u0902"), ("\u093c", ""))  # हाँ and हां

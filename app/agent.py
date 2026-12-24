@@ -17,6 +17,7 @@ from datetime import date
 from typing import Any
 
 from . import dates, knowledge, own_reader
+from .address import UNIT, may_hold_address
 from .agreed import (
     AT_THE_DOOR,
     NEVER_ORDERED,
@@ -39,9 +40,7 @@ from .replies import BUTTON, SLOT, day_name, say, when
 from .understand import (
     PLAIN_STOP,
     SAYS_STOP,
-    UNIT,
     Understanding,
-    may_hold_address,
     only_a_time,
     understand,
     without_explanation,
