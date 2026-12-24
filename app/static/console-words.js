@@ -42,7 +42,7 @@ const AUDIT = {
   ADDRESS_ASKED: "Changed an address", ONLINE_PAYMENT_ASKED: "Asked for online payment", ALERT: "Alert sent", ALERT_OVER: "Alert over",
   REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", CHAT_LINK_MADE: "Made a chat link", CHAT_LINKS_REVOKED: "Ended chat links", KEYS_ROTATED: "Locked the TMS keys anew",
   NOTE_ADDED: "Wrote a note", PRIORITY_CHANGED: "Changed the urgency", TRIED_AGAIN: "Tried again", SET_ASIDE: "Set aside",
-  CONSENT_RECORDED: "Recorded consents", CONSENT_WITHDRAWN: "Took back consents", DAILY_REPORT: "Sent the daily report",
+  CONSENT_RECORDED: "Recorded consents", CONSENT_WITHDRAWN: "Took back consents", DAILY_REPORT: "Sent the daily report", BACKUP_MADE: "Made a backup",
   AGENT_PAUSED: "Paused the agent", AGENT_RESUMED: "Let the agent go on", INCIDENT_REPORTED: "Reported an incident", INCIDENT_CLOSED: "Closed an incident", SESSIONS_ENDED: "Signed out everywhere",
 };
 const FILTERS = ["reason", "language", "brand", "only", "outcome"];

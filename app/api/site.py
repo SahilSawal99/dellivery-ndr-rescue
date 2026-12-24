@@ -37,6 +37,7 @@ class Site:
         self._wrong_links = service.limit("wrong chat link", WRONG_LINKS, 300)
         self.webhook_part = webhooks.secret_part(config.app_secret)
         self.in_production = config.app_env == PRODUCTION
+        self.desk.backups_expected = self.in_production
         self.is_demo = config.ops_password == DEMO_PASSWORD  # everybody has this password, so it cannot delete anything
         self.people = [*self.auth.names, *([SHARED] if config.ops_password else [])]
         self.workers = [name for name in self.people if self.auth.may(name, "agent")]  # who a case can be given to

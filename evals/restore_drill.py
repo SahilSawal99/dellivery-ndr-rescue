@@ -3,19 +3,21 @@ Lose the database, bring it back from a backup, and prove that nothing is lost, 
 
     TEST_DATABASE_URL=postgresql+psycopg://... python -m evals.restore_drill
 
-Needs an empty throwaway PostgreSQL database, and pg_dump and pg_restore of the server's version. PG_TOOLS
-goes before their names, for example "docker exec -i my-postgres". It makes a second database, "<name>_restored".
+The backup is made by app/backup.py, as every night. Needs an empty throwaway PostgreSQL database, and pg_dump
+and pg_restore of the server's version. PG_TOOLS goes before their names, for example "docker exec -i my-postgres".
+It makes a second database, "<name>_restored".
 """
 import hashlib
 import os
-import shlex
-import subprocess
 import sys
+import tempfile
 import time
 from datetime import timedelta
+from pathlib import Path
 
 from sqlalchemy import make_url, select, text
 
+from app import backup
 from app.db import Base, Conversation, Database
 from app.migrate import upgrade
 from app.service import Service
@@ -24,15 +26,8 @@ from app.vault import Vault, VaultError
 from evals.fake_tms import FakeTms
 
 KEY, SECRET = "a-secret-tms-key", "restore-drill-only"
+LOCK = b"L" * 32
 KEYS = "drill=" + "A" * 43 + "="
-
-
-def tool(name: str, url, *options: str, data: bytes | None = None) -> bytes:
-    where = f"postgresql://{url.username}:{url.password or ''}@{url.host}:{url.port}/{url.database}"
-    done = subprocess.run([*shlex.split(os.getenv("PG_TOOLS", "")), name, *options, "--dbname", where], input=data, capture_output=True)
-    if done.returncode:
-        sys.exit(f"{name} failed: {done.stderr.decode()[-500:]}")
-    return done.stdout
 
 
 def contents(db: Database) -> dict[str, tuple[int, str]]:
@@ -64,7 +59,11 @@ def main() -> int:
 
     before = contents(db)
     started = time.monotonic()
-    backup = tool("pg_dump", url, "--format=custom", "--no-owner")
+    with tempfile.TemporaryDirectory() as folder:  # the same command that makes the nightly backups
+        file = backup.make(url.render_as_string(hide_password=False), Path(folder), LOCK)
+        saved = file.read_bytes()
+    with db.session() as s:
+        noted = not backup.overdue(s, service._now())
     # What the backup will not know:
     service.receive(chats["LATER"], "yes")
     service.receive(chats["STOPS"], "STOP")
@@ -73,7 +72,7 @@ def main() -> int:
     with db.engine.connect().execution_options(isolation_level="AUTOCOMMIT") as connection:
         connection.execute(text(f'drop database if exists "{again.database}" with (force)'))
         connection.execute(text(f'create database "{again.database}"'))
-    tool("pg_restore", again, "--no-owner", "--exit-on-error", data=backup)
+    backup.tool("pg_restore", "--no-owner", "--exit-on-error", url=again.render_as_string(hide_password=False), data=backup.unlock(saved, LOCK))
     seconds = time.monotonic() - started
 
     new = Database(again.render_as_string(hide_password=False), create_tables=False)
@@ -100,7 +99,14 @@ def main() -> int:
     bookings = {name: len(fake.events(name, "REATTEMPT_SCHEDULED")) for name in chats}
     with new.session() as s:
         status = {name: s.get(Conversation, chat).status for name, chat in chats.items()}
+    try:
+        backup.unlock(saved, b"B" * 32)
+        opens_for_all = True
+    except backup.BackupError:
+        opens_for_all = False
     ok = {
+        "the backup file is encrypted: no name in it, and another key does not open it": not opens_for_all and b"Test Person" not in saved,
+        "the server knows that a backup was made": noted,
         "every row of every table came back the same": after == before,
         "the TMS key opens with the right master key": opened,
         "and not with another one: a stolen backup does not give the keys away": locked,

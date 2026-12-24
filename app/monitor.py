@@ -98,7 +98,7 @@ class Monitor:
                 "typical_ms": _within(totals, name, 0.5), "slowest_ms": _within(totals, name, 0.95)}
 
     def alerts(self, *, stuck_writes: int, late_cases: int, outreach_stuck: bool, ai_paused: bool, given_up: int = 0,
-               slow: dict[str, int] | None = None, paused: bool = False) -> list[str]:
+               slow: dict[str, int] | None = None, paused: bool = False, no_backup: bool = False) -> list[str]:
         """What somebody should look at now, in plain words. A new one is also written to the log, for the host's alarms."""
         now = self.figures(hours=1)
         found = [text for text, wrong in {
@@ -112,6 +112,7 @@ class Monitor:
             f"{now['webhooks']['failed']} webhooks could not be worked on. Polling still finds those parcels": now["webhooks"]["failed"],
             "The agent is paused. It contacts and answers nobody by itself": paused,
             "Our own server had unexpected errors in the last hour. The log names them": now["errors"],
+            "No checked backup of the database in the last day and a half": no_backup,
             "New failed deliveries could not be read for over an hour": outreach_stuck,
             f"{late_cases} customers have waited too long for a person": late_cases,
         }.items() if wrong]

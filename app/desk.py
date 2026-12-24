@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import case, func, select
 
-from . import agent, dates
+from . import agent, backup, dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
 from .bookings import state_of
 from .brand_desk import BrandDesk
@@ -28,6 +28,8 @@ __all__ = ["Desk", "NeedsConfirmation", "NotAllowed", "Taken"]
 
 
 class Desk(Charts, BrandDesk):
+    backups_expected = False  # in production
+
     # -- reading ------------------------------------------------------------------
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
@@ -322,7 +324,7 @@ class Desk(Charts, BrandDesk):
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
                 Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us
                 Conversation.desk_since < service._now() - timedelta(minutes=self.sla)))
-            paused = service.paused(s)
+            paused, no_backup = service.paused(s), self.backups_expected and backup.overdue(s, service._now())
             by_state = dict(s.execute(select(Message.delivery, func.count()).where(
                 Message.delivery != "", Message.at > service._now() - timedelta(hours=24)).group_by(Message.delivery)).all())
         figures = service.monitor.figures()
@@ -339,7 +341,7 @@ class Desk(Charts, BrandDesk):
                 "writes": {"pending": pending, "oldest": iso(oldest) if oldest else None, "confirmed_later": tried_again, "refused": refused,
                            "expired": expired, "given_up": dead},
                 "alerts": service.monitor.alerts(stuck_writes=service.stuck_writes(), late_cases=late, outreach_stuck=service.outreach_is_stuck(),
-                                                 ai_paused=ai == "paused", given_up=dead, slow=slow, paused=paused)}
+                                                 ai_paused=ai == "paused", given_up=dead, slow=slow, paused=paused, no_backup=no_backup)}
 
     def watch(self, tell: Callable[[str], None]) -> None:
         """

@@ -72,8 +72,8 @@ jobs:
         run: TEST_DATABASE_URL=$SERVER/load python -m evals.load_test 100 2 2>/dev/null
       - name: Three servers at once, one of them killed, each parcel booked exactly once
         run: TEST_DATABASE_URL=$SERVER/cluster python -m evals.cluster
-      - name: The database is lost and comes back from a backup, nothing forgotten or booked twice
-        run: TEST_DATABASE_URL=$SERVER/drill PG_TOOLS="docker exec -i ${{ job.services.postgres.id }}" python -m evals.restore_drill
+      - name: The database is lost and comes back from an encrypted backup, nothing forgotten or booked twice
+        run: TEST_DATABASE_URL=$SERVER/drill PG_TOOLS="docker exec -e PGPASSWORD -i ${{ job.services.postgres.id }}" python -m evals.restore_drill
       - name: The container starts and is ready
         run: |
           docker build -q -t ndr .
@@ -86,7 +86,7 @@ jobs:
           base="--network host -e APP_ENV=production -e DATABASE_URL=postgresql://postgres:ci@127.0.0.1:5432/postgres"
           if timeout 60 docker run --rm $base -e APP_SECRET=ci -e OPS_PASSWORD=ndr-desk-demo -e EVAL_HOOKS_ENABLED=true ndr > refused.txt 2>&1; then exit 1; fi
           for word in APP_SECRET CREDENTIAL_KEYS OPS_PASSWORD OPS_USERS EVAL_HOOKS_ENABLED; do grep -q "$word" refused.txt || { cat refused.txt; exit 1; }; done
-          docker run -d --name ndr $base -e APP_SECRET=$(openssl rand -hex 32) -e CREDENTIAL_KEYS=ci=$(openssl rand -base64 32) -e OPS_USERS=ci=$(openssl rand -hex 12) ndr
+          docker run -d --name ndr $base -e APP_SECRET=$(openssl rand -hex 32) -e CREDENTIAL_KEYS=ci=$(openssl rand -base64 32) -e OPS_USERS=ci=$(openssl rand -hex 12) -e OPS_TOTP=ci=$(openssl rand 20 | base32) ndr
           for _ in $(seq 30); do curl -sf localhost:8000/ready && break; sleep 1; done
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/api/eval/conversations -H 'Content-Type: application/json' -d '{"awb":"X","tms_api_key":"x"}')" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/docs)" = 404
