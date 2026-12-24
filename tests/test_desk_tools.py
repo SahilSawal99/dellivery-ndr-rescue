@@ -225,3 +225,14 @@ def test_a_voice_message_is_answered_and_the_third_goes_to_a_person(chat):
 def test_a_place_on_the_map_goes_to_a_person_at_once(chat):
     chat.service.receive(chat.id, "", "location")
     assert chat.status == "needs_desk"
+
+
+def test_the_list_goes_on_page_by_page_without_a_gap_or_a_repeat(chat):
+    for n in range(6):
+        chat.tms.add(f"B{n}")
+        chat.service.start(f"B{n}", "k")
+    ritu = web(chat, "ritu", "long-password-2")
+    pages = [ritu.get(f"/api/ops/conversations?limit=3&skip={skip}").json() for skip in (0, 3, 6, 9)]
+    found = [c["awb"] for page in pages for c in page["conversations"]]
+    assert sorted(found) == ["A1", *(f"B{n}" for n in range(6))] and {page["total"] for page in pages} == {7}
+    assert ritu.get("/api/ops/conversations?skip=-1").status_code == 422

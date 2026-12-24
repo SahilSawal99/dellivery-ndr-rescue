@@ -24,9 +24,10 @@ def routes(site: Site) -> APIRouter:
     @ops.get("/conversations")
     def list_conversations(status: Word = "", reason: Word = "", language: Word = "", brand: Word = "",
                            search: Word = "", source: Literal["pilot", "test", "demo"] = "pilot", only: Only = "", outcome: Outcome = "",
-                           limit: Annotated[int, Query(ge=1, le=1000)] = 100, by: str = Depends(signed_in)) -> dict:
+                           limit: Annotated[int, Query(ge=1, le=1000)] = 100,
+                           skip: Annotated[int, Query(ge=0, le=1_000_000)] = 0, by: str = Depends(signed_in)) -> dict:
         return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only,
-                                  outcome=outcome, by=by, limit=limit)
+                                  outcome=outcome, by=by, limit=limit, skip=skip)
 
     @ops.post("/phone-key")
     def phone_key(body: Phone, by: str = Depends(signed_in)) -> dict:

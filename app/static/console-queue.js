@@ -78,13 +78,15 @@ function drawList({ total, conversations, brands }) {
   fillBrands($("brand"), brands);
   const filtered = !$("clear").disabled;
   const who = { customer: "Customer: ", desk: "Desk: ", agent: "" };
-  draw($("list"), [conversations.map((c) => [c, ago(c.updated_at), minutesLate(c)]), total, view.id, filtered], () => conversations.length ? [
+  draw($("list"), [view.skip, conversations.map((c) => [c, ago(c.updated_at), minutesLate(c)]), total, view.id, filtered], () => conversations.length ? [
     ...conversations.map((c) => el("button", { class: "row", "data-key": c.id, "aria-current": String(c.id === view.id), onclick: () => pickRow(c) },
       el("span", {}, el("strong", { text: `${c.name || "Customer"}, ${c.brand}` }), el("time", { datetime: c.updated_at, text: ago(c.updated_at) })),
       el("span", { class: "last", text: c.last_message ? who[c.last_message.sender] + c.last_message.text : "No message sent" }),
       el("span", {}, el("span", { class: "small soft", text: `${label(REASON, c.reason)}, ${label(LANGUAGE, c.language)}` }), caseTag(c)))),
-    total > conversations.length && el("div", { class: "more" }, el("span", { text: `Showing ${conversations.length} of ${total}` }),
-      conversations.length < 1000 && el("button", { "data-key": "more", text: "Show more", onclick: (event) => { view.limit = Math.min(1000, view.limit + PAGE); event.currentTarget.disabled = true; refresh(); } })),
+    (total > conversations.length || view.skip > 0) && el("div", { class: "more" }, el("span", { text: `Showing ${view.skip ? `${view.skip + 1} to ${view.skip + conversations.length}` : conversations.length} of ${total}` }),
+      view.skip > 0 && el("button", { "data-key": "back", text: "Back to the first", onclick: () => reload() }),
+      conversations.length === 1000 && total > view.skip + 1000 && el("button", { "data-key": "next", text: "The next ones", onclick: () => { view.skip += 1000; view.limit = PAGE; refresh(); } }),
+      conversations.length < 1000 && total > view.skip + conversations.length && el("button", { "data-key": "more", text: "Show more", onclick: (event) => { view.limit = Math.min(1000, view.limit + PAGE); event.currentTarget.disabled = true; refresh(); } })),
   ] : [el("div", { class: "nothing" }, el("strong", { text: filtered ? "Nothing fits these filters" : view.status === "needs_desk" ? "Nobody is waiting" : "Nothing here" }),
     el("span", { text: filtered ? "" : view.status === "needs_desk" ? "The agent is handling every conversation." : view.source === "test" ? "Use “Try as a customer” to start one." : "Try another status." }),
     filtered && el("button", { "data-key": "clear-too", text: "Clear the filters", onclick: () => { clearFilters(); reload(); } }))]);

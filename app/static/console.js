@@ -35,6 +35,7 @@ function chooseSource(source) {
   kept.set("source", source);
   view.status = "";
   view.limit = PAGE;
+  view.skip = 0;
   view.picks = {};
   $("console").classList.add("loading");
   if (view.id) location.hash = "conversations"; else refresh();

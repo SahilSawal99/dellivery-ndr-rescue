@@ -32,7 +32,7 @@ class Desk(Charts, BrandDesk):
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
                       search: str = "", source: str = "pilot", only: str = "", outcome: str = "", by: str = "",
-                      limit: int = 100) -> dict[str, Any]:
+                      limit: int = 100, skip: int = 0) -> dict[str, Any]:
         """The live list: cases that need a person first, the longest waiting on top, then the most recent."""
         query = select(Conversation).where(Conversation.source == source)
         for column, value in ((Conversation.status, status), (Conversation.language, language),
@@ -67,7 +67,8 @@ class Desk(Charts, BrandDesk):
         with self.db.session() as s:
             total = s.scalar(select(func.count()).select_from(query.subquery()))
             waiting_longest = case((Conversation.status == NEEDS_DESK, func.coalesce(Conversation.desk_since, Conversation.updated_at)))
-            rows = s.scalars(query.order_by(urgent, waiting_longest, Conversation.updated_at.desc()).limit(limit)).all()
+            order = (urgent, waiting_longest, Conversation.updated_at.desc(), Conversation.awb, Conversation.id)
+            rows = s.scalars(query.order_by(*order).offset(skip).limit(limit)).all()
             newest = select(func.max(Message.id)).where(Message.conversation_id.in_([c.id for c in rows])).group_by(Message.conversation_id)
             last = {m.conversation_id: m for m in s.scalars(select(Message).where(Message.id.in_(newest)))}
             brands = s.scalars(select(Conversation.order["brand"].as_string()).where(Conversation.source == source).distinct())
