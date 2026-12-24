@@ -1,0 +1,77 @@
+# Audit, 24 December 2026
+
+Written before anything was changed. Every line was found by reading the code from the request to the database, or by running it. Code names are from commit `ff109b4`. What came of each finding is in the last column of the table.
+
+## Baseline
+
+| Check | Result before the changes |
+|---|---|
+| Automated tests, SQLite and PostgreSQL | 2,019 pass |
+| 300 sample conversations, with and without TMS faults | 300 right, 300 right |
+| 128 held-out messages, our own reader | 94.5% right, 2.3% wrong action, 0 changes nobody asked for |
+| Browser tests in the repository | none |
+| A real WhatsApp message, a real delivery, a real customer | none |
+
+## What exists already, and is reused
+
+| Area | Where | State |
+|---|---|---|
+| Sign-in, three roles, limit on wrong passwords | `auth.py`, `may()` in `main.py` | Works. The cookie cannot be ended from the server |
+| NDR intake by polling and webhook, one conversation for each NDR | `Service.poll_ndrs`, `work_on_news`, `Claim` | Works on several servers |
+| Decisions | `agent.py`: rules decide, a reader only interprets | Works. Only a plain yes leads to a change in the TMS |
+| Readers | `understand.py` (rules), `own_reader.py`, `reader.py` (OpenRouter) | The external model has never answered: HTTP 402 |
+| Safe changes in the TMS | `Service._write`, `TmsWrite` | Saved first, same key on every retry, a person after 24 hours |
+| Locks, limits and claims for several servers | `shared.py` | Works, tested with a killed server |
+| WhatsApp | `whatsapp.py`, `channel.py` | Tested against a pretend Meta only |
+| Desk: assign, take over, notes, urgent, clock | `desk.py`, `escalation.py` | Works, one case at a time |
+| Audit log, timeline, metrics from the database | `AuditLog`, `Event`, `Desk.metrics` | Works. No dates or brand can be chosen |
+| Restore after a disaster | `Service.catch_up`, `evals/restore_drill.py` | Practised |
+
+## Findings
+
+Risk is the risk of breaking something that works. High means many callers.
+
+| # | Problem | Evidence | Change | Risk | Tests it needs |
+|---|---|---|---|---|---|
+| 1 | **Broken.** Somebody moves or cancels our booking in the TMS, and the customer still sees "booked" | Run: `next_attempt` emptied, webhook taken, the chat still showed Saturday evening. `Service._look_up_outcome` never reads `next_attempt` | Compare it with what we booked. Update the chat, write it in the timeline, give it to the desk | Medium | Moved, cancelled, our own newer booking, several times, during a lost answer |
+| 2 | **Broken.** Between booking and the booked day nobody asks the TMS again | `check_outcomes` starts on the booked day | Ask every 6 hours before that day | Low | Found without a webhook, inside the request limit |
+| 3 | **Broken.** A WhatsApp message with an unclear outcome stays unclear for ever | `channel._note` finds messages by Meta's id, which an unclear send never got | Send our own reference (`biz_opaque_callback_data`, in Meta's reference) and find it by that | Low | Unclear then delivered, unclear then failed, never sent twice |
+| 4 | **Broken.** News of a failed message is lost if it overtakes the answer to the send | `_conversation_of` finds nothing and the row is skipped | Same reference | Low | News before the answer |
+| 5 | The state of a booking has no name. `pending` can mean "not tried" or "we do not know" | `TmsWrite.status` | Derive REQUESTED, PROCESSING, CONFIRMED, FAILED, NEEDS_HUMAN from what is stored. No new column | Low | Every change of state |
+| 6 | The desk cannot see the history of a booking or its key | `Desk.conversation` returns only waiting actions | Show each change with its state, tries, problem and key | Low | API and console |
+| 7 | Nobody can stop the agent without a restart | No such setting | Pause and resume, admins only, written in the audit log. STOP and unclear changes go on | Medium | Paused, resumed, test hooks not affected |
+| 8 | A pilot has no stop conditions and no place for mistakes | Text in `docs/pilot-readiness.md` only | Record incidents. The serious ones pause the agent by themselves | Medium | Each kind, pause, resume |
+| 9 | Figures cannot be limited to dates or a brand, and AI and desk rescues are not apart | `Desk.metrics(source)` | Two filters, rescues by who did them, by city and pincode, written definitions | Medium | Empty data, borders of a day, both databases |
+| 10 | The pincode is not stored | `Service.start` drops it | Keep it in `order`, delete it with the address | Low | Deletion removes it |
+| 11 | Courier filter and rescue rate by courier are not possible | The TMS names no courier in any of the 2,000 events | **Blocked**: needs the field from Dellivery. Not invented | none | none |
+| 12 | A stolen cookie works for up to 12 hours, also after signing out | `Auth.who` only checks the signature | Keep ended sessions, "sign out everywhere" | Medium | Old cookie refused, colleague not affected |
+| 13 | No second factor at sign-in | `auth.py` | One-time codes (RFC 6238), optional for each person | Medium | RFC's own examples, no code used twice |
+| 14 | Cases are assigned one by one. No search by phone. "Late" is shown, the time left is not | `Desk.assign`, `Desk.conversations`, `caseTag` | Bulk assign, search by a full number through its hash, a countdown | Low | Limits, roles, no number in a log or address |
+| 15 | The dashboard hides what is waiting now | Four cards, all about results | A row of eight figures for now | Low | Each figure |
+| 16 | A customer has no button for a person, and no sign that a message arrived | `chat.js` | Both | Low | Browser |
+| 17 | The held-out messages miss five kinds: incomplete, contradicting, refusing, unrelated, dictated | `evals/heldout.jsonl` | Add them, written before the first run, and publish the first result | none | The report runs again with the same result |
+| 18 | No separate safety suite | Checks are spread over several files | One file for false confirmations and actions nobody asked for | none | Itself |
+| 19 | Large files with several jobs: `create_app` has 470 lines, `console.js` 930, `service.py` 886, `desk.py` 676 | Line counts | Split by job, one step at a time, names and addresses unchanged | High | The full suite after each step |
+| 20 | On shutdown the background jobs are cut off, and database connections stay open | `lifespan` sets a flag and leaves | Wait for the current job, then close | Low | Shutdown during a job |
+| 21 | A database that hangs holds a request without an end | `Database` sets no time limit | Limits for connecting and for a statement | Medium | PostgreSQL |
+| 22 | An unexpected error is logged, but raises no alert | `log_and_catch` | Count them, alert | Low | An error becomes an alert |
+| 23 | No browser test runs in CI | `checks.yml` | A small suite with a real browser | Low | Itself |
+| 24 | No API document, and two documents name code that has moved | `docs/` | Write it, correct them | none | A test compares it with the routes |
+
+## What will not be changed
+
+- **The decision rules in `agent.py`.** 713 lines, one job, and the part with the most tests. Splitting it would add risk and help nobody.
+- **The database's names.** `rescued` means booked, for historical reasons. Renaming it would break the console and every saved figure. The new definitions say so.
+- **`Service` keeps its public methods.** Parts move out behind them, so that tests and tools need no change.
+- **The addresses and names of the test hooks.**
+
+## Blocked from outside
+
+| Needed | For |
+|---|---|
+| Credit on the OpenRouter account | Measuring the external model |
+| A Meta business account, number and approved templates | Any real WhatsApp message |
+| Dellivery's production TMS, with its real status words and webhook signature | Real bookings and proof of a delivery |
+| A courier name in the TMS | Results by courier |
+| An independent security test | Real customers' data |
+| Real customers who agreed to it | Every business figure |
