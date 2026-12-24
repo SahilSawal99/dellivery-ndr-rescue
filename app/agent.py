@@ -35,16 +35,10 @@ from .brands import ACTIONS, STANDARD, Answer, Rules
 from .correct import corrected, named_details
 from .guard import is_trick
 from .masking import is_private, mask, mask_names
+from .optout import PLAIN_STOP, SAYS_STOP
 from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
-from .understand import (
-    PLAIN_STOP,
-    SAYS_STOP,
-    Understanding,
-    only_a_time,
-    understand,
-    without_explanation,
-)
+from .understand import Understanding, only_a_time, understand, without_explanation
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
 NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
@@ -381,7 +375,7 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             return Step([_question(order, state, lang, rules)])
         elif awaiting == "start" and u.yes and not u.keeps_order and order.reason == "COD_NOT_READY" and "prepaid" in rules.actions:
             state["prepaid"] = True
-        elif awaiting == "start" and u.no and order.reason == "CUSTOMER_REFUSED":
+        elif awaiting == "start" and u.no and not u.keeps_order and order.reason == "CUSTOMER_REFUSED":
             state["rto"] = True
         elif u.asks_discount:
             if awaiting == "confirm":

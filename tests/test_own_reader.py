@@ -39,9 +39,11 @@ def test_it_was_trained_on_the_examples_in_this_repository():
 def test_it_still_reads_messages_it_never_saw():
     rows = unseen.messages()
     read = [row for row in rows if row["read"]]
-    assert sum(row["rules"] == row["intent"] for row in rows) >= 145
+    by_rules = sum(row["rules"] == row["intent"] for row in rows)
+    assert by_rules >= 145
     assert sum(row["both"] == row["intent"] for row in rows) >= 345
-    assert sum(row["read"] != row["intent"] for row in read) <= 12 and len(read) >= 210
+    assert sum(row["read"] != row["intent"] for row in read) <= 12
+    assert len(read) + by_rules >= 360  # it does not stay silent to be right: what the rules do not know, it has to read
 
 
 def test_the_chances_add_up_to_one():

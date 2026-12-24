@@ -47,7 +47,13 @@ GREETING = rx("(?:good|gud|gd|shubh) ?(?:morning|afternoon|evening|night|prabhat
 # "Shaniwar Peth" and "Morning Star Apartments" are places.
 DAY_IN_A_NAME = re.compile(r"(?<![a-z])(?:\w+(?:vaa?r|waa?r)|\w+day|morning|evening|noon|shyam) (?=(?:peth|pet|bazaa?r|market|road|marg|chowk|street|nagar|star|heights|towers?|apartments?|society|villa|vihar|colony|bha[vw]an|ni[vw]as|kunj|sundar|complex|plaza|residency|enclave|lane|gali)(?![a-z]))", re.I)
 NEGATION = rx(r"not|can'?t|cannot|won'?t|will not|unavailable|nah?i?n?|mat|vendam", "नहीं|मत|வேண்டாம்|முடியாது|இல்லை|மாட்டேன்")
-OR = rx("or|ya", "या|அல்லது")
+OR = rx("or|ya", r"(?<![\u0900-\u0963])या(?![\u0900-\u0963])|அல்லது")
+# Hindi has one word for tomorrow and yesterday. The verb tells: "kal main ghar pe nahi tha", "कल मैं माँ को डॉक्टर के पास लेकर गया था".
+KAL = re.compile("kal|parso[n]?|कल|परसों")
+_WAS = r"(?:(?<![a-z])(?:tha|thi|(?:nah?i?n?|ga?ye|hue|rahe|log|aaye|aye) the|aaya hi nah?i?n?|nah?i?n? (?:aaya|aaye|mila))(?![a-z])|(?:था|थी|थे|नहीं (?:आया|आए|मिला))(?![\u0900-\u0963]))"
+THEN_IT_WAS = re.compile(rf"(?! ke liye| के लिए)(?:(?!(?<![a-z])(?:aur|lekin|magar|isliye|kyu?n?ki)(?![a-z])|(?:(?<=na)|(?<=ao)|(?<=do)|(?<=iye)|(?<=jo)) par(?![a-z])|और|लेकिन|मगर|इसलिए|क्योंकि|(?:(?<=ना)|(?<=ओ)|(?<=दो)|(?<=िए)) पर)[^.,;:!?।\n]){{0,120}}?{_WAS}")
+IT_WAS_THEN = re.compile(r"(?:(?<![a-z])(?:tha|thi)|था|थी|थे) $")
+THE_END = re.compile(r"\s*(?:[.,;:!?।\n]|$)")
 NOT_THERE = re.compile(r"(?<!was )(?<!were )(?<![a-z])(?:busy|away|unavailable|out|not (?:at )?(?:home|available|free|there|in))\s+(?:on |all )?$")  # "I am busy on" Wednesday
 _IT_WAS = re.compile(r"\s*(?:\S+ ){0,2}?(?:(?:aaya|aaye|aayi|aya|aye|ayi|mila|mili|mile|tha|thi|the|hua|hui|kiya|gaya|gayi|diya|laya|laye|bola|kaha|uthaya)(?![a-z])|(?:आया|आए|आये|आई|मिला|मिली|मिले|था|थी|थे|हुआ|हुई|किया|गया|गई|दिया|लाया|लाए|कहा|उठाया)(?![\u0900-\u0963]))")
 ANY_TIME = rx(r"any ?time|any ?day|any other (?:day|time)(?= (?:is |are |will be |would be )?(?:fine|ok|okay|good|works?|suits?|will do|possible))|whenever|asap|as soon as possible|immediately|right away|"
@@ -111,8 +117,8 @@ def find_day(text: str, refused: set[str] | None = None) -> date | None:
         take(pattern, today + timedelta(days=(weekday - today.weekday() - 1) % 7 + 1))
     # "kal ghar pe nahi tha" is about yesterday: Hindi uses one word for both.
     found = [f for f in found if not re.match(
-        r"\s*(?:\S+\s+){0,4}?(?:nah?i?n?|नहीं|busy|out|band|बाहर|बंद|bahar)\s*(?:tha|thi|the|था|थी|थे|aaya|आया)(?![a-z])", text[f[1]:])
-             and not NOT_THERE.search(text[:f[0]])]
+        r"\s*(?:[^\s.,;!?।]+\s+){0,4}?(?:nah?i?n?|नहीं|busy|out|band|बाहर|बंद|bahar)\s*(?:tha|thi|the|था|थी|थे|aaya|आया)(?![a-z])", text[f[1]:])
+             and not NOT_THERE.search(text[:f[0]]) and not (KAL.fullmatch(text[f[0]:f[1]]) and (THEN_IT_WAS.match(text, f[1]) or IT_WAS_THEN.search(text[:f[0]]) and THE_END.match(text, f[1])))]
     return _pick(found, text, refused, narrower=tuple(SLOT_WORDS.values()))
 
 
@@ -165,7 +171,7 @@ def _pick(found: list[tuple[int, int, object]], text: str, refused: set[str] | N
         after = next((i for i, f in enumerate(found) if f[0] >= neg.end()
                       and re.fullmatch(r"\s*(?:on |for |in the |this |available )?", text[neg.end():f[0]])), None)
         before = [i for i, f in enumerate(found) if f[1] <= neg.start()
-                  and not re.search(r"[,.;!?।]\s", text[f[1]:neg.start()])]
+                  and not re.search(r"[,.;!?।]\s|(?<![a-z])(?:but|lekin|magar)(?![a-z])|लेकिन|मगर|ஆனா", text[f[1]:neg.start()])]
         # "not tomorrow" is English word order; in Hindi, Hinglish and Tamil the "no" comes after.
         if after is not None and neg.group() in {"not", "can't", "cannot", "won't"}:
             dropped.add(after)

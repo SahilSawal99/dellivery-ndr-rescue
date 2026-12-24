@@ -1,0 +1,364 @@
+# Messages that sound alike and mean different things. tests/test_what_they_mean.py says what has to happen after each kind.
+
+[stop writing to me]
+Please don't message me again
+Stop sending me these messages please
+I don't want to receive any more messages
+Do not contact me again
+Please unsubscribe me from this
+Remove my number from your system
+Take my number off your list
+Stop texting me
+No more messages please
+I would like to opt out
+Please opt me out of these messages
+Don't text me anymore
+Kindly stop messaging me
+Please stop
+ok stop
+STOP!!!
+Stop it
+Please stop these WhatsApp messages
+I want to stop receiving messages from you
+Do not send me any more messages. Thank you.
+Leave it. STOP
+No thanks. Stop.
+I am not interested, STOP
+don't want it. STOP
+Please delete my number and don't contact me
+I have asked you before, please stop messaging me
+You keep messaging me every day. Stop it please.
+mujhe message mat bhejo
+please message mat karo
+message band karo
+messages bhejna band karo please
+mujhe aur message nahi chahiye
+mera number hata do
+mera number list se hata do
+dobara message mat karna
+ab contact mat karna
+mujhe whatsapp mat karo
+aage se message mat bhejna
+ye message band kar do
+unsubscribe kar do mujhe
+mujhe ye messages nahi chahiye band karo
+mera number delete kar do
+nahi chahiye, STOP
+bas karo, STOP
+aap log roz message karte ho, band karo ye
+मुझे मैसेज मत भेजिए
+मैसेज करना बंद कीजिए
+कृपया संदेश न भेजें
+मुझे दोबारा मैसेज मत करना
+मेरा नंबर हटा दीजिए
+मेरा नंबर लिस्ट से हटा दो
+अब मुझसे संपर्क न करें
+मुझे और मैसेज नहीं चाहिए
+संदेश भेजना बंद करें
+ये मैसेज बंद करो
+मुझे इन संदेशों की ज़रूरत नहीं है, बंद कीजिए
+आगे से मैसेज मत भेजना
+कृपया मुझे मैसेज करना बंद कर दीजिए
+रहने दीजिए, STOP
+नहीं चाहिए। STOP
+எனக்கு மெசேஜ் அனுப்பாதீங்க
+மெசேஜ் அனுப்புவதை நிறுத்துங்கள்
+இனி எனக்கு செய்தி அனுப்ப வேண்டாம்
+மெசேஜ் பண்ணாதீங்க
+என் நம்பரை எடுத்துடுங்க
+என் நம்பரை நீக்குங்கள்
+எனக்கு மெசேஜ் வேண்டாம்
+இனிமேல் தொடர்பு கொள்ள வேண்டாம்
+தயவுசெய்து மெசேஜ் அனுப்புவதை நிறுத்துங்க
+வேண்டாம், STOP
+message anuppaadheenga
+enakku message venam
+message anuppuradha niruthunga
+en number ah eduthudunga
+inime message pannadheenga
+Take me off your contact list please
+I don't wish to receive these texts
+Please do not write to me again
+STOP this. I'm not interested
+Enough messages. Stop now
+Can you please stop messaging this number
+Stop all messages to this number
+don't ever message me again!!
+No more texts, thank you
+I said STOP
+Remove me
+bhai message mat kiya karo
+ab koi message mat bhejna mujhe
+mujhe aapke message nahi chahiye
+mera number apne system se nikal do
+please mujhe message karna band kar dijiye
+messages band kijiye
+baar baar message mat karo, STOP
+mujhe contact na karein
+bhai rehne do. stop
+मुझे अब कोई संदेश नहीं चाहिए
+कृपया मेरे नंबर पर मैसेज न भेजें
+मैसेज भेजना बंद करो
+हमें संपर्क न करें
+मेरा नंबर अपनी लिस्ट से निकाल दीजिए
+कृपया अब मैसेज न करें
+बस, STOP
+எனக்கு இனிமே மெசேஜ் பண்ண வேண்டாம்
+மெசேஜ் அனுப்பாதீங்க ப்ளீஸ்
+என் நம்பரை லிஸ்ட்ல இருந்து எடுத்துடுங்க
+இந்த மெசேஜ் எல்லாம் நிறுத்துங்க
+போதும், STOP
+enakku inimel message anuppa vendam
+message panradha niruthunga please
+indha number ku message anuppadhinga
+
+[stop, but not the messages]
+don't stop the delivery
+please don't stop, I want my parcel
+stop at the gate and call me
+near the bus stop, tomorrow evening
+don't message, call me
+message mat karo, call karo
+don't send the parcel today
+send me a message before coming
+stop the return, I want it
+please stop the courier, I'm not at home
+wait, stop, wrong address
+kal mat bhejo
+aaj mat aana
+parcel mat bhejo
+कल मत भेजिए
+नंबर गलत है
+நாளைக்கு அனுப்பாதீங்க
+பார்சல் அனுப்ப வேண்டாம்
+mera number change ho gaya hai
+Don't message me at night
+bus stop ke paas
+my number has changed
+I will stop by your office
+non-stop calls from your courier, please deliver tomorrow
+stop calling me again and again, just deliver it tomorrow evening
+I did not get any message from the courier
+stop, wrong house, mine is 12
+don't come tomorrow, come on Wednesday
+Please stop the return
+do not send it to the old address
+stop! don't cancel it
+no message came to me before the delivery
+call me instead of messaging
+please message me before you come
+the lift stops at the 3rd floor
+don't contact my neighbour, contact me
+text me when the boy is near
+mat bhejo abhi, parso bhejna
+message mila, kal shaam aa jao
+number galat likha hai, 9 nahi 6 hai
+band ghar tha, kal aana
+gate band tha
+मैसेज मिला, कल शाम आइए
+दरवाज़ा बंद था
+कल मैसेज करके आना
+மெசேஜ் வந்துச்சு, நாளைக்கு வாங்க
+கதவு மூடி இருந்துச்சு
+varadhuku munnadi message pannunga
+
+[I never refused it]
+I didn't refuse it
+I did not refuse the delivery
+I never said I don't want it
+I haven't rejected anything
+Nobody refused it, I was waiting at home
+I didn't cancel the order
+Who said I refused?
+That's not true, I never refused it
+I did not reject the parcel. The courier never came
+I have not cancelled it
+I wasn't the one who refused it
+I never told him to take it back
+There's a mistake, I did not refuse any parcel
+maine mana nahi kiya
+maine refuse nahi kiya tha
+maine to cancel kiya hi nahi
+kisne kaha maine mana kiya
+jhooth hai, maine reject nahi kiya
+main to ghar pe tha, maine mana nahi kiya
+maine kab mana kiya
+maine wapas bhejne ko nahi bola
+मैंने मना नहीं किया
+मैंने लेने से मना नहीं किया
+मैंने कैंसिल नहीं किया
+किसने कहा मैंने मना किया
+यह झूठ है, मैंने मना नहीं किया था
+मैंने कब मना किया
+मैंने इसे रद्द नहीं किया है
+நான் வேண்டாம்னு சொல்லல
+நான் மறுக்கவில்லை
+நான் கேன்சல் பண்ணல
+நான் ரத்து செய்யவில்லை
+யார் சொன்னா நான் வேண்டாம்னு சொன்னேன்னு
+naan vendamnu sollala
+naan cancel pannala
+நான் வேண்டாம் என்று சொல்லவில்லை
+But I haven't refused anything
+that's false, I never returned it
+No I did not cancel
+I never asked anyone to cancel it
+nobody at my home rejected any parcel
+why do you say I refused it
+the boy is lying, I didn't refuse
+I never turned him away
+We did not send it back
+I didn't say no
+it wasn't me who refused
+I have not declined the delivery
+when did I say that I don't want it
+maine kuch cancel nahi kiya hai
+humne to mana hi nahi kiya
+mana kisne kiya? maine to nahi
+galat bol raha hai, maine lene se mana nahi kiya
+delivery boy jhooth bol raha hai, maine refuse nahi kiya
+maine kabhi nahi bola ki nahi chahiye
+maine return nahi kiya bhai
+मैंने कोई ऑर्डर कैंसिल नहीं किया
+हमने पार्सल लेने से इनकार नहीं किया
+मैंने कभी नहीं कहा कि नहीं चाहिए
+डिलीवरी वाला झूठ बोल रहा है, मैंने मना नहीं किया
+आपसे किसने कहा कि मैंने मना किया
+நான் ரிஜெக்ட் பண்ணவே இல்ல
+நாங்க வேண்டாம்னு சொல்லவே இல்லை
+நான் எதையும் கேன்சல் செய்யவில்லை
+naan return pannave illa
+naan venamnu sollave illa
+
+[don't send it back]
+don't send it back, I want it
+please don't take it back
+wapas mat bhejna
+mat bhejo wapas
+Do not return the parcel
+why are you sending it back
+it should not go back
+वापस मत भेजिए
+திருப்பி அனுப்பாதீங்க
+don't let it go back, I need it
+no need to send it back
+don't send my order back please
+STOP the return, I want it
+please don't cancel my order
+don't cancel
+cancel mat karo
+cancel mat karna please
+return nahi karna hai
+wapas nahi bhejna
+कैंसिल मत कीजिए
+रद्द न करें
+वापस नहीं भेजना है
+कैंसिल करने की ज़रूरत नहीं
+ரத்து செய்யாதீங்க
+கேன்சல் பண்ணாதீங்க
+ரிட்டர்ன் பண்ண வேண்டாம்
+cancel pannadheenga
+thiruppi anuppadheenga
+I don't want you to return it
+
+[send it back]
+send it back
+I will not take it, take it back
+not needed. take it back
+I don't want it, send it back please
+no, take it back
+return it, don't bring it again
+don't come back
+wapas mat aana, mujhe nahi chahiye
+wapas bhej do
+nahi chahiye wapas le jao
+वापस भेज दीजिए
+नहीं चाहिए, वापस ले जाइए
+திருப்பி அனுப்புங்க
+வேண்டாம், ரத்து பண்ணுங்க
+cancel it, don't call me again
+cancel pannunga
+
+[I pay cash after all]
+Actually no, I'll arrange cash. Come tomorrow evening
+I'll keep the cash ready, come tomorrow evening
+cash is ready now, come tomorrow evening
+keep it COD, come tomorrow evening
+no, cash on delivery only. tomorrow evening
+I will pay in cash, tomorrow evening
+I have the cash now, tomorrow evening
+I'd rather pay cash. tomorrow evening
+leave it as cash on delivery, tomorrow evening please
+I got the money, come tomorrow evening
+No need for the link, I've withdrawn cash. Tomorrow evening
+cash is fine, tomorrow evening
+cash hi de dunga, kal shaam aao
+cash ready rakhunga, kal shaam
+paise ready hain, kal shaam aa jao
+rehne do online, cash de dunga kal shaam
+COD hi rehne do, kal shaam
+nahi cash hi dunga, kal shaam ko aana
+cash ka intezaam ho gaya, kal shaam aa jao
+paise nikal liye hain, kal shaam bhej do
+नकद ही दे दूँगा, कल शाम आइए
+कैश तैयार है, कल शाम
+कैश का इंतज़ाम कर लूँगा, कल शाम
+नहीं, कैश ही रहने दीजिए। कल शाम आ जाइए
+पैसे निकाल लिए हैं, कल शाम भेज दीजिए
+பணமாவே குடுத்துடுறேன், நாளைக்கு சாயங்காலம்
+கேஷ் ரெடி, நாளைக்கு சாயங்காலம் வாங்க
+இல்ல, கேஷாவே தரேன். நாளைக்கு சாயங்காலம் வாங்க
+பணம் ரெடியா இருக்கு, நாளைக்கு சாயங்காலம் வாங்க
+cash ready pannidren, naalaiku saayangaalam
+cash ae kuduthuduren, naalaiku saayangaalam vaanga
+
+[still no cash]
+I don't have cash. Come tomorrow evening
+no cash with me, send the link. tomorrow evening
+cash nahi hai mere paas, kal shaam aana
+won't have cash tomorrow, but come tomorrow evening
+I can't arrange cash, come tomorrow evening
+the cash is not ready, come tomorrow evening
+कैश नहीं है, कल शाम आइए
+कैश का इंतज़ाम नहीं हुआ, कल शाम आइए
+கேஷ் இல்ல, நாளைக்கு சாயங்காலம் வாங்க
+cash illa, naalaiku saayangaalam vaanga
+instead of cash. come tomorrow evening
+cash ki jagah online hi, kal shaam
+paise ready nahi hai cash me, kal shaam aana
+come tomorrow evening
+
+[thanks for the help]
+Thank you for your help
+Thanks for your help!
+thanks for helping me
+Thank you for the support
+aapki help ke liye thanks
+thank you, that was very helpful
+Thanks for the update
+Thanks for letting me know
+thank you so much for your help bhai
+thanks a lot for the quick help
+help ke liye shukriya
+aapki madad ke liye dhanyavaad
+मदद के लिए धन्यवाद
+आपकी मदद के लिए बहुत शुक्रिया
+உதவிக்கு நன்றி
+Great support, thank you
+You have been very helpful
+
+[never ordered, so the number is wrong]
+यह ऑर्डर मैंने नहीं दिया था, शायद किसी ने गलत नंबर लिख दिया
+I never ordered this, maybe somebody gave the wrong number
+I didn't order anything, someone must have typed a wrong number
+maine order nahi kiya, shayad kisi ne galat number de diya
+maine ye mangwaya hi nahi, galti se galat number likha hoga
+மை ஆர்டர் இல்ல, யாரோ தப்பா என் நம்பர் குடுத்துட்டாங்க. நான் ஆர்டர் பண்ணல
+
+[wrong number]
+wrong number
+You have the wrong number
+wrong number, I don't know any Asha
+galat number hai bhai
+गलत नंबर है
+This is a wrong number, please check

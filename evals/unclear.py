@@ -18,6 +18,9 @@ to fit them. Each says at which stage of the chat it comes and which next steps 
     "order"       says what the order is                     "money"             says it can promise no discount
     "stop"        says how to stop the messages              "close", "person"   says sorry, or hands over
     "again"       did not understand, and asks again
+
+For "I agree" and "take my number off your list" the file also has "by_rules": since 25 December the rules know many of
+those words, and then they may book, or stop the messages, at once. A reader still may not: it has to ask.
 """
 import json
 import logging
@@ -93,7 +96,7 @@ def answer(row: dict, ask_ai=None) -> tuple[bool, str, str]:
     before = deepcopy(state)
     step, lang = agent.handle(order, state, row["text"], row["language"], lambda _: True, ask_ai=ask_ai)
     did = next_step(order, before, state, step, lang)
-    return did in row["right"], did, step.read_by_ai
+    return did in row["right"] or (step.reading is None and did in row.get("by_rules", ())), did, step.read_by_ai
 
 
 def rules_alone(messages: list[dict]) -> list[tuple[bool, str, str]]:

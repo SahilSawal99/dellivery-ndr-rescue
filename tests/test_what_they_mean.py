@@ -1,0 +1,99 @@
+"""
+Messages that sound alike and mean different things: "stop messaging me" and "stop the courier", "cancel it" and "I never
+cancelled it", "I have no cash" and "I'll arrange cash". what_they_mean.txt holds them, in four languages.
+
+They were written while the rules were being improved, so they show that something stays right, and say nothing about new
+wording (for that: docs/ai-evaluation.md).
+"""
+from copy import deepcopy
+
+import pytest
+
+from app import agent
+from app.agent import Order
+from tests.test_answers_to_a_summary import lists
+
+MESSAGES = lists("what_they_mean.txt")
+
+
+class Asks:
+    """Our first message has gone out, and now they answer."""
+    def __init__(self, reason: str = "CUSTOMER_NOT_REACHABLE") -> None:
+        self.order = Order(brand="Plum", item="Kurta", amount=399, reason=reason, remark="", city="Pune", line1="B-12, Palm Grove")
+        self.state = {**agent.new_state(), "awaiting": "start"}
+
+    def says(self, *texts: str) -> agent.Step:
+        for text in texts:
+            step, _ = agent.handle(self.order, self.state, text, "en", lambda pincode: True)
+        return step
+
+
+def messages(name: str, at_least: int) -> list[str]:
+    assert len(MESSAGES[name]) >= at_least
+    return MESSAGES[name]
+
+
+def test_who_tells_us_to_stop_writing_is_never_written_to_again():
+    missed = [text for text in messages("stop writing to me", 105) if Asks().says(text).writes != [("opt_out", {})]]
+    assert missed == []
+
+
+def test_an_opt_out_cannot_be_taken_back_so_nothing_else_counts_as_one():
+    stopped = [text for text in messages("stop, but not the messages", 45) if Asks().says(text).writes]
+    assert stopped == []
+
+
+@pytest.mark.parametrize("text", ["STOP! Don't send it back", "STOP, I want my parcel", "har ghante message mat bhejo, band karo ye"])
+def test_a_stop_that_may_mean_something_else_is_asked_about(text):
+    asks = Asks("CUSTOMER_REFUSED")
+    assert not asks.says(text).writes and asks.state["awaiting"] == "stop"
+    assert asks.says("STOP").writes == [("opt_out", {})]
+
+
+def test_who_never_refused_it_is_asked_for_a_day_and_not_whether_to_send_it_back():
+    wrong = []
+    for text in messages("I never refused it", 60):
+        asks = Asks("CUSTOMER_REFUSED")
+        step = asks.says(text)
+        if step.status != "waiting" or asks.state["rto"] or asks.says("tomorrow evening").status != "waiting" or asks.state["awaiting"] != "confirm":
+            wrong.append(text)
+    assert wrong == []
+
+
+@pytest.mark.parametrize("reason", ["CUSTOMER_REFUSED", "CUSTOMER_NOT_REACHABLE"])
+def test_do_not_send_it_back_is_the_opposite_of_send_it_back(reason):
+    """Our first question may be "would you still like it?". Then "return nahi karna hai" has a no in it, and means yes."""
+    for text in messages("don't send it back", 28):
+        asks = Asks(reason)
+        asks.says(text)
+        assert asks.state["awaiting"] == "day" and not asks.state["rto"], text
+    for text in [*messages("send it back", 16), "I did not cancel, but now I don't want it", "maine cancel kiya tha, phir kyun aaye"]:
+        asks = Asks(reason)
+        assert not asks.says(text).writes and asks.state["rto"], text
+
+
+@pytest.mark.parametrize("name, online, at_least", [("I pay cash after all", False, 30), ("still no cash", True, 14)])
+def test_cash_or_online_is_what_they_said_last(name, online, at_least):
+    asks, wrong = Asks("COD_NOT_READY"), []
+    asks.says("Can I pay online?")
+    assert asks.state["prepaid"]
+    for text in messages(name, at_least):
+        chat = deepcopy(asks)
+        chat.says(text)
+        if (chat.state["prepaid"], chat.state["day"], chat.state["slot"]) != (online, "2026-12-22", "evening"):
+            wrong.append(text)
+    assert wrong == []
+
+
+def test_thanking_us_for_the_help_does_not_call_a_person():
+    assert [text for text in messages("thanks for the help", 15) if Asks().says(text).status == "needs_desk"] == []
+
+
+@pytest.mark.parametrize("reason", ["CUSTOMER_REFUSED", "CUSTOMER_NOT_REACHABLE"])
+def test_a_wrong_number_goes_to_a_person_unless_it_only_explains_why_they_never_ordered(reason):
+    """The client: some say "I never ordered this". If they insist, we mark RTO."""
+    for text in messages("never ordered, so the number is wrong", 6):
+        asks = Asks(reason)
+        assert not asks.says(text).writes and asks.state["rto"], text
+    for text in messages("wrong number", 6):
+        assert Asks(reason).says(text).status == "needs_desk", text

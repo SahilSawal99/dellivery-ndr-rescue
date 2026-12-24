@@ -367,3 +367,38 @@ confirm 22 evening         | நாளைக்கு 5 மணிக்கு �
 confirm 22 evening         | naalaikku 5 manikku munnadi varadheenga
 confirm 22 evening         | naalaikku 6 manikku apram vaanga
 confirm 22 morning         | naalaikku 11 manikulla vaanga
+
+[Kal: tomorrow or yesterday? The verb tells]
+confirm 21 evening         | kal main ghar pe nahi tha, aaj shaam bhej do
+slot? 23                   | kal koi aaya hi nahi, budhwar ko bhejo
+confirm 23 evening         | कल मैं अपनी माँ को डॉक्टर के पास लेकर गया था, इसलिए घर पर कोई नहीं था। बुधवार को शाम में भेज सकें तो अच्छा रहेगा
+day?                       | kal aapka aadmi aaya tha par main bahar tha
+day?                       | kal mera phone band tha
+confirm 24 morning         | parso maine phone nahi uthaya tha, guruwar subah bhejo
+confirm 23 afternoon       | kal raat ko gaon gaya tha, budhwar dopahar ko de dena
+confirm 22 evening         | kal main hospital me tha, kal shaam bhej do
+confirm 21 evening         | main bahar tha kal, aaj shaam aa jao
+confirm 22 morning         | कल मेरा फोन बंद था। मंगलवार सुबह भेज दीजिए
+confirm 24 afternoon       | परसों मैं शहर से बाहर गई थी, गुरुवार दोपहर को भेजिए
+confirm 21 evening         | कल मेरी तबीयत खराब थी, आज शाम को आ जाइए
+confirm 22 morning         | कल आपका आदमी आया था लेकिन मैं सो रहा था, कल सुबह भेजिए
+confirm 22 evening         | kal shaam ko aana
+confirm 22 evening         | kal ke liye bola tha maine, shaam ko
+confirm 22 morning         | main gaya tha market, kal subah aa jao
+confirm 22 evening         | kal ya parso shaam ko bhej do
+confirm 22 evening         | कल या परसों शाम को भेज दो
+confirm 23 morning         | kal shaadi me gaye the hum log, parso subah aana
+confirm 21 evening         | kal office se late aaya tha isliye mila nahi, aaj raat tak de do
+confirm 21 evening         | kal wali delivery miss ho gayi thi, aaj shaam bhejo
+confirm 23 evening         | kal subah se intezaar kar raha tha koi nahi aaya, budhwar shaam bhejo
+confirm 24 evening         | मैं कल गया था, परसों आ जाऊँगा, गुरुवार शाम को भेजना
+confirm 21 evening         | kal hi mangwaya tha maine, aaj shaam de do
+confirm 23 evening         | kal to main bahar gaon me tha, budhwar shaam
+confirm 22 evening         | kal shaam ko aa jana par pehle wala aadmi bahut badtameez tha
+confirm 22 evening         | kal shaam ko bhej do lekin pichli baar koi aaya hi nahi tha
+confirm 21 evening         | kal aana tha aapko, koi aaya nahi. aaj shaam bhejo
+confirm 22 evening         | कल शाम को भेज दो लेकिन पिछली बार कोई आया ही नहीं था
+confirm 21 evening         | कल तो मैं ऑफिस में था, आज शाम भेज दो
+confirm 22 morning         | kal subah 10 baje aana, pichli baar gate band tha
+confirm 22 morning         | कल सुबह आना, पिछली बार गेट बंद था
+confirm 23 evening         | parso shaam ko, kal to bahar tha main
