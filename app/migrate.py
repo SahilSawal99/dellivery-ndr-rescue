@@ -30,6 +30,7 @@ def upgrade(db: Database) -> None:
         if connection.dialect.name == "sqlite":
             connection.exec_driver_sql("BEGIN IMMEDIATE")
         else:
+            connection.exec_driver_sql("SET LOCAL statement_timeout = 0")  # waiting for its turn, or a big table, may take longer
             connection.execute(select(func.pg_advisory_xact_lock(func.hashtext("migrations"))))
         config.attributes["connection"] = connection
         tables = inspect(connection).get_table_names()

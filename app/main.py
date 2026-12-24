@@ -60,6 +60,7 @@ def _whatsapp(config: Settings, service: Service) -> None:
 
 
 def create_app(config: Settings = settings, service: Service | None = None) -> FastAPI:
+    ours = service is None
     service = service or _own_service(config)
     if config.whatsapp_token and service.channel is None:
         _whatsapp(config, service)
@@ -69,10 +70,15 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     async def lifespan(_: FastAPI):
         anyio.to_thread.current_default_thread_limiter().total_tokens = THREADS
         stop = threading.Event()
-        background.start(site, stop)
+        jobs = background.start(site, stop)
+        log.info("started", extra={"fields": {"environment": config.app_env, "database": service.db.engine.dialect.name}})
         yield
         stop.set()
+        await anyio.to_thread.run_sync(background.finish, jobs)
         background._run("saving figures", service.monitor.save)
+        if ours:
+            service.db.engine.dispose()
+        log.info("stopped")
 
     app = FastAPI(title="Dellivery NDR Rescue", lifespan=lifespan, openapi_url=None if site.in_production else "/openapi.json")  # no /docs without it
     app.state.service = service

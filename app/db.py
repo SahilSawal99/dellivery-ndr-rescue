@@ -3,7 +3,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import UTC, datetime
 
-from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine, func, select, true
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, create_engine, event, func, select, true
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -275,11 +275,21 @@ class Counter(Base):
 
 
 class Database:
-    def __init__(self, url: str, create_tables: bool = True) -> None:
-        """Tests let this create the tables. The server uses migrate.py instead, which can also change them."""
-        options = {"connect_args": {"timeout": 30}} if url.startswith("sqlite") else {"pool_pre_ping": True, "max_overflow": 15}
+    def __init__(self, url: str, create_tables: bool = True, patience: float = 30) -> None:
+        """
+        Tests let this create the tables. The server uses migrate.py instead, which can also change them.
+        `patience`: how many seconds one statement may take. A database that hangs must not hold a customer for ever.
+        """
+        options = {"connect_args": {"timeout": patience}} if url.startswith("sqlite") else {
+            "pool_pre_ping": True, "max_overflow": 15, "pool_recycle": 1800,
+            "connect_args": {"connect_timeout": 10, "keepalives_idle": 30, "keepalives_interval": 10, "keepalives_count": 3}}
         # hide_parameters: a database error must not print a customer's message into the log
         self.engine = create_engine(url, hide_parameters=True, **options)
+        if self.engine.dialect.name == "postgresql":
+            @event.listens_for(self.engine, "connect")
+            def limit(connection, _) -> None:  # as a statement, because a connection pooler may refuse it as an option
+                connection.execute(f"SET statement_timeout = {int(1000 * patience)}")
+                connection.commit()
         self._sessions = sessionmaker(self.engine, expire_on_commit=False)
         if create_tables:
             Base.metadata.create_all(self.engine)
