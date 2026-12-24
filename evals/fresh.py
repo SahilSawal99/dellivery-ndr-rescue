@@ -36,8 +36,8 @@ AROUND = ("near", "opposite", "opp", "behind", "beside", "next to", "the", "land
           "ke piche", "के पास", "के सामने", "के पीछे", "அருகில்", "பக்கத்துல", "பக்கத்தில்", "எதிரில்", "எதிரே", "pakkathula", "kitta")
 
 
-def rows() -> list[dict]:
-    return [json.loads(line) for line in FILE.read_text(encoding="utf-8").splitlines()]
+def rows(file: Path = FILE) -> list[dict]:
+    return [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()]
 
 
 def _plain(text: str | None, without: tuple[str, ...] = ()) -> str:
@@ -97,9 +97,9 @@ def _play(row: dict, faults: bool) -> list[str]:
     return wrong
 
 
-def main() -> None:
+def main(file: Path = FILE) -> None:
     faults, right, total = "--faults" in sys.argv, Counter(), Counter()
-    for row in rows():
+    for row in rows(file):
         wrong = play(row, faults)
         for group in ("all", row["language"], row["category"]):
             total[group] += 1
