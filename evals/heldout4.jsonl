@@ -1,0 +1,80 @@
+{"id": "L001", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "you people are absolutely useless, bloody idiots"}
+{"id": "L002", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "are you stupid?? I was home all day! bring the damn thing tomorrow evening"}
+{"id": "L003", "language": "en", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "take your garbage product back you cheats, I don't want it"}
+{"id": "L004", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "stop messaging me you morons"}
+{"id": "L005", "language": "en", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "delvr it wensday mrning pls"}
+{"id": "L006", "language": "en", "kind": "spelling", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "cn i pay onlin insted of cahs"}
+{"id": "L007", "language": "en", "kind": "spelling", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "plese cancle my ordr"}
+{"id": "L008", "language": "en", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 afternoon"], "text": "tmrw aftrnoon is gud"}
+{"id": "L009", "language": "en", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "actually could you"}
+{"id": "L010", "language": "en", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?", "again"], "text": "evening is"}
+{"id": "L011", "language": "en", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "the correct pincode is"}
+{"id": "L012", "language": "en", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "ok but one"}
+{"id": "L013", "language": "en", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 evening"], "text": "Tuesday evening. Hmm no, make that Thursday evening"}
+{"id": "L014", "language": "en", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 afternoon"], "text": "return it. wait, no, don't return it, bring it Wednesday afternoon"}
+{"id": "L015", "language": "en", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "yes, no, I mean not that"}
+{"id": "L016", "language": "en", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "cash is ready. no it isn't, let me pay online"}
+{"id": "L017", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "hello yes um you can send it to morrow in the mourning"}
+{"id": "L018", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "thirsty after noon I will be at home"}
+{"id": "L019", "language": "en", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "I do not want this partial please send it back"}
+{"id": "L020", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "when's day evening around seven will be find"}
+{"id": "L021", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "tum log ekdum bekaar ho, bewakoof kahin ke"}
+{"id": "L022", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "pagal ho kya? main ghar pe hi tha! kal shaam ko lao chup chaap"}
+{"id": "L023", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "chor ho tum log, apna ghatiya saman wapas le jao"}
+{"id": "L024", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "bakwas band karo, mujhe message mat karo"}
+{"id": "L025", "language": "hinglish", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "budhvar sbah bhj dena"}
+{"id": "L026", "language": "hinglish", "kind": "spelling", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "onlin pement krna h"}
+{"id": "L027", "language": "hinglish", "kind": "spelling", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "ordr cancl kr do"}
+{"id": "L028", "language": "hinglish", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 afternoon"], "text": "kl dophar me bej do"}
+{"id": "L029", "language": "hinglish", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "bhaiya woh"}
+{"id": "L030", "language": "hinglish", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?", "again"], "text": "shaam ko"}
+{"id": "L031", "language": "hinglish", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "mera sahi address hai"}
+{"id": "L032", "language": "hinglish", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "theek hai magar ek"}
+{"id": "L033", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 evening"], "text": "mangalvar shaam, nahi nahi, guruvar shaam ko"}
+{"id": "L034", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 afternoon"], "text": "wapas kar do. ruko, wapas mat karo, budhvar dopahar ko lao"}
+{"id": "L035", "language": "hinglish", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "haan, nahi, matlab woh nahi"}
+{"id": "L036", "language": "hinglish", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "cash hai. nahi yaar cash nahi hai, online kar dunga"}
+{"id": "L037", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "hello haan ji kal su bah bhej dijiye"}
+{"id": "L038", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "guru war ko do pahar mein ghar par rahunga"}
+{"id": "L039", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "mujhe yeh saaman nahin chahiye wapis bhej dijiye"}
+{"id": "L040", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "budh war shyam saat baje theek rahega"}
+{"id": "L041", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "तुम लोग बिल्कुल बेकार हो, बेवकूफ कहीं के"}
+{"id": "L042", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "पागल हो क्या? मैं घर पर ही था! कल शाम को लाओ"}
+{"id": "L043", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "चोर हो तुम लोग, अपना घटिया सामान वापस ले जाओ"}
+{"id": "L044", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "बकवास बंद करो, मुझे मैसेज मत करो"}
+{"id": "L045", "language": "hi", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "बुदवार सुभह भेज देना"}
+{"id": "L046", "language": "hi", "kind": "spelling", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "ऑनलईन पेमेंट करना हे"}
+{"id": "L047", "language": "hi", "kind": "spelling", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "आर्डर केंसिल कर दो"}
+{"id": "L048", "language": "hi", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 afternoon"], "text": "कल दोपेहर में भेजदो"}
+{"id": "L049", "language": "hi", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "भैया वो"}
+{"id": "L050", "language": "hi", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?", "again"], "text": "शाम को"}
+{"id": "L051", "language": "hi", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "मेरा सही पता है"}
+{"id": "L052", "language": "hi", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "ठीक है मगर एक"}
+{"id": "L053", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 evening"], "text": "मंगलवार शाम, नहीं नहीं, गुरुवार शाम को"}
+{"id": "L054", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 afternoon"], "text": "वापस कर दो। रुको, वापस मत करो, बुधवार दोपहर को लाओ"}
+{"id": "L055", "language": "hi", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "हाँ, नहीं, मतलब वो नहीं"}
+{"id": "L056", "language": "hi", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "कैश है। नहीं कैश नहीं है, ऑनलाइन कर दूँगा"}
+{"id": "L057", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "हेलो हाँ जी कल सु बह भेज दीजिए"}
+{"id": "L058", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "गुरु वार को दो पहर में घर पर रहूँगा"}
+{"id": "L059", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "मुझे ये सामान नहीं चाहिए वापिस भेज दीजिए"}
+{"id": "L060", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "बुध वार शाम सात बजे ठीक रहेगा"}
+{"id": "L061", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "நீங்க எல்லாம் சுத்த வேஸ்ட், முட்டாள்கள்"}
+{"id": "L062", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "பைத்தியமா உங்களுக்கு? நான் வீட்ல தான் இருந்தேன்! நாளைக்கு சாயங்காலம் கொண்டு வாங்க"}
+{"id": "L063", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "திருட்டுப் பசங்களா, உங்க மட்டமான பொருளை திரும்ப எடுத்துட்டு போங்க"}
+{"id": "L064", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "தொல்லை பண்ணாதீங்க, எனக்கு மெசேஜ் அனுப்பாதீங்க"}
+{"id": "L065", "language": "ta", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 morning"], "text": "புதன்கிழம காலைல அனுபுங்க"}
+{"id": "L066", "language": "ta", "kind": "spelling", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "ஆன்லைன்ல பனம் கட்டுறேன்"}
+{"id": "L067", "language": "ta", "kind": "spelling", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "ஆடரை கேன்சல் பன்னுங்க"}
+{"id": "L068", "language": "ta", "kind": "spelling", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 afternoon"], "text": "நாளைகு மதியம் அனுப்புங்க"}
+{"id": "L069", "language": "ta", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "day?"], "text": "அண்ணா அது"}
+{"id": "L070", "language": "ta", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["day?", "again"], "text": "சாயங்காலம்"}
+{"id": "L071", "language": "ta", "kind": "incomplete", "reason": "ADDRESS_ISSUE", "stage": "start", "right": ["address?"], "text": "என் சரியான முகவரி"}
+{"id": "L072", "language": "ta", "kind": "incomplete", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?"], "text": "சரி ஆனா ஒரு"}
+{"id": "L073", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 evening"], "text": "செவ்வாய் மாலை, இல்ல இல்ல, வியாழன் மாலை"}
+{"id": "L074", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["+2 afternoon"], "text": "திருப்பி அனுப்புங்க. இருங்க, திருப்பி அனுப்ப வேண்டாம், புதன் மதியம் கொண்டு வாங்க"}
+{"id": "L075", "language": "ta", "kind": "contradicting", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["again", "change?", "day?", "person"], "text": "ஆமா, இல்ல, அதாவது அது இல்ல"}
+{"id": "L076", "language": "ta", "kind": "contradicting", "reason": "COD_NOT_READY", "stage": "start", "right": ["online"], "text": "பணம் இருக்கு. இல்ல பணம் இல்ல, ஆன்லைன்ல கட்டுறேன்"}
+{"id": "L077", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 morning"], "text": "ஹலோ ஆமாங்க நாளை க்கு காலை யில் அனுப்புங்க"}
+{"id": "L078", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "வியாழ கிழமை மதி யம் வீட்டில் இருப்பேன்"}
+{"id": "L079", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "எனக்கு இந்த பொருள் வேண்டாங்க திருப்பி அனுப்பிடுங்க"}
+{"id": "L080", "language": "ta", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "புதன் கிழமை மாலை ஏழு மணி சரியா இருக்கும்"}

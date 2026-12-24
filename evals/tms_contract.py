@@ -152,8 +152,8 @@ def main() -> int:
     with ThreadPoolExecutor(PARTS) as pool:
         results = [result for found in pool.map(part, range(PARTS)) for result in found]
     for check, found in results:
-        wrong += found != check.expected
-        print(f"  {'ok   ' if found == check.expected else 'WRONG'}  {check.what}" + ("" if found == check.expected else f": {found}, not {check.expected}"))
+        wrong += not (good := found == check.expected)
+        print(f"  {'ok   ' if good else 'WRONG'}  {check.what}" + ("" if good else f": {found}, not {check.expected}"))
     stranger = said(lambda: TmsClient(SANDBOX, "not-a-key").get_shipment("X"))
     wrong += stranger != "401"
     print(f"  {'ok   ' if stranger == '401' else 'WRONG'}  a wrong key is refused with {stranger}")
