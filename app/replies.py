@@ -99,11 +99,26 @@ TEXT = {
         "hinglish": "Kis din aayein? Hum in dino aa sakte hain: {days}.",
         "hi": "किस दिन आएँ? हम इन दिनों आ सकते हैं: {days}।",
         "ta": "எந்த நாள் வரலாம்? இந்த நாட்களில் வர முடியும்: {days}."},
+    "one_day": {
+        "en": "We can come on {days}. Does that suit you?",
+        "hinglish": "Hum {days} ko aa sakte hain. Kya yeh theek rahega?",
+        "hi": "हम {days} को आ सकते हैं। क्या यह ठीक रहेगा?",
+        "ta": "{days} அன்று வர முடியும். அது சரியா?"},
+    "only_days": {
+        "en": "Sorry, we can only come on {days}. Does one of these days suit you?",
+        "hinglish": "Sorry, hum sirf in dino aa sakte hain: {days}. Kya inme se koi din theek rahega?",
+        "hi": "माफ़ कीजिए, हम सिर्फ़ इन दिनों आ सकते हैं: {days}। क्या इनमें से कोई दिन ठीक रहेगा?",
+        "ta": "மன்னிக்கவும், இந்த நாட்களில் மட்டுமே வர முடியும்: {days}. இதில் ஏதாவது ஒரு நாள் சரியா?"},
     "need_slot": {
         "en": "What time on {day}: {slots}?",
         "hinglish": "{day} ko kab aayein: {slots}?",
         "hi": "{day} को कब आएँ: {slots}?",
         "ta": "{day} அன்று எப்போது வரலாம்: {slots}?"},
+    "one_slot": {
+        "en": "On {day} we can come in the {slots}. Does that suit you?",
+        "hinglish": "{day} ko hum is time aa sakte hain: {slots}. Kya yeh theek rahega?",
+        "hi": "{day} को हम इस समय आ सकते हैं: {slots}। क्या यह ठीक रहेगा?",
+        "ta": "{day} அன்று இந்த நேரத்தில் வர முடியும்: {slots}. அது சரியா?"},
     "bad_day": {
         "en": "Sorry, we cannot deliver on {day}. We can come on {days}. Which day suits you?",
         "hinglish": "Sorry, {day} ko delivery nahi ho sakti. Hum in dino aa sakte hain: {days}. Kaunsa din theek rahega?",
@@ -216,6 +231,9 @@ TEXT = {
     "order_info": {
         "en": "This is about your {brand} order: {item}, Rs {amount} cash on delivery.", "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount} cash on delivery.",
         "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount} कैश ऑन डिलीवरी।", "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount} பணம் கொடுத்து பெறுதல்."},
+    "order_info_prepaid": {
+        "en": "This is about your {brand} order: {item}, Rs {amount}, to be paid online.", "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount}, online payment.",
+        "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount}, ऑनलाइन भुगतान।", "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount}, ஆன்லைன் கட்டணம்."},
     "about_robot": {
         "en": "I'm an automated assistant, not a person. To reach a person, reply HELP.",
         "hinglish": "Main ek automated assistant hoon, insaan nahi. Kisi insaan se baat karne ke liye HELP likhein.",

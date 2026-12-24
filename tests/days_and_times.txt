@@ -1,0 +1,369 @@
+# What the agent offers after a first message about days and times. "Today" is Monday 21 December 2026, 10:00, so we can come
+# on the 21st, 22nd, 23rd and 24th. The courier found nobody at home.
+#   day? 21 23 24            it asks for the day and offers only these, in its text and on its buttons
+#   time? morning evening    it asks for the day, and once it has one it offers only these times
+#   day?                     it asks for the day and offers all of them: nothing is refused
+#   slot? 22                 it takes the 22nd and asks for the time
+#   confirm 22 evening       it asks for a yes to that day and time
+#   address? then 22         it asks for the address first, and keeps the 22nd
+#   nothing                  it takes nothing from it, and asks again
+
+[Not then: English]
+day? 21 23 24              | Tomorrow won't work, I'm at the hospital all day
+day? 21 23 24              | Please skip tomorrow
+day? 21 23 24              | Anything but tomorrow
+day? 21 22                 | Can't do Wednesday or Thursday
+day? 23 24                 | I'm only back after Tuesday
+slot? 23                   | Nobody's home until Wednesday
+confirm 21 morning         | Any day is okay apart from Thursday
+day? 21 24                 | We're away tomorrow and Wednesday
+day? 21 23 24              | I'd rather not have it tomorrow
+day? 22 23 24              | Not today please, I'm stuck at work
+day? 21 23 24              | Leave tomorrow out, every other day suits me
+day? 21 22 24              | I won't be around on Wednesday
+confirm 21 morning         | Come whenever, just not tomorrow
+day? 23 24                 | sometime after tomorrow would be great
+day? 21 22                 | Before Wednesday if possible
+time? morning afternoon    | Evenings don't work for me
+time? afternoon evening    | Mornings are impossible for me
+confirm 21 afternoon       | Any time except mornings
+day? 21 24                 | tomorrow is bad, so is Wednesday
+day? 21 23 24              | It can't be tomorrow
+day? 21 23 24              | Tomorrow? No way
+day? 21 23 24              | Tomorrow I have a flight, so no
+day? 21 23 24              | cant tmrw sorry
+day? 21 22                 | Wed and Thu are both out for me
+day? 21 23 24              | I'm off to Chennai tomorrow, any other day
+day? 21 22 24              | Please don't send him on Wednesday
+day? 21 22 23              | Thursday doesn't suit, rest are ok
+day? 21 23 24              | nobody will be here tomorrow
+day? 23 24                 | not available till Tuesday night
+time? morning evening      | Afternoon is not possible, I am in meetings
+confirm 21 morning         | I can take it any day this week except Wednesday
+day? 22 23 24              | today is not going to happen
+time? afternoon evening    | Not in the mornings please
+day? 21 23 24              | we will be out the whole day tomorrow
+day? 21 23 24              | House will be locked tomorrow
+day? 21 23 24              | tomorrow we're at a wedding
+day? 21 23 24              | Count me out for tomorrow
+day? 21 23 24              | I've got a doctor's appointment tomorrow, can't be home
+time? afternoon evening    | Any slot but the morning one
+day? 21 22 24              | Let's not do Wednesday
+day? 21 23 24              | Tomorrow my whole family is travelling
+day? 22 23 24              | I finish work late today so not today
+day? 23 24                 | please come once Tuesday is over
+day? 23 24                 | Except for Monday and Tuesday I'm home
+day? 21 22 24              | The shop is shut on Wednesday
+day? 21 23 24              | don't bother coming tomorrow
+day? 21 23 24              | Tomorrow is Christmas, we'll be at church
+
+[Not then: Hinglish]
+confirm 21 morning         | kal ka din chhod do, baaki kabhi bhi
+day? 21 23 24              | kal possible nahi hai yaar
+day? 21 23 24              | kal ghar pe koi nahi hoga
+day? 21 24                 | kal aur parso dono din busy hu
+day? 22 23 24              | aaj nahi ho payega
+confirm 21 morning         | kal ke siwa koi bhi din
+day? 23 24                 | mangalwar ke baad hi aana
+day? 21 22 23              | guruwar se pehle bhej do
+time? afternoon evening    | subah mat aana, main so raha hota hu
+time? morning afternoon    | shaam ko mushkil hai
+day? 21 23 24              | kal to bilkul nahi
+day? 21 22 24              | parso mat bhejna
+day? 21 23 24              | kal rehne do
+day? 21 23 24              | kal nahi chalega bhai
+day? 21 23 24              | kal aane ka koi fayda nahi, ghar band hai
+time? morning evening      | dopahar me mat aana
+confirm 24 morning         | parso ke baad kabhi bhi
+day? 21 23 24              | kal main ghar pe nahi rahunga
+confirm 21 morning         | kal aur parso chhod ke koi bhi din
+day? 21 22 24              | budh ko nahi, baaki din theek hai
+day? 21 23 24              | kal shaadi me jana hai
+time? morning afternoon    | raat ko mat aana
+day? 21 23 24              | kal ghar band rahega
+day? 21 22 23              | thursday se pehle hi bhejna
+day? 24                    | parso ke baad hi free hu
+day? 21 23 24              | kal to main delhi ja raha hu
+day? 21 23 24              | kal nhi hoga
+day? 21 23 24              | kal mera exam hai bhai, kal nahi
+day? 21 23 24              | kal sab log bahar ja rahe hain
+day? 21 24                 | mangal aur budh ko mat aana
+day? 22 23 24              | aaj rehne do
+day? 21 23 24              | kal ke alawa bata do
+day? 21 23 24              | kal office se late aaunga, kal mat bhejo
+time? morning afternoon    | shaam me koi nahi hota ghar pe
+
+[Not then: Hindi]
+day? 21 23 24              | कल नहीं हो पाएगा
+day? 21 23 24              | कल घर पर कोई नहीं रहेगा
+confirm 21 morning         | कल छोड़कर किसी भी दिन
+day? 23 24                 | मंगलवार के बाद भेजिए
+day? 21 22 23              | गुरुवार से पहले चाहिए
+day? 22 23 24              | आज मत भेजिए
+day? 21 22 24              | परसों मैं बाहर हूँ
+day? 21 24                 | कल और परसों दोनों दिन नहीं
+time? afternoon evening    | सुबह मत आइएगा
+time? morning afternoon    | शाम को संभव नहीं है
+confirm 21 morning         | कल के सिवा कभी भी आ जाइए
+day? 21 23 24              | कल तो बिल्कुल नहीं
+day? 21 22 24              | बुधवार को मेरी परीक्षा है
+day? 21 23 24              | कल आने का कोई फ़ायदा नहीं
+day? 21 23 24              | कल मुश्किल है
+day? 21 23 24              | कल घर में ताला रहेगा
+day? 21 24                 | कल और परसों को छोड़कर जब चाहें
+time? morning evening      | दोपहर में मत आना
+day? 21 23 24              | कल हम लोग गाँव जा रहे हैं
+day? 22 23 24              | आज संभव नहीं
+day? 21 22 24              | बुधवार नहीं चलेगा
+confirm 23 morning         | कल के बाद कभी भी
+confirm 21 morning         | शाम के अलावा कभी भी
+day? 21 23 24              | कल हम शहर से बाहर रहेंगे
+day? 21 23 24              | कल की जगह किसी और दिन
+confirm 23 morning         | आज और कल छोड़कर कभी भी
+time? afternoon evening    | सुबह के समय घर पर कोई नहीं होता
+
+[Not then: Tamil]
+day? 21 23 24              | நாளைக்கு முடியாது
+day? 21 23 24              | நாளைக்கு வேண்டாம், வேற நாள் வாங்க
+day? 21 23 24              | நாளை வீட்டில் யாரும் இருக்க மாட்டாங்க
+day? 23 24                 | செவ்வாய்க்கிழமைக்கு அப்புறம் வாங்க
+day? 21 22 23              | வியாழக்கிழமைக்கு முன்னாடி அனுப்புங்க
+day? 22 23 24              | இன்னைக்கு வராதீங்க
+day? 21 24                 | நாளைக்கும் நாளன்னைக்கும் முடியாது
+time? afternoon evening    | காலையில் வராதீங்க
+time? morning afternoon    | மாலை நேரம் வசதிப்படாது
+confirm 21 morning         | நாளை தவிர்த்து எப்ப வேணும்னாலும்
+day? 21 22 24              | புதன்கிழமை எனக்கு பரீட்சை
+day? 21 23 24              | naalaikku mudiyathu
+day? 21 23 24              | naalaikku venam, vera naal vaanga
+time? afternoon evening    | kaalaila varadheenga
+confirm 21 morning         | budhan kizhamai thavira eppo venumnalum vaanga
+day? 21 23 24              | naalaikku veetla yaarum irukka maatanga
+day? 21 23 24              | நாளைக்கு ஊர்ல இருக்க மாட்டேன்
+day? 21 23 24              | நாளைக்கு கல்யாணத்துக்கு போறோம்
+day? 21 22 24              | புதன் வேண்டாம், மத்த நாள் ஓகே
+time? morning evening      | மதியம் வராதீங்க
+confirm 23 morning         | நாளைக்கு அப்புறம் எப்ப வேணாலும்
+day? 22 23 24              | இன்னைக்கு முடியாது சார்
+day? 21 23 24              | naalaikku oorla illa
+confirm 21 morning         | naalaikku thavira endha naalum ok
+day? 22 23 24              | innaikku vendam
+time? morning afternoon    | maalai neram varadheenga
+day? 21 23 24              | நாளைக்கு வந்தா யாரும் இருக்க மாட்டாங்க
+day? 21 22 24              | புதன்கிழமை மட்டும் வேண்டாம்
+time? morning afternoon    | சாயங்காலம் வேண்டாம்
+day? 21 23 24              | naalaikku naan velila poren
+day? 21 22 24              | indha vaaram budhan mattum venam
+
+[A "no", and still they want that day, or refuse nothing: English]
+slot? 22                   | I'm not busy tomorrow
+slot? 22                   | Tomorrow is no problem
+slot? 22                   | Tomorrow? No problem!
+slot? 22                   | Don't forget to come tomorrow
+slot? 22                   | why not tomorrow?
+day?                       | I did not get it today
+slot? 21                   | Nobody came today
+slot? 22                   | Yes tomorrow, I won't be out
+slot? 22                   | I can't wait, bring it tomorrow
+slot? 22                   | no need to call, just come tomorrow
+slot? 22                   | Don't be late tomorrow
+slot? 22                   | I have no work tomorrow so come then
+slot? 23                   | It's not urgent, Wednesday is fine
+slot? 22                   | tomorrow is not a problem
+slot? 22                   | My exam is over, come tomorrow
+slot? 22                   | I'm free after my exam tomorrow
+slot? 22                   | Sorry I was busy today, come tomorrow
+slot? 22                   | There is no one else at home, but I am there tomorrow
+slot? 22                   | Not today but tomorrow
+confirm 22 evening         | Not in the morning, tomorrow evening
+slot? 21                   | I didn't see your call today
+day?                       | You did not come today
+slot? 23                   | Wednesday, not a day later
+slot? 22                   | If not today then tomorrow
+slot? 22                   | Nothing on tomorrow so come over
+slot? 22                   | I'm not going anywhere tomorrow
+slot? 22                   | Tomorrow works, not a problem at all
+slot? 22                   | Don't make me wait till Thursday, come tomorrow
+slot? 22                   | I never got a call today, come again tomorrow
+slot? 22                   | There was no one at home today. Tomorrow then
+slot? 22                   | can't you do tomorrow?
+slot? 24                   | not Wednesday, Thursday
+slot? 22                   | I won't say no to tomorrow
+confirm 22 evening         | it's not too late for tomorrow evening right?
+slot? 22                   | No, tomorrow
+slot? 23                   | No no, I meant Wednesday
+address? then 22           | I'm at home tomorrow, not at office
+slot? 22                   | We're back tomorrow
+slot? 22                   | tomorrow I'll be home all day
+slot? 22                   | I'm in the office today, deliver tomorrow
+slot? 22                   | Nobody told me you were coming. Come tomorrow
+slot? 22                   | I'm working from home tomorrow
+slot? 22                   | Can't wait for tomorrow
+slot? 23                   | Is Wednesday not possible?
+slot? 22                   | My brother will be at home tomorrow
+slot? 22                   | I was out today but I'm in tomorrow
+confirm 22 morning         | tomorrow, no later than noon
+confirm 22 morning         | The gate is closed at night, come tomorrow morning
+address? then 22           | Tomorrow to my office address, I'm at work
+
+[A "no", and still they want that day, or refuse nothing: Hinglish]
+slot? 22                   | kal aa jao koi dikkat nahi
+slot? 22                   | kal busy nahi hu
+day?                       | kal parcel nahi mila
+day?                       | kal koi nahi aaya
+slot? 22                   | kal dikkat nahi hai
+slot? 23                   | kal exam khatam, parso aana
+slot? 22                   | kal zaroor aana, bhoolna mat
+slot? 22                   | kal aana bhoolna mat
+day?                       | aaj nahi aaye aap log
+slot? 22                   | kal free hu, office nahi jana
+slot? 22                   | call mat karna kal seedha aa jana
+slot? 22                   | kal hi bhejo na
+slot? 22                   | kal nahi aa sakte kya?
+slot? 22                   | aaj nahi to kal
+slot? 22                   | kal koi kaam nahi hai, aa jao
+slot? 22                   | kal kahin nahi ja raha, aa jana
+slot? 22                   | aaj koi nahi tha ghar pe, kal aao
+slot? 22                   | nahi nahi, kal aana
+confirm 22 evening         | kal subah nahi ho payega, shaam ko aana
+slot? 22                   | parso nahi kal
+slot? 22                   | kal mat bhoolna
+slot? 22                   | kal aa jana, der mat karna
+slot? 22                   | aaj bahar hu kal aa jao
+slot? 22                   | kal ghar pe hi rahunga
+slot? 22                   | kal main nahi par meri wife ghar pe hogi
+slot? 22                   | kal pakka, aaj time nahi hai
+slot? 22                   | kal aao warna mat aao
+confirm 22 morning         | aaj nahi, kal subah
+address? then 22           | kal office ke address pe, hum office me rahenge
+
+[A "no", and still they want that day, or refuse nothing: Hindi]
+slot? 22                   | कल कोई दिक्कत नहीं है
+nothing                    | कल पार्सल नहीं मिला
+day?                       | कल कोई नहीं आया
+slot? 22                   | कल मैं व्यस्त नहीं हूँ
+slot? 22                   | कल नहीं आ सकते क्या?
+slot? 22                   | कल आ जाइए, कोई बात नहीं
+slot? 22                   | आज नहीं तो कल
+slot? 22                   | कल मुझे कोई काम नहीं है
+slot? 22                   | नहीं, कल आइए
+slot? 22                   | आज घर पर कोई नहीं था, कल आइए
+slot? 22                   | कल ज़रूर आना, भूलना मत
+slot? 22                   | परसों नहीं, कल
+slot? 23                   | कल मत भेजना, परसों ठीक है
+slot? 22                   | कल मैं घर पर ही हूँ
+slot? 22                   | आज बाहर हूँ, कल आ जाइए
+slot? 23                   | कल नहीं तो परसों पक्का
+address? then 22           | कल ऑफिस के पते पर, हम ऑफिस में रहेंगे
+
+[A "no", and still they want that day, or refuse nothing: Tamil]
+slot? 22                   | நாளைக்கு பிரச்சனை இல்ல
+slot? 22                   | நாளைக்கு வரலாம், பரவாயில்லை
+nothing                    | நேற்று யாரும் வரல
+day?                       | இன்னைக்கு யாரும் வரல
+slot? 22                   | நாளைக்கு நான் பிஸி இல்ல
+slot? 22                   | naalaikku problem illa
+slot? 22                   | naalaikku vaanga, call panna vendam
+slot? 22                   | இன்னைக்கு இல்லனா நாளைக்கு
+slot? 22                   | naalaikku vara mudiyaatha?
+slot? 22                   | இல்ல, நாளைக்கு வாங்க
+slot? 22                   | நாளைக்கு எந்த வேலையும் இல்ல, வாங்க
+slot? 22                   | இன்னைக்கு வீட்ல யாரும் இல்ல, நாளைக்கு வாங்க
+slot? 22                   | நாளைக்கு மறக்காம வாங்க
+slot? 22                   | illa, naalaikku vaanga
+slot? 22                   | naalaikku velai illa, vaanga
+slot? 22                   | நாளைக்கு வீட்லதான் இருப்பேன்
+slot? 22                   | இன்னைக்கு வெளியூர்ல இருக்கேன், நாளைக்கு வாங்க
+slot? 22                   | naalaikku free, vaanga
+slot? 22                   | innaikku illa naalaikku
+address? then 22           | நாளைக்கு ஆபீஸ் அட்ரஸுக்கு, நாங்க ஆபீஸ்ல இருப்போம்
+
+[The hour is an edge: before, after, until: English]
+confirm 22 morning         | tomorrow before 12
+confirm 22 morning         | come by 12 tomorrow
+confirm 22 morning         | tomorrow, by noon please
+confirm 22 morning         | tomorrow, no later than noon
+confirm 22 afternoon       | before 5 pm tomorrow
+confirm 22 afternoon       | tomorrow before evening
+confirm 22 afternoon       | tomorrow but not after 5
+confirm 22 afternoon       | don't come after 5 tomorrow
+confirm 22 evening         | tomorrow after 5
+confirm 22 evening         | I'll be home by 6 tomorrow
+confirm 22 evening         | I won't be home before 5 tomorrow
+confirm 22 evening         | not before 5 tomorrow
+confirm 22 afternoon       | tomorrow after 12
+confirm 23 morning         | Wednesday before 11 am
+confirm 22 afternoon       | tomorrow no later than 4
+confirm 22 afternoon       | tomorrow any time before 4
+confirm 22 evening         | don't come in the morning come after 5 tomorrow
+confirm 22 morning         | I can only take it before 11 tomorrow
+confirm 23 evening         | anytime after 6 pm on Wednesday
+confirm 22 afternoon       | Not after 4 please, tomorrow
+confirm 22 evening         | tomorrow, I'm out till 5
+confirm 22 evening         | I am in office until 6 tomorrow, come after that
+confirm 22 afternoon       | nobody will be there after 4 tomorrow
+confirm 22 morning         | deliver by 12 noon tomorrow
+confirm 22 morning         | Tomorrow works, but only till 12
+confirm 22 afternoon       | tomorrow, I am free until 4
+confirm 22 morning         | please try before lunch tomorrow
+confirm 22 evening         | I get back by 7 tomorrow
+confirm 22 evening         | tomorrow evening but before 8
+confirm 22 evening         | don't send anyone before 4 tomorrow
+confirm 22 afternoon       | tomorrow after 12:30
+confirm 22 morning         | we leave home at 1 tomorrow so before that
+
+[The hour is an edge: before, after, until: Hinglish]
+confirm 22 morning         | kal 12 baje se pehle aa jana
+confirm 22 evening         | kal 5 baje ke baad aana
+confirm 22 afternoon       | kal 5 baje ke baad mat aana
+confirm 22 afternoon       | kal shaam se pehle aa jao
+confirm 22 morning         | kal dopahar se pehle bhej do
+confirm 22 evening         | kal 5 baje se pehle mat aana
+confirm 22 afternoon       | kal 4 baje tak aa jana
+confirm 22 evening         | kal 6 baje tak office me hu
+confirm 23 morning         | parso 11 baje se pehle
+confirm 22 evening         | kal shaam se pehle mat aana
+confirm 22 evening         | kal 6 baje ke baad ghar pe rahunga
+confirm 22 evening         | kal 6 ke baad aana
+confirm 22 morning         | kal 12 baje tak bhej do
+confirm 22 afternoon       | main kal 5 baje tak ghar pe hu
+confirm 22 afternoon       | kal 4 baje ke baad koi nahi milega
+confirm 22 evening         | kal 5 baje se pehle ghar nahi aaunga
+confirm 23 evening         | parso shaam 7 baje se pehle
+confirm 22 morning         | kal lunch se pehle aa jana
+confirm 22 morning         | kal subah 11 baje se pehle aana
+confirm 22 evening         | kal 6 baje tak kaam pe rahunga uske baad aana
+
+[The hour is an edge: before, after, until: Hindi]
+confirm 22 morning         | कल 12 बजे से पहले आ जाइए
+confirm 22 afternoon       | कल शाम से पहले भेज दो
+confirm 22 evening         | कल 5 बजे के बाद आइए
+confirm 22 afternoon       | कल 5 बजे के बाद मत आना
+confirm 22 morning         | कल दोपहर से पहले
+confirm 22 evening         | कल 5 बजे से पहले मत आना
+confirm 23 afternoon       | परसों 4 बजे तक भेज दीजिए
+confirm 22 morning         | कल 11 बजे तक आ जाना
+confirm 22 evening         | कल 5 बजे तक ऑफिस में हूँ
+confirm 22 afternoon       | कल 4 बजे के बाद घर पर कोई नहीं होगा
+confirm 23 evening         | परसों 6 बजे के बाद ही आना
+confirm 22 evening         | कल 5 बजे से पहले घर नहीं पहुँचूँगा
+confirm 22 evening         | कल शाम 7 बजे से पहले आ जाना
+
+[The hour is an edge: before, after, until: Tamil]
+confirm 22 morning         | நாளைக்கு 12 மணிக்கு முன்னாடி வாங்க
+confirm 22 morning         | நாளைக்கு 12 மணிக்குள்ள வாங்க
+confirm 22 evening         | நாளைக்கு 5 மணிக்கு மேல வாங்க
+confirm 22 afternoon       | நாளைக்கு 5 மணிக்கு மேல வராதீங்க
+confirm 22 afternoon       | நாளைக்கு சாயங்காலத்துக்கு முன்னாடி வாங்க
+confirm 22 morning         | நாளைக்கு மதியத்துக்கு முன்னாடி வாங்க
+confirm 22 morning         | naalaikku 12 manikku munnadi vaanga
+confirm 22 evening         | naalaikku 5 manikku mela vaanga
+confirm 22 morning         | naalaikku madhiyam munnadi vaanga
+confirm 22 evening         | நாளைக்கு 5 மணி வரைக்கும் ஆபீஸ்ல இருப்பேன்
+confirm 22 morning         | நாளைக்கு 12 மணி வரைக்கும் வீட்ல இருப்பேன்
+confirm 22 evening         | நாளைக்கு 6 மணிக்கு அப்புறம் வாங்க
+confirm 22 afternoon       | நாளைக்கு 4 மணிக்கு மேல வீட்ல யாரும் இருக்க மாட்டாங்க
+confirm 22 evening         | நாளைக்கு 5 மணிக்கு முன்னாடி வேண்டாம்
+confirm 22 evening         | naalaikku 5 manikku munnadi varadheenga
+confirm 22 evening         | naalaikku 6 manikku apram vaanga
+confirm 22 morning         | naalaikku 11 manikulla vaanga
