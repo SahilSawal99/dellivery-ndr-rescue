@@ -63,7 +63,7 @@ python -m evals.restore_drill                                # the database is l
 
 | Check | Result (22 to 24 Dec 2026) |
 |---|---|
-| Unit and integration tests, on SQLite and on PostgreSQL | 2,490 passed on SQLite (one more needs PostgreSQL), 2,475 on PostgreSQL |
+| Unit and integration tests, on SQLite and on PostgreSQL | 2,490 passed on SQLite (one more needs PostgreSQL), 2,491 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 44 passed |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
