@@ -18,6 +18,7 @@ python -m evals.by_language                                  # each language by 
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
 python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
 python -m evals.load_test 100 3                              # 100 customers at once, the TMS taking 3 seconds
+python -m evals.load_test 100 0.2 --limit                    # the same with the TMS's limit of 30 requests a minute
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
 python -m evals.pilot --sandbox                              # the pilot run with the real sandbox, as far as the booking
 python -m evals.tms_contract                                 # does the real sandbox do what our pretend TMS does? Needs TMS_API_KEY
@@ -45,7 +46,7 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 | Database restored from an encrypted backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
 | 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 6.6 s, for a look at the parcel and the booking; health check in under 0.1 s |
 
-The last row leaves out the TMS's limit of 30 requests a minute. With it, 100 customers on one key are a queue: in our simulation 37 were booked in their first answer, the others first heard "not confirmed yet", and all were booked, once, within four minutes.
+The last row leaves out the TMS's limit of 30 requests a minute. With `--limit`, 100 customers on one key are a queue: 37 were booked in their first answer, the others first heard "not confirmed yet", and all were booked, once, after 3.6 minutes. Before the changes for a [busy key](../ARCHITECTURE.md#finding-new-failures-within-the-limit) it was 28, and 6.2 minutes.
 
 ## Whole conversations
 
