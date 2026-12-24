@@ -64,6 +64,33 @@ Percentages are of the customers **contacted**, unless it says something else.
 | What the costs are made of (`messages_sent`, `ai_readings`) | Every message from us, the agent's and the desk's, and every message that the AI model read |
 | AI cost per customer (`ai_cost_usd`) | The exception: what the provider charged for answered calls. 0 today, because no model is connected |
 
+## The charts, and the cases behind them
+
+Every part of a chart can be clicked, and then the list beside it shows exactly the cases that were counted there. Both are made from the same list of cases ([charts.py](../app/charts.py)), and a test compares every number of every chart with its list. Several clicks have to fit together: "Plum" and "Still open" shows the open cases of Plum. The charts themselves keep showing everything.
+
+In the bars, each case has one colour, for where it stands now:
+
+| Colour | Means |
+|---|---|
+| Delivered | The TMS reported the delivery |
+| Booked | The TMS has a new day, and nothing went wrong since. **Not a delivery** |
+| Sent back | The return was accepted, or the parcel went back |
+| Still open | With the agent, waiting for a person, or with a person |
+| Ended, no delivery | Nobody answered, they want no messages, a person closed it without a booking, or the new attempt failed too |
+
+So **Booked** here is lower than the figure **Booked again** above, which also counts the bookings that were delivered since.
+
+| Chart | How it is counted |
+|---|---|
+| Cases by day | By the day the parcel came to us, in India. From 46 days on, by week from Monday to Sunday |
+| How fast they answer | From our first message to their first answer. "None" is no answer yet, also after a minute |
+| When they first answer | The first answer only, by weekday and two hours, in India |
+| Results by | The groups below, the 12 largest |
+
+**What stands out** says only what the numbers carry. The time to an answer and the silent customers need 20 cases. A reason, language, brand or city is named when it has 20 settled cases, is 10 points better or worse than all others together, and the difference is larger than 2.6 standard errors. At most the worst and the best are named. It is a hint where to look, not a proof of the cause.
+
+**Cases in short.** The few sentences about each case are put together from what is stored ([summary.py](../app/summary.py)), not written by an AI model. They can leave something out, but they cannot make anything up. "Confirmed" means that the TMS said so.
+
 ## By reason, language, brand, city and pincode
 
 The same counts in groups. Cities and pincodes show the 12 with the most customers. A pincode is deleted with the address, so older parcels move to "Not known".

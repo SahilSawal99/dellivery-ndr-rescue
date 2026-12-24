@@ -41,6 +41,14 @@ class Figures(DeskCore):
                 *([Conversation.created_at >= midnight(since)] if since else []),
                 *([Conversation.created_at < midnight(until + timedelta(days=1))] if until else [])]
 
+    @staticmethod
+    def _first_told(s, *chosen: ColumnElement[bool]) -> dict[str, datetime]:
+        """When each customer first heard from the agent. On WhatsApp that is when the message was sent, not when we wrote it."""
+        told = case((Message.delivery == "", Message.at), (Message.delivery.in_(("sent", "delivered", "read")), Message.sent_at))
+        rows = s.execute(select(Message.conversation_id, func.min(told)).join(Conversation).where(
+            *chosen, Message.sender == "agent").group_by(Message.conversation_id)).all()
+        return {conversation_id: first for conversation_id, first in rows if first}
+
     def metrics(self, source: str = "pilot", brand: str = "", since: date | None = None, until: date | None = None) -> dict[str, Any]:
         """
         Three figures that must not be mixed up:
@@ -74,9 +82,7 @@ class Figures(DeskCore):
             undelivered, on_whatsapp = s.execute(select(func.count(case((Message.delivery == "failed", 1))), func.count(Message.id)).join(
                 Conversation).where(*chosen, Message.delivery != "")).one()
             ai_readings = s.scalar(select(func.count(Event.id)).where(Event.type == "AI_READ", ours))
-            told = case((Message.delivery == "", Message.at), (Message.delivery.in_(("sent", "delivered", "read")), Message.sent_at))
-            first_told = dict(s.execute(select(Message.conversation_id, func.min(told)).join(Conversation).where(
-                *chosen, Message.sender == "agent").group_by(Message.conversation_id)).all())
+            first_told = self._first_told(s, *chosen)
         did = lambda action: {i for i, a in ok if a == action}
         returned, rescued = did("rto"), did("reattempt") - did("rto")
         minutes = [(utc(r.resolved_at) - utc(r.created_at)).total_seconds() / 60 for r in rows if r.resolved_at]

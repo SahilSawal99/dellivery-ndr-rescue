@@ -48,7 +48,8 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 | POST | `/api/ops/sign-out` | viewer | Ends this session, also for a copy of its cookie |
 | POST | `/api/ops/sign-out-everywhere` | viewer | `{"name"}`. Ends all your sessions, or as an admin a colleague's. Not the demo login |
 | GET | `/api/ops/me` | viewer | Who you are, what you may do, who else is here, and whether the agent is paused |
-| GET | `/api/ops/dashboard` | viewer | What waits now, the figures, results in groups, and what happened last |
+| GET | `/api/ops/dashboard` | viewer | What waits now, the figures, results in groups, what happened last, and `charts` |
+| GET | `/api/ops/cases` | viewer | The cases behind a part of a chart, each with its `story`: a few sentences and the next step. Takes the dashboard's filters, `limit`, and `pick` |
 | GET | `/api/ops/metrics` | viewer | The figures alone. [What each one means](metrics.md) |
 | GET | `/api/ops/pilot` | viewer | Paused or not, incidents, and the pilot beside the time before |
 | POST | `/api/ops/automation` | admin | `{"paused", "reason"}`. Stops the agent, or lets it go on. Not the demo login |
@@ -80,6 +81,8 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 
 **Filters.** `/dashboard` and `/metrics` take `source` (`pilot`, `test`, `demo`), `brand`, `since` and `until`: days in India, both included, about when the parcel came to us. `/conversations` takes `source`, `status`, `reason`, `language`, `brand`, `outcome`, `search`, `limit`, and `only`: `mine`, `late`, `risk`, `urgent`, `replied`, `open` or `people`.
 
+**`/cases`** takes the same filters as `/dashboard`, `limit` (up to 200, normally 20), and `pick` as often as needed: a word, a colon and a value. All of them have to fit. The words are `day` (`2026-12-21`, or `2026-12-21..2026-12-27`), `stage` (`delivered`, `booked`, `returned`, `open`, `ended`), `reply` (`5`, `15`, `60`, `180`, `720`, `later`, `never`), `time` (`0-9` is Monday from 6 pm), `why`, `outcome`, `reason`, `language`, `brand`, `city` and `pincode`. The answer has `total` and `cases`; those who wait for a person come first. The [definitions](metrics.md) are the same as in the charts.
+
 ## Webhooks and monitoring
 
 | | Address | What it does |
@@ -92,4 +95,4 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 
 ## What changed on 24 December 2026
 
-Nothing was removed or renamed. New: `sign-out-everywhere`, `phone-key`, `assign-many`, `incident`, `pilot`, `automation`, `incidents/{incident_id}/close`; the filters `brand`, `since`, `until`, `outcome` and four new words for `only`; `code` at sign-in; `asked_for_person` in the chat.
+Nothing was removed or renamed. New: `cases`, `charts` in the dashboard, `story` in a conversation, `sign-out-everywhere`, `phone-key`, `assign-many`, `incident`, `pilot`, `automation`, `incidents/{incident_id}/close`; the filters `brand`, `since`, `until`, `outcome` and four new words for `only`; `code` at sign-in; `asked_for_person` in the chat.

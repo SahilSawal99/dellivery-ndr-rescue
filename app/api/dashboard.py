@@ -2,13 +2,16 @@
 from datetime import date as Date
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from pydantic import StringConstraints
 
+from ..charts import PICKS
 from .models import NO_NUL, Finding, Pause
 from .site import Site
 
 Source = Literal["pilot", "test", "demo"]
 Brand = Annotated[str, Query(max_length=100, pattern=NO_NUL)]
+Picked = Annotated[str, StringConstraints(max_length=150, pattern=NO_NUL)]
 
 
 def routes(site: Site) -> APIRouter:
@@ -22,6 +25,16 @@ def routes(site: Site) -> APIRouter:
     def dashboard(source: Source = "pilot", brand: Brand = "", since: Date | None = None, until: Date | None = None) -> dict:
         """The days are days in India, both included, and count when the parcel came to us."""
         return desk.dashboard(source, brand, since, until)
+
+    @ops.get("/cases")
+    def cases(source: Source = "pilot", brand: Brand = "", since: Date | None = None, until: Date | None = None,
+              pick: Annotated[list[Picked] | None, Query(max_length=len(PICKS))] = None,
+              limit: Annotated[int, Query(ge=1, le=200)] = 20) -> dict:
+        """The cases behind a part of a chart, each in a few sentences. `pick` is what was clicked, such as `stage:booked`; several must all fit."""
+        picks = [(by, value) for by, _, value in (one.partition(":") for one in pick or [])]
+        if any(by not in PICKS or not value for by, value in picks):
+            raise HTTPException(422, f"A pick is one of {', '.join(PICKS)}, a colon and a value.")
+        return desk.cases(source, brand, since, until, picks, limit)
 
     @ops.get("/pilot")
     def pilot(source: Literal["pilot", "test"] = "pilot") -> dict:

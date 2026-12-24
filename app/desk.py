@@ -11,13 +11,14 @@ from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done,
 from .bookings import state_of
 from .brand_desk import BrandDesk
 from .brands import one_line
+from .charts import Charts
 from .db import AuditLog, Conversation, Incoming, Message, Note, TmsWrite, WebhookEvent, utc
 from .desk_core import NeedsConfirmation, NotAllowed, Taken, iso
 from .escalation import HIGH, NORMAL, PRIORITIES, RESOLUTIONS
-from .figures import Figures
 from .masking import hash_phone
 from .service import SHARED, NotFound, Unconfirmed
 from .shared import Busy
+from .summary import tell
 from .understand import offers_money
 
 MAX_NOTES = 100
@@ -26,7 +27,7 @@ SLOW = {"webhooks": timedelta(minutes=10), "incoming": timedelta(minutes=5), "ou
 __all__ = ["Desk", "NeedsConfirmation", "NotAllowed", "Taken"]
 
 
-class Desk(Figures, BrandDesk):
+class Desk(Charts, BrandDesk):
     # -- reading ------------------------------------------------------------------
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
@@ -82,7 +83,8 @@ class Desk(Figures, BrandDesk):
             writes = s.scalars(select(TmsWrite).where(TmsWrite.conversation_id == c.id).order_by(TmsWrite.id)).all()
             order, source = Order(**c.order), c.source
             rules, new = self.service.rules(s, order), c.state.get("saved_address") or {}
-            detail = {**self._summary(c), "order": c.order, "may": list(rules.actions),
+            story = tell(c, writes, self._first_told(s, Conversation.id == c.id).get(c.id), self.service._now(), self.sla)
+            detail = {**self._summary(c), "story": story, "order": c.order, "may": list(rules.actions),
                       "new_address": ", ".join(filter(None, (new.get(part) for part in ("line1", "landmark", "pincode")))),
                       "suggestions": suggestions(order, c.state, c.status, c.language, rules),
                       "pending_writes": [w.action for w in writes if w.status == "pending"],
