@@ -35,7 +35,7 @@ const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", p
 const WHY = {
   no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", complaint: "Complained about the courier", damaged: "Parcel is damaged", not_understood: "Not understood three times", claim: "Says it is paid, delivered, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
-  tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", paused: "The agent was paused", messages: "Wants fewer messages", no_consent: "No consent for WhatsApp, phone them", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
+  tms_down: "The TMS did not answer", no_link: "Payment link is missing", changed_elsewhere: "Somebody changed the booking in the TMS", paused: "The agent was paused", messages: "Wants fewer messages", no_consent: "No consent for WhatsApp, phone them", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
 };
 const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",

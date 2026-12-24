@@ -238,6 +238,19 @@ def test_prepaid_sends_the_link_from_the_tms_then_books(chat):
     assert c.booked == (TUE, "morning") and c.count("PAYMENT_MODE_CHANGED") == 1
 
 
+@pytest.mark.parametrize("text, yes, says", [
+    ("pay online", "yes", "Our delivery desk will send you the payment link"),
+    ("online pay karna hai", "haan", "Payment link aapko hamari delivery team bhejegi"),
+    ("ऑनलाइन पेमेंट करना है", "हाँ", "लिंक आपको हमारी डिलीवरी टीम भेजेगी"),
+    ("online-la pay panren", "aama", "லிங்க்கை எங்கள் டெலிவரி குழு அனுப்பும்")])
+def test_without_a_link_from_the_tms_nobody_reads_pay_here_and_a_person_sends_it(chat, text, yes, says):
+    c = chat("COD_NOT_READY")
+    c.tms.gives_links = False
+    said = c.says(text, yes)
+    assert says in said and "Pay here" not in said and "pay karein:" not in said and "செலுத்துங்கள்:" not in said
+    assert c.status == "needs_desk" and c.count("PAYMENT_MODE_CHANGED") == 1 and Desk(c.service).conversation(c.id)["desk_reason"] == "no_link"
+
+
 def test_a_return_needs_a_yes_and_can_be_taken_back(chat):
     c = chat("CUSTOMER_REFUSED")
     c.says("cancel it")

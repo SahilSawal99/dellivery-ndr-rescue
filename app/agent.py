@@ -918,6 +918,9 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
             said.append(_done_reattempt(state, lang, rules))
         else:
             said.append(done(order, r, lang, rules))
+    if any(r.action == "prepaid" and not r.response.get("payment_link") for r in results):
+        hand_over(state)
+        return Step([" ".join(said)], status=NEEDS_DESK, note="the TMS gave no payment link")
     hand_over(state, to_desk=False)
     if "rto" in state["done"] or state["booked"]:
         return Step([" ".join(said)], status=RESOLVED)
@@ -930,7 +933,8 @@ def done(order: Order, r: WriteResult, lang: str, rules: Rules) -> str:
     if r.action == "reattempt":
         return say("done_reattempt", lang, rules.tone, when=when(date.fromisoformat(r.payload["date"]), r.payload["slot"], lang))
     if r.action == "prepaid":
-        return say("done_prepaid", lang, link=r.response.get("payment_link") or "")
+        link = r.response.get("payment_link")
+        return say("done_prepaid", lang, link=link) if link else say("done_prepaid_no_link", lang)
     return say(f"done_{r.action}", lang, rules.tone)
 
 

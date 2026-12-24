@@ -21,6 +21,7 @@ class FakeTms:
         self.shipments: dict[str, dict] = {}
         self.unserviceable = {"999999"}
         self.faults: list[str] = []
+        self.gives_links = True  # to pay online
         self.requests: list[tuple[str, str]] = []
         self._by_key: dict[str, tuple[int, dict]] = {}
 
@@ -119,7 +120,7 @@ class FakeTms:
             log("ADDRESS_UPDATED")
         elif action == "payment-mode":
             shipment["payment_mode"] = "PREPAID_PENDING"
-            shipment["payment_link"] = f"https://pay.example/{shipment['awb']}"
+            shipment["payment_link"] = f"https://pay.example/{shipment['awb']}" if self.gives_links else None
             log("PAYMENT_MODE_CHANGED")
         elif action == "rto":
             shipment["status"], shipment["next_attempt"] = "RTO_CONFIRMED", None

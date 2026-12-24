@@ -33,6 +33,7 @@ WHY = {
     "after_booking": ("they wrote again after booking", "Read what they wrote, and change the booking if needed."),
     "tms_refused": ("the TMS refused the change", "Agree on something else with them."),
     "tms_down": ("the TMS did not answer", "Look in the TMS whether the change is there, before you do it again."),
+    "no_link": ("they pay online now, and the TMS gave no payment link", "Find the link in the TMS and send it to them."),
     "changed_elsewhere": ("somebody changed the booking in the TMS", "Tell them what changed, and ask whether it suits them."),
     "paused": ("the agent was paused", "Answer in its place."),
     "messages": ("they want fewer messages", "Agree with them on how to go on."),

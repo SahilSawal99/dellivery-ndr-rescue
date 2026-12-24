@@ -214,6 +214,11 @@ TEXT = {
     "done_prepaid": {
         "en": "Your order is switched to online payment. Pay here: {link}", "hinglish": "Aapka order online payment par switch ho gaya hai. Yahan pay karein: {link}",
         "hi": "आपका ऑर्डर ऑनलाइन भुगतान पर बदल दिया गया है। यहाँ भुगतान करें: {link}", "ta": "உங்கள் ஆர்டர் ஆன்லைன் கட்டணத்திற்கு மாற்றப்பட்டது. இங்கே செலுத்துங்கள்: {link}"},
+    "done_prepaid_no_link": {  # the TMS switched it, and its answer holds no link: a person sends that
+        "en": "Your order is switched to online payment. Our delivery desk will send you the payment link.",
+        "hinglish": "Aapka order online payment par switch ho gaya hai. Payment link aapko hamari delivery team bhejegi.",
+        "hi": "आपका ऑर्डर ऑनलाइन भुगतान पर बदल दिया गया है। भुगतान का लिंक आपको हमारी डिलीवरी टीम भेजेगी।",
+        "ta": "உங்கள் ஆர்டர் ஆன்லைன் கட்டணத்திற்கு மாற்றப்பட்டது. பணம் செலுத்தும் லிங்க்கை எங்கள் டெலிவரி குழு அனுப்பும்."},
     "done_rto": {
         "en": "Done. The order will be sent back and we will not attempt delivery again.", "hinglish": "Ho gaya. Order wapas bhej diya jayega, dobara delivery nahi hogi.",
         "hi": "हो गया। ऑर्डर वापस भेज दिया जाएगा, दोबारा डिलीवरी नहीं होगी।", "ta": "முடிந்தது. ஆர்டர் திருப்பி அனுப்பப்படும், மீண்டும் டெலிவரி முயற்சி இருக்காது."},

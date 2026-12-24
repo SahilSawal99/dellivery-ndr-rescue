@@ -1,0 +1,32 @@
+"""
+Nothing that a customer writes may break the agent. This is a part of `python -m evals.robust`, which does all of it in about a
+minute: here every message we know comes at one point of a conversation, there at all 24.
+"""
+import pytest
+
+from app import agent
+from evals import robust
+
+MESSAGES, PLACES = robust.known_messages(), list(robust.PLACES)
+
+
+@pytest.mark.parametrize("part", range(4))
+def test_every_message_gets_a_whole_answer_wherever_it_comes(part):
+    asked = [(PLACES[n % len(PLACES)], text) for n, text in enumerate(MESSAGES)][part::4]
+    assert len(asked) > 1100 and [f"{place} {text}: {wrong}" for place, text in asked if (wrong := robust.at(place, text))] == []
+
+
+@pytest.mark.parametrize("part", range(4))
+def test_random_conversations_write_only_what_was_in_the_question(part):
+    talks = [robust.conversation(seed, MESSAGES) for seed in range(part, 700, 4)]
+    assert [fault for _, faults in talks for fault in faults] == [] and sum(written for written, _ in talks) > 50
+
+
+def test_the_check_finds_what_it_looks_for():
+    asks = agent.new_state() | {"awaiting": "confirm"}
+    assert robust.unfit(agent.Step(["Please confirm: . Is this correct?"]), asks) == "a half-empty text"
+    assert robust.unfit(agent.Step(["Is this correct?"]), asks) == "a question about nothing" and robust.unfit(agent.Step(), asks) == "silent"
+    tuesday = {"date": "2026-12-22", "slot": "evening"}
+    assert robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, evening")
+    assert not robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, morning")
+    assert robust.can_come(tuesday) and not robust.can_come({"date": "2026-12-27", "slot": "evening"})

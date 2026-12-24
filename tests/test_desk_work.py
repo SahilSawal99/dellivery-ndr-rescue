@@ -69,6 +69,7 @@ def test_a_case_that_solves_itself_is_not_late(chat, desk, monkeypatch):
     ("not understood three times", "not_understood"), ("Return: this brand wants a person to do it", "brand_setting"),
     ("asked: exchange", "question"),
     ("the TMS refused it: BAD_SLOT", "tms_refused"), ("the TMS did not answer, trying again", "tms_down"),
+    ("the TMS gave no payment link", "no_link"),
     ("no reply after one reminder", "no_reply"),
     ("went quiet halfway", "went_quiet"), ("wrote after the booked time", "after_booking"), ("says it is already paid", "claim"), ("?", "other")])
 def test_every_note_has_a_reason(note, code):
