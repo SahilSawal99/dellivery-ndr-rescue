@@ -10,7 +10,7 @@ pytest browser_tests                                         # in a real browser
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples of the brief
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
 python -m evals.fresh                                        # 240 conversations by independent testers. --faults here too
-python -m evals.review                                       # 154 conversations of our own review. --faults here too
+python -m evals.review                                       # 202 conversations of our own reviews. --faults here too
 python -m evals.ai_eval                                      # 320 held-out messages, without and with our own reader; --live adds the AI model
 python -m evals.unclear                                      # 120 unclear messages, with every reader we have
 python -m evals.unseen                                       # 400 more, and 351 questions about a brand's rules
@@ -35,7 +35,7 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 3,541 passed on SQLite (one more needs PostgreSQL), 3,542 on PostgreSQL |
+| Unit and integration tests | 4,045 passed on SQLite (one more needs PostgreSQL), 4,046 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
@@ -60,12 +60,26 @@ A conversation counts as right only if the TMS's own record is right at the end.
 | The same, after more training | 80 | **74** | |
 | The AI agent that wrote the code, reviewing it | 82 | **70** | 81 |
 | The same agent: 72 on the faults of that review, sealed until the fixes were done | 72 | **68**. The code before the fixes: 32 | 72 |
+| The same agent: 48 on [days and hours that do not suit](#days-and-hours-that-do-not-suit), sealed in the same way | 48 | **36**. The code before: 28 | 46 |
 
 **So expect something like three in four real conversations to end right without help, not all of them.** Every miss was then fixed and kept as a test, so the last column says only that nothing got worse.
 
 A miss usually costs one more question or a hand-over, because nothing is written without a yes. But 7 of the first 160 did worse: the customer said yes to a summary that was wrong, and it was saved, mostly extra words in the address. That is why addresses had a review of their own.
 
-One conversation of the review is counted as a miss on purpose: "leave it with the security guard" goes to a person, because the brief says nothing about guards.
+Three of our own 202 still end wrong. One is a miss on purpose: "leave it with the security guard" goes to a person, because the brief says nothing about guards. The two others say "before 1": the agent offers the afternoon, and this customer says yes to it.
+
+## Days and hours that do not suit
+
+"Don't come tomorrow, I have an exam." "Anything but Wednesday." "Before 12." "5 baje ke baad mat aana" (do not come after 5). Each names a day or an hour, and none of them is the wish. The version that was online until the evening of 24 December took most of them for one. So the rules for them were written anew, with sentences in four languages, all written before the code met them. Right means that the agent then offers exactly what suits, in its text and on its buttons.
+
+| At first sight | Sentences | The version before | The new rules |
+|---|---|---|---|
+| A day or a time is refused | 138 | 2 | **89** |
+| There is a "no" in it, and they want that day all the same | 111 | **89** | 81 |
+| An hour is an edge: before, after, until | 38 | 14 | **33** |
+| Whole conversations, sealed until the rules were done | 48 | 28 | **36** |
+
+The second row shows the price: the new rules first took some wishes for a refusal. All these sentences are right now ([days_and_times.txt](../tests/days_and_times.txt)), because the misses were used to correct the rules. So for new wording the last row is the one to trust: **three in four.** A miss usually costs one more question, because the agent reads the day and the time back and books nothing without a yes.
 
 ## Single messages
 
@@ -74,7 +88,7 @@ One conversation of the review is counted as a miss on purpose: "leave it with t
 | 320 held-out ones **at first sight**, in four sets | | **89.8%, 80.0%, 40.6%, 85.0%** right. Nothing written unasked. [The whole report](ai-evaluation.md) |
 | The same 320 now | 91.2% | **94.1%**; wrong action offered 2.8% |
 | 120 unclear ones, worded to be hard | 31 right | **87 right** |
-| 400 more of that kind | 150 right | **348 right** |
+| 400 more of that kind | 153 right | **349 right** |
 | 200 of those at first sight | | **151**, and **158** after more training. The rest came from fixes made after reading the misses |
 | 351 questions about ten made-up brand rules | The right rule for 200, a wrong one for 8, none for 143 | |
 
@@ -87,9 +101,9 @@ The floors in CI stop a change that helps one and hurts another:
 | | English | Hinglish | Hindi | Tamil |
 |---|---|---|---|---|
 | The testers' 240 conversations, after the fixes | 60 of 60 | 60 of 60 | 60 of 60 | 59 of 60 |
-| 400 hard messages, meaning understood | 84 of 100 | 91 of 100 | 85 of 100 | 88 of 100 |
+| 400 hard messages, meaning understood | 84 of 100 | 91 of 100 | 86 of 100 | 88 of 100 |
 | 120 unclear messages, right next step | 18 of 30 | 24 of 30 | 23 of 30 | 22 of 30 |
-| Our reader spoke, and was wrong | 4 of 59 | 7 of 79 | 7 of 74 | 1 of 74 |
+| Our reader spoke, and was wrong | 4 of 59 | 7 of 77 | 7 of 74 | 1 of 74 |
 | A second booking, or a change after one unclear message | 0 | 0 | 0 | 0 |
 
 ## How far to trust this

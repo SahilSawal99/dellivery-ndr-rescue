@@ -41,7 +41,7 @@ Set 3 holds only the two hardest kinds, and was run before the fix for them. Set
 | A change in the TMS that nobody asked for | 0 | **0** | Not run |
 | Missed: a clear wish, not understood | 3.4% | **0.3%** | Not run |
 | Handed to a person | 1.2% | **2.5%** | Not run |
-| Time for one message: average, and the slowest 1 in 20 | 0.5 ms, 0.9 ms | **0.7 ms, 1.2 ms** | Not run |
+| Time for one message: average, and the slowest 1 in 20 | 0.6 ms, 1.3 ms | **0.8 ms, 1.6 ms** | Not run |
 | Cost of AI for one conversation | Rs 0 | **Rs 0** | Not run |
 
 | Our own reader, by language | English | Hinglish | Hindi | Tamil |

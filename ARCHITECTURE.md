@@ -140,6 +140,8 @@ It is tested against a pretend WhatsApp and the examples in Meta's documentation
 
 The rules read every message first. They have to tell apart what looks alike: "can you come tomorrow?" is a wish, "don't come tomorrow" is not, and in "I was at my shop" the shop is no new address. A customer who already has the parcel goes to a person and is never offered a return.
 
+**What does not suit is remembered.** A day or a time that the customer refused is kept with the chat and not offered again, in our text or on the buttons, until they name it themselves. If only one is left, we ask about that one; if none is left, a person takes over. And an hour can be an edge ([when.py](app/when.py)): "before 12" is the morning, "5 baje ke baad mat aana" (do not come after 5) the afternoon, "at work till 5" the evening.
+
 Only when the rules find nothing to act on, and there are words they do not know, does the agent look further:
 
 | Asked in this order | What it is | Leaves the server? |
@@ -256,7 +258,7 @@ erDiagram
         string source "pilot, test or demo"
         string phone_hash "never the number"
         json order "brand, item, amount, reason"
-        json state "the decision so far"
+        json state "the decision so far, and what does not suit"
         string language
         string status
         datetime resolved_at

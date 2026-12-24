@@ -52,6 +52,7 @@ One thing first: **no language model runs on the live site today**, because the 
 ### When a person takes over
 
 - Three messages in a row that got us no further.
+- None of the days that we can offer suits them.
 - The customer asks for a person, or reports damage or a rude courier.
 - They write after the booked time has passed, or want the parcel after sending it back.
 - A business rule says "Then pass it to a person".
@@ -73,7 +74,7 @@ Measured on 351 questions about ten typical shop rules, all written by agents th
 
 | Messages that were not in its training | Rules alone | With our reader | Our reader spoke | and was wrong |
 |---|---|---|---|---|
-| 400, worded to be hard | 150 right | **348 right** | 217 times | 12 times |
+| 400, worded to be hard | 153 right | **349 right** | 215 times | 12 times |
 | 120 older ones, also hard | 31 right | **87 right** | 69 times | 7 times |
 
 **Read these numbers with care.** Some misses among the 400 were read and led to fixes. At first sight, a fresh 200 went from 151 to 158 with the new training. Claude agents wrote the examples, and Claude also wrote the tests. They worked apart, but they sound alike. Real customers will be harder. A wrong reading leads to a wrong question, never to a booking: that takes the customer's yes.

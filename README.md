@@ -45,9 +45,9 @@ Only when `EVAL_HOOKS_ENABLED=true`, as on the live site:
 
 | | Result, 24 December 2026 |
 |---|---|
-| Tests, on SQLite, PostgreSQL and in a real browser | More than 3,500, all passed. Every push runs them |
+| Tests, on SQLite, PostgreSQL and in a real browser | More than 4,000, all passed. Every push runs them |
 | The brief's 300 sample conversations | 300 right, also with a third of the TMS's answers failing |
-| **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code; **70 of 82** in our own review |
+| **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code; **70 of 82** in our own review, and **36 of 48** about days and hours that do not suit |
 | **320 single messages at first sight**, in four sets | **89.8%, 80.0%, 40.6%, 85.0%** right. After the fixes: 94.1% |
 | Changes in the TMS without the customer's yes | None, in all of these |
 | The real TMS sandbox | Behaves as we assume in 17 of 17 checks; 8 of 8 conversations right on the live site |
@@ -118,7 +118,7 @@ The tool is always Claude Code (Claude Opus). [The long version](docs/ai-usage-l
 | 24 Dec 2026 | More training, a blind test, WhatsApp against a pretend one, alerts, production mode, the pilot run |
 | 24 Dec 2026 | Front page with a 3D scene ([three.js](https://threejs.org), not our work, [MIT licence](app/static/three-license.txt)), colours, charts, case summaries |
 | 24 Dec 2026 | Two audits ([24 findings](docs/audit.md), then what works only with a pretend service) and their fixes |
-| 24 Dec 2026 | A review with 82 new conversations: polite questions, days that do not suit, parcels already received, shorter waits at the TMS's limit, and this shorter README |
+| 24 Dec 2026 | A review with 82 new conversations: polite questions, days and hours that do not suit, parcels already received, shorter waits at the TMS's limit, and this shorter README |
 
 ## All documents
 
