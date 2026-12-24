@@ -152,6 +152,7 @@ def test_a_case_in_short_opens_its_conversation_with_the_same_words(desk, sign_i
 
 def test_the_charts_work_with_the_keyboard_and_say_their_numbers(desk, sign_in):
     page = sign_in(desk)
+    expect(cases(page)).to_have_count(4)  # Tab can only stop at a chart that is there
     page.get_by_role("group", name="Split the results by").get_by_role("button", name="Brand").focus()
     page.keyboard.press("Enter")
     for _ in range(3):  # City, Pincode, and then the chart as one stop
