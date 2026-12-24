@@ -87,7 +87,7 @@ class Monitor:
             newest = s.scalar(select(func.max(WebhookEvent.received_at)))
         ai = self._calls(totals, "ai") | {"suspicious": totals["suspicious"], "own_reader": totals["own_reader"]}
         whatsapp = self._calls(totals, "whatsapp") | {"unanswered": totals["whatsapp_unanswered"]}
-        return {"tms": self._calls(totals, "tms"), "ai": ai, "whatsapp": whatsapp,
+        return {"errors": totals["server_error"], "tms": self._calls(totals, "tms"), "ai": ai, "whatsapp": whatsapp,
                 "webhooks": {"accepted": sum(inbox.values()), "refused": totals["webhook_refused"], "repeated": totals["webhook_repeated"],
                              "waiting": inbox.get("new", 0), "failed": inbox.get("failed", 0), "newest": newest}}
 
@@ -98,7 +98,7 @@ class Monitor:
                 "typical_ms": _within(totals, name, 0.5), "slowest_ms": _within(totals, name, 0.95)}
 
     def alerts(self, *, stuck_writes: int, late_cases: int, outreach_stuck: bool, ai_paused: bool, given_up: int = 0,
-               slow: dict[str, int] | None = None) -> list[str]:
+               slow: dict[str, int] | None = None, paused: bool = False) -> list[str]:
         """What somebody should look at now, in plain words. A new one is also written to the log, for the host's alarms."""
         now = self.figures(hours=1)
         found = [text for text, wrong in {
@@ -110,6 +110,8 @@ class Monitor:
             "WhatsApp fails often. Has the token ended?": _bad(now["whatsapp"], enough=5),
             f"{now['whatsapp']['unanswered']} WhatsApp messages from customers could not be answered": now["whatsapp"]["unanswered"],
             f"{now['webhooks']['failed']} webhooks could not be worked on. Polling still finds those parcels": now["webhooks"]["failed"],
+            "The agent is paused. It contacts and answers nobody by itself": paused,
+            "Our own server had unexpected errors in the last hour. The log names them": now["errors"],
             "New failed deliveries could not be read for over an hour": outreach_stuck,
             f"{late_cases} customers have waited too long for a person": late_cases,
         }.items() if wrong]

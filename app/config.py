@@ -57,6 +57,9 @@ class Settings:
     max_auto_contacts: int = 100
     ops_password: str = ""
     ops_users: str = ""
+    ops_totp: str = ""
+    pilot_brand: str = ""
+    pilot_baseline_percent: str = ""
     sample_data: bool = False
     retention_days: int = 90
     queue_retention_days: int = 10
@@ -101,6 +104,9 @@ def load() -> Settings:
         max_auto_contacts=_number("MAX_AUTO_CONTACTS", 100),
         ops_password=os.getenv("OPS_PASSWORD", ""),
         ops_users=os.getenv("OPS_USERS", ""),
+        ops_totp=os.getenv("OPS_TOTP", ""),
+        pilot_brand=os.getenv("PILOT_BRAND", "").strip(),
+        pilot_baseline_percent=str(_number("PILOT_BASELINE_PERCENT", 0, kind=float)) if os.getenv("PILOT_BASELINE_PERCENT", "").strip() else "",
         sample_data=_flag("SAMPLE_DATA", str(os.getenv("OPS_PASSWORD") == DEMO_PASSWORD)),
         retention_days=_number("RETENTION_DAYS", 90),
         queue_retention_days=_number("QUEUE_RETENTION_DAYS", 10, 1),

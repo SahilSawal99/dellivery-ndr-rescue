@@ -11,7 +11,9 @@ from ..config import DEMO_PASSWORD, PRODUCTION, Settings
 from ..desk import Desk
 from ..limits import caller
 from ..links import LinkEnded, NoLink
+from ..pilot import Pilot
 from ..service import SHARED, NotFound, Service
+from ..sessions import Sessions
 
 WHATSAPP_PATH = "/api/webhooks/whatsapp"
 WRONG_LINKS = 20  # in 5 minutes, from one address
@@ -22,7 +24,10 @@ class Site:
     def __init__(self, config: Settings, service: Service) -> None:
         self.config, self.service = config, service
         self.desk, self.pace = Desk(service, config.prices, config.desk_sla_minutes), Pace(config.sleepy_database)
-        self.auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit)
+        service.only_brand = config.pilot_brand
+        self.pilot = Pilot(service, config.prices, config.desk_sla_minutes)
+        self.sessions = Sessions(service.db)
+        self.auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit, self.sessions, config.ops_totp)
         self.per_chat, self.per_caller = service.limit("chat", 60), service.limit("caller", 300)  # a minute
         self._wrong_links = service.limit("wrong chat link", WRONG_LINKS, 300)
         self.webhook_part = webhooks.secret_part(config.app_secret)
@@ -65,6 +70,11 @@ class Site:
                 raise HTTPException(403, f"Your login may not do this. It needs the role {role}.")
             return name
         return check
+
+    def not_the_public_login(self, name: str, what: str) -> None:
+        """Everybody has the demo's password, so what one visitor does there must not spoil it for the others."""
+        if self.is_demo and not name:
+            raise HTTPException(403, f"The public demo login cannot {what}.")
 
     def ops(self) -> APIRouter:
         """A group of console endpoints. Nobody reaches one of them without signing in."""

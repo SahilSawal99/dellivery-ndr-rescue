@@ -105,7 +105,7 @@ def start(site, stop: threading.Event) -> None:
         background(TIDY_SECONDS, "checking for trouble", watch, service.monitor.forget_old)
         if config.retention_days:
             background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(
-                config.retention_days, config.queue_retention_days, config.audit_retention_days), service.counts.forget_old)
+                config.retention_days, config.queue_retention_days, config.audit_retention_days), service.counts.forget_old, site.sessions.forget_old)
         background(WORKER_SECONDS, "writes and reminders", service.finish_pending_writes, service.send_due_reminders)
         if service.channel:
             background(WHATSAPP_SECONDS, "WhatsApp", service.channel.work, service.channel.send_waiting)

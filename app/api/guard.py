@@ -39,6 +39,7 @@ def protect(app: FastAPI, site: Site) -> None:
             response = await limits_and_headers(request, call_next)
         except Exception:
             log.exception("request failed")
+            service.monitor.count("server_error")
             response = JSONResponse({"detail": f"Something went wrong. Please try again. Reference: {request_id}"}, 500)
         response.headers["X-Request-ID"] = request_id
         path = getattr(request.scope.get("route"), "path", "")  # never the real address: it can hold a chat's key

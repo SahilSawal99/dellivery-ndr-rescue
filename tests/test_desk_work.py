@@ -25,10 +25,10 @@ def desk(chat):
     return Desk(chat.service, sla_minutes=60)
 
 
-def web(chat, name="", password="shared-password", **settings):
+def web(chat, name="", password="shared-password", over="http", **settings):
     config = Settings("http://tms", "sqlite://", False, 60, False, tms_api_key="k", app_secret="s",
                       **{"ops_password": "shared-password", "ops_users": USERS, **settings})
-    client = TestClient(create_app(config, service=chat.service))
+    client = TestClient(create_app(config, service=chat.service), base_url=f"{over}://testserver")
     assert client.post("/api/ops/sign-in", json={"name": name, "password": password}).status_code == 200
     return client
 

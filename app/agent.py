@@ -63,6 +63,7 @@ class Order:
     line1: str
     name: str = ""  # the first name, to greet them with
     surname: str = ""  # only to hide it from the AI
+    pincode: str = ""  # for the figures by place. Never sent to the AI
     standard_rules: bool = False  # from the test hooks: ignore the brand's settings
 
 

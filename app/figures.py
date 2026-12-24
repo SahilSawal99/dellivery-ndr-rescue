@@ -1,19 +1,22 @@
 """The figures of the dashboard. All of them are counted from what is stored; docs/metrics.md defines each one."""
 from collections import Counter
 from collections.abc import Callable
-from datetime import datetime
+from datetime import UTC, date, datetime, timedelta
 from statistics import median
 from typing import Any
 
-from sqlalchemy import case, func, select
+from sqlalchemy import ColumnElement, and_, case, func, select
 
+from . import dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING
 from .costs import cost
 from .db import Conversation, Event, Message, TmsWrite, utc
 from .desk_core import DeskCore, iso
-from .escalation import is_late
+from .escalation import HIGH, is_late
 from .service import DELIVERED, OUTCOMES, SAMPLE
 
+MOST_GROUPS = 12  # places in the list, the ones with most customers
+RISK = 0.75  # of the time a person has: from here on a case is about to be late
 GOAL_MINUTES = 30  # "reach every NDR customer within 30 minutes of the failed attempt": client_brief.md
 ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ", "APP_READ", "BRAND_ANSWERED",
            "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
@@ -30,7 +33,15 @@ class Figures(DeskCore):
             answered = set(s.scalars(select(Conversation.source).where(Conversation.customer_replied_at.is_not(None)).distinct()))
         return "test" if "test" in answered and "pilot" not in answered else "pilot"
 
-    def metrics(self, source: str = "pilot") -> dict[str, Any]:
+    @staticmethod
+    def _chosen(source: str, brand: str = "", since: date | None = None, until: date | None = None) -> list[ColumnElement[bool]]:
+        """Which conversations count. Days are days in India, both included, and are about when the parcel came to us."""
+        midnight = lambda day: datetime(day.year, day.month, day.day, tzinfo=dates.IST).astimezone(UTC)
+        return [Conversation.source == source, *([Conversation.order["brand"].as_string() == brand] if brand else []),
+                *([Conversation.created_at >= midnight(since)] if since else []),
+                *([Conversation.created_at < midnight(until + timedelta(days=1))] if until else [])]
+
+    def metrics(self, source: str = "pilot", brand: str = "", since: date | None = None, until: date | None = None) -> dict[str, Any]:
         """
         Three figures that must not be mixed up:
         "rescued": the TMS accepted a re-attempt from us and the parcel was not
@@ -41,29 +52,31 @@ class Figures(DeskCore):
         Everything is counted from what is stored, so a restart changes nothing. "basis" says
         for the figures that could be misread whether somebody confirmed them or we estimate.
         """
+        chosen = self._chosen(source, brand, since, until)
         with self.db.session() as s:
             rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at, Conversation.failed_at,
-                                    Conversation.customer_replied_at, Conversation.outcome, Conversation.desk_since, Conversation.desk_reason,
+                                    Conversation.customer_replied_at, Conversation.outcome, Conversation.outcome_at,
+                                    Conversation.desk_since, Conversation.desk_reason,
                                     Conversation.desk_answered_at, Conversation.resolution, Conversation.ai_cost_usd,
-                                    ).where(Conversation.source == source)).all()
+                                    ).where(*chosen)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
-                Conversation.source == source, TmsWrite.status == "ok")).all()
+                *chosen, TmsWrite.status == "ok")).all()
             contacted = set(s.scalars(select(Message.conversation_id).join(Conversation).where(
-                Conversation.source == source, Message.sender == "agent").distinct()))
+                *chosen, Message.sender == "agent").distinct()))
             sent = s.scalar(select(func.count(Message.id)).join(Conversation).where(
-                Conversation.source == source, Message.sender != "customer"))
-            ours = Event.conversation_id.in_(select(Conversation.id).where(Conversation.source == source))
+                *chosen, Message.sender != "customer"))
+            ours = Event.conversation_id.in_(select(Conversation.id).where(*chosen))
             with_desk = set(s.scalars(select(Event.conversation_id).where(
                 Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours).distinct()))
             desk_cases = len(with_desk)
             writes = dict(s.execute(select(TmsWrite.status, func.count(TmsWrite.id)).join(Conversation).where(
-                Conversation.source == source).group_by(TmsWrite.status)).all())
+                *chosen).group_by(TmsWrite.status)).all())
             undelivered, on_whatsapp = s.execute(select(func.count(case((Message.delivery == "failed", 1))), func.count(Message.id)).join(
-                Conversation).where(Conversation.source == source, Message.delivery != "")).one()
+                Conversation).where(*chosen, Message.delivery != "")).one()
             ai_readings = s.scalar(select(func.count(Event.id)).where(Event.type == "AI_READ", ours))
             told = case((Message.delivery == "", Message.at), (Message.delivery.in_(("sent", "delivered", "read")), Message.sent_at))
             first_told = dict(s.execute(select(Message.conversation_id, func.min(told)).join(Conversation).where(
-                Conversation.source == source, Message.sender == "agent").group_by(Message.conversation_id)).all())
+                *chosen, Message.sender == "agent").group_by(Message.conversation_id)).all())
         did = lambda action: {i for i, a in ok if a == action}
         returned, rescued = did("rto"), did("reattempt") - did("rto")
         minutes = [(utc(r.resolved_at) - utc(r.created_at)).total_seconds() / 60 for r in rows if r.resolved_at]
@@ -88,10 +101,40 @@ class Figures(DeskCore):
                 "cost": cost(self.prices, rescued=len(rescued), **spent),
                 "cost_per_delivered": cost(self.prices, rescued=delivered, **spent)["per_rescue_with_desk"],
                 "desk": self._desk_figures([r for r in rows if r.desk_since]), "speed": self._speed(rows, first_told),
+                "recovery": self._recovery(rows, rescued, with_desk),
                 "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
                 "average_minutes_to_resolve": round(sum(minutes) / len(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
+
+    @staticmethod
+    def _recovery(rows: list, booked: set[str], with_desk: set[str]) -> dict[str, Any]:
+        """
+        How long until the parcel was really delivered, and who got it there: the agent alone, or with
+        a person who had the case at some time. Bookings and deliveries stay apart here too.
+        """
+        hours = [(utc(r.outcome_at) - utc(r.failed_at or r.created_at)).total_seconds() / 3600 for r in rows if r.outcome == DELIVERED]
+        group = lambda theirs: {"customers": len(theirs), "booked": sum(r.id in booked for r in theirs),
+                                "delivered": sum(r.outcome == DELIVERED for r in theirs)}
+        return {"median_hours": round(median(hours), 1) if hours else None, "average_hours": round(sum(hours) / len(hours), 1) if hours else None,
+                "agent_alone": group([r for r in rows if r.id not in with_desk]), "with_a_person": group([r for r in rows if r.id in with_desk])}
+
+    def _at_risk(self) -> ColumnElement[bool]:
+        """Nobody has taken it, and most of the time for that is over, or all of it."""
+        return and_(Conversation.status == NEEDS_DESK, Conversation.desk_since < self.service._now() - timedelta(minutes=RISK * self.sla))
+
+    def _now_open(self, source: str, brand: str) -> dict[str, int]:
+        """What the desk looks at first. It is about this moment, so the chosen days do not count here."""
+        c, open_ = Conversation, Conversation.status.in_((WAITING, NEEDS_DESK, HUMAN))
+        count = lambda condition: func.count(case((condition, 1)))
+        with self.db.session() as s:
+            row = s.execute(select(
+                count(open_).label("pending"), count(and_(c.status == NEEDS_DESK, c.priority == HIGH)).label("urgent"),
+                count(self._at_risk()).label("at_risk"), count(c.customer_replied_at.is_not(None)).label("replied"),
+                count(c.status == WAITING).label("with_agent"), count(c.status.in_((NEEDS_DESK, HUMAN))).label("with_people"),
+                count(c.outcome == "booked").label("booked"), count(c.outcome == DELIVERED).label("delivered"),
+            ).where(*self._chosen(source, brand))).one()
+        return dict(row._mapping)
 
     @staticmethod
     def _speed(rows: list, first_told: dict[str, datetime]) -> dict[str, Any]:
@@ -117,19 +160,20 @@ class Figures(DeskCore):
                 "open": sum(r.status in (NEEDS_DESK, HUMAN) for r in cases), "delivered": sum(r.outcome == DELIVERED for r in cases),
                 "resolutions": dict(Counter(r.resolution for r in cases if r.resolution).most_common())}
 
-    def dashboard(self, source: str = "pilot") -> dict[str, Any]:
-        """The metrics, the same results split by reason, language and brand, and what happened last."""
-        c = Conversation
+    def dashboard(self, source: str = "pilot", brand: str = "", since: date | None = None, until: date | None = None) -> dict[str, Any]:
+        """What waits now, the metrics, the same results in groups, and what happened last."""
+        c, chosen = Conversation, self._chosen(source, brand, since, until)
         with self.db.session() as s:
             rows = s.execute(select(c.id, c.language, c.order["reason"].as_string(), c.order["brand"].as_string(),
-                                    c.customer_replied_at, c.outcome).where(c.source == source)).all()
+                                    c.customer_replied_at, c.outcome, c.order["city"].as_string().label("city"),
+                                    c.order["pincode"].as_string().label("pincode")).where(*chosen)).all()
             ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
-                c.source == source, TmsWrite.status == "ok")).all()
+                *chosen, TmsWrite.status == "ok")).all()
             newest = Event.at if source == SAMPLE else Event.id  # the sample is not written in the order it happened
             # Left out: first contacts, which would push everything else off, and what a TMS line already says.
             latest = s.execute(select(Event, c.order["name"].as_string(), c.order["brand"].as_string()).join(
                 Conversation, Event.conversation_id == c.id).where(
-                c.source == source, Event.type.not_in(ROUTINE)).order_by(newest.desc()).limit(5)).all()
+                *chosen, Event.type.not_in(ROUTINE)).order_by(newest.desc()).limit(5)).all()
         returned = {i for i, action in ok if action == "rto"}
         rescued = {i for i, action in ok if action == "reattempt"} - returned
 
@@ -144,7 +188,10 @@ class Figures(DeskCore):
                 group["returned"] += row.id in returned
             return sorted(groups.values(), key=lambda g: (-g["customers"], g["name"]))
 
-        return {"metrics": self.metrics(source),
-                "groups": {"reason": split(lambda r: r[2]), "language": split(lambda r: r.language), "brand": split(lambda r: r[3])},
+        return {"metrics": self.metrics(source, brand, since, until),
+                "groups": {"reason": split(lambda r: r[2]), "language": split(lambda r: r.language), "brand": split(lambda r: r[3]),
+                           "city": split(lambda r: r.city or "Not known")[:MOST_GROUPS],
+                           "pincode": split(lambda r: r.pincode or "Not known")[:MOST_GROUPS]},
+                "now": self._now_open(source, brand),
                 "activity": [{"id": e.id, "conversation_id": e.conversation_id, "name": name, "brand": brand,
                               "event": e.type, "detail": e.detail, "at": iso(e.at)} for e, name, brand in latest]}

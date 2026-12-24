@@ -12,6 +12,9 @@ class StartRequest(BaseModel):
     tms_api_key: str = Field(min_length=1, max_length=200)
 
 
+NO_NUL = r"^[^\x00]*$"  # PostgreSQL does not take it, and would answer with an error
+
+
 def _storable(text: str) -> str:
     """Without NUL, which PostgreSQL does not take."""
     text = text.replace("\x00", "")
@@ -36,6 +39,25 @@ class DeskMessage(MessageRequest):
 class SignIn(BaseModel):
     name: str = Field("", max_length=30)
     password: str = Field(max_length=200)
+    code: str = Field("", max_length=10)  # from their phone, if their login needs one
+
+
+class Who(BaseModel):
+    name: str = Field("", max_length=30)  # empty: the shared login
+
+
+class Pause(BaseModel):
+    paused: bool
+    reason: Annotated[str, Field(max_length=200)] = ""
+
+
+class NewIncident(BaseModel):
+    kind: Literal["wrong_booking", "duplicate_booking", "privacy", "unauthorised", "wrong_message", "integration", "complaint"]
+    note: str = Field("", max_length=1000)
+
+
+class Finding(BaseModel):
+    finding: Annotated[str, Field(min_length=1, max_length=1000), AfterValidator(_storable)]
 
 
 class NewAddress(BaseModel):
@@ -58,7 +80,7 @@ class BusinessRule(BaseModel):
 
 
 class BrandChoice(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
+    name: str = Field(min_length=1, max_length=100, pattern=NO_NUL)
     tone: Literal["friendly", "formal"]
     languages: list[Literal["en", "hinglish", "hi", "ta"]] = Field(min_length=1, max_length=4)
     actions: list[Literal["prepaid", "address", "rto"]] = Field(max_length=3)
@@ -67,11 +89,19 @@ class BrandChoice(BaseModel):
 
 
 class BrandName(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
+    name: str = Field(min_length=1, max_length=100, pattern=NO_NUL)
 
 
 class Assignment(BaseModel):
     to: str = Field(max_length=30)
+
+
+class ManyCases(Assignment):
+    ids: list[Annotated[str, Field(pattern="^[0-9a-f]{32}$")]] = Field(min_length=1, max_length=100)
+
+
+class Phone(BaseModel):
+    phone: str = Field(min_length=10, max_length=20, pattern=r"^[+()\d\s-]+$")
 
 
 class CaseStep(BaseModel):
@@ -95,5 +125,5 @@ class BrandTrial(BrandChoice):
 
 class TestShipment(BaseModel):
     reason: Reason
-    brand: str = Field("", max_length=100)  # one of ours; empty for whichever the sandbox picks
+    brand: str = Field("", max_length=100, pattern=NO_NUL)  # one of ours; empty for whichever the sandbox picks
     language: Literal["en", "hi", "ta"]

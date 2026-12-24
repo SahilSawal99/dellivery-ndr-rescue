@@ -15,10 +15,13 @@ from .db import AuditLog, Conversation, Incoming, Message, Note, TmsWrite, Webho
 from .desk_core import NeedsConfirmation, NotAllowed, Taken, iso
 from .escalation import HIGH, NORMAL, PRIORITIES, RESOLUTIONS
 from .figures import Figures
+from .masking import hash_phone
 from .service import SHARED, NotFound, Unconfirmed
+from .shared import Busy
 from .understand import offers_money
 
 MAX_NOTES = 100
+PHONE_KEY = "phone:"
 SLOW = {"webhooks": timedelta(minutes=10), "incoming": timedelta(minutes=5), "outgoing": timedelta(minutes=10)}  # when a queue is too slow
 __all__ = ["Desk", "NeedsConfirmation", "NotAllowed", "Taken"]
 
@@ -27,7 +30,8 @@ class Desk(Figures, BrandDesk):
     # -- reading ------------------------------------------------------------------
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
-                      search: str = "", source: str = "pilot", only: str = "", by: str = "", limit: int = 100) -> dict[str, Any]:
+                      search: str = "", source: str = "pilot", only: str = "", outcome: str = "", by: str = "",
+                      limit: int = 100) -> dict[str, Any]:
         """The live list: cases that need a person first, the longest waiting on top, then the most recent."""
         query = select(Conversation).where(Conversation.source == source)
         for column, value in ((Conversation.status, status), (Conversation.language, language),
@@ -35,7 +39,9 @@ class Desk(Figures, BrandDesk):
                               (Conversation.order["brand"].as_string(), brand)):
             if value:
                 query = query.where(column == value)
-        if search:
+        if search.startswith(PHONE_KEY):
+            query = query.where(Conversation.phone_hash == search.removeprefix(PHONE_KEY), Conversation.phone_hash != "")
+        elif search:
             term = search.strip()
             query = query.where(Conversation.awb.icontains(term, autoescape=True)
                                 | Conversation.order["name"].as_string().icontains(term, autoescape=True))
@@ -43,6 +49,16 @@ class Desk(Figures, BrandDesk):
             query = query.where(Conversation.assigned_to == (by or SHARED), Conversation.status.in_((NEEDS_DESK, HUMAN)))
         if only == "late":
             query = query.where(Conversation.status == NEEDS_DESK, Conversation.desk_since < self.service._now() - timedelta(minutes=self.sla))
+        if only == "risk":
+            query = query.where(self._at_risk())
+        if only == "urgent":
+            query = query.where(Conversation.status == NEEDS_DESK, Conversation.priority == HIGH)
+        if only == "replied":
+            query = query.where(Conversation.customer_replied_at.is_not(None))
+        if only == "open":
+            query = query.where(Conversation.status.in_((WAITING, NEEDS_DESK, HUMAN)))
+        if outcome:
+            query = query.where(Conversation.outcome == outcome)
         waits, first = Conversation.status == NEEDS_DESK, Conversation.priority == HIGH
         urgent = case((waits & first, 0), (waits, 1), (Conversation.status == HUMAN, 2), else_=3)
         with self.db.session() as s:
@@ -236,6 +252,22 @@ class Desk(Figures, BrandDesk):
                 self.service._event(s, c, "DESK_ASSIGNED", " ".join(filter(None, [f"to {to}" if to else "to nobody", by and f"by {by}"])))
                 self.service.audit(s, by, "DESK_ASSIGNED", c.awb, f"to {to or 'nobody'}")
 
+    def assign_many(self, ids: list[str], to: str, people: list[str], by: str = "") -> dict[str, Any]:
+        """Each on its own, so that one that cannot be given does not hold up the rest."""
+        given, left = [], []
+        for conversation_id in dict.fromkeys(ids):
+            try:
+                self.assign(conversation_id, to, people, by)
+                given.append(conversation_id)
+            except (NotAllowed, NotFound, Busy) as exc:
+                why = str(exc) if isinstance(exc, NotAllowed) else "It is not there, or somebody is working on it."
+                left.append({"id": conversation_id, "why": why})
+        return {"assigned": given, "not_assigned": left}
+
+    @staticmethod
+    def phone_key(phone: str) -> str:
+        return PHONE_KEY + hash_phone(phone)
+
     def forget(self, conversation_id: str, by: str = "") -> None:
         """Delete what we know about this customer, in all their chats: messages, name, address, number. STOP and the figures stay."""
         with self.db.session() as s:
@@ -283,6 +315,7 @@ class Desk(Figures, BrandDesk):
                 Conversation.source == "pilot", Conversation.status == NEEDS_DESK,
                 Conversation.customer_replied_at.is_not(None),  # who never wrote is a call to make, but is not waiting for us
                 Conversation.desk_since < service._now() - timedelta(minutes=self.sla)))
+            paused = service.paused(s)
             by_state = dict(s.execute(select(Message.delivery, func.count()).where(
                 Message.delivery != "", Message.at > service._now() - timedelta(hours=24)).group_by(Message.delivery)).all())
         figures = service.monitor.figures()
@@ -299,7 +332,7 @@ class Desk(Figures, BrandDesk):
                 "writes": {"pending": pending, "oldest": iso(oldest) if oldest else None, "confirmed_later": tried_again, "refused": refused,
                            "expired": expired, "given_up": dead},
                 "alerts": service.monitor.alerts(stuck_writes=service.stuck_writes(), late_cases=late, outreach_stuck=service.outreach_is_stuck(),
-                                                 ai_paused=ai == "paused", given_up=dead, slow=slow)}
+                                                 ai_paused=ai == "paused", given_up=dead, slow=slow, paused=paused)}
 
     def watch(self, tell: Callable[[str], None]) -> None:
         """

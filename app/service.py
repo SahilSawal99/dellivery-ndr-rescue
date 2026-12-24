@@ -68,7 +68,7 @@ class Service(Bookings, Outcomes, Retention):
             first_name, *other_names = (customer.get("name") or "").split() or [""]
             order = Order(brand=ndr["brand"], item=items[0].get("name", "your item"), amount=ndr["cod_amount"],
                           reason=ndr["reason_code"], remark=ndr.get("courier_remark") or "",
-                          city=ndr["address"]["city"], line1=ndr["address"]["line1"],
+                          city=ndr["address"]["city"], pincode=str(ndr["address"].get("pincode") or "")[:10], line1=ndr["address"]["line1"],
                           name=first_name, surname=" ".join(other_names), standard_rules=standard_rules)
             language = customer.get("preferred_language")
             language = language if language in LANGUAGES else None
@@ -157,6 +157,16 @@ class Service(Bookings, Outcomes, Retention):
                     return []  # opted out: never again. Human: the desk is talking, but STOP still counts.
                 order = Order(**c.order)
                 rules = self.rules(s, order)
+                if c.source == "pilot" and self.paused(s) and not (kind == "text" and understand(text).stop):
+                    replies = []
+                    if c.status != NEEDS_DESK:  # told once that a person will answer
+                        c.state = {**c.state}
+                        agent.hand_over(c.state)
+                        self.to_desk(s, c, "the agent is paused")
+                        self._say(s, c, replies := say("to_desk", rules.language(c.language)))
+                        replies = [replies]
+                    finished(s)
+                    return replies
 
             state, tms = dict(c.state), self._tms_of(c)
             ask_ai = partial(self.reader.read, conversation_id, rules=rules, brand=order.brand) if self.reader else None
@@ -213,6 +223,8 @@ class Service(Bookings, Outcomes, Retention):
         """Silence, at any point of the chat: one reminder. Still silent: the desk. Never a second reminder."""
         cutoff, count = self._now() - self.reminder_after, 0
         with self.db.session() as s:
+            if self.paused(s):
+                return 0
             ids = s.scalars(select(Conversation.id).where(
                 Conversation.status == WAITING, Conversation.updated_at <= cutoff, Conversation.source != SAMPLE)).all()
         for conversation_id in ids:
@@ -252,6 +264,10 @@ class Service(Bookings, Outcomes, Retention):
         `per_run` contacts this uses about 13 of the 30 requests a minute,
         leaving the rest for customers who are replying.
         """
+        with self.db.session() as s:
+            if self.paused(s):
+                self.outreach, self._polled_at = "paused", self._now()
+                return 0
         left = self._contacts_left(max_contacts)
         budget, started = min(per_run, left), 0
         if budget <= 0:
@@ -290,4 +306,5 @@ class Service(Bookings, Outcomes, Retention):
             names = {f"ndr:{owner}:{r['ndr_id']}": r["ndr_id"] for r in rows for owner in ("pilot", self.vault.fingerprint(api_key))}
             seen = {names[name] for name in s.scalars(select(Claim.name).where(Claim.name.in_(names)))}
             removed = set(s.scalars(select(BrandSettings.brand).where(BrandSettings.active.is_(False))))
-        return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs and r.get("brand") not in removed]
+        return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs and r.get("brand") not in removed
+                and self.only_brand in ("", r.get("brand"))]

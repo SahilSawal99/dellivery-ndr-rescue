@@ -13,6 +13,7 @@ from .db import (
     Conversation,
     Credential,
     Event,
+    Incident,
     Incoming,
     Message,
     Note,
@@ -125,7 +126,7 @@ class Retention(Core):
         """
         for c in old:
             c.credential_id, c.phone_hash, c.user_hash = None, "", ""
-            c.order = {**c.order, "name": "", "surname": "", "line1": "", "remark": ""}
+            c.order = {**c.order, "name": "", "surname": "", "line1": "", "pincode": "", "remark": ""}
             c.state = {**agent.new_state(), "done": c.state["done"], "booked": c.state["booked"]}
             if c.status in (WAITING, NEEDS_DESK, HUMAN):
                 c.status, c.desk_since = CLOSED, c.desk_since if c.desk_answered_at else None
@@ -137,6 +138,7 @@ class Retention(Core):
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.action == "address").values(payload={}))
         s.execute(update(TmsWrite).where(TmsWrite.conversation_id.in_(ids), TmsWrite.status.in_(("pending", "dead"))).values(status="expired"))
         s.execute(delete(Note).where(Note.conversation_id.in_(ids)))
+        s.execute(update(Incident).where(Incident.conversation_id.in_(ids)).values(note="", finding=""))  # that it happened stays
         s.flush()
         s.execute(delete(Credential).where(Credential.id.not_in(
             select(Conversation.credential_id).where(Conversation.credential_id.is_not(None)))))  # keys nobody needs any more

@@ -19,6 +19,7 @@ from .db import (
     Event,
     Message,
     OptOut,
+    Switch,
     TmsWrite,
     upsert,
     utc,
@@ -82,6 +83,7 @@ class Core:
         self._last_page = 0
         self._bad_ndrs: set[str] = set()  # could not be read, so do not try them on every run
         self.outreach = "off"  # for /ready
+        self.only_brand = ""  # a pilot begins with one brand (PILOT_BRAND)
         self.channel = None  # WhatsApp, if it is set up (channel.make). Without it, and for tests, everything is the web chat
         self.monitor = monitor or Monitor(db)
         self.links = Links(db, self._now, link_days)
@@ -150,6 +152,10 @@ class Core:
     def _agent_texts(s, conversation_id: str) -> list[str]:
         return list(s.scalars(select(Message.text).where(
             Message.conversation_id == conversation_id, Message.sender == "agent").order_by(Message.id)))
+
+    def paused(self, s) -> bool:
+        """Has somebody stopped the agent (pilot.py)?"""
+        return bool((row := s.get(Switch, "agent paused")) and row.on)
 
     # -- the desk, and STOP ---------------------------------------------------------------
 

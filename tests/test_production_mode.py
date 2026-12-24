@@ -62,7 +62,7 @@ def test_a_setting_that_makes_no_sense_stops_the_start(monkeypatch, name, value)
 
 
 def test_in_production_there_are_no_docs_hooks_or_test_deliveries(chat):
-    ritu = web(chat, "ritu", "long-password-2", app_env="production")
+    ritu = web(chat, "ritu", "long-password-2", app_env="production", over="https")  # its cookie is only sent back over https
     for path in ("/docs", "/redoc", "/openapi.json"):
         assert ritu.get(path).status_code == 404
     assert ritu.post("/api/eval/conversations", json={"awb": "A1", "tms_api_key": "k"}).status_code in (404, 405)

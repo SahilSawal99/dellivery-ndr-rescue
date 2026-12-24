@@ -93,7 +93,8 @@ class Outcomes(Core):
                 words = lambda slot: f"{slot['date']} {slot['slot']}" if slot else "nothing"
                 # From the booked day on a return is how the delivery ended, and nothing was undone.
                 ended = change == "returned" and (before is None or before["date"] <= dates.today().isoformat())
-                self._event(s, c, "PARCEL_RETURNED" if ended else f"BOOKING_{change.upper()}", f"was {words(before)}" + (f", now {words(now)}" if now else ""), source,
+                what = f"was {words(before)}" + (f", now {words(now)}" if now else "")
+                self._event(s, c, "PARCEL_RETURNED" if ended else f"BOOKING_{change.upper()}", what, source,
                             _said_at(shipment, *{"returned": ("RTO_CONFIRMED",), "moved": ("REATTEMPT_SCHEDULED",)}.get(change, ())))
                 c.tms_status, c.outcome_checked_at = str(shipment.get("status"))[:40], self._now()
                 c.outcome, c.outcome_at = {"moved": BOOKED, "returned": RETURNED}.get(change, ""), self._now()
@@ -162,6 +163,9 @@ class Outcomes(Core):
 
     def _follow_up(self, news: WebhookEvent, api_key: str, max_contacts: int) -> str:
         if news.kind.startswith("ndr"):
+            with self.db.session() as s:
+                if self.paused(s):
+                    return "skipped"  # polling finds it again once the agent goes on
             ndr = self.tms(api_key).get_ndr(news.awb)
             if ndr is None:
                 raise NotFound(news.awb)

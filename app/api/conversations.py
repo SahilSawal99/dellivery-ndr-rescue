@@ -7,10 +7,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from ..desk import NotAllowed
 from ..tms import TmsError
-from .models import Assignment, CasePriority, CaseStep, DeskAction, DeskMessage, NewNote, TestShipment
+from .models import NO_NUL, Assignment, CasePriority, CaseStep, DeskAction, DeskMessage, ManyCases, NewIncident, NewNote, Phone, TestShipment
 from .site import Site
 
 log = logging.getLogger(__name__)
+Word = Annotated[str, Query(max_length=200, pattern=NO_NUL)]
+Only = Literal["", "mine", "late", "risk", "urgent", "replied", "open"]
+Outcome = Literal["", "booked", "out_for_delivery", "delivered", "failed_again", "returned"]
 
 
 def routes(site: Site) -> APIRouter:
@@ -19,11 +22,31 @@ def routes(site: Site) -> APIRouter:
     for_everyone = service.limit("test shipments", 10)  # a minute
 
     @ops.get("/conversations")
-    def list_conversations(status: str = "", reason: str = "", language: str = "", brand: str = "",
-                           search: str = "", source: Literal["pilot", "test", "demo"] = "pilot", only: Literal["", "mine", "late"] = "",
+    def list_conversations(status: Word = "", reason: Word = "", language: Word = "", brand: Word = "",
+                           search: Word = "", source: Literal["pilot", "test", "demo"] = "pilot", only: Only = "", outcome: Outcome = "",
                            limit: Annotated[int, Query(ge=1, le=1000)] = 100, by: str = Depends(signed_in)) -> dict:
-        return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only, by=by,
-                                  limit=limit)
+        return desk.conversations(status=status, reason=reason, language=language, brand=brand, search=search, source=source, only=only,
+                                  outcome=outcome, by=by, limit=limit)
+
+    @ops.post("/phone-key")
+    def phone_key(body: Phone, by: str = Depends(signed_in)) -> dict:
+        """
+        We keep no phone numbers, only a keyed hash of each. This makes the same hash of a full number, for the
+        search. By POST, because an address with a number in it would stay in the logs of every server on the way.
+        """
+        return {"key": desk.phone_key(body.phone)}
+
+    @ops.post("/conversations/assign-many")
+    def assign_many(body: ManyCases, by: str = Depends(agent)) -> dict:
+        """Give several cases to one person. Those that cannot be given are named, and the others are done."""
+        return desk.assign_many(body.ids, body.to, site.workers, by)
+
+    @ops.post("/conversations/{conversation_id}/incident")
+    def report_incident(conversation_id: str, body: NewIncident, by: str = Depends(agent)) -> dict:
+        """A serious one in the pilot pauses the agent at once."""
+        if desk.conversation(conversation_id)["source"] == "pilot":
+            site.not_the_public_login(by, "report an incident in the pilot, because that stops the agent")
+        return {"paused": site.pilot.report(conversation_id, body.kind, body.note, by), **desk.conversation(conversation_id)}
 
     @ops.get("/conversations/{conversation_id}")
     def one_conversation(conversation_id: str) -> dict:
@@ -55,8 +78,7 @@ def routes(site: Site) -> APIRouter:
 
     @ops.post("/conversations/{conversation_id}/delete-personal-data")
     def delete_personal_data(conversation_id: str, by: str = Depends(admin)) -> dict:
-        if site.is_demo and not by:
-            raise HTTPException(403, "The public demo login cannot delete anything.")
+        site.not_the_public_login(by, "delete anything")
         desk.forget(conversation_id, by)
         return desk.conversation(conversation_id)
 

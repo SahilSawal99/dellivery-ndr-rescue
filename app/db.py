@@ -216,6 +216,39 @@ class Claim(Base):
     at: Mapped[datetime]
 
 
+class SessionMark(Base):
+    """A session that was ended, or a one-time code that was used (sessions.py)."""
+    __tablename__ = "session_marks"
+    name: Mapped[str] = mapped_column(String(80), primary_key=True)
+    at: Mapped[float] = mapped_column(index=True)
+
+
+class Switch(Base):
+    """Something that people turn on and off while the server runs. For now only the agent's pause (pilot.py)."""
+    __tablename__ = "switches"
+    name: Mapped[str] = mapped_column(String(20), primary_key=True)
+    on: Mapped[bool]
+    reason: Mapped[str] = mapped_column(String(200))
+    by: Mapped[str] = mapped_column(String(30))
+    at: Mapped[datetime]
+
+
+class Incident(Base):
+    """Something that went wrong with a customer, and what came of it (pilot.py). A person writes it down."""
+    __tablename__ = "incidents"
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id"), index=True)
+    awb: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(20))
+    note: Mapped[str] = mapped_column(Text)
+    stopped: Mapped[bool]  # did it pause the agent?
+    by: Mapped[str] = mapped_column(String(30))
+    at: Mapped[datetime]
+    closed_at: Mapped[datetime | None]
+    closed_by: Mapped[str] = mapped_column(String(30), default="", server_default="")
+    finding: Mapped[str] = mapped_column(Text, default="", server_default="")
+
+
 class Lease(Base):
     """A lock that ends by itself (shared.py)."""
     __tablename__ = "leases"
