@@ -1,0 +1,36 @@
+# A server for real customers, apart from the public demo (render.yaml). It has never been used.
+# In Render: New, Blueprint, this repository, and this file's name as the path. It needs a paid plan and a database
+# of its own, never the demo's. The server refuses to start until every secret below is good, and contacts nobody
+# until the list under System is complete. All steps: docs/deployment.md, "Setting up production".
+services:
+  - type: web
+    name: ndr-production
+    runtime: docker
+    plan: starter  # does not sleep
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: "off"  # a person decides when customers get a new version
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: DATABASE_URL, sync: false }  # a new PostgreSQL database
+      - { key: TMS_BASE_URL, sync: false }  # the production TMS, from Dellivery
+      - { key: TMS_API_KEY, sync: false }
+      - { key: TMS_WEBHOOK_SECRET, sync: false }  # empty until the TMS can sign
+      - { key: APP_SECRET, generateValue: true }
+      - { key: CREDENTIAL_KEYS, sync: false }  # 2027= and the output of: openssl rand -base64 32
+      - { key: OPS_USERS, sync: false }  # a login for each person
+      - { key: OPS_TOTP, sync: false }  # a one-time code for each admin: python -m app.auth name
+      - { key: EVAL_HOOKS_ENABLED, value: "false" }
+      - { key: SAMPLE_DATA, value: "false" }
+      - { key: PILOT_BRAND, sync: false }
+      - { key: PILOT_BASELINE_PERCENT, sync: false }
+      - { key: MAX_AUTO_CONTACTS, value: "50" }
+      - { key: AUTO_STOP, value: "true" }
+      - { key: ALERT_URL, sync: false }
+      - { key: WHATSAPP_TOKEN, sync: false }
+      - { key: WHATSAPP_PHONE_NUMBER_ID, sync: false }
+      - { key: WHATSAPP_APP_SECRET, sync: false }
+      - { key: WHATSAPP_VERIFY_TOKEN, generateValue: true }
+      - { key: WHATSAPP_TO, sync: false }  # first only your own number
+      - { key: WHATSAPP_CONSENT_REQUIRED, value: "true" }
+      - { key: RETENTION_DAYS, value: "90" }

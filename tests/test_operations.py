@@ -92,3 +92,15 @@ def test_the_consoles_scripts_do_not_overwrite_each_other():
     named = [name for file in sorted((ROOT / "app/static").glob("console*.js"))
              for name in re.findall(r"^(?:async )?(?:function|const|let) (\w+)", file.read_text(encoding="utf-8"), re.M)]
     assert len(named) > 100 and not {name for name in named if named.count(name) > 1}
+
+
+def test_the_plan_for_production_is_safe_and_holds_no_secret():
+    plan = (ROOT / "render.production.yaml").read_text()
+    fixed = dict(re.findall(r'key: (\w+), value: "?([^"} ]+)"?', plan))
+    asked = set(re.findall(r"key: (\w+), (?:sync: false|generateValue: true)", plan))
+    assert fixed == {"APP_ENV": "production", "EVAL_HOOKS_ENABLED": "false", "SAMPLE_DATA": "false", "MAX_AUTO_CONTACTS": "50", "AUTO_STOP": "true",
+                     "WHATSAPP_CONSENT_REQUIRED": "true", "RETENTION_DAYS": "90"}
+    assert {"DATABASE_URL", "TMS_BASE_URL", "TMS_API_KEY", "APP_SECRET", "CREDENTIAL_KEYS", "OPS_USERS", "OPS_TOTP", "PILOT_BRAND",
+            "PILOT_BASELINE_PERCENT", "ALERT_URL", "WHATSAPP_TOKEN", "WHATSAPP_APP_SECRET"} <= asked
+    explained = set(re.findall(r"^#? ?([A-Z_]+)=", (ROOT / ".env.example").read_text(), re.M))
+    assert (asked | set(fixed)) <= explained
