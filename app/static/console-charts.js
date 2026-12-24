@@ -215,6 +215,10 @@ function showTip(node, x, y) {
   $("tip").style.top = `${Math.max(8, Math.min(innerHeight - height - 8, y - height / 2))}px`;
   showTip.node = node;
 }
+function showTipBeside(node) {
+  const { right, top, height } = node.getBoundingClientRect();
+  showTip(node, right, top + height / 2);
+}
 function hideTip() { $("tip").hidden = true; }
 
 $("dashboard").addEventListener("pointermove", (event) => {
@@ -222,15 +226,16 @@ $("dashboard").addEventListener("pointermove", (event) => {
   if (node && tips.has(node)) showTip(node, event.clientX, event.clientY); else hideTip();
 });
 $("dashboard").addEventListener("pointerleave", hideTip);
-$("dashboard").addEventListener("scroll", hideTip, { passive: true });
+$("dashboard").addEventListener("scroll", () => { // Tab scrolls to a chart after it has the focus, and its note has to stay
+  const node = document.activeElement;
+  if (!$("tip").hidden && tips.has(node) && node.matches(":focus-visible")) showTipBeside(node); else hideTip();
+}, { passive: true });
 $("dashboard").addEventListener("focusout", hideTip);
 $("dashboard").addEventListener("focusin", ({ target }) => {
   if (!tips.has(target)) return;
   target.closest(".marks").querySelectorAll('[tabindex="0"]').forEach((node) => { node.tabIndex = -1; });
   target.tabIndex = 0;
-  if (!target.matches(":focus-visible")) return;
-  const { right, top, height } = target.getBoundingClientRect();
-  showTip(target, right, top + height / 2);
+  if (target.matches(":focus-visible")) showTipBeside(target);
 });
 $("dashboard").addEventListener("keydown", (event) => {
   if (event.key === "Escape") hideTip();

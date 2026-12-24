@@ -160,6 +160,8 @@ def test_the_charts_work_with_the_keyboard_and_say_their_numbers(desk, sign_in):
     first = page.locator("#by-group [data-by]").first
     expect(first).to_be_focused()
     expect(page.get_by_role("tooltip")).to_contain_text("Cases2")
+    page.locator("#dashboard").dispatch_event("scroll")  # as when Tab brings a chart into view
+    expect(page.get_by_role("tooltip")).to_contain_text("Cases2")
     page.keyboard.press("ArrowDown")
     expect(page.locator("#by-group [data-by]").nth(1)).to_be_focused()
     page.keyboard.press("Escape")
