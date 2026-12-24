@@ -6,7 +6,7 @@
 |---|---|
 | `/health` | The server is up. Render restarts it when this fails |
 | `/ready` | The database answers and no TMS write has been stuck for over an hour. Otherwise 503, with the reason. It also says whether the AI reader is on, off or paused, and whether new failures are being contacted (`outreach`: on, off, or limit reached). 503 too when none could be read for over an hour |
-| [The uptime check](../.github/workflows/uptime.yml) | Asks the live `/ready` every 3 hours. GitHub emails the owner when it fails |
+| [The uptime check](../.github/workflows/uptime.yml) | Asks the live `/ready`. GitHub emails the owner when it fails. We ask for it every hour, but GitHub's timer is not punctual: asked for every 3 hours, it came after 5 to 9. So that email can be hours late |
 | The console, **System** | How the TMS, the AI, webhooks and waiting writes do, and what somebody should look at now. Each new alert is also written to the log as `ALERT:`. With `ALERT_URL`, it goes to the team's chat (below) |
 | The console, **Dashboard** | **Needs a person** should not keep growing. Also how many were contacted, booked and delivered, and what each costs |
 
@@ -57,7 +57,7 @@ Make an "incoming webhook" in Slack, Google Chat or another chat that accepts `{
 
 Every morning from 9, yesterday's figures of the pilot go there too: new, contacted, booked, delivered, failed again, returned, to a person, STOP, incidents, and how often the TMS and WhatsApp failed.
 
-The address is a secret: whoever has it can write in your chat. And a server that is down cannot send an alert, so keep the uptime check as well.
+The address is a secret: whoever has it can write in your chat. And a server that is down cannot send an alert. The uptime check above can be hours late, so for a real pilot let a service outside ask `/ready` every few minutes.
 
 ## A brand's business rules
 

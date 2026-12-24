@@ -54,7 +54,7 @@ It starts, but **contacts nobody** until the list under **System** is complete: 
 2. In Render: **New**, **Blueprint**, this repository, and `render.production.yaml` as the file. It needs a paid plan: a free server sleeps.
 3. Render asks for each secret. [.env.example](../.env.example) says how to make each. Keep `APP_SECRET`, `CREDENTIAL_KEYS` and `BACKUP_KEY` in the password manager.
 4. If the server does not start, its log names the setting that is not safe.
-5. Set up [the nightly backup](operations.md#backups), restore one into an empty database, and let a service outside of Render ask `/ready` every few minutes. The uptime check of this repository looks at the demo only, every 3 hours.
+5. Set up [the nightly backup](operations.md#backups), restore one into an empty database, and let a service outside of Render ask `/ready` every few minutes. The uptime check of this repository looks at the demo only, and [can be hours late](operations.md#is-it-working).
 6. New versions do not go live by themselves here. Look at them on the demo first, make a backup, then choose **Manual Deploy**.
 
 ## Render and Neon (what we use: no card needed)
