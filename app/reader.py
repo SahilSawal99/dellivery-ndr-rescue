@@ -46,7 +46,8 @@ INTENTS = {
     "return": ("does not want it", "does not want the parcel any more, or never ordered it"),
     "pay_online": ("wants to pay online", "wants to pay online, by card or by UPI instead of in cash, or asks if that is possible"),
     "new_address": ("has a new address", "has moved, or wants it at another place"),
-    "person": ("needs a person", "has a problem only a person can solve, such as a damaged parcel, a rude courier, or leaving it with a neighbour"),
+    "person": ("needs a person", "has a problem only a person can solve, such as a damaged parcel, one they already have, a rude courier, "
+                                 "or leaving it with a neighbour"),
     "already_paid": ("has already paid", "says the money was already paid"),
     "wrong_number": ("is the wrong person", "says we are writing to the wrong person"),
     "which_order": ("asks about the order", "asks what the parcel is, who we are, how much to pay, or when it will come"),

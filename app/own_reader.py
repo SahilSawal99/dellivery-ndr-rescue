@@ -20,6 +20,7 @@ from .reader import Reading
 FILE = Path(__file__).with_name("own_reader.json")
 SURE = 0.5
 SURER = 0.6  # to put in doubt what the rules found (agent.doubtful)
+SURE_OF_A_DAY = 0.7  # that a question with a day in it, which may be small talk, is about the delivery
 SILENT = {"unclear", "angry"}  # closing a chat on somebody who was not angry costs too much for a guess
 
 

@@ -24,7 +24,7 @@ WHY = {
     "went_quiet": ("they stopped answering halfway", "Take it over and ask once more, or decide with the brand."),
     "wants_person": ("they asked for one", "Take it over and write to them."),
     "not_understood": ("the agent did not understand them", "Read their messages and answer them."),
-    "claim": ("they say it is paid, or not theirs", "Check that with the brand, then answer them."),
+    "claim": ("they say it is paid, already delivered, or not theirs", "Check that with the brand, then answer them."),
     "question": ("a business rule passes their question on", "Answer their question."),
     "brand_setting": ("the brand wants a person to do this", "Do what the customer asked for, or explain why not."),
     "after_booking": ("they wrote again after booking", "Read what they wrote, and change the booking if needed."),

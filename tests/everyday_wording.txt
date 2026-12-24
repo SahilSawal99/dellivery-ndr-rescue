@@ -1,0 +1,440 @@
+# What the agent does with each first message. "Today" is Monday 21 December 2026, 10:00, and the courier found nobody at home,
+# unless the message starts with "refused:", "address:" or "cash:" for the other reasons.
+#   confirm 22 evening   it asks for a yes to that day and time       rto?      it asks whether to send the order back
+#   slot? 22             it asks for the time on the 22nd             address?  it asks for the address, or the rest of it
+#   day?                 it asks for the day                          claim     a person has to look at what they say
+#   nothing              it takes nothing from it, and asks again     no day, no claim: anything but that
+
+[A day, asked politely]
+slot? 23                   | can you come on wednesday?
+slot? 24                   | is thursday possible?
+slot? 23                   | wednesday ok?
+slot? 22                   | would tomorrow work?
+slot? 22                   | can i get it tomorrow?
+slot? 22                   | tomorrow?
+slot? 23                   | how about wednesday?
+slot? 24                   | what about thursday?
+slot? 23                   | do you have a slot on wednesday?
+slot? 22                   | any slot tomorrow?
+slot? 24                   | can someone come by on thursday
+slot? 23                   | will the courier guy be able to make it on wednesday?
+slot? 22                   | could it be tomorrow instead?
+slot? 23                   | will wednesday suit you?
+slot? 24                   | Would it be a problem if you came on Thursday?
+slot? 22                   | my brother will be there tomorrow, is that ok?
+slot? 23                   | are you guys working on wednesday?
+slot? 23                   | wednesday works?
+slot? 24                   | can we do thursday
+slot? 22                   | can this be done tomorrow?
+slot? 22                   | possible tomorrow?
+slot? 23                   | shall we say wednesday?
+slot? 23                   | Is there any way I can have it by Wednesday?
+slot? 24                   | can the rider drop it off thursday?
+slot? 23                   | hi, could we make that wednesday?
+confirm 23 afternoon       | any chance of wednesday after lunch?
+slot? 22                   | kya kal aa sakte ho?
+slot? 23                   | budhvar ko ho jayega?
+slot? 23                   | parso mil jayega kya?
+slot? 22                   | kal possible hai?
+slot? 22                   | kal ho payega kya
+slot? 24                   | guruvar ko chalega?
+slot? 22                   | kal milega kya?
+slot? 23                   | parso kar sakte ho kya?
+slot? 22                   | kal de sakte ho?
+slot? 23                   | kya budhwar ko mil sakta hai
+slot? 22                   | kal kaisa rahega?
+slot? 22                   | kal theek rahega kya?
+slot? 22                   | kal bhai ghar pe hoga, chalega?
+slot? 22                   | kal laa sakte ho kya?
+slot? 22                   | kl aa skte ho?
+slot? 23                   | parso dobara try karoge kya?
+slot? 22                   | kya kal delivery wala aa payega?
+slot? 22                   | क्या कल आ सकते हैं?
+slot? 23                   | बुधवार को मिल जाएगा?
+slot? 22                   | कल हो पाएगा?
+slot? 23                   | परसों संभव है?
+slot? 24                   | क्या गुरुवार को मिल सकता है?
+slot? 22                   | कल चलेगा क्या?
+slot? 22                   | क्या कल दे सकते हैं?
+slot? 23                   | परसों का दिन ठीक रहेगा?
+slot? 22                   | कल ला सकते हो?
+slot? 23                   | बुधवार को आप लोग आएँगे क्या?
+slot? 22                   | कल मेरी बहन घर पर होगी, ठीक है?
+slot? 22                   | நாளைக்கு வர முடியுமா?
+slot? 23                   | புதன்கிழமை முடியுமா?
+slot? 22                   | நாளைக்கு கிடைக்குமா?
+slot? 24                   | வியாழக்கிழமை வருவீங்களா?
+slot? 22                   | நாளை ஓகேவா?
+slot? 23                   | புதன்கிழமை கொடுக்க முடியுமா?
+slot? 22                   | நாளைக்கு கொண்டு வர முடியுமா?
+slot? 22                   | naalaiku mudiyuma?
+slot? 22                   | naalaikku vara mudiyuma
+slot? 23                   | budhan kizhamai varuveengala?
+slot? 22                   | naalaiki kidaikkuma?
+slot? 24                   | viyazhan okva?
+slot? 22                   | कल आ रहे हैं ना?
+slot? 22                   | क्या आप कल आ रहे हैं?
+slot? 22                   | நாளைக்கு வர்றீங்களா?
+slot? 22                   | naalaikku vareengala?
+
+[A day, but not for the parcel]
+nothing                    | what's the weather tomorrow?
+nothing                    | is tomorrow a bank holiday?
+nothing                    | will it rain tomorrow?
+nothing                    | who won the match today?
+nothing                    | what is today's petrol price?
+nothing                    | is there a strike tomorrow?
+nothing                    | what happened today?
+nothing                    | is the gold rate going up tomorrow?
+nothing                    | Aaj match kaun jeeta?
+nothing                    | kal chhutti hai kya?
+nothing                    | kal barish hogi kya?
+nothing                    | aaj sone ka bhav kya hai?
+nothing                    | kal ka mausam kaisa hai?
+nothing                    | kal bank khula hai kya?
+nothing                    | कल मौसम कैसा रहेगा?
+nothing                    | आज मैच कौन जीता?
+nothing                    | कल छुट्टी है क्या?
+nothing                    | कल बारिश होगी क्या?
+nothing                    | நாளைக்கு மழை வருமா?
+nothing                    | இன்னைக்கு மேட்ச் யார் ஜெயிச்சா?
+nothing                    | நாளைக்கு லீவா?
+nothing                    | naalaiku mazhai varuma?
+nothing                    | inniku match yaaru jeicha?
+
+[Where they were, and then a time]
+confirm 22 evening         | i was at my shop, come tomorrow evening
+confirm 22 evening         | was at the hospital, please deliver tomorrow evening
+confirm 22 evening         | I was in the office building, tomorrow evening is fine
+confirm 22 evening         | at my sister's place today, tomorrow evening please
+confirm 23 morning         | I was out of town yesterday. Please come wednesday morning
+confirm 22 evening         | sorry I was in a meeting, tomorrow evening works
+confirm 24 evening         | was at work when you called. thursday after 6 pm please
+confirm 23 afternoon       | we had gone to a wedding, please try on wednesday afternoon
+confirm 22 evening         | I'm at work till 6, come tomorrow evening
+confirm 24 morning         | I'm in Nagpur right now, back wednesday. thursday morning please
+confirm 22 morning         | nobody was home, all of us were at the temple. tomorrow morning is ok
+confirm 22 evening         | I was sleeping lol. tmrw evening
+confirm 22 morning         | my phone was at the repair shop, come tomorrow morning
+confirm 22 evening         | I was at my shop so come tomorrow evening
+confirm 23 morning         | I was at my uncle's house. Wednesday morning would be good
+confirm 22 morning         | was in the gym that time, can you come tomorrow morning
+confirm 22 evening         | I am in office now, so tomorrow evening
+day?                       | I was at my shop
+confirm 22 evening         | main dukan pe tha, kal shaam ko bhej do
+confirm 22 evening         | ghar pe koi nahi tha, kal shaam ko bhej do
+confirm 22 evening         | main hospital me tha, kal shaam bhejna
+confirm 22 evening         | office me tha kal shaam ko aana
+confirm 22 evening         | office me tha bhai, kal shaam ko aa jao
+confirm 23 morning         | main gaon gaya hua tha, parso subah bhej dena
+confirm 22 afternoon       | shaadi me gaye the hum log, kal dopahar ko bhejo
+confirm 22 evening         | ghar pe taala tha kal shaam ko aao
+confirm 22 morning         | main bank gayi thi. kal subah aaiye
+confirm 22 evening         | abhi office me hu, kal shaam ko bhej do
+confirm 22 evening         | main dukaan par hu abhi, kal shaam ko aana
+confirm 23 morning         | us time market me thi, parso subah theek rahega
+day?                       | office mein tha
+confirm 22 evening         | मैं अस्पताल में था, कल शाम को भेजिए
+confirm 22 evening         | घर पर कोई नहीं था, कल शाम को भेज दीजिए
+confirm 22 evening         | मैं ऑफिस में था, कल शाम भेजिए
+confirm 22 evening         | मैं बाज़ार गया था, कल शाम को आइए
+confirm 23 morning         | मैं गाँव गया हुआ था, परसों सुबह भेज दीजिए
+confirm 22 afternoon       | हम शादी में गए थे, कल दोपहर को भेजिए
+confirm 22 evening         | मैं दफ़्तर में हूँ, कल शाम को आइए
+confirm 22 morning         | घर पर ताला था, कल सुबह आइए
+confirm 22 evening         | मैं दुकान पर था कल शाम को आ जाइए
+confirm 22 evening         | கடையில இருந்தேன், நாளைக்கு மாலை வாங்க
+confirm 22 evening         | ஆபீஸ்ல இருந்தேன், நாளைக்கு மாலை கொண்டு வாங்க
+confirm 22 evening         | நான் கடையில் இருந்தேன், நாளைக்கு சாயங்காலம் வாங்க
+confirm 22 morning         | வேலைக்கு போயிருந்தேன், நாளைக்கு காலைல வாங்க
+confirm 23 evening         | கோயிலுக்கு போயிருந்தோம். புதன்கிழமை மாலை கொண்டு வாங்க
+confirm 22 evening         | ஆபீஸ்ல இருக்கேன், நாளைக்கு மாலை வாங்க
+confirm 22 evening         | naan office la irundhen, naalaiku evening vaanga
+confirm 22 morning         | veetla yaarum illa appo, naalaikku kaalaila vaanga
+confirm 24 evening         | oorukku poyirundhen, viyazhan maalai anuppunga
+
+[Another place]
+address? then 22 evening   | I'm at my office now, deliver there tomorrow evening
+address? then 22 evening   | send it to my shop tomorrow evening
+address? then 22 evening   | deliver to my office. tomorrow evening
+address? then 22 evening   | I have moved to Baner, come tomorrow evening
+address? then 22 morning   | I shifted to a new flat, tomorrow morning please
+address? then 22 evening   | please send it to my sister's house tomorrow evening
+address? then 22 evening   | main office me hu, wahan bhej do kal shaam ko
+address? then 22 evening   | office pe bhej do kal shaam ko
+address? then 22 evening   | maine ghar badal liya hai, kal shaam ko aana
+address? then 22 evening   | मैं ऑफिस में हूँ, वहीं भेज दीजिए कल शाम को
+address? then 22 evening   | कल शाम को दुकान पर भेज दो
+address? then 22 evening   | நான் ஆபீஸ்ல இருக்கேன், அங்க கொண்டு வாங்க நாளைக்கு மாலை
+address? then 22 evening   | naan office la iruken, anga anuppunga naalaiku evening
+
+[They already have it]
+claim                      | I already got this parcel
+claim                      | I already got this parcel yesterday
+claim                      | parcel already delivered
+claim                      | it was delivered yesterday
+claim                      | I have received it already
+claim                      | I received the parcel on monday
+claim                      | your guy gave it to me yesterday
+claim                      | the order has already reached me
+claim                      | we collected it from the courier office
+claim                      | my wife took it from the delivery boy yesterday
+claim                      | it's already with me
+claim                      | but the parcel already came
+claim                      | I've got the parcel, why are you messaging
+claim                      | parcel to mil gaya mujhe
+claim                      | parcel kal hi mil gaya tha
+claim                      | mujhe order mil chuka hai
+claim                      | delivery ho chuki hai
+claim                      | parcel aa gaya hai
+claim                      | mil gaya bhai kal hi
+claim                      | parcel to pehle hi le liya maine
+claim                      | पार्सल मुझे मिल गया है
+claim                      | कल ही मिल गया था
+claim                      | ऑर्डर मिल चुका है
+claim                      | डिलीवरी हो चुकी है
+claim                      | पार्सल आ गया है
+claim                      | பார்சல் கிடைச்சிடுச்சு
+claim                      | ஏற்கனவே வந்துடுச்சு
+claim                      | எனக்கு பார்சல் கிடைத்துவிட்டது
+claim                      | parcel vandhuduchu
+claim                      | already kidaichiduchu
+
+[They do not have it]
+no claim                   | I haven't received it
+no claim                   | I have not got my parcel yet
+no claim                   | got your message
+no claim                   | got it
+no claim                   | got it, thanks
+no claim                   | when will I get it?
+no claim                   | I got a call but no parcel
+no claim                   | the parcel was never delivered
+rto?                       | I already got one from Amazon so cancel this
+slot? 22                   | will it be delivered tomorrow?
+confirm 22 morning         | I want it delivered tomorrow morning
+no claim                   | is it already delivered?
+no claim                   | has the parcel come?
+no claim                   | parcel nahi mila
+no claim                   | abhi tak nahi mila
+no claim                   | message mil gaya
+no claim                   | parcel aaya hi nahi
+slot? 22                   | kal mil jayega?
+no claim                   | agar mil gaya to bata dunga
+no claim                   | parcel kab milega
+no claim                   | पार्सल नहीं मिला
+no claim                   | अभी तक नहीं मिला
+no claim                   | मैसेज मिल गया
+no claim                   | பார்சல் வரல
+no claim                   | parcel innum varala
+no claim                   | பார்சல் கிடைக்கவில்லை
+
+[Back to the seller]
+rto?                       | take your parcel back
+rto?                       | please collect it back
+rto?                       | you can take it back
+rto?                       | please take the parcel back
+rto?                       | send it back to the seller
+rto?                       | this is bullshit. take your damn parcel back
+rto?                       | I have not placed any such order. Who are you people?
+rto?                       | we haven't ordered anything from this brand
+rto?                       | nobody here ordered this
+rto?                       | not ordered by me
+rto?                       | changed my mind, don't want it
+rto?                       | no longer interested
+rto?                       | I won't take it
+rto?                       | i will not accept it
+rto?                       | reject it
+rto?                       | i didn't order anything
+rto?                       | not interested, return
+rto?                       | this is not my order
+rto?                       | le jao wapas
+rto?                       | wapis bhej do
+rto?                       | order cancel kar do
+rto?                       | mujhe nahi mangana tha
+rto?                       | mera mann badal gaya, nahi chahiye
+rto?                       | ye order maine kiya hi nahi, kisi aur ka hoga
+rto?                       | kisi ne galti se order kiya, nahi chahiye
+rto?                       | maine koi order nahi kiya
+rto?                       | parcel wapas le jao apna
+rto?                       | ये मेरा ऑर्डर नहीं है
+rto?                       | मैंने कुछ ऑर्डर नहीं किया
+rto?                       | वापस ले जाओ
+rto?                       | वापस भेज दीजिए
+rto?                       | मुझे इसकी ज़रूरत नहीं है
+rto?                       | अपना पार्सल वापस ले जाइए
+rto?                       | வேண்டாம், எடுத்துட்டு போங்க
+rto?                       | இது என் ஆர்டர் இல்ல
+rto?                       | நான் எதுவும் ஆர்டர் பண்ணல
+rto?                       | திருப்பி எடுத்துட்டு போங்க
+rto?                       | enaku venda, thirupi edunga
+rto?                       | naan order panave illa
+rto?                       | idhu ennodadhu illa
+
+[Short forms and parts of the day]
+confirm 22 morning         | kl subh bhejna
+confirm 22 evening         | kl shm ko bhej do
+confirm 23 morning         | prso subh
+confirm 22 afternoon       | kl dopehr me
+confirm 23 afternoon       | wed after lunch
+confirm 22 morning         | tomorrow first thing in the morning
+confirm 24 morning         | thursday first thing
+confirm 22 morning         | tomorrow before lunch
+confirm 22 evening         | tomorrow after office hours
+confirm 23 evening         | wednesday after work
+confirm 22 afternoon       | tomorrow post lunch
+confirm 22 afternoon       | tomorrow around lunch time
+
+[A day or a time that does not suit, or 'I will tell you then']
+day?                       | I have an exam tomorrow
+day?                       | I've got a meeting tomorrow
+day?                       | tomorrow I have office
+day?                       | kal office hai
+day?                       | kal meeting hai meri
+day?                       | kal mera exam hai
+day?                       | कल मेरी परीक्षा है
+day?                       | कल ऑफिस है
+day?                       | நாளைக்கு எனக்கு வேலை இருக்கு
+day?                       | naalaikku enakku velai irukku
+confirm 22 evening         | I have work tomorrow, come after 6
+confirm 22 evening         | kal office hai, shaam ko aana
+slot? 23                   | kal office hai, parso aana
+confirm 23 evening         | I have work tomorrow so wednesday evening
+confirm 22 evening         | I'm at work tomorrow till 5, evening is fine
+day?                       | don't come tomorrow
+slot? 24                   | please don't come tomorrow, come on thursday
+confirm 22 evening         | don't come tomorrow morning, evening is better
+day?                       | kal mat aana
+confirm 23 evening         | kal mat aana, parso shaam ko aana
+day?                       | kal na aana
+day?                       | I can't do tomorrow
+day?                       | I won't be able to take it tomorrow
+day?                       | I will not be able to receive it tomorrow
+day?                       | I can't receive it on wednesday
+day?                       | tomorrow doesn't work for me
+day?                       | tomorrow won't work
+day?                       | tomorrow is not good for me
+day?                       | tomorrow wouldn't work
+confirm 24 evening         | tomorrow isn't good, thursday evening is
+confirm 24 evening         | tomorrow doesn't suit, thursday evening does
+confirm 24 evening         | tomorrow evening doesn't work, thursday evening?
+slot? 22                   | can't you come tomorrow?
+slot? 22                   | why can't you come tomorrow?
+slot? 22                   | won't you come tomorrow?
+slot? 22                   | can't it be tomorrow?
+slot? 22                   | isn't tomorrow possible?
+confirm 22 evening         | isn't it possible tomorrow evening?
+slot? 22                   | don't you deliver tomorrow?
+confirm 22 evening         | come tomorrow evening and don't call before
+confirm 22 evening         | tomorrow evening, and please don't ring the bell
+no day                     | I will tell you tomorrow
+no day                     | I'll confirm tomorrow
+no day                     | will let you know by tomorrow evening
+no day                     | kal batata hu
+no day                     | kal bataunga
+no day                     | कल बताता हूँ
+no day                     | naalaikku solren
+no day                     | நாளைக்கு சொல்றேன்
+confirm 22 evening         | let me know if you can come tomorrow evening
+confirm 22 evening         | tell them to come tomorrow evening
+slot? 22                   | kal aaoge na?
+confirm 22 evening         | kal shaam ko aaoge na?
+slot? 22                   | kal bhej dena na
+confirm 22 morning         | kal subah bhej do na please
+slot? 22                   | kal ho jayega na
+slot? 23                   | kal na, parso
+confirm 23 evening         | parso shaam ko pahucha dena
+slot? 22                   | kal pahuncha doge?
+slot? 22                   | parcel kal tak pahunch jayega?
+no claim                   | डिलीवरी हो गई क्या?
+no claim                   | पार्सल आ गया क्या?
+no claim                   | பார்சல் வந்துடுச்சா?
+no claim                   | parcel vandhuducha?
+no claim                   | is it delivered already?
+no claim                   | was my parcel already delivered?
+claim                      | already delivered
+claim                      | its already delivered bro
+claim                      | delivered already
+claim                      | you already delivered it on sunday
+claim                      | the app shows delivered
+claim                      | பார்சல் வந்துடுச்சு
+claim                      | parcel mil gaya tha kal hi
+
+[Easily taken the wrong way]
+no claim                   | delivery ho gayi kya?
+no claim                   | parcel aa gaya kya?
+no claim                   | has my order reached the hub?
+slot? 22                   | delivery ho jayegi kal?
+no claim                   | I got the parcel message but nobody came
+confirm 22 evening         | received your message, come tomorrow evening
+confirm 22 evening         | got the call yesterday, come tomorrow evening
+confirm 22 evening         | parcel came yesterday but I was out. come again tomorrow evening
+confirm 22 morning         | the guy came but nobody was home, tomorrow morning please
+confirm 22 evening         | parcel aaya tha par main ghar pe nahi tha, kal shaam ko bhejna
+confirm 22 morning         | order kiya tha maine, kal subah bhej do
+confirm 22 morning         | I have not received the parcel, please send tomorrow morning
+confirm 22 evening         | I want this order delivered by tomorrow evening
+confirm 22 morning         | मुझे पार्सल नहीं मिला, कल सुबह भेज दो
+confirm 22 morning         | பார்சல் வரவே இல்ல, நாளைக்கு காலைல அனுப்புங்க
+confirm 24 evening         | cash: I will take the order when I get my salary, thursday evening
+no claim                   | once I get the parcel I will pay
+claim                      | bhai mujhe parcel mil chuka hai phir message kyu kar rahe ho?
+claim                      | Delivered already on Saturday, check with your boy
+claim                      | I have this parcel with me since monday
+claim                      | received the order yesterday itself
+claim                      | address: I already received it
+claim                      | refused: parcel mil gaya hai mujhe
+claim                      | मुझे ऑर्डर मिल गया है, धन्यवाद
+confirm 22 evening         | pick up the parcel from the back gate? no, come to the front tomorrow evening
+confirm 22 evening         | I will be back tomorrow evening, come then
+confirm 22 evening         | don't take it back, come tomorrow evening
+confirm 22 evening         | refused: my son refused it by mistake, bring it tomorrow evening
+confirm 22 evening         | I won't be able to accept it today, tomorrow evening please
+confirm 22 evening         | mera order hai, kal shaam ko lao
+rto?                       | refused: Take this thing back with you
+rto?                       | refused: we don't want it now, take the parcel back
+rto?                       | refused: have it sent back
+rto?                       | refused: nobody at home placed this order
+rto?                       | refused: मैंने ये मंगाया ही नहीं
+rto?                       | refused: I never bought anything from Plum
+rto?                       | refused: humne koi order nahi diya
+rto?                       | refused: இதை நான் ஆர்டர் செய்யவே இல்லை
+confirm 24 evening         | it got shifted to thursday evening, right?
+confirm 24 evening         | please shift it to thursday evening
+confirm 22 evening         | I moved my meeting, so tomorrow evening works
+confirm 22 evening         | the lift in my building was closed, come tomorrow evening
+confirm 22 evening         | doorbell nahi baji shayad, kal shaam aa jana
+address?                   | we've moved, not at that place anymore
+address?                   | ghar shift kar liya hai humne
+address? then 22 evening   | bring it to my office tomorrow evening
+address? then 22 evening   | kal shaam ko meri dukaan pe de dena
+slot? 23                   | Wednesday?
+slot? 23                   | is wed fine
+slot? 23                   | Can I have it on the 23rd?
+slot? 24                   | will 24 dec do?
+slot? 22                   | can you guys manage tomorrow
+slot? 22                   | any possibility of getting it by tomorrow?
+slot? 23                   | parso pakka aaoge na?
+slot? 22                   | kal bhijwa sakte ho kya
+slot? 23                   | बुधवार ठीक रहेगा क्या?
+slot? 23                   | परसों आ पाओगे?
+slot? 22                   | கண்டிப்பா நாளைக்கு வந்துடுவீங்களா?
+slot? 23                   | budhan kizhamai mudiyuma sir?
+confirm 22 morning         | kal subah ho sakta hai?
+confirm 22 evening         | can u come tmrw evng?
+confirm 23 morning         | wednesday 10 to 12 possible?
+confirm 23 evening         | kya parso shaam ko aa payenge?
+day?                       | can't make it tomorrow, sorry
+day?                       | kal nahi ho payega
+day?                       | tomorrow isn't possible
+day?                       | I have work tomorrow
+day?                       | won't be home tomorrow, what else is possible?
+day?                       | कल नहीं हो पाएगा
+day?                       | நாளைக்கு முடியாது
+no day                     | what if I'm not home tomorrow?
+nothing                    | who's playing tomorrow, india or australia?
+nothing                    | can you tell me the weather tomorrow?
+no day                     | can I confirm tomorrow?
+no day                     | I'll let you know tomorrow, ok?
+no day                     | kal batau kya?
+nothing                    | aaj kaunsa tyohar hai?
+nothing                    | कल दुकानें खुली रहेंगी क्या?

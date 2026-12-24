@@ -23,6 +23,7 @@ from .masking import is_private, mask, mask_names
 from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, say, when
 from .understand import (
+    NEVER_ORDERED,
     PAY_ONLINE,
     PLAIN_ADDRESS,
     PLAIN_DELIVERY,
@@ -32,7 +33,9 @@ from .understand import (
     UNIT,
     Understanding,
     may_hold_address,
+    only_a_time,
     understand,
+    without_explanation,
 )
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
@@ -186,12 +189,18 @@ def doubtful(text: str, u: Understanding) -> bool:
     sure of something else, the message counts as one the rules do not understand.
     What a person has to look at, STOP, and an address are never put in doubt.
     """
-    if not u.unknown or u.stop or u.address or u.pays_cash or u.already_paid or u.wrong_number:
+    if not u.unknown or u.stop or u.address or u.pays_cash or u.already_paid or u.already_has or u.wrong_number:
         return False
     if u.keeps_order or u.wants_it or u.wants_change or u.no_other_address or (u.rto and u.yes):
         return False  # "don't cancel", "change it", "yes, send it back": no reader knows better than the plain words
-    if u.rto and any(part.rto and part.unknown <= PLAIN_RETURN for part in map(understand, re.split(r"[.!?।\n]+", text))):
+    if u.rto and (NEVER_ORDERED.search(text.lower()) or any(
+            part.rto and part.unknown <= PLAIN_RETURN for part in map(understand, re.split(r"[.!?।\n]+", text)))):
         return False  # one of their sentences is just "send it back"
+    wish = without_explanation(text)
+    if (u.day or u.slot) and only_a_time(wish):
+        said = understand(wish)
+        if (said.day, said.slot) == (u.day, u.slot):
+            return False  # "I was at my shop, come tomorrow evening" is no new address
     other = own_reader.read(text, own_reader.SURER)
     if other is None or _agrees(u, other.intent):
         return False
@@ -227,6 +236,8 @@ def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
     reading = None if u.pays_cash else own_reader.read(text)
     if reading and state["booked"] and reading.intent in ("return", "pay_online"):
         return None  # "no, leave it": a guess must not put a booked delivery in doubt
+    if reading and u.maybe_day and reading.intent == "deliver" and reading.chance < own_reader.SURE_OF_A_DAY:
+        return None  # "will it rain tomorrow?"
     return reading
 
 
@@ -246,7 +257,8 @@ def _from_reading(reading: Reading, by_rules: Understanding) -> Understanding:
         return u
     setattr(u, FROM_AI[reading.intent], True)
     if reading.intent in ("deliver", "pay_online", "new_address"):
-        u.day, u.slot = (by_rules.day, by_rules.slot) if reading.by == "app" else (reading.day, reading.slot)  # ours does not read times
+        # Our own reader does not read times, so those are the ones that the rules found.
+        u.day, u.slot = (by_rules.day or by_rules.maybe_day, by_rules.slot) if reading.by == "app" else (reading.day, reading.slot)
     u.yes = by_rules.yes and reading.intent == "deliver"  # the customer's own yes, when the AI read the same
     return u
 
@@ -260,8 +272,9 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             return _to_desk(lang, "wants fewer messages, but did not write STOP")
         state["awaiting"] = "stop"
         return Step([say("opt_out_hint", lang)])
-    if u.already_paid or u.wrong_number or (u.wants_human and not u.is_request):
-        why = "says it is already paid" if u.already_paid else "says it is the wrong number" if u.wrong_number else "asked for a person"
+    if u.already_paid or u.already_has or u.wrong_number or (u.wants_human and not u.is_request):
+        why = ("says it is already delivered" if u.already_has else "says it is already paid" if u.already_paid
+               else "says it is the wrong number" if u.wrong_number else "asked for a person")
         return _to_desk(lang, why)
     if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
         return _to_desk(lang, "wrote again")  # an "ok" does not take the case back from the desk
@@ -280,12 +293,16 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
     changed = _merge(state, u)
     if u.new_time:
         state["day"] = state["slot"] = None
+    elif u.new_slot:
+        state["slot"], booked = None, state["booked"]
+        if booked and not state["day"] and dates.open_slots(date.fromisoformat(booked["date"])):
+            state["day"] = booked["date"]
     if u.new_address and awaiting == "confirm":
         state["address"] = {}  # the one we just read out to them
-    if u.new_time or (u.new_address and not state["address"]):
+    if u.new_time or u.new_slot or (u.new_address and not state["address"]):
         question = _address_question(order, state, lang, is_serviceable)
         if not question:
-            state["awaiting"] = "line1" if u.new_address else "day"
+            state["awaiting"] = "line1" if u.new_address else "slot" if state["day"] else "day"
             question = _question(order, state, lang, rules)
         return Step([question])
     if not changed and awaiting in ("landmark", "line1") and not (u.asks_discount or u.asks_something or u.new_address):
@@ -546,6 +563,8 @@ def _time_question(state: dict, lang: str) -> str | None:
     if booked and state["slot"] and not state["day"] and state["awaiting"] != "day" and \
             state["slot"] in dates.open_slots(date.fromisoformat(booked["date"])):
         state["day"] = booked["date"]  # "make it morning": the same day, which they still have to confirm
+    if booked and state["day"] == booked["date"] and not state["slot"] and not (state["address"] or state["prepaid"]):
+        state["slot"] = booked["slot"]  # "are you coming tomorrow?": yes, as booked
     if not state["day"]:
         if not state["slot"] and (state["address"] or state["prepaid"]):
             return None  # fix that first; the day is asked afterwards
