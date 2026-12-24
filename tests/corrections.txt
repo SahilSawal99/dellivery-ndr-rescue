@@ -1,0 +1,215 @@
+# What they write when we have read an address out to them, and what must be in the TMS after their yes to the corrected one.
+# message | house and street | landmark | pincode        "=" is as it was
+
+[Flat 8, Rose Villa, Baner Road, near Orchid Hotel, 411045]
+No, it's Flat 18, not 8 | Flat 18, Rose Villa, Baner Road | = | =
+it's flat 18 | Flat 18, Rose Villa, Baner Road | = | =
+Sorry, flat 18 | Flat 18, Rose Villa, Baner Road | = | =
+18, not 8 | Flat 18, Rose Villa, Baner Road | = | =
+not 8, 18 | Flat 18, Rose Villa, Baner Road | = | =
+the flat number is 18 | Flat 18, Rose Villa, Baner Road | = | =
+flat no should be 18 | Flat 18, Rose Villa, Baner Road | = | =
+Flat number is wrong, it is 18 | Flat 18, Rose Villa, Baner Road | = | =
+change flat number to 18 | Flat 18, Rose Villa, Baner Road | = | =
+Everything is right except the flat number, it's 18 | Flat 18, Rose Villa, Baner Road | = | =
+No. Flat 18 | Flat 18, Rose Villa, Baner Road | = | =
+8A, not 8 | Flat 8A, Rose Villa, Baner Road | = | =
+Actually it is 8B | Flat 8B, Rose Villa, Baner Road | = | =
+It's Rose Garden, not Rose Villa | Flat 8, Rose Garden, Baner Road | = | =
+not Rose Villa, Rose Garden | Flat 8, Rose Garden, Baner Road | = | =
+The building is Rose Garden, not Rose Villa | Flat 8, Rose Garden, Baner Road | = | =
+It's Aundh Road, not Baner Road | Flat 8, Rose Villa, Aundh Road | = | =
+Aundh Road, not Baner Road please | Flat 8, Rose Villa, Aundh Road | = | =
+landmark is Balewadi Stadium | = | Balewadi Stadium | =
+the landmark is wrong, it's Balewadi Stadium | = | Balewadi Stadium | =
+change the landmark to Balewadi Stadium | = | Balewadi Stadium | =
+landmark should be Balewadi Stadium, not Orchid Hotel | = | Balewadi Stadium | =
+near Balewadi Stadium, not Orchid Hotel | = | Balewadi Stadium | =
+No, near Balewadi Stadium | = | Balewadi Stadium | =
+It's near Balewadi Stadium | = | Balewadi Stadium | =
+pincode is 411007 | = | = | 411007
+No, 411007 | = | = | 411007
+wrong pincode, 411007 | = | = | 411007
+pin should be 411007 not 411045 | = | = | 411007
+Sorry the pin code is 411007 | = | = | 411007
+411007 | = | = | 411007
+Flat 18 and the pincode is 411007 | Flat 18, Rose Villa, Baner Road | = | 411007
+
+[Flat 8, Rose Villa, Baner Road, Orchid Hotel ke paas, 411045]
+nahi, flat 18 hai, 8 nahi | Flat 18, Rose Villa, Baner Road | = | =
+flat 18 hai | Flat 18, Rose Villa, Baner Road | = | =
+8 nahi 18 | Flat 18, Rose Villa, Baner Road | = | =
+flat number 18 hai | Flat 18, Rose Villa, Baner Road | = | =
+flat number galat hai, 18 hai | Flat 18, Rose Villa, Baner Road | = | =
+nahi flat 18 | Flat 18, Rose Villa, Baner Road | = | =
+8 nahi, 18 hai | Flat 18, Rose Villa, Baner Road | = | =
+Rose Villa nahi, Rose Garden hai | Flat 8, Rose Garden, Baner Road | = | =
+building ka naam Rose Garden hai, Rose Villa nahi | Flat 8, Rose Garden, Baner Road | = | =
+Baner Road nahi, Aundh Road | Flat 8, Rose Villa, Aundh Road | = | =
+landmark Balewadi Stadium hai | = | Balewadi Stadium | =
+landmark galat hai, Balewadi Stadium hai | = | Balewadi Stadium | =
+landmark badal do, Balewadi Stadium | = | Balewadi Stadium | =
+Orchid Hotel nahi, Balewadi Stadium ke paas | = | Balewadi Stadium | =
+Balewadi Stadium ke paas hai | = | Balewadi Stadium | =
+pincode 411007 hai | = | = | 411007
+pincode galat hai, 411007 | = | = | 411007
+nahi 411007 hai | = | = | 411007
+sab sahi hai bas flat 18 hai | Flat 18, Rose Villa, Baner Road | = | =
+flat number 18 karo | Flat 18, Rose Villa, Baner Road | = | =
+
+[फ्लैट 8, रोज़ विला, बाणेर रोड, ऑर्किड होटल के पास, 411045]
+नहीं, फ्लैट 18 है, 8 नहीं | फ्लैट 18, रोज़ विला, बाणेर रोड | = | =
+फ्लैट 18 है | फ्लैट 18, रोज़ विला, बाणेर रोड | = | =
+8 नहीं, 18 है | फ्लैट 18, रोज़ विला, बाणेर रोड | = | =
+फ्लैट नंबर 18 है | फ्लैट 18, रोज़ विला, बाणेर रोड | = | =
+फ्लैट नंबर गलत है, 18 है | फ्लैट 18, रोज़ विला, बाणेर रोड | = | =
+रोज़ विला नहीं, रोज़ गार्डन | फ्लैट 8, रोज़ गार्डन, बाणेर रोड | = | =
+बाणेर रोड नहीं, औंध रोड है | फ्लैट 8, रोज़ विला, औंध रोड | = | =
+लैंडमार्क बालेवाड़ी स्टेडियम है | = | बालेवाड़ी स्टेडियम | =
+लैंडमार्क गलत है, बालेवाड़ी स्टेडियम है | = | बालेवाड़ी स्टेडियम | =
+नहीं, बालेवाड़ी स्टेडियम के पास | = | बालेवाड़ी स्टेडियम | =
+पिनकोड 411007 है | = | = | 411007
+पिनकोड गलत है, 411007 है | = | = | 411007
+नहीं, 411007 | = | = | 411007
+सब सही है, बस फ्लैट 18 है | फ्लैट 18, रोज़ विला, बाणेर रोड | = | =
+
+[Flat 8, ரோஸ் வில்லா, பாணேர் ரோடு, ஆர்க்கிட் ஹோட்டல் அருகில், 411045]
+இல்லை, Flat 18, 8 இல்லை | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+Flat 18 | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+8 இல்ல, 18 | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+வீட்டு எண் 18 | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+எண் தப்பு, 18 | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+ரோஸ் வில்லா இல்ல, ரோஸ் கார்டன் | Flat 8, ரோஸ் கார்டன், பாணேர் ரோடு | = | =
+அடையாளம் பாலேவாடி ஸ்டேடியம் | = | பாலேவாடி ஸ்டேடியம் | =
+அடையாளம் தப்பு, பாலேவாடி ஸ்டேடியம் | = | பாலேவாடி ஸ்டேடியம் | =
+பாலேவாடி ஸ்டேடியம் அருகில் | = | பாலேவாடி ஸ்டேடியம் | =
+பின்கோடு 411007 | = | = | 411007
+பின்கோடு தப்பு, 411007 | = | = | 411007
+இல்லை, 411007 | = | = | 411007
+எல்லாம் சரி, Flat 18 மட்டும் மாத்துங்க | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+flat 18, 8 illa | Flat 18, ரோஸ் வில்லா, பாணேர் ரோடு | = | =
+
+[B-204, Sun Orbit, Sinhagad Road, near Lokmat, 411051]
+B-214, not 204 | B-214, Sun Orbit, Sinhagad Road | = | =
+it's C-204, not B-204 | C-204, Sun Orbit, Sinhagad Road | = | =
+C wing, not B | C-204, Sun Orbit, Sinhagad Road | = | =
+B-204 nahi, B-240 hai | B-240, Sun Orbit, Sinhagad Road | = | =
+
+[4th floor, 12 MG Road, near Aurora Towers, 411001]
+It's the 5th floor, not 4th | 5th floor, 12 MG Road | = | =
+5th floor | 5th floor, 12 MG Road | = | =
+sorry 21 MG Road, not 12 | 4th floor, 21 MG Road | = | =
+
+[12, 3rd Cross, Indiranagar, opposite Metro Station, 560038]
+It should be house no 21 | 21, 3rd Cross, Indiranagar | = | =
+house number 21, not 12 | 21, 3rd Cross, Indiranagar | = | =
+4th Cross, not 3rd Cross | 12, 4th Cross, Indiranagar | = | =
+sorry it's 4th cross not 3rd | 12, 4th cross, Indiranagar | = | =
+no, 12/1 | 12/1, 3rd Cross, Indiranagar | = | =
+the landmark should be Cauvery Emporium | = | Cauvery Emporium | =
+opposite Cauvery Emporium, not the Metro Station | = | opposite Cauvery Emporium | =
+please change the pincode to 560008 | = | = | 560008
+No the pincode is 560008 not 560038 | = | = | 560008
+Yes but house no 21 | 21, 3rd Cross, Indiranagar | = | =
+ok but the house number is 21 | 21, 3rd Cross, Indiranagar | = | =
+All correct, only the house number is 21 | 21, 3rd Cross, Indiranagar | = | =
+the house number is wrong. It is 21. | 21, 3rd Cross, Indiranagar | = | =
+House number should be 21 and pincode 560008 | 21, 3rd Cross, Indiranagar | = | 560008
+Koramangala, not Indiranagar | 12, 3rd Cross, Koramangala | = | =
+it's Koramangala not Indiranagar | 12, 3rd Cross, Koramangala | = | =
+you wrote 12, it is 21 | 21, 3rd Cross, Indiranagar | = | =
+12 is wrong, 21 is right | 21, 3rd Cross, Indiranagar | = | =
+my mistake, house no 21 | 21, 3rd Cross, Indiranagar | = | =
+typo, it's 21 not 12 | 21, 3rd Cross, Indiranagar | = | =
+
+[A-1203, Lodha Park, Worli, near Phoenix Mall, 400013]
+A-1302 | A-1302, Lodha Park, Worli | = | =
+No, A-1302 | A-1302, Lodha Park, Worli | = | =
+it's A-1302 not A-1203 | A-1302, Lodha Park, Worli | = | =
+flat 1302 | A-1302, Lodha Park, Worli | = | =
+B wing, not A wing | B-1203, Lodha Park, Worli | = | =
+it is B wing | B-1203, Lodha Park, Worli | = | =
+Lower Parel, not Worli | A-1203, Lodha Park, Lower Parel | = | =
+12th floor also | A-1203, 12th floor, Lodha Park, Worli | = | =
+12th floor | A-1203, 12th floor, Lodha Park, Worli | = | =
+near Kamala Mills instead of Phoenix Mall | = | Kamala Mills | =
+
+[Ghar no 45, Nehru Gali, Laxmi Nagar, Shiv Mandir ke paas, 110092]
+ghar number 54 hai | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+45 nahi 54 | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+nahi, 45 nahi 54 hai | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+Nehru Gali nahi, Gandhi Gali | Ghar no 45, Gandhi Gali, Laxmi Nagar | = | =
+Shakarpur hai, Laxmi Nagar nahi | Ghar no 45, Nehru Gali, Shakarpur | = | =
+sab theek hai bas ghar number 54 hai | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+baaki sab sahi hai, ghar no 54 | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+landmark Shiv Mandir nahi, Ganesh Mandir hai | = | Ganesh Mandir | =
+Ganesh Mandir ke paas, Shiv Mandir nahi | = | Ganesh Mandir | =
+landmark change karo, Ganesh Mandir ke saamne | = | Ganesh Mandir | =
+pincode 110091 hai, 110092 nahi | = | = | 110091
+110092 nahi 110091 | = | = | 110091
+haan lekin ghar number 54 hai | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+ghar number galat likha hai, 54 hai | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+galti se 45 likha, 54 hai | Ghar no 54, Nehru Gali, Laxmi Nagar | = | =
+
+[मकान नंबर 45, नेहरू गली, लक्ष्मी नगर, शिव मंदिर के पास, 110092]
+मकान नंबर 54 है | मकान नंबर 54, नेहरू गली, लक्ष्मी नगर | = | =
+45 नहीं 54 | मकान नंबर 54, नेहरू गली, लक्ष्मी नगर | = | =
+नहीं, मकान नंबर 54 है | मकान नंबर 54, नेहरू गली, लक्ष्मी नगर | = | =
+नेहरू गली नहीं, गांधी गली | मकान नंबर 45, गांधी गली, लक्ष्मी नगर | = | =
+शिव मंदिर नहीं, गणेश मंदिर | = | गणेश मंदिर | =
+लैंडमार्क गणेश मंदिर है, शिव मंदिर नहीं | = | गणेश मंदिर | =
+बाकी सब सही है, मकान नंबर 54 है | मकान नंबर 54, नेहरू गली, लक्ष्मी नगर | = | =
+हाँ लेकिन मकान नंबर 54 है | मकान नंबर 54, नेहरू गली, लक्ष्मी नगर | = | =
+पिनकोड 110091 है, 110092 नहीं | = | = | 110091
+
+[14, பாரதி தெரு, அண்ணா நகர், முருகன் கோவில் அருகில், 600040]
+41, 14 இல்லை | 41, பாரதி தெரு, அண்ணா நகர் | = | =
+14 இல்லை, 41 | 41, பாரதி தெரு, அண்ணா நகர் | = | =
+பாரதி தெரு இல்ல, காந்தி தெரு | 14, காந்தி தெரு, அண்ணா நகர் | = | =
+முருகன் கோவில் இல்ல, பிள்ளையார் கோவில் | = | பிள்ளையார் கோவில் | =
+அடையாளம் பிள்ளையார் கோவில் | = | பிள்ளையார் கோவில் | =
+பின்கோடு 600102 | = | = | 600102
+ஆமா ஆனா வீட்டு எண் 41 | 41, பாரதி தெரு, அண்ணா நகர் | = | =
+aama aana number 41 | 41, பாரதி தெரு, அண்ணா நகர் | = | =
+14 illa 41 | 41, பாரதி தெரு, அண்ணா நகர் | = | =
+
+[flat 8 rose villa baner road pune near orchid hotel 411045]
+flat 18 | flat 18 rose villa baner road pune | = | =
+flat 18, not 8 | flat 18 rose villa baner road pune | = | =
+rose garden, not rose villa | flat 8 rose garden baner road pune | = | =
+
+[no correction]
+evening, not morning
+tomorrow, not today
+tomorrow evening not morning
+after 5, not before
+5 pm not 4
+call me first
+come at 6
+I have 2 orders
+what is the price
+18
+22nd
+come on 22
+on the 23rd please
+my number is 9876543210
+not now
+not today
+not at home today
+the address is right
+address is correct, come tomorrow
+landmark is correct
+same landmark
+nahi, kal
+kal nahi, parso
+aaj nahi kal aana
+शाम को, सुबह नहीं
+कल नहीं, परसों
+நாளை இல்ல, நாளன்னைக்கு
+காலை இல்ல, மாலை
+yes
+ok
+no
+it's fine
+send it with 2 people
+give it to flat 9 if I am not home

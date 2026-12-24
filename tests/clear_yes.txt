@@ -1,0 +1,283 @@
+# Each of these is a clear yes to the summary that the agent just read out, and must write at once, without another question.
+# The first part has to be one at every summary. The others belong to one wish only.
+
+[any]
+Yes, that's perfect, thank you!
+Yes, please proceed.
+Yes, that is correct. Please proceed.
+Yes, confirmed. Thanks!
+Yes, please do that.
+Yes, I confirm.
+Yes, that's all correct.
+That's correct.
+Sounds good, thanks!
+Perfect, thank you.
+Yes, all details are correct
+Yes, everything is correct
+Yes, exactly
+Yeah that's fine
+Yep, all good
+Sure, go ahead
+Yes, kindly arrange it
+Yes, do it
+Yes, now it is correct
+Yes, that's correct now
+Thank you, yes that's right
+Yes, correct. Thank you for your help
+Yes that's right, thanks for helping
+Yes, thanks for the quick response
+Yes please. Thank you so much for your support!
+Ok great, thank you
+Yes, looks good to me
+Absolutely, yes
+Yes, that is right. Appreciate it.
+Yes, please confirm it
+Yes, you got it right
+Yes, that's what I want
+Yes, this is fine
+Correct, please go ahead with it
+Yes, I agree
+Yes of course
+Yes, that's okay with me
+Yes. Have a nice day!
+yes yes correct
+Yes, please make the change
+Haan ji, bilkul
+Haan, yeh sahi hai
+Ji haan, confirm hai
+Haan, kar dijiye
+Haan, please kar do
+Haan ji, theek hai, dhanyavaad
+Haan, sab sahi hai
+Haan ab sahi hai
+Haan ab theek hai
+Theek hai, done
+Haan, confirm kar do
+Haan bhai, pakka
+haan aise hi karo
+Ji, sahi hai. Shukriya
+haan bas yahi
+haan thik hai kar do
+haan ji ekdum sahi
+Haan, details sahi hain
+haan ji, aapki madad ke liye dhanyavaad
+haan thank you help ke liye
+haan main confirm karta hu
+haan confirm karti hoon
+haan kijiye
+ji haan sahi bataya
+haan sahi samjhe
+haan ab bilkul sahi hai
+जी हाँ, बिल्कुल
+हाँ, यह सही है
+जी, कन्फर्म है
+हाँ, कर दीजिए
+ठीक है, धन्यवाद
+हाँ, सब सही है
+हाँ, अब सही है
+हाँ, अब ठीक है
+हाँ, ऐसे ही कीजिए
+जी, सही है। शुक्रिया
+हाँ, मैं पुष्टि करता हूँ
+हाँ, पुष्टि करती हूँ
+हाँ, जानकारी सही है
+हाँ, सारी जानकारी सही है
+जी हाँ, आपकी मदद के लिए धन्यवाद
+हाँ, सहायता के लिए धन्यवाद
+हाँ, आप सही समझे
+हाँ जी, एकदम सही
+हाँ, बिल्कुल सही है
+जी, यह ठीक रहेगा
+हाँ, सही है, आगे बढ़िए
+ஆம், சரியாக உள்ளது
+ஆம், சரியாக இருக்கிறது
+ஆமாம், அது சரிதான்
+ஆம், இது சரி
+ஆமா, பண்ணிடுங்க
+ஆம், உறுதி
+ஆம், நன்றி
+சரி, நன்றி
+ஆம், அப்படியே செய்யுங்கள்
+ஆமா, சரியா இருக்கு
+ஆம், எல்லாம் சரியாக உள்ளது
+ஆம், உறுதிப்படுத்துகிறேன்
+ஆம், மிகவும் சரி
+ஆம், இப்போது சரி
+ஆமா, இப்ப சரியா இருக்கு
+ஆம், உங்கள் உதவிக்கு நன்றி
+ஆமா உதவிக்கு நன்றி
+சரிங்க, பண்ணுங்க
+ஆம், விவரங்கள் சரி
+aama, seriya irukku
+aama correct ah irukku
+seri, nandri
+aama ippo seri
+aama confirm pannunga
+ஆம், தயவுசெய்து செய்யுங்கள்
+
+[day]
+yes, same address
+yes to the old address
+haan wahi address
+हाँ, वही पता
+ஆமா, அதே முகவரி
+no changes
+no changes needed, thanks
+koi change nahi karna
+haan yahi chahiye
+हाँ, यही चाहिए
+Yes, please book it.
+Yes, please schedule it.
+Yes please, Wednesday evening.
+Yes, I'll be home then
+Yes, I'll be available
+Yes, I will be there
+Yes, see you then
+Yes, I'll be waiting
+Yes, that suits me
+Yes, that would be great
+Yes, that would be perfect
+Yes. Someone will be at home
+Yes, that time works
+Yes, that day is fine
+Yes, please deliver then
+Yes, please reschedule it
+Yes, Wednesday evening works perfectly
+Yes, my wife will be at home
+Yes, that slot is good
+Yes, please send it on Wednesday evening
+Haan, main ghar pe rahunga
+Haan, main available rahunga
+Haan, budhwar shaam theek hai
+Haan, book kar do
+haan aa jaiye
+haan aa jana
+haan bhej dijiye
+haan bhijwa dijiye
+Haan, us time chalega
+Haan koi ghar pe rahega
+haan us din ghar pe hu
+haan main wahi rahungi
+haan time sahi hai
+haan us samay theek rahega
+हाँ, मैं घर पर रहूँगा
+हाँ, बुधवार शाम ठीक है
+हाँ, बुक कर दीजिए
+हाँ, आ जाइए
+हाँ, भेज दीजिए
+हाँ, यह समय ठीक रहेगा
+हाँ, उस समय घर पर रहूँगी
+हाँ, भिजवा दीजिए
+हाँ, कोई घर पर रहेगा
+हाँ, उस दिन ठीक है
+ஆம், வீட்டில் இருப்பேன்
+ஆமா, வாங்க
+ஆம், அனுப்புங்கள்
+ஆமா, அந்த நேரம் ஓகே
+ஆம், புதன்கிழமை மாலை சரி
+ஆமா, வீட்ல இருப்பேன்
+ஆம், பதிவு செய்யுங்கள்
+ஆம், அந்த நாள் சரி
+aama, veetla iruppen
+aama vaanga
+
+[address]
+Yes, that's the right address
+Yes, the address is correct
+Yes, please update it
+Yes, please update the address
+Yes, that is my address
+Yes, that's my new address
+Yes, this is the correct address, thank you
+Yes, the new address is right
+Yes, please save this address
+Yes, please deliver there
+Haan, address sahi hai
+Haan, yahi address hai
+Haan, update kar do
+haan yahi mera naya address hai
+haan pata sahi hai
+haan address ab sahi hai
+haan yahan bhej do
+haan yahi sahi pata hai
+हाँ, पता सही है
+हाँ, यही पता है
+हाँ, अपडेट कर दीजिए
+हाँ, यही मेरा नया पता है
+हाँ, अब पता सही है
+हाँ, पता बदल दीजिए
+हाँ, यही सही पता है
+ஆம், முகவரி சரி
+ஆம், இதுதான் முகவரி
+ஆம், புதுப்பிக்கவும்
+ஆம், முகவரி சரியாக உள்ளது
+ஆமா, இதுதான் என் புது முகவரி
+aama address correct
+
+[pay]
+Yes, please switch to online payment
+Yes, I'll pay online
+Yes, I want to pay online
+Yes, please send me the payment link
+Yes, please share the link
+Yes, online payment is fine
+Yes, I will pay now
+Yes, send the UPI link
+Yes, change it to online payment
+Yes, I'd like to pay online
+Haan, link bhej do
+Haan main online pay kar dunga
+haan online payment kar do
+haan link bhej dijiye main pay kar dunga
+haan online hi karunga
+haan UPI se de dunga
+haan payment link bhejo please
+haan abhi pay karta hu
+हाँ, लिंक भेज दीजिए
+हाँ, मैं ऑनलाइन भुगतान कर दूँगा
+हाँ, ऑनलाइन कर दीजिए
+हाँ, ऑनलाइन ही दूँगा
+हाँ, पेमेंट लिंक भेजिए
+हाँ, मैं अभी भुगतान करता हूँ
+ஆம், லிங்க் அனுப்புங்கள்
+ஆம், நான் ஆன்லைனில் செலுத்துகிறேன்
+ஆமா, ஆன்லைன்லயே கட்டுறேன்
+ஆம், பேமெண்ட் லிங்க் அனுப்புங்கள்
+aama link anuppunga
+
+[rto]
+Yes, please cancel it
+Yes, please cancel the order and send it back
+Yes, cancel and return it
+Yes, please go ahead with the cancellation
+Yes, please return the order
+Yes, send it back to the seller
+Yes, I don't want it
+Yes, I no longer need it
+Yes, please take it back, thank you
+Yes, cancel the delivery
+Yes, please process the return
+Yes, I want to return it
+Haan, cancel kar do
+Haan, wapas le jao
+haan return kar dijiye
+haan mujhe nahi chahiye
+haan order cancel kar dijiye
+haan wapas bhej dijiye
+haan le jao wapas
+haan ab nahi chahiye
+haan return process kar do
+हाँ, रद्द कर दीजिए
+हाँ, वापस ले जाइए
+हाँ, मुझे नहीं चाहिए
+हाँ, ऑर्डर रद्द कर दीजिए
+हाँ, वापस भेज दीजिए
+हाँ, अब नहीं चाहिए
+हाँ, रिटर्न कर दीजिए
+ஆம், ரத்து செய்யுங்கள்
+ஆம், திருப்பி அனுப்புங்கள்
+ஆமா, எனக்கு வேண்டாம்
+ஆம், ஆர்டரை ரத்து செய்யுங்கள்
+ஆமா, திருப்பி எடுத்துக்கோங்க
+aama cancel pannunga
+aama thiruppi anuppunga

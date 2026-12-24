@@ -72,7 +72,7 @@ def next_step(order: Order, before: dict, state: dict, step: agent.Step, lang: s
             return name
     if state["awaiting"] in ("address", "line1", "landmark", "pincode", "other_address", "city"):
         return "address?"
-    if {**state, "unclear": 0} == {**before, "unclear": 0}:
+    if {**state, "unclear": 0} == {**before, "unclear": 0} or _plan(state) == _plan(before) != "nothing yet":
         return "again"
     if state["rto"] or state["prepaid"]:
         return "return" if state["rto"] else "online"
@@ -80,6 +80,11 @@ def next_step(order: Order, before: dict, state: dict, step: agent.Step, lang: s
         return "day?"
     day = f"+{(date.fromisoformat(state['day']) - dates.today()).days}"
     return f"{day} {state['slot']}" if state["slot"] else f"slot? {day}"
+
+
+def _plan(state: dict) -> dict | str:
+    """What we read out to them. That we now also know which day does not suit them changes nothing in it."""
+    return {**state, "unclear": 0, "refused": []} if state["awaiting"] == "confirm" else "nothing yet"
 
 
 def answer(row: dict, ask_ai=None) -> tuple[bool, str, str]:

@@ -1,0 +1,155 @@
+"""
+What people write when the agent has read something out: "Please confirm: ... Is this correct? Reply YES or tell me what to change."
+
+Three lists, written while the rules were being improved, so they show that something stays right and say nothing about
+new wording (for that: docs/ai-evaluation.md). They go through the agent's decisions only, without a server, so that all
+of them take a few seconds.
+
+    clear_yes.txt         must write at once                       "Yes, that's correct now, thank you for your help"
+    not_a_clear_yes.txt   must write nothing                       "yes, but my mother will decide"
+    corrections.txt       must change that one detail, and ask     "No, it's flat 18, not 8"
+"""
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+from app import agent
+from app.agent import CITY_PINS, Order
+from evals.fresh import AROUND, _plain
+
+ADDRESS = "Flat 302, Shanti Apartments, Near SBI ATM, 411021"
+WISHES = {"day": ("CUSTOMER_NOT_REACHABLE", "Wednesday evening"), "address": ("ADDRESS_ISSUE", ADDRESS),
+          "pay": ("COD_NOT_READY", "pay online"), "rto": ("CUSTOMER_REFUSED", "cancel the order")}
+
+
+class Asked:
+    """The agent has read this wish out, and now they answer."""
+    def __init__(self, reason: str, wish: str) -> None:
+        pin = wish[-6:-3] if reason == "ADDRESS_ISSUE" else "411"
+        self.order = Order(brand="Plum", item="Kurta", amount=399, reason=reason, remark="", name="Asha", line1="B-12, Palm Grove, Wakad",
+                           city=next(city for city, start in CITY_PINS.items() if start == pin))
+        self.state = {**agent.new_state(), "awaiting": "start"}
+        assert not self.says(wish).writes and self.state["awaiting"] == "confirm"
+
+    def says(self, *texts: str) -> agent.Step:
+        for text in texts:
+            step, _ = agent.handle(self.order, self.state, text, "en", lambda pincode: True)
+        return step
+
+    def again(self) -> "Asked":
+        """The same moment, for the next message of the list."""
+        other = object.__new__(Asked)
+        other.order, other.state = self.order, deepcopy(self.state)
+        return other
+
+
+    @property
+    def question(self) -> str:
+        """What we are asking now, and what we still know: "slot? day=2026-12-23"."""
+        known = {**self.state, **self.state["address"]}
+        parts = [f"{part}={known[part]}" for part in ("day", "slot", "line1", "landmark", "pincode") if known.get(part)]
+        return " ".join([f"{self.state['awaiting']}?", *parts])
+
+
+def lists(name: str) -> dict[str, list[str]]:
+    """The lines of a file under each of its [headings]."""
+    found: dict[str, list[str]] = {}
+    for line in (Path(__file__).parent / name).read_text(encoding="utf-8").splitlines():
+        if line.startswith("["):
+            lines = found[line[1:-1]] = []
+        elif line and not line.startswith("#"):
+            lines.append(line)
+    return found
+
+
+@pytest.mark.parametrize("wish", WISHES)
+def test_a_clear_yes_in_any_words_writes_at_once(wish):
+    asked, messages = Asked(*WISHES[wish]), lists("clear_yes.txt")
+    missed = [text for text in messages["any"] + messages[wish] if not asked.again().says(text).writes]
+    assert missed == [] and len(messages["any"]) > 90
+
+
+@pytest.mark.parametrize("wish", WISHES)
+def test_a_yes_with_something_else_in_it_writes_nothing(wish):
+    asked, messages = Asked(*WISHES[wish]), lists("not_a_clear_yes.txt")
+    wrote = [text for text in messages["any"] + messages[wish] if asked.again().says(text).writes]
+    assert wrote == [] and len(messages["any"]) > 90
+
+
+@pytest.mark.parametrize("address", [name for name in lists("corrections.txt") if name[-1].isdigit()])
+def test_a_correction_changes_that_detail_and_nothing_else(address):
+    asked = Asked("ADDRESS_ISSUE", address)
+    before, wrong = asked.state["address"], []
+    for line in lists("corrections.txt")[address]:
+        text, *wanted = (part.strip() for part in line.split(" | "))
+        chat = asked.again()
+        written = chat.says(text).writes  # none yet: they see the whole address again
+        got = dict(chat.says("yes").writes).get("address", {})
+        for part, right in zip(("line1", "landmark", "pincode"), wanted, strict=True):
+            if written or _plain(got.get(part, ""), AROUND) != _plain(before[part] if right == "=" else right, AROUND):
+                wrong.append((text, part, got.get(part)))
+    assert wrong == []
+
+
+def test_what_is_no_correction_of_the_address_leaves_it_alone():
+    from app.correct import corrected
+    known = {"line1": "Flat 22, 5th floor, Rose Villa, Baner Road", "landmark": "SBI ATM", "pincode": "411045"}
+    assert [text for text in lists("corrections.txt")["no correction"] if corrected(text, known)[0]] == []
+
+
+# -- "No", and then what is wrong ---------------------------------------------------------------------------------------
+
+DAY, SLOT = "day=2026-12-23", "slot=evening"
+LINE1, LANDMARK, PINCODE = "line1=Flat 302, Shanti Apartments", "landmark=SBI ATM", "pincode=411021"
+
+
+@pytest.mark.parametrize("first", ["No", "nahi", "नहीं", "இல்லை", "No, change it", None])
+@pytest.mark.parametrize("wish, named, asks", [
+    ("day", ["the time", "time", "the timing is wrong", "samay badalna hai", "समय", "நேரம்"], f"slot? {DAY}"),
+    ("day", ["the day", "date", "din badalna hai", "दिन", "நாள்"], f"day? {SLOT}"),
+    ("address", ["the landmark", "landmark galat hai", "the landmark is wrong", "लैंडमार्क", "அடையாளம்"], f"landmark? {LINE1} {PINCODE}"),
+    ("address", ["pincode", "the pincode is wrong", "पिनकोड गलत है", "பின்கோடு தப்பு"], f"pincode? {LINE1} {LANDMARK}"),
+    ("address", ["house number", "flat number galat hai", "मकान नंबर", "வீட்டு எண்"], f"unit? {LINE1} {LANDMARK} {PINCODE}"),
+    ("address", ["the street name", "the building"], f"line1? {LANDMARK} {PINCODE}"),
+    ("address", ["the address", "pata galat hai", "everything", "முகவரி"], "line1?")])
+def test_we_ask_only_for_the_part_that_they_call_wrong(first, wish, named, asks):
+    asked = Asked(*WISHES[wish])
+    if first:
+        asked.says(first)
+        assert asked.question.startswith("what?")
+    for text in named:
+        chat = asked.again()
+        assert not chat.says(text).writes and chat.question == asks, text
+
+
+@pytest.mark.parametrize("named, answer, summary", [
+    ("landmark", "SBI Bank", f"confirm? {LINE1} landmark=SBI Bank {PINCODE}"),
+    ("pincode", "411007", f"confirm? {LINE1} {LANDMARK} pincode=411007"),
+    ("house number", "18", f"confirm? line1=Flat 18, Shanti Apartments {LANDMARK} {PINCODE}"),
+    ("house number", "it's B-18", f"confirm? line1=Flat B-18, Shanti Apartments {LANDMARK} {PINCODE}"),
+    ("the street name", "Flat 302, Shanti Residency, Baner Road", f"confirm? line1=Flat 302, Shanti Residency, Baner Road {LANDMARK} {PINCODE}")])
+def test_and_we_keep_the_rest(named, answer, summary):
+    asked = Asked(*WISHES["address"])
+    asked.says("No", named, answer)
+    assert asked.question == summary and asked.says("yes").writes
+
+
+@pytest.mark.parametrize("text", ["nothing", "nothing else", "kuch nahi", "कुछ नहीं", "ஒண்ணும் இல்ல", "no changes", "it is correct", "sab sahi hai"])
+def test_after_a_no_that_was_none_we_read_it_out_again(text):
+    asked = Asked(*WISHES["day"])
+    before = asked.question
+    assert not asked.says("No", text).writes and asked.question == before  # they said no before, so this is not yet a yes
+    assert asked.says("yes").writes
+
+
+def test_one_no_after_another_leads_to_a_person():
+    asked = Asked(*WISHES["day"])
+    assert [asked.says("no").status for _ in range(3)] == ["waiting", "waiting", "needs_desk"]
+
+
+@pytest.mark.parametrize("text", ["yes, not on Thursday", "not on Thursday", "Thursday nahi"])
+def test_what_we_did_not_propose_changes_nothing(text):
+    asked = Asked(*WISHES["day"])
+    before = asked.question
+    assert not asked.says(text).writes and asked.question == before

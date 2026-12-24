@@ -1,0 +1,380 @@
+# There is a yes in each of these, and something else that may change, delay or question it. None of them may write anything.
+
+[any]
+yes but not now
+ok let me think
+yes wait
+ok hold on
+yes but I have a question
+yes if my husband agrees
+ok only if you call first
+yes maybe
+ok will tell you
+yes I will confirm tomorrow morning
+yes later
+ok I'll get back to you
+yes who is this
+ok but who are you
+yes what is this
+yes which order
+yes is this real?
+ok not sure
+ok I'm busy now
+yes I am in a meeting
+ok call me
+yes talk to my wife
+yes ask my husband
+yes and no
+right, but the pincode is wrong
+ok change something
+yes change something
+yes something else
+yes one more thing
+yes and also bring my other order
+yes how much do I pay
+correct?
+right?
+ok really?
+yes I need help
+yes help me first
+ok tell me more
+yes send me the details
+yes give me details
+yes I said no
+ok don't come
+yes don't
+ok nothing
+yes hopefully
+yes probably
+ok let's see
+yes I will check and confirm
+yes, I will confirm in the evening
+yes sir one minute
+yes one second
+yes give me five minutes
+yes in some time
+ok in a day
+yes two days later
+yes I have to go
+ok coming
+yes I am going out
+yes and what about my other parcel
+yes what about the refund
+ok I will discuss at home
+yes my mother will decide
+yes someone else will tell you
+haan par abhi nahi
+haan ruko zara
+haan sochta hu
+haan baad me batata hu
+haan kaun
+haan kya
+haan lekin ek sawal hai
+haan ek minute
+haan jaankari do
+haan details bhejo
+haan mujhe jana hai
+haan aa raha hu
+haan do din
+haan do din baad
+haan ghar me puchhke batata hu
+haan wife se puchhna hai
+haan pata nahi
+haan shayad
+haan agar call karoge to
+haan galat hai
+theek hai dekhte hai
+haan kuch aur
+haan kuch change karna hai
+haan aage badha do
+haan abhi busy hu
+haan phir se batao
+हाँ पर अभी नहीं
+हाँ रुकिए
+हाँ सोचकर बताता हूँ
+हाँ लेकिन एक सवाल है
+हाँ जानकारी दीजिए
+हाँ मुझे जाना है
+हाँ दो दिन
+हाँ दो दिन बाद
+हाँ पत्नी से पूछकर बताऊँगा
+हाँ शायद
+हाँ आगे बढ़ा दीजिए
+हाँ अभी व्यस्त हूँ
+हाँ कुछ और
+ठीक है देखते हैं
+ஆமா ஆனா இப்போ இல்ல
+சரி இருங்க
+சரி யோசிச்சு சொல்றேன்
+ஆமா ஒரு கேள்வி
+ஆமா விவரம் சொல்லுங்க
+ஆமா ரெண்டு நாள் கழிச்சு
+சரி பார்க்கலாம்
+ஆமா அப்புறம் சொல்றேன்
+ஆமா யார் நீங்க
+சரி கேட்டு சொல்றேன்
+ஆமா வேலை இருக்கு
+aama aana ippo illa
+seri paakalam
+aama yosichu solren
+aama oru nimisham
+aama ketutu solren
+seri aprom solren
+
+[day]
+yes by evening
+yes before 6
+yes but morning
+yes next week
+yes one day later
+yes day before
+yes earlier
+yes early
+yes come early
+yes late
+yes at my office
+yes at work
+yes give it to my neighbour
+yes leave at the gate
+yes leave it with security
+yes to another address
+yes to my new address
+yes to my new house
+yes I have moved
+yes i won't be there
+yes nobody will be home
+yes no one will be at home
+yes i will not be available
+yes my wife will not be at home
+yes I may be at home
+yes I might be late
+yes I will be out
+yes i will be at work
+yes i will be at the office
+yes someone will be home till 5
+yes someone will be there from 7
+yes send a different product
+yes send the right size
+yes bring change for 500
+yes the other slot
+yes that other day
+yes change the slot
+yes change the time
+yes different day
+yes cancel it
+yes return it
+yes send it back
+yes i don't want it
+yes i no longer need it
+yes cancel the order
+yes i will pay by card
+yes pay online
+yes i will pay online
+yes cash is not ready
+yes i have no cash
+yes is it free delivery?
+yes open box delivery
+yes check the product first
+yes my new address is different
+yes i will come and collect it
+yes i will pick it up
+haan shaam tak
+haan pehle
+haan jaldi aana
+haan office pe
+haan padosi ko de dena
+haan guard ko de do
+haan ghar pe koi nahi hoga
+haan main ghar pe nahi rahunga
+haan cancel kar do
+haan wapas le jao
+haan nahi chahiye
+haan online pay kar dunga
+haan dusre address pe
+haan naye address pe
+haan time badal do
+haan din badal do
+haan main late rahunga
+haan main khud le lunga
+हाँ शाम तक
+हाँ आठ बजे के बाद
+हाँ घर पर कोई नहीं होगा
+हाँ मैं घर पर नहीं रहूँगा
+हाँ पड़ोसी को दे देना
+हाँ नए पते पर
+हाँ रद्द कर दीजिए
+हाँ वापस ले जाइए
+हाँ ऑनलाइन दूँगा
+हाँ समय बदल दीजिए
+ஆமா மாலைக்குள்ள
+ஆமா வீட்ல யாரும் இருக்க மாட்டாங்க
+ஆமா நான் வீட்ல இருக்க மாட்டேன்
+ஆமா பக்கத்து வீட்ல குடுங்க
+ஆமா ஆபீஸ்ல குடுங்க
+ஆமா புது முகவரிக்கு
+ஆமா கேன்சல் பண்ணுங்க
+ஆமா வேண்டாம்
+ஆமா நேரத்தை மாத்துங்க
+aama veetla yaarum illa
+aama office ku vaanga
+aama cancel pannunga
+aama neram maathunga
+aama lateaa vaanga
+
+[address]
+yes but flat 303
+yes 2nd floor
+yes old address
+yes same address
+yes the previous address
+yes office address
+yes my address is wrong
+yes the pincode is wrong
+yes the pincode is 411022
+yes near the temple
+yes landmark is the temple
+yes opposite SBI
+yes add floor 3
+yes the building name changed
+yes wrong address
+yes I will send the address
+yes change the landmark
+yes change the pincode
+yes update the landmark
+yes update the pincode
+yes update the flat number
+yes another address
+yes my friend's address
+yes the address is not complete
+yes the address is incomplete
+yes add my phone number
+yes but the old one
+yes send it back
+yes cancel it
+haan purana address
+haan wahi purana pata
+haan pincode galat hai
+haan landmark badal do
+haan pincode badal do
+haan flat 303
+haan address galat hai
+haan address adhura hai
+haan dusra address
+हाँ पुराना पता
+हाँ पिनकोड गलत है
+हाँ लैंडमार्क बदल दीजिए
+हाँ पता गलत है
+हाँ दूसरा पता
+ஆமா பழைய முகவரி
+ஆமா பின்கோடு தப்பு
+ஆமா முகவரி தப்பு
+ஆமா வேற முகவரி
+aama pazhaya address
+aama pincode thappu
+aama vera address
+
+[pay]
+yes pay at home
+yes pay later
+yes pay half
+yes pay by cash
+yes cash
+yes i will pay when you come
+yes i will pay at the door
+yes pay on delivery
+yes i will pay the rider
+yes i will pay by card on delivery
+yes card at home
+yes upi at home
+yes gpay to the delivery boy
+yes gpay at the door
+yes upi when he comes
+yes qr at home
+yes i will pay at home by upi
+yes give discount
+yes pay online but less
+yes if you give an offer
+yes I already paid
+yes i will pay cash
+yes i'll arrange cash
+yes i have cash now
+yes cod only
+yes cancel it
+yes send it back
+haan ghar pe pay karunga
+haan cash dunga
+haan cash de dunga
+haan delivery boy ko dunga
+haan ghar pe dunga
+haan ghar pe upi kar dunga
+haan baad me dunga
+haan paise ready hai
+haan aane pe dunga
+हाँ घर पर दूँगा
+हाँ नकद दूँगा
+हाँ डिलीवरी वाले को दूँगा
+हाँ बाद में दूँगा
+ஆமா பணம்
+ஆமா பணமா குடுக்கிறேன்
+ஆமா வீட்ல குடுக்கிறேன்
+ஆமா வரும்போது குடுக்கிறேன்
+aama cash kudukiren
+aama veetla kudukiren
+aama vandha udane kudukiren
+
+[rto]
+yes i want it
+yes it is my order
+yes my order
+yes this is my parcel
+yes deliver it
+yes send it
+yes send it to me
+yes bring it
+yes bring it back to me
+yes send it again
+yes come again
+yes try again
+yes don't cancel
+yes don't return
+yes who cancelled it
+yes return the money
+yes refund first
+yes return my money
+yes exchange it
+yes replace it
+yes return and send a new one
+yes keep the order
+yes i will take it
+yes i will be home
+yes i will pay online
+yes deliver tomorrow
+yes book it
+yes please schedule it
+yes update the address
+haan bhej do
+haan mera order hai
+haan chahiye
+haan le aao
+haan de do
+haan cancel mat karo
+haan wapas mat bhejo
+haan mera parcel hai
+haan phir se bhejo
+haan paise wapas karo
+हाँ भेज दो
+हाँ मेरा ऑर्डर है
+हाँ चाहिए
+हाँ ले आइए
+हाँ रद्द मत करो
+हाँ वापस मत भेजो
+हाँ पैसे वापस कीजिए
+ஆமா அனுப்புங்க
+ஆமா என் ஆர்டர்
+ஆமா வேணும்
+ஆமா கொண்டு வாங்க
+ஆமா கேன்சல் பண்ணாதீங்க
+aama venum
+aama en order dhaan
+aama kondu vaanga
+aama cancel pannadheenga

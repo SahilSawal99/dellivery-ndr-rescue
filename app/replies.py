@@ -15,6 +15,11 @@ BUTTON = {
     "yes": {"en": "Yes, correct", "hinglish": "Haan, sahi hai", "hi": "हाँ, सही है", "ta": "ஆம், சரி"},
     "change": {"en": "No, change it", "hinglish": "Nahi, badalna hai", "hi": "नहीं, बदलना है", "ta": "இல்லை, மாற்ற வேண்டும்"},
     "pay_online": {"en": "Pay online", "hinglish": "Online pay karna hai", "hi": "ऑनलाइन भुगतान करना है", "ta": "ஆன்லைனில் செலுத்துகிறேன்"},
+    "day": {"en": "Day", "hinglish": "Din", "hi": "दिन", "ta": "நாள்"},
+    "time": {"en": "Time", "hinglish": "Samay", "hi": "समय", "ta": "நேரம்"},
+    "unit": {"en": "House number", "hinglish": "Ghar ka number", "hi": "मकान नंबर", "ta": "வீட்டு எண்"},
+    "landmark": {"en": "Landmark", "hinglish": "Landmark", "hi": "लैंडमार्क", "ta": "அடையாளம்"},
+    "pincode": {"en": "Pincode", "hinglish": "Pincode", "hi": "पिनकोड", "ta": "பின்கோடு"},
     "return": {"en": "Return the order", "hinglish": "Order nahi chahiye", "hi": "ऑर्डर नहीं चाहिए", "ta": "ஆர்டர் வேண்டாம்"},
 }
 
@@ -134,6 +139,9 @@ TEXT = {
         "hinglish": "Please ghar ya flat ka number aur gali ya area bhejiye.",
         "hi": "कृपया मकान या फ्लैट नंबर और गली या इलाका भेजिए।",
         "ta": "வீட்டு அல்லது பிளாட் எண், தெரு அல்லது பகுதியை அனுப்புங்கள்."},
+    "need_unit": {
+        "en": "Please send the right house or flat number.", "hinglish": "Please ghar ya flat ka sahi number bhejiye.",
+        "hi": "कृपया मकान या फ्लैट का सही नंबर भेजिए।", "ta": "சரியான வீட்டு அல்லது பிளாட் எண்ணை அனுப்புங்கள்."},
     "need_landmark": {
         "en": "Please send a landmark near your home, such as a shop, school or temple.",
         "hinglish": "Please ghar ke paas ka ek landmark bhejiye, jaise dukaan, school ya mandir.",
