@@ -73,6 +73,8 @@ function draw(node, data, build) {
   if (node.dataset.version === version) return;
   node.dataset.version = version;
   const focused = node.contains(document.activeElement) && document.activeElement.dataset.key;
+  node.classList.toggle("fresh", node.dataset.source !== view.source); // bars grow when you open a view, not at every reload
+  node.dataset.source = view.source;
   node.replaceChildren(...build().filter(Boolean));
   if (focused) node.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
 }

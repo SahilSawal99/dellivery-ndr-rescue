@@ -95,11 +95,13 @@ function drawMessages(box, messages, mine, note) {
   const first = !box.dataset.version;
   const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   box.dataset.version = version;
+  const known = first ? Infinity : Number(box.dataset.newest) || 0; // only what arrives while you watch moves
+  box.dataset.newest = messages.at(-1)?.id || 0;
   const nodes = [];
   messages.forEach((m, n) => {
     const before = messages[n - 1];
     if (!before || dayLabel(before.at) !== dayLabel(m.at)) nodes.push(el("div", { class: "day", text: dayLabel(m.at) }));
-    const kind = ["bubble", mine(m) && "right", m.from === "desk" && "person", before?.from === m.from && "same"].filter(Boolean).join(" ");
+    const kind = ["bubble", mine(m) && "right", m.from === "desk" && "person", before?.from === m.from && "same", m.id > known && !mine(m) && "new"].filter(Boolean).join(" ");
     nodes.push(el("div", { class: kind }, ...(m.from === "customer" ? [document.createTextNode(m.text)] : withLinks(m.text)),
       el("small", { text: [note?.(m), clock(m.at)].filter(Boolean).join(", ") })));
   });
