@@ -11,7 +11,7 @@ write and then lose the response. So:
 
 Beware: the TMS answers 200 to a reused key even when the body is different,
 and silently keeps the old booking. A changed decision needs a new key. The
-caller (service.py) owns that, because only it knows what a new decision is.
+caller (bookings.py) owns that, because only it knows what a new decision is.
 """
 import random
 import threading

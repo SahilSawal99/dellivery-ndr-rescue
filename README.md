@@ -7,7 +7,7 @@ An agent that chats with customers whose delivery failed, fixes the problem in E
 **Live:** https://dellivery-ndr-rescue-ilg3.onrender.com. The front page tells the story in 3D, and you can answer the agent there without signing in. The console's password is `ndr-desk-demo`.
 
 Built for India AI Open, Round 2 (Forward Deployed Engineer).
-Read [docs/discovery.md](docs/discovery.md) for the problem, [ARCHITECTURE.md](ARCHITECTURE.md) for the design, and [docs/ai-agent-standards.md](docs/ai-agent-standards.md) for how it compares with OpenAI's guide to building agents.
+Read [docs/discovery.md](docs/discovery.md) for the problem, [ARCHITECTURE.md](ARCHITECTURE.md) for the design, [docs/api.md](docs/api.md) for the addresses, [docs/metrics.md](docs/metrics.md) for what each figure means, and [docs/ai-agent-standards.md](docs/ai-agent-standards.md) for how it compares with OpenAI's guide to building agents.
 
 **Is it ready for real customers? Not yet.** [docs/pilot-readiness.md](docs/pilot-readiness.md) says what is proven, what is blocked, and by whom. The evidence: [AI evaluation](docs/ai-evaluation.md), [what was tested against real services](docs/integration-tests.md), [security and privacy](docs/security-and-privacy.md).
 
@@ -40,7 +40,8 @@ This password is public on purpose, so that anyone can review the project. It op
 ## Test it
 
 ```bash
-pytest                                                       # unit tests, no network
+pytest                                                       # unit and integration tests, no network
+pytest browser_tests                                         # 44 in a real browser. First: pip install -r requirements-browser.txt && playwright install chromium
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
 python -m evals.fresh                                        # 240 conversations by independent testers
@@ -52,7 +53,7 @@ python -m evals.load_test 100 3                               # 100 customers at
 python -m evals.live_check http://localhost:8000             # a running server and the real sandbox
 python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
 python -m evals.pilot --sandbox                              # the same flow with the real sandbox, as far as the booking
-python -m evals.ai_eval                                      # 128 held-out messages, without and with our own reader; --live adds the AI model
+python -m evals.ai_eval                                      # 240 held-out messages, without and with our own reader; --live adds the AI model
 python -m evals.whatsapp_live                                # the real WhatsApp. BLOCKED without credentials
 
 # These two need TEST_DATABASE_URL, an empty throwaway PostgreSQL database:
@@ -62,10 +63,12 @@ python -m evals.restore_drill                                # the database is l
 
 | Check | Result (22 to 24 Dec 2026) |
 |---|---|
-| Unit tests, on SQLite and on PostgreSQL | 2,019 passed |
+| Unit and integration tests, on SQLite and on PostgreSQL | 2,474 passed on SQLite (one more needs PostgreSQL), 2,475 on PostgreSQL |
+| The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 44 passed |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
-| **128 held-out messages**, rules alone, then with our own reader. At first sight 82.8% and 89.8%; [what changed](docs/ai-evaluation.md) | 87.5%, then **94.5%** right; wrong action offered 2.3%; nothing written unasked |
+| **240 held-out messages at first sight**, in three sets, each harder than the one before; [the whole report](docs/ai-evaluation.md) | **89.8%, 80.0%, 40.6%** right. Nothing written unasked |
+| The same 240 after the fixes: rules alone, then with our own reader | 88.8%, then **92.9%** right; wrong action offered 3.3%; nothing written unasked |
 | Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
 | Database restored from a backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
 | 300 sample conversations | 300 correct |
@@ -95,7 +98,7 @@ Each language by itself. The floors in CI stop a change that helps one and hurts
 | Our reader spoke, and was wrong | 4 of 63 | 7 of 80 | 6 of 73 | 1 of 74 |
 | TMS changes nobody asked for | 0 | 0 | 0 | 0 |
 
-Every push runs the tests on both databases, the pilot run, the languages, the migrations, the load test, three servers at once, the restore, a container start, proof that production refuses the demo's settings, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
+Every push runs the tests on both databases and in a browser, the pilot run, the languages, the migrations, the load test, three servers at once, the restore, a container start, proof that production refuses the demo's settings, and scans for secrets and known vulnerabilities ([checks.yml](.github/workflows/checks.yml)).
 
 **About our own reader.** It learned from 13,692 made-up messages, and none from these tests. When it spoke, it was wrong 11 times in 219 and 7 times in 71. The honest gain of the last training is small, 151 to 158 of 200: the rest came after we had seen the misses. Claude agents wrote the examples and Claude wrote the tests, so real customers will be harder than this. [How it works](docs/ai-agent-standards.md#our-own-small-reader).
 
@@ -118,7 +121,7 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | M2 | TMS client: retries, rate limit, pagination, idempotent writes | Done. Lost, refused and expired writes are cleared up by asking the TMS what it has |
 | M3 | Conversation agent, four languages, one reminder | Done. One reminder after an hour of silence, at any point of the chat; still silent, and the desk gets it |
 | M4 | Write-back and timeline | Done; timeline shown in the console |
-| M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed, whose case it is, and how late it is. A case belongs to one person at a time, with notes, urgency and how it ended. The desk can book, return, correct an address or switch to online payment for the customer. Logins can have a role, and an audit log keeps who did what. A **System** page shows the TMS, the AI, webhooks and waiting writes. Dashboard with results by reason, language and brand, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
+| M5 | Ops console, human takeover, metrics | Done; the longest-waiting case is on top, with the reason a person is needed, whose case it is, and how much time is left. A case belongs to one person at a time, with notes, urgency and how it ended. The desk can book, return, correct an address or switch to online payment for the customer. Logins can have a role, and an audit log keeps who did what. A **System** page shows the TMS, the AI, webhooks and waiting writes. Several cases can be given at once, and a customer found by phone number without storing it. Dashboard with what waits now, and results by reason, language, brand, city, pincode and days, light and dark themes, works on desktop, tablet and phone. Every action shows when it is running, slow, failed or done |
 | M6 | Safety: masking, no promises, STOP | Done. STOP ends every chat with that phone number. The customer's name, phone and address are hidden from the AI, and a message that may hold an address, a spoken number, someone's name, an illness or orders to a machine is not sent to it. TMS keys are stored encrypted. [What this cannot catch](ARCHITECTURE.md#the-ai-that-reads-unclear-messages) |
 | | Our own small reader for messages the rules cannot understand | Done, and **on** on the live site. No key, no cost, and no message leaves the server |
 | | AI model for the same messages | Built, and measured with a Claude agent in place of the model. **Off on the live site** until a key with credit is set; `/ready` says which. Our own reader then steps in only when the model gives no answer |
@@ -131,6 +134,10 @@ Only when `EVAL_HOOKS_ENABLED=true`:
 | | Customer's chat link | Done: a random key, stored as a hash, for 7 days; the desk can end it |
 | | Deleting a customer | Done: after 90 days by itself, or at once by an admin |
 | | A change the TMS does not confirm for 24 hours | Done: the desk gets the case, and can try again with the same key |
+| | Somebody moves, cancels or returns our booking in the TMS | Done: the customer no longer sees the old day, and the desk gets the case. Tested with a pretend TMS, because the sandbox cannot do it |
+| | Stopping the agent without a restart; serious incidents stop it by themselves | Done, under **System**. The public login cannot do it |
+| | Signing out ends the session on the server; a one-time code from the phone | Done. The code is optional, for people with their own login |
+| | Results by courier | **Blocked**: the TMS does not say which courier had the parcel |
 | | A mode for production that refuses unsafe settings | Done: `APP_ENV=production`. The live demo is `demo` |
 | | What became of each parcel: booked, out for delivery, delivered, failed again, sent back | Done, with who told us and when; apart from the state of the chat. **"Out for delivery" and "delivered" are our guess of the TMS's words:** the sandbox never shows them |
 | G1 | Scoring on the 300 samples, cost per rescued shipment | Done. Rs 1.23 per rescue on the samples, Rs 5.01 with desk time. [How it changes with the reply rate](docs/cost.md) |
@@ -146,6 +153,7 @@ It is ready to be tried. Before a small pilot with real customers, the blocked p
 - **Free hosting.** One small server, though more can run beside it. No backups beyond 6 hours until a nightly one is set up ([how](docs/operations.md#backups)), and when the whole server stops, only an email says so, up to three hours later.
 - **WhatsApp has never been tried for real.** It is built from Meta's documentation and needs their approval first. Until then customers get a web link, which many will not open from a stranger.
 - **No proven delivery yet.** The console counts a delivery only when the TMS reports one, and the sandbox never does. A booking is called a booking.
+- **No security test by an outsider.** Claude wrote the code, wrote the attacks in the tests, and reviewed both.
 - **Never seen from outside:** a webhook that the real TMS signed, and the AI model's own "how sure am I".
 - **No real customer has written to it.** Every message in these tests was written by an AI, and no fluent speaker has read the Hindi and Tamil.
 
@@ -187,3 +195,4 @@ It is ready to be tried. Before a small pilot with real customers, the blocked p
 | 24 Dec 2026 | Claude Code (Claude Opus) | Better understanding: agents wrote 5,943 more example messages, others a new blind test of 200 messages and 80 conversations. Hindi and Tamil are now also compared by sound, and our reader may question a rule. WhatsApp, tested against a pretend one; address and payment changes for the desk; the 30-minute figure; alerts. The new tests also showed that together they kept over 100 database connections open, which is fixed |
 | 24 Dec 2026 | Claude Code (Claude Opus) | Readiness for a pilot: chat links that end, full deletion, one owner for each case with notes, urgency and results, who said each status and when, limits on retries, a mode for production, the pilot run, 128 held-out messages, and the reports. The checks found four faults, all fixed: "message mat bhejo" counted as a return, "make it morning" asked for the day again, an older version did not start after a rollback, and a login refused by the TMS counted as "no" |
 | 24 Dec 2026 | Claude Code (Claude Opus) | The front page: the 3D scene, built in code from simple shapes and drawn by [three.js](https://threejs.org) (not our work; [MIT licence](app/static/three-license.txt)), the box to answer the agent, the ticket in the customer's chat, and quiet motion in the console. Trying it in a browser showed that a visitor's yes got a green tick although nothing had been booked; the tick is gone |
+| 24 Dec 2026 | Claude Code (Claude Opus) | An audit of the whole project first ([24 findings](docs/audit.md)), then the work: large files split without changing an address, bookings that somebody changes in the TMS, sessions and one-time codes, the pause and incidents, figures by day, brand and place, 112 more held-out messages, 44 tests in a real browser, and these documents. The new messages showed that "I'll pay online, no, leave it cash" was offered online payment; the audit, that a customer still saw "booked" after somebody had cancelled it in the TMS. Both are fixed |

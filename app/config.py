@@ -67,7 +67,7 @@ class Settings:
     chat_link_days: int = 7
     desk_sla_minutes: int = 60
     credential_keys: str = ""
-    app_secret: str = "local-development"  # noqa: S105 (main.py refuses it with a real database)
+    app_secret: str = "local-development"  # noqa: S105 (refused below with a real database)
     sleepy_database: bool = False
     keep_awake_until: str = ""
     keep_awake_nights_until: str = ""

@@ -2,7 +2,7 @@
 
 24 December 2026. For Dellivery: Ritu (operations), Karan (TMS) and Fatima (legal).
 
-**Not yet.** The software does its part: a failed delivery becomes a conversation, a clear yes becomes exactly one booking, and nothing is called delivered before the TMS says so. But three things it depends on have never been tried for real, and they need an account or a decision that this project cannot make.
+**Not yet.** The software does its part: a failed delivery becomes a conversation, a clear yes becomes exactly one booking, and nothing is called delivered before the TMS says so. But three things it depends on have never been tried for real, and they need an account or a decision that this project cannot make. That all tests pass does not change this.
 
 ## The result
 
@@ -15,7 +15,9 @@
 | Chat-link security | **PASS** |
 | Delivery verification | **BLOCKED**. Tested with fixtures only |
 | Multi-server reliability | **PASS**, with three servers and a pretend TMS |
-| Security checks | **PASS** for the automatic ones. No outside firm has tested it |
+| Security checks | **PASS** for the automatic ones. An outside test is **missing** |
+| Desk's work in a real browser | **PASS**, Chromium, with a pretend TMS |
+| Somebody else changes our booking in the TMS | **PASS** with a pretend TMS. The sandbox cannot show it |
 | Regression tests | **PASS** |
 | Production pilot readiness | **NOT READY** |
 
@@ -34,20 +36,30 @@
 3. A second server and database for production. The public demo must never see real customers. [The checklist](security-and-privacy.md#before-the-first-real-customer).
 4. Somebody who speaks Hindi, and somebody who speaks Tamil, reads our messages. An AI wrote them.
 5. Nightly backups. The free database can go back only 6 hours.
+6. A security test by an outside firm. [What it should try](security-and-privacy.md#what-an-outside-tester-should-try).
+7. **Today's figure:** of 100 failed parcels, how many are delivered in the end without the agent? Nobody has given it to us, and without it no pilot can show that the agent helps.
 
 ## How we would start
 
-One brand (remove the others on the **Brands** page), a person at the desk all day, and 50 customers to begin with. `MAX_AUTO_CONTACTS` counts them in all, not for each day, so raise it by hand every morning. Watch for a week:
+One brand, a person at the desk all day, and 50 customers to begin with:
+
+| Setting | For |
+|---|---|
+| `PILOT_BRAND` | The one brand whose customers are contacted, written as in the TMS |
+| `MAX_AUTO_CONTACTS=50` | How many are contacted **in all**, not for each day. Raise it by hand. Nothing in the app raises it, however good the results are |
+| `PILOT_BASELINE_PERCENT` | Today's figure from point 7. Empty: the pilot's report makes no comparison |
+
+Watch for a week, on **System**, under **The pilot with real customers**:
 
 | Look at | Stop if |
 |---|---|
-| Bookings the customer did not want | There is one. Ask ten customers a day by phone |
-| Customers written to after STOP | There is one |
+| Bookings the customer did not want | There is one. Ask ten customers a day by phone. **Reported, it stops the agent by itself** |
+| Customers written to after STOP, wrong messages, data seen by the wrong person | There is one. The same |
 | Handed to a person | More than 4 in 10. In our tests about 1 in 4 conversations did not end right by itself |
 | Contacted within 30 minutes | Fewer than 9 in 10 |
-| Really delivered, of those booked | It is no better than without the agent. **Measure that first:** nobody has given us today's figure |
+| Really delivered, of those contacted | It is no better than today's figure |
 
-To stop at once: set `MAX_AUTO_CONTACTS=0` and restart. Nobody new is written to, and customers in a chat still get answers.
+**To stop at once:** **System**, then **Pause the agent**. No restart is needed. [What stops and what goes on](operations.md#stopping-the-agent). It goes on only after an admin has written down what was found about each serious incident.
 
 ## Seen on the live site, 24 December 2026
 

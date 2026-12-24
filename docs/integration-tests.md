@@ -5,6 +5,8 @@ A pretend service proves that our code does what we think the real one needs. It
 | Outside service | Tested against the real one? | What is proven | What is not |
 |---|---|---|---|
 | **Dellivery TMS, the sandbox** | **Yes** | Reading failures, booking, return, address, online payment, STOP, one booking for one wish, its webhooks arriving (seen on the live site on 23 December) | The production TMS: no access. Whether it behaves like the sandbox is for Karan's team to say |
+| **Somebody changes our booking in the TMS** | **No: pretend** | We notice it, with or without a webhook, and the customer no longer sees the old day | The sandbox has no address to move or cancel a booking, so we never saw it happen |
+| **A real browser** | **Yes: Chromium** | 44 tests click through the console and the customer's chat, with a pretend TMS | Safari, Firefox, and old phones |
 | **Delivery results from the TMS** | **No: fixtures** | We ask, store the answer with its source and time, and count a delivery only then | The sandbox never reports "out for delivery" or "delivered". The words we listen for are our guess |
 | **WhatsApp (Meta)** | **No: pretend** | Our reading of Meta's documentation, 24 December 2026 | Everything about the real one: approval of the templates, delivery, its limits |
 | **The AI model (OpenRouter)** | **No: pretend** | The limits around it | How well it reads. The account has no credit, so it answers 402 |
@@ -31,6 +33,6 @@ It found one fault, now fixed: a customer who had booked and wrote "make it morn
 
 ## What to do when each is unblocked
 
-- **Delivery results:** ask the TMS team for the exact words and one test parcel that is really delivered. The words are in `PARCEL` in [service.py](../app/service.py). A word we do not know changes nothing, and is shown on the timeline.
+- **Delivery results:** ask the TMS team for the exact words and one test parcel that is really delivered. The words are in `TMS_STATUS` in [core.py](../app/core.py). A word we do not know changes nothing, and is shown on the timeline.
 - **WhatsApp:** [whatsapp.md](whatsapp.md), then `evals.whatsapp_live`, then the four checks by hand that it prints.
-- **The AI model:** [ai-evaluation.md](ai-evaluation.md#to-run-it).
+- **The AI model:** [ai-evaluation.md](ai-evaluation.md#what-only-a-live-run-can-show).

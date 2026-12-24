@@ -44,14 +44,31 @@ All in `test_links_and_deletion`. Whoever has the link can still read and answer
 | The front page's try-out can do no harm | Yes | It stores nothing, calls neither the TMS nor an AI, takes 30 messages a minute from one address, and does not exist in production (`test_front_page`) |
 | Production does not start with the demo's settings | Yes | With `APP_ENV=production`: a shared password, a weak secret, open test hooks, made-up data, SQLite. CI starts the container both ways |
 | Everyone has their own login and role | Yes | `OPS_USERS`; the role is checked on the server (`test_desk_work`) |
+| A stolen cookie can be made worthless | Yes | Signing out ends the session on the server, and **Sign out everywhere** ends all of a person's. It counts on every server (`test_security`) |
+| A second step at sign-in | Yes, if you switch it on | A one-time code from an app (RFC 6238), for whoever is in `OPS_TOTP`. Each counts once, and guessing is stopped (`test_security`). It is **not** forced: production starts without it |
+| Passwords and codes cannot be guessed | Yes | 10 wrong tries in 5 minutes from one address, 300 from all (`test_security`) |
+| A new address of the console cannot be forgotten | Yes | A test takes the list from the server and asks each without signing in (`test_security`) |
+| Errors give nothing away | Yes | A reference number, no text from inside (`test_security`, `test_operations`) |
+| A phone number is in no address and no log | Yes | The search sends it once, in the body, and gets a keyed hash back (`test_security`, and in a real browser) |
 | Who did what is kept | Yes | The audit log. Notes and messages are not copied into it |
 | Another site cannot act in a signed-in person's name | Yes | The cookie is `SameSite`, and changes from another site are refused (`test_production_mode`) |
 | Webhooks are checked | Partly | WhatsApp: signature. **The TMS signs nothing today**, so nothing in its webhooks is believed; we ask the TMS |
 | TMS keys are encrypted | Yes | With a master key that is not in the database (`test_vault`) |
 | No secrets in the code or its history | Yes | CI scans every commit |
 | Known vulnerabilities | Yes | CI checks what we ship on each push |
-| Two-step login for the desk | **No** | A company should put its single sign-on in front |
+| Accounts of the company | **No** | Logins are a setting on the server. A large desk should put its single sign-on in front |
 | A test by an outside security firm | **No** | Only Claude agents have reviewed it |
+
+## What an outside tester should try
+
+Nobody independent has attacked it. Claude wrote the code, the security tests, and reviewed both. **Before real customers, a security firm should test at least:**
+
+- Signing in: guessing from many addresses, codes, sessions that were ended
+- One role doing another's work, and one customer's link reaching another customer's chat
+- Forged and repeated webhooks. The TMS signs none, so its address must stay secret
+- Texts that customers and brands write, shown in the console
+- The hosting: Render, Neon, the settings there, and who has access. No test here can see those
+- Many requests at once. Our limits count requests; they do not stop a flood. That is the host's job
 
 ## The public demo is different, on purpose
 
@@ -61,7 +78,8 @@ The live site runs with `APP_ENV=demo`: its console password is public, and the 
 
 - [ ] Its own server and database, with `APP_ENV=production`
 - [ ] `APP_SECRET` and `CREDENTIAL_KEYS` in the password manager
-- [ ] A login for each person, and at most two people with access to Render, Neon and GitHub, with two-step login
+- [ ] A test by an outside security firm, and its findings fixed
+- [ ] A login for each person, a code from the phone for each admin (`OPS_TOTP`), and at most two people with access to Render, Neon and GitHub, with two-step login
 - [ ] Nightly encrypted backups, and one restore done by whoever will be on call
 - [ ] `ALERT_URL` set, and somebody who reads it
 - [ ] Legal has approved WhatsApp and the AI provider, or both stay off

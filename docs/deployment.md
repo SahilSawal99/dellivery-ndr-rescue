@@ -4,6 +4,8 @@ One container and one PostgreSQL database. More containers can run beside it wit
 
 ## Settings
 
+The main ones. [.env.example](../.env.example) explains **every** setting, and a test fails if one is missing there.
+
 | Variable | Value |
 |---|---|
 | `DATABASE_URL` | From the database. `postgres://` and `postgresql://` both work |
@@ -13,6 +15,8 @@ One container and one PostgreSQL database. More containers can run beside it wit
 | `OPS_PASSWORD` | `ndr-desk-demo`, the public demo login in the README |
 | `OPS_USERS`, `RETENTION_DAYS` | Optional. A login for each person, and when old personal data is deleted; see [operations.md](operations.md) |
 | `CREDENTIAL_KEYS` | Optional for a demo, needed for real customers: locks the stored TMS keys. See [operations.md](operations.md#the-keys-that-lock-the-tms-keys) |
+| `OPS_TOTP` | Optional, recommended for every admin in production: a one-time code from their phone. `python -m app.auth fatima` makes the secret |
+| `PILOT_BRAND`, `PILOT_BASELINE_PERCENT` | Only for a pilot with real customers; see [pilot-readiness.md](pilot-readiness.md#how-we-would-start) |
 | `TMS_WEBHOOK_SECRET` | Only when the TMS can sign its webhooks |
 | `DESK_SLA_MINUTES`, `SAMPLE_DATA` | Optional. When a waiting case is late, and the made-up customers of the demo |
 | `EVAL_HOOKS_ENABLED` | `true`, so the contest's tests can reach the hooks |
@@ -81,9 +85,32 @@ We tried both: the older version without this step stops with "Can't locate revi
 
 A rollback does not undo bookings. What the TMS has confirmed stays.
 
+## Starting, stopping, and a slow database
+
+- **Starting:** a missing or unsafe setting stops the server at once. The log names the setting and never its value.
+- **Stopping:** the server ends the requests it has (12 seconds) and the background jobs (15 seconds), then closes the database. Whatever is cut off was saved before it was sent, so the next server finishes it with the same key.
+- **The database:** 10 seconds to connect, 30 for one statement. After that the customer hears that something went wrong, and no request hangs for ever.
+
+## Three places, kept apart
+
+| | Database | TMS | Customers |
+|---|---|---|---|
+| Your computer (`development`) | SQLite file | Sandbox, your own key | Made up |
+| The public site (`demo`) | Its own on Neon | Sandbox | Made up |
+| Real customers (`production`) | **Its own, never the demo's** | Production | Real |
+
+**Only the first two exist today.** What production refuses is tested, and CI starts a container with production's settings, but no production server has ever run.
+
 ## Check it
 
 ```bash
 curl https://YOUR-URL/ready                       # {"status":"ready","database":"postgresql","ai_reader":"off"}
 python -m evals.live_check https://YOUR-URL       # 8 conversations through the real TMS, 9 with the AI
+```
+
+In a real browser, on your own computer with a pretend TMS:
+
+```bash
+pip install -r requirements-browser.txt && playwright install chromium
+pytest browser_tests
 ```

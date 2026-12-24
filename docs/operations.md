@@ -23,6 +23,10 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | The server does not start, "set up for production and does not start like this" | The log lists each setting that is not safe for real customers. [What they are](deployment.md#demo-or-production) |
 | **System** shows something under "Given up" | The TMS did not answer for 24 hours, or a webhook failed again and again. Each has a case at the desk. If the TMS is back, choose **Try again**: it uses the same key, so nothing is booked twice. Or set it aside |
 | The System page says webhooks could not be worked on | Nothing is lost: polling finds those parcels. Search the log for `webhook` |
+| A customer's booking was wrong, or something else serious went wrong | Open the conversation, **Something went wrong**. A serious one stops the agent at once ([below](#stopping-the-agent)) |
+| "The agent is paused" | Somebody paused it, or a serious problem did. **System** says who and why |
+| "Our own server had unexpected errors" | Search the log for `request failed`. The customer or colleague saw a reference number |
+| "Moved", "Cancelled" or "Returned by somebody else in the TMS" on a timeline | Somebody changed it in the TMS, not here. The desk has the case: ask the customer what is right |
 | A server died while booking | Nothing to do. Its locks end by themselves, and another server, or the same one after its restart, finishes the write with the same key |
 | A password leaked | Change `OPS_PASSWORD` or `OPS_USERS` on Render. Everyone using the old one is signed out |
 | `/ready` says the AI reader is paused | Customers still get answers, from the rules and our own reader. Search the log for `AI reading failed`: 401 is a wrong key, 402 no credit, 403 the key's limit, 503 no provider that stores nothing. It tries again by itself every 5 minutes |
@@ -32,6 +36,18 @@ An error on screen ends with "Reference: 3f2a…". Search the Render log for it:
 | The AI misunderstands people | Nothing is booked without their yes, and the timeline shows what it read. "Read by AI" is the AI model; `AI_READINGS_PER_DAY=0` switches it off. "Read by our own reader" is the one inside the server: [teach it](#teaching-our-own-reader) |
 | Customers keep asking something the agent cannot answer | Add a business rule on the **Brands** page (below) |
 | The agent says something wrong | Take over in the console. Add the customer's words to `tests/test_wording.py`, then fix the rule |
+
+## Stopping the agent
+
+**System**, then **Pause the agent**. For admins, and not for the public demo login. It works at once, on every server, and stays after a restart.
+
+| Goes on | Stops |
+|---|---|
+| STOP is obeyed. Changes the TMS has not confirmed are cleared up. The desk can do everything | New contacts, reminders, and the agent's answers. Who writes is told once that a person will come |
+
+**When something went wrong with a customer**, choose **Something went wrong** in their conversation. These incidents stop the agent by themselves: a booking they did not want, a parcel booked twice, somebody saw data that was not theirs, something nobody had allowed, a wrong message or one after STOP, and a TMS or WhatsApp that did not do what it had confirmed. A complaint does not.
+
+To go on, an admin closes each serious incident with what was found, then chooses **Let the agent go on**. In **Tests**, incidents are only written down and stop nothing.
 
 ## Alerts in the team's chat
 
@@ -68,7 +84,9 @@ A test fails if the examples have changed and the reader was not trained again.
 | `agent` | Also take cases, write to customers, book, return, and give a case to somebody |
 | `admin`, or no role | Also add, change and remove brands, read the audit log, and delete a customer's data |
 
-`OPS_PASSWORD` is the shared login, with an admin's rights except deleting. With real customers, leave it empty. When somebody leaves, take them out of `OPS_USERS`: the restart signs them out. Give Render, Neon and GitHub access to two people at most, with two-step login.
+`OPS_PASSWORD` is the shared login, with an admin's rights except deleting. With real customers, leave it empty. When somebody leaves, take them out of `OPS_USERS`: the restart signs them out. When a computer is lost, end that person's sessions at once under **System**, **Team**.
+
+**A code from the phone:** `python -m app.auth fatima` prints a line for `OPS_TOTP` and one for an authenticator app. After a restart, fatima needs both the password and the code. Each code counts once. If the phone is lost, make a new secret. Give Render, Neon and GitHub access to two people at most, with two-step login.
 
 ## Cases for a person
 
@@ -77,6 +95,8 @@ A case comes to the desk with its reason, and should have a person within `DESK_
 After **Take over**, the desk can book a day, return the order, correct the address or switch to online payment. Each goes to the TMS first, and the customer is told only what the TMS confirmed. A new address alone brings no parcel, so book a day after it.
 
 - **Somebody else has it:** the console says who, and asks before you take it from them. Only the one who has a case can answer in it.
+- **Several at once:** tick them in the list and give them to one person. Those that cannot be given are named.
+- **A customer calls:** type the full phone number into the search. The number is not stored or logged.
 - **Notes** are for colleagues. The customer and the AI never see them.
 - **Urgent** cases come first, then the longest waiting. The agent marks some by itself: a customer who asked for a person, says they have paid, or waits for a change that the TMS refused. You can change it.
 - **How it ended** has to be chosen when you finish a case. It feeds the dashboard.

@@ -40,7 +40,8 @@ A customer whose number is not in `WHATSAPP_TO` gets the web chat, as before.
 | A forged webhook | Refused: the signature is wrong |
 | The number has no WhatsApp, or the customer blocked us | The desk gets the case at once, and can phone |
 | WhatsApp is busy or down | Tried again for two hours, in the right order |
-| Its answer got lost | "Not sure it was sent". **Not sent again:** Meta has no key that would stop a copy, and we do not spam |
+| Its answer got lost | "Not sure it was sent". **Not sent again:** Meta has no key that would stop a copy, and we do not spam. The message carries our own reference (`biz_opaque_callback_data` in Meta's documentation), so Meta's later news still tells us whether it arrived |
+| News about a message comes before the answer to sending it | Found by the same reference, so nothing is lost |
 | The server dies between two steps | The message and our answer are saved together, so it is either answered once or worked on again |
 | A message fails again and again | The desk gets it, with the customer's words |
 | STOP | Nothing more is sent to that number, for any parcel |
