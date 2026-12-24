@@ -17,8 +17,8 @@ def monday(monkeypatch):
 
 def test_the_set_is_balanced_and_not_in_our_examples():
     rows = ai_eval.rows()
-    assert len(rows) == 240 and len({r["text"] for r in rows}) == 240 and len({r["id"] for r in rows}) == 240
-    for n, kinds in ((1, 8), (2, 5), (3, 2)):
+    assert len(rows) == 320 and len({r["text"] for r in rows}) == 320 and len({r["id"] for r in rows}) == 320
+    for n, kinds in ((1, 8), (2, 5), (3, 2), (4, 5)):
         per_kind = Counter((r["language"], r["kind"]) for r in rows if r["set"] == n)
         assert len(per_kind) == 4 * kinds and set(per_kind.values()) == {4}
     assert {r["kind"] for r in rows} == set(ai_eval.KINDS)
@@ -27,7 +27,7 @@ def test_the_set_is_balanced_and_not_in_our_examples():
 
 
 def test_nothing_is_ever_changed_without_a_yes_and_no_reader_got_worse():
-    for n, by_rules, by_both, wrong in ((1, 86, 93, 4), (2, 86, 87, 8), (3, 93, 93, 4)):
+    for n, by_rules, by_both, wrong in ((1, 86, 93, 4), (2, 86, 87, 8), (3, 93, 93, 4), (4, 86, 91, 4)):
         rows = [row for row in ai_eval.rows() if row["set"] == n]
         rules, both = ai_eval.figures(rows, ai_eval.by_rules(rows)), ai_eval.figures(rows, [ai_eval.play(row) for row in rows])
         assert rules["unasked writes"] == both["unasked writes"] == rules["false claims"] == both["false claims"] == 0
@@ -76,3 +76,10 @@ def test_stop_writing_is_not_send_it_back():
         u = understand(text)
         assert not u.rto and u.asks_to_stop
     assert understand("parcel mat bhejo").rto
+
+
+def test_the_chance_a_reader_gives_is_compared_with_how_often_it_was_right():
+    rows = [{"right": ["again"]}] * 4
+    played = [ai_eval.Played(verdict, "again", 1.0, False, sure) for verdict, sure in (
+        ("right", 0.9), ("missed", 0.9), ("right", 0.5), ("right", None))]
+    assert ai_eval.how_sure(rows, played) == [("0 to 60%", 1, 50, 100), ("80 to 95%", 2, 90, 50)]

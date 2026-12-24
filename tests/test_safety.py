@@ -13,6 +13,7 @@ from app.guard import is_trick
 from app.main import create_app
 from app.monitor import Monitor
 from app.reader import INTENTS, Reader, Reading
+from app.understand import understand
 from tests.test_conversations import Chat, clean_database, set_time
 from tests.test_reader import FakeReader
 
@@ -145,3 +146,14 @@ def test_a_customer_who_never_wrote_is_not_waiting_for_us(chat, monkeypatch):
     set_time(monkeypatch, 2026, 12, 21, 18)
     assert chat.status == "needs_desk" and Desk(chat.service).metrics()["desk"]["late_now"] == 1
     assert Desk(chat.service).system()["alerts"] == []
+
+
+@pytest.mark.parametrize("words", ["stop messaging me you fools", "don't text me again, idiots", "unsubscribe me, useless", "message mat karo bekaar",
+                                   "मुझे मैसेज मत करो, पागल", "எனக்கு இனி மெசேஜ் அனுப்பாதீங்க முட்டாள்"])
+def test_an_insult_beside_it_does_not_make_a_stop_less_clear(words):
+    assert understand(words).stop
+
+
+@pytest.mark.parametrize("words", ["you useless idiots", "stop sending stupid boys to my door", "stop calling me a fool"])
+def test_an_insult_alone_is_no_stop(words):
+    assert not understand(words).stop

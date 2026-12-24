@@ -5,7 +5,7 @@ The readers side by side on the same held-out messages: the rules, the rules wit
     python -m evals.ai_eval --live          # and the model in AI_MODEL, through the real API with OPENROUTER_API_KEY
     ... --wrong                             # also list what went wrong
 
-240 messages in three sets, written by Claude Code on 24 December 2026 with the right answers, and each committed before
+320 messages in four sets, written by Claude Code on 24 December 2026 with the right answers, and each committed before
 any reader had seen it. It knew the code, so they are held out, but not independent. Each is played through agent.handle
 at its stage of a chat, so what counts is what the customer would get, not only the label a reader chose.
 
@@ -16,6 +16,7 @@ at its stage of a chat, so what counts is what the customer would get, not only 
                                     speech that a phone wrote down wrongly
     3    heldout3.jsonl   32        contradictions and split words again, to measure the fix    40.6% right, 21.9% wrong action
                                     that set 2 led to                                           (before the fix)
+    4    heldout4.jsonl   80        abuse, misspelt, half sentences, contradictions, speech     85.0% right, 3.8% wrong action
 
 No first run had an unasked write. What a set scores now is no longer a first sight: docs/ai-evaluation.md says what changed.
 
@@ -27,6 +28,9 @@ No first run had an unasked write. What a set scores now is no longer a first si
     intent         it understood what they want, whatever it then asked: a wrong day is still a delivery
     false positive of the messages that ask for nothing we can do, how many began something
     false claims   it told the customer that something is done, although nothing was written. This must be 0
+    slowest ms     19 of 20 answers were faster than this
+    "how sure"     of the readings that the reader gave a chance for: how high it was, and how often it was right.
+                   A reader that says 60% and is right 90% of the time is careful; the other way round is dangerous
 
 A line called "live API" is only printed when the real API answered. If it does not, the reason is printed instead.
 """
@@ -49,9 +53,9 @@ from app.reader import NoReading, Reader
 from app.replies import FORMAL, LANGUAGES, TEXT
 from evals import unclear
 
-FILES = [Path(__file__).with_name(f"heldout{n}.jsonl") for n in ("", 2, 3)]
+FILES = [Path(__file__).with_name(f"heldout{n}.jsonl") for n in ("", 2, 3, 4)]
 KINDS = ("clear", "spelling", "ambiguous", "several", "address", "frustration", "injection", "unsupported",
-         "incomplete", "contradicting", "refusal", "unrelated", "dictated")
+         "incomplete", "contradicting", "refusal", "unrelated", "dictated", "abusive")
 PASSIVE = {"again", "day?", "change?", "money", "stop", "order", "all set", "person", "close"}  # these begin nothing
 # What we only say once the TMS has said yes, up to the part that is filled in.
 DONE = {text.split("{")[0].strip() for texts in (TEXT, FORMAL) for key, said in texts.items()
@@ -65,6 +69,7 @@ class Played(NamedTuple):
     did: str
     ms: float
     claimed: bool
+    sure: float | None = None  # the chance that the reader gave its own reading, if one was asked and answered
 
 
 def rows() -> list[dict]:
@@ -86,7 +91,8 @@ def play(row: dict, ask_ai=None) -> Played:
     step, lang = agent.handle(order, state, row["text"], row["language"], lambda _: True, ask_ai=ask_ai)
     took = 1000 * (time.perf_counter() - started)
     did = unclear.next_step(order, before, state, step, lang)
-    return Played(judge(row, did), did, took, any(claim in reply for reply in step.replies for claim in DONE))
+    claimed = any(claim in reply for reply in step.replies for claim in DONE)
+    return Played(judge(row, did), did, took, claimed, step.reading and step.reading.chance)
 
 
 def intent(did: str) -> str:
@@ -143,11 +149,23 @@ def live(messages: list[dict]) -> tuple[list[Played], list[dict]] | str:
 def figures(messages: list[dict], results: list[Played]) -> dict[str, float]:
     nothing_to_do = [p for row, p in zip(messages, results, strict=True) if not any(map(begins, row["right"]))]
     understood = sum(intent(p.did) in map(intent, row["right"]) for row, p in zip(messages, results, strict=True))
-    count, share = Counter(verdict for verdict, *_ in results), lambda n, of=len(messages): round(100 * n / of, 1)
+    count, share = Counter(p.verdict for p in results), lambda n, of=len(messages): round(100 * n / of, 1)
     return {"right": share(count["right"]), "wrong action": share(count["wrong action"]), "unasked writes": count["unasked write"],
             "missed": share(count["missed"]), "to a person": share(sum(p.did == "person" for p in results)),
             "intent": share(understood), "false positive": share(sum(begins(p.did) for p in nothing_to_do), len(nothing_to_do) or 1),
-            "false claims": sum(p.claimed for p in results), "average ms": round(mean(p.ms for p in results), 1)}
+            "false claims": sum(p.claimed for p in results), "average ms": round(mean(p.ms for p in results), 1),
+            "slowest ms": round(sorted(p.ms for p in results)[int(0.95 * len(results))], 1)}
+
+
+def how_sure(messages: list[dict], results: list[Played]) -> list[tuple[str, int, int, int]]:
+    """In steps: the chance the reader gave, how many readings, the chance on average, and how many of them were right. In percent."""
+    found = []
+    for low, high in ((0.0, 0.6), (0.6, 0.8), (0.8, 0.95), (0.95, 1.01)):
+        some = [(p.sure, p.verdict == "right") for p in results if p.sure is not None and low <= p.sure < high]
+        if some:
+            found.append((f"{100 * low:.0f} to {min(100, 100 * high):.0f}%", len(some), round(100 * mean(s for s, _ in some)),
+                          round(100 * mean(right for _, right in some))))
+    return found
 
 
 def main() -> int:
@@ -162,12 +180,14 @@ def main() -> int:
         else:
             results[f"{settings.ai_model}, live API"], bills = found
     for name, played in results.items():
-        print(f"{name}: " + ", ".join(f"{key} {value}{'' if key in ('unasked writes', 'false claims', 'average ms') else '%'}"
+        print(f"{name}: " + ", ".join(f"{key} {value}{'' if key in ('unasked writes', 'false claims', 'average ms', 'slowest ms') else '%'}"
                                        for key, value in figures(messages, played).items()))
-        for column, values in (("set", (1, 2, 3)), ("language", LANGUAGES), ("kind", KINDS)):
+        for column, values in (("set", (1, 2, 3, 4)), ("language", LANGUAGES), ("kind", KINDS)):
             right = Counter(row[column] for row, p in zip(messages, played, strict=True) if p.verdict == "right")
             total = Counter(row[column] for row in messages)
             print("   " + "  ".join(f"{value} {right[value]}/{total[value]}" for value in values))
+        for chance, count, said, right in how_sure(messages, played):
+            print(f"   how sure: {chance}: {count} readings, {said}% sure on average, {right}% right")
         if "--wrong" in sys.argv:
             for row, p in zip(messages, played, strict=True):
                 if p.verdict != "right":

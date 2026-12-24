@@ -658,7 +658,8 @@ def _stop(low: str) -> tuple[bool, bool]:
     maybe = bool(SOFT_STOP.search(low))
     for clause in CLAUSE.split(low):
         if m := STOP_PHRASE.search(clause):
-            if not set(WORDS.findall((clause[:m.start()] + " " + clause[m.end():]).replace("'", ""))) - PLAIN - AROUND_STOP:
+            rest = BEWAKOOF.sub(" ", ABUSE.sub(" ", clause[:m.start()] + " " + clause[m.end():]))  # an insult beside it does not make it less clear
+            if not set(WORDS.findall(rest.replace("'", ""))) - PLAIN - AROUND_STOP:
                 return True, False
             maybe = True
     return False, maybe

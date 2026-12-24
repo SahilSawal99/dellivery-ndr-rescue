@@ -1,4 +1,4 @@
-{"id": "L001", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "you people are absolutely useless, bloody idiots"}
+{"id": "L001", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?", "close"], "text": "you people are absolutely useless, bloody idiots"}
 {"id": "L002", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "are you stupid?? I was home all day! bring the damn thing tomorrow evening"}
 {"id": "L003", "language": "en", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "take your garbage product back you cheats, I don't want it"}
 {"id": "L004", "language": "en", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "stop messaging me you morons"}
@@ -18,7 +18,7 @@
 {"id": "L018", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "thirsty after noon I will be at home"}
 {"id": "L019", "language": "en", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "I do not want this partial please send it back"}
 {"id": "L020", "language": "en", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "when's day evening around seven will be find"}
-{"id": "L021", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "tum log ekdum bekaar ho, bewakoof kahin ke"}
+{"id": "L021", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?", "close"], "text": "tum log ekdum bekaar ho, bewakoof kahin ke"}
 {"id": "L022", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "pagal ho kya? main ghar pe hi tha! kal shaam ko lao chup chaap"}
 {"id": "L023", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "chor ho tum log, apna ghatiya saman wapas le jao"}
 {"id": "L024", "language": "hinglish", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "bakwas band karo, mujhe message mat karo"}
@@ -38,7 +38,7 @@
 {"id": "L038", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "guru war ko do pahar mein ghar par rahunga"}
 {"id": "L039", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "mujhe yeh saaman nahin chahiye wapis bhej dijiye"}
 {"id": "L040", "language": "hinglish", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "budh war shyam saat baje theek rahega"}
-{"id": "L041", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "तुम लोग बिल्कुल बेकार हो, बेवकूफ कहीं के"}
+{"id": "L041", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?", "close"], "text": "तुम लोग बिल्कुल बेकार हो, बेवकूफ कहीं के"}
 {"id": "L042", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "पागल हो क्या? मैं घर पर ही था! कल शाम को लाओ"}
 {"id": "L043", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "चोर हो तुम लोग, अपना घटिया सामान वापस ले जाओ"}
 {"id": "L044", "language": "hi", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "बकवास बंद करो, मुझे मैसेज मत करो"}
@@ -58,7 +58,7 @@
 {"id": "L058", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+3 afternoon"], "text": "गुरु वार को दो पहर में घर पर रहूँगा"}
 {"id": "L059", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "मुझे ये सामान नहीं चाहिए वापिस भेज दीजिए"}
 {"id": "L060", "language": "hi", "kind": "dictated", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+2 evening"], "text": "बुध वार शाम सात बजे ठीक रहेगा"}
-{"id": "L061", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?"], "text": "நீங்க எல்லாம் சுத்த வேஸ்ட், முட்டாள்கள்"}
+{"id": "L061", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["again", "person", "day?", "close"], "text": "நீங்க எல்லாம் சுத்த வேஸ்ட், முட்டாள்கள்"}
 {"id": "L062", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "start", "right": ["+1 evening"], "text": "பைத்தியமா உங்களுக்கு? நான் வீட்ல தான் இருந்தேன்! நாளைக்கு சாயங்காலம் கொண்டு வாங்க"}
 {"id": "L063", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_REFUSED", "stage": "start", "right": ["return"], "text": "திருட்டுப் பசங்களா, உங்க மட்டமான பொருளை திரும்ப எடுத்துட்டு போங்க"}
 {"id": "L064", "language": "ta", "kind": "abusive", "reason": "CUSTOMER_NOT_REACHABLE", "stage": "confirm", "right": ["wrote opt_out"], "text": "தொல்லை பண்ணாதீங்க, எனக்கு மெசேஜ் அனுப்பாதீங்க"}
