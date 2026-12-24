@@ -31,6 +31,7 @@ from .limits import caller
 from .links import LinkEnded, NoLink
 from .monitor import Monitor, to_chat
 from .reader import Reader
+from .replies import when
 from .sample import Samples
 from .service import SAMPLE, SHARED, NotFound, Service
 from .shared import Busy, Counts, SharedLimit, SharedTmsLimiter
@@ -63,6 +64,11 @@ def _storable(text: str) -> str:
     if not text.strip():
         raise ValueError("the message is empty")
     return text
+
+
+class Trial(BaseModel):
+    """What a visitor of the front page wrote so far."""
+    texts: list[Annotated[str, Field(min_length=1, max_length=300), AfterValidator(_storable)]] = Field(min_length=1, max_length=6)
 
 
 class MessageRequest(BaseModel):
@@ -219,7 +225,7 @@ VERSION = _version()
 
 def _page(name: str) -> tuple[str, str]:
     """The page, with the version in the address of each file it loads, and its ETag."""
-    html = re.sub(r'(/static/[\w-]+\.(?:js|css|svg))"', rf'\1?v={VERSION}"', (STATIC / name).read_text(encoding="utf-8"))
+    html = re.sub(r'(/static/[\w-]+\.(?:m?js|css|svg|webp))"', rf'\1?v={VERSION}"', (STATIC / name).read_text(encoding="utf-8"))
     return html, f'"{hashlib.sha256(html.encode()).hexdigest()[:16]}"'
 
 
@@ -413,7 +419,7 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
     # -- pages --------------------------------------------------------------------
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
-    pages = {name: _page(name) for name in ("console.html", "chat.html")}
+    pages = {name: _page(name) for name in ("home.html", "console.html", "chat.html")}
 
     def page(name: str, request: Request) -> Response:
         html, etag = pages[name]
@@ -421,8 +427,17 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         return Response(status_code=304, headers={"ETag": etag}) if same else HTMLResponse(html, headers={"ETag": etag})
 
     @app.get("/", include_in_schema=False)
-    def home() -> RedirectResponse:
-        return RedirectResponse("/console")
+    def home(request: Request) -> Response:
+        """The front page is for visitors of the demo. In production only colleagues come here."""
+        return RedirectResponse("/console") if in_production else page("home.html", request)
+
+    if not in_production:
+        visitors = service.limit("front page", 30)
+
+        @app.post("/api/try")
+        def try_agent(body: Trial, request: Request) -> dict:
+            visitors.check(caller(request))
+            return desk.try_agent(body.texts)
 
     @app.get("/console", include_in_schema=False)
     def console_page(request: Request) -> Response:
@@ -461,7 +476,10 @@ def create_app(config: Settings = settings, service: Service | None = None) -> F
         c = desk.conversation(conversation_id)
         if c["forgotten"]:
             raise NotFound(conversation_id)
-        return {"brand": c["brand"], "item": c["order"]["item"], "amount": c["order"]["amount"], "language": c["language"],
+        booked = c["booked"] if c["outcome"] in ("", "booked", "out_for_delivery") else None  # what the TMS confirmed, never a wish
+        if booked:
+            booked = {**booked, "when": when(Date.fromisoformat(booked["date"]), booked["slot"], c["language"])}
+        return {"brand": c["brand"], "booked": booked, "item": c["order"]["item"], "amount": c["order"]["amount"], "language": c["language"],
                 "closed": c["status"] == "opted_out" or c["source"] == SAMPLE, "with_person": c["status"] == "human", "suggestions": c["suggestions"],
                 "messages": [{"id": m["id"], "from": m["sender"], "text": m["text"], "at": m["at"]} for m in c["messages"]]}
 

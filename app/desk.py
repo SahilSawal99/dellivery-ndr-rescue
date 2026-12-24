@@ -15,7 +15,7 @@ from .costs import Prices, cost
 from .db import AuditLog, BrandSettings, Conversation, Event, Incoming, Message, Note, TmsWrite, WebhookEvent, utc
 from .escalation import HIGH, NORMAL, PRIORITIES, RESOLUTIONS, is_late
 from .reader import system_prompt
-from .replies import LANGUAGES, TONES, say
+from .replies import LANGUAGES, TONES, day_name, say
 from .service import DELIVERED, OUTCOMES, SAMPLE, SHARED, NotFound, Service, Unconfirmed
 from .understand import offers_money
 
@@ -353,6 +353,27 @@ class Desk:
                             else "reader" if reading and reading.intent != "unclear" else "agent")
             result["because"] = str(reading) if result["by"] in ("rule", "reader") else ""
         return result
+
+    def try_agent(self, texts: list[str]) -> dict[str, Any]:
+        """
+        The front page's "write as a customer": the real agent and a made-up order. The page sends
+        everything the visitor wrote, so nothing is stored here. Nothing is sent to an AI or to the
+        TMS either: `would` names what a yes would now have written there.
+        """
+        order, state, language = Order("Snitch", "Kurta", 399, "CUSTOMER_NOT_REACHABLE", "", "Pune", "", "Asha"), agent.new_state(), "en"
+        state["awaiting"] = "start"
+        for text in texts:
+            step, language = agent.handle(order, state, text, language, lambda _: True)
+            if step.writes or step.status in (OPTED_OUT, NEEDS_DESK, RESOLVED):
+                break
+        day = state["day"] and date.fromisoformat(state["day"])
+        wish = ("stop" if step.status == OPTED_OUT else "person" if step.status == NEEDS_DESK else "return" if state["rto"]
+                else "online" if state["prepaid"] else "address" if state["address"] else "day" if day or state["slot"] else "")
+        return {"says": " ".join(step.replies) or (say("opted_out", language) if step.status == OPTED_OUT else ""), "language": language,
+                "wish": wish, "day": day_name(day, "en") if day else "", "slot": state["slot"] or "",
+                "by": "reader" if step.reading and step.reading.intent != "unclear" else "rules",
+                "asks_for_yes": state["awaiting"] == "confirm" and not step.writes, "would": [action for action, _ in step.writes],
+                "answers": [] if step.writes else suggestions(order, state, step.status, language)}
 
     # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 

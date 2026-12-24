@@ -20,7 +20,7 @@ jobs:
       - name: Style and common mistakes
         run: ruff check .
       - name: Scripts parse
-        run: for f in app/static/*.js; do node --check "$f"; done
+        run: for f in app/static/*.js app/static/*.mjs; do node --check "$f"; done
       - name: Known vulnerabilities in what we ship
         run: pip-audit -r requirements.txt --no-deps --disable-pip
       - name: No secrets, in any commit
