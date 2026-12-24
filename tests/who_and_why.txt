@@ -180,6 +180,84 @@ with the guard   | கார்டு கிட்ட குடுங்க
 at the door      | வெளிய வெச்சுட்டு போங்க
 -                | நான் வெளியூர்ல இருக்கேன்
 
+[call me before you come: the plan, the wish, and what only sounds like one]
+day | first | Please call me before coming
+22 | first | call me before you come tomorrow
+day | first | kindly ring me 10 minutes before
+day | first | give me a call before delivery
+day | first | give me a ring when you're close
+day | first | let me know when you're near
+day | first | please inform me half an hour before
+22 evening | first | make sure he calls me before coming, tomorrow evening
+22 evening | first | tomorrow evening, but he should call before coming
+23 | first | ask the boy to call me when he reaches the gate, on Wednesday
+day | first | can the delivery guy call me before he comes?
+22 morning | first | Tomorrow morning is fine. Just give a call before you come.
+22 | first | tomorrow, and please call me 15 minutes before you reach
+day | first | aane se pehle call karna
+day | first | aane se 10 min pehle phone kar dena
+22 | first | kal aana, delivery se pehle ek baar phone kar lena
+day | first | nikalne se pehle bata dena
+22 evening | first | kal shaam ko aana aur pahunchne se pehle call kar dijiyega
+day | first | call karke hi aana
+22 | first | kal phone karke aana bhaiya
+day | first | jab aao to call kar lena
+22 evening | first | kal shaam, gate pe aake call karna
+day | first | आने से पहले फ़ोन कर लेना
+22 morning | first | कल सुबह आ जाइए, डिलीवरी से पहले एक बार कॉल कर दीजिए
+22 | first | कल फ़ोन करके आना
+day | first | जब आओ तो कॉल कर लेना
+day | first | निकलने से पहले बता देना
+22 evening | first | कल शाम को, पहुँचने से 10 मिनट पहले कॉल करें
+day | first | வர்றதுக்கு முன்னாடி கால் பண்ணுங்க
+22 | first | நாளைக்கு வாங்க, வருவதற்கு முன் ஒரு போன் செய்யுங்கள்
+day | first | வரும்போது கூப்பிடுங்க
+22 evening | first | நாளை மாலை, டெலிவரிக்கு முன்னாடி போன் பண்ணுங்க
+22 | first | நாளைக்கு கால் பண்ணிட்டு வாங்க
+day | first | varadhuku munnadi call pannunga
+22 | first | naalaiku vaanga, vara munnadi oru call pannunga
+day | first | delivery ku munnadi phone pannunga
+22 | first | naalaiku call pannitu vaanga
+day | first | varumbodhu call pannunga
+day | none | no need to call
+22 evening | none | tomorrow evening, you need not call me
+22 | none | don't call, just come tomorrow
+22 | none | kal aa jao, call karne ki zaroorat nahi hai
+day | none | phone ki zaroorat nahi
+22 | none | kal bina call kiye aa jana
+22 | none | कल बिना कॉल किए आ जाना
+22 | none | कल आ जाइए, कॉल करने की ज़रूरत नहीं है
+22 | none | நாளைக்கு வாங்க, கால் பண்ண தேவையில்லை
+22 | none | naalaiku vaanga, call panna thevai illa
+- | - | nobody called me before coming
+- | - | he didn't call before coming
+- | - | you never call before coming
+- | - | why didn't you call before coming
+- | - | he did not even ring before coming
+- | - | bina call kiye aa gaye the
+- | - | aane se pehle call nahi kiya
+- | - | aane se pehle kisi ne call nahi kiya
+- | - | आने से पहले कॉल नहीं किया
+- | - | बिना फ़ोन किए आ गए थे
+- | - | வர்றதுக்கு முன்னாடி யாரும் கால் பண்ணல
+- | - | வர்றதுக்கு முன்னாடி கால் பண்ணவே இல்ல
+- | - | varadhuku munnadi call pannave illa
+- | - | I'll call you before coming to the hub
+- | - | call me
+- | - | please call me back
+- | - | mujhe call karo
+- | - | मुझे कॉल करो
+- | - | call me tomorrow
+- | - | I got a call before he came
+- | - | my phone was switched off when you came
+- | - | I was on a call when he came
+- | - | phone nahi uthaya jab aap aaye
+- | - | sorry I missed the call when you came
+22 | first | don't forget to call me before coming tomorrow
+22 | first | kal aane se pehle call karna mat bhoolna
+22 | first | कल आने से पहले कॉल करना मत भूलना
+day | first | gate pe aake phone kar dena
+
 [why nobody opened]
 # Latin letters
 the guard did not let him in

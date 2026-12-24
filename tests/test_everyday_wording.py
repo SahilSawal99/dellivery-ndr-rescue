@@ -81,7 +81,9 @@ def test_a_day_inside_another_word_is_no_day_and_a_range_counts_from_its_start(t
 @pytest.mark.parametrize("words", [
     "12 ", "1", "1-", "a1", "flat 12 not 13 ", "main ghar pe ", "i was at ", "i am still ", "it was already been ", "delivery ho ", "it is my new ",
     "ye mera ", "me rehta ", "मैं घर पर ", "நான் வீட்ல ", "tomorrow ", "tomorrow morning ", "not tomorrow ", "don't come tomorrow ", "can't make it ",
-    "tomorrow i have my ", "kal meri ", "कल मेरी ", "நாளைக்கு எனக்கு ", "busy tomorrow ", "will let you know ", "aana na ", "tomorrow or "])
+    "tomorrow i have my ", "kal meri ", "कल मेरी ", "நாளைக்கு எனக்கு ", "busy tomorrow ", "will let you know ", "aana na ", "tomorrow or ",
+    "it is ", "it is not ", "no need ", "ab iski ", "अब इसकी ", "இனி எனக்கு ", "please call me ", "and the courier can ", "aane se pehle ",
+    "call me before ", "jaldi ki "])
 def test_no_long_message_keeps_the_server_busy(words):
     text = (words * 1000)[:999] + "~"
     started = time.perf_counter()

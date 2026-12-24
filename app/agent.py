@@ -34,7 +34,7 @@ from .agreed import (
 from .brands import ACTIONS, STANDARD, Answer, Rules
 from .correct import corrected, in_this_address, named_details, named_place
 from .guard import is_trick
-from .leave_with import IS_THERE, NOBODY_ELSE, SOMEBODY
+from .leave_with import CALL_FIRST, IS_THERE, NOBODY_ELSE, SOMEBODY
 from .masking import is_private, mask, mask_names
 from .optout import PLAIN_STOP, SAYS_STOP
 from .reader import Reading
@@ -147,6 +147,11 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
             u.rto = False  # "not needed", and we had asked about a change
     if u.leave_with and u.leave_with == state.get("leave_with"):
         u.leave_with = ""  # they have heard what we can and cannot do about that
+    if u.about_call and state["rto"]:
+        u.about_call, u.keeps_order, u.besides_yes = "", False, u.besides_yes | {"call"}  # nobody comes for a return: is it one?
+    wishes_call = u.about_call not in ("", state.get("about_call"))
+    if u.about_call:
+        state["about_call"] = u.about_call
     if not u.stop:
         u = _with_corrections(order, state, text, u)
     no_changes = awaiting in ("confirm", "what") and u.no_changes and not (state["prepaid"] or state["rto"])
@@ -183,6 +188,10 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
             step = _to_desk(lang, "not understood three times")
     if no_online and step.replies and step.status in (WAITING, RESOLVED):
         step.replies.insert(0, say("no_prepaid", lang))
+    if wishes_call and step.replies and step.status == WAITING:
+        step.replies.insert(0, _about_the_call(state, lang))
+    if wishes_call and step.writes:
+        state["tell_call"] = True  # we say it with the booking
     if step.status == NEEDS_DESK:
         hand_over(state)
     elif not step.writes:
@@ -374,6 +383,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
                else "says the parcel is damaged" if u.damaged else "says it is the wrong number" if u.wrong_number
                else "complains about the courier" if u.complains else "asked for a person")
         return _to_desk(lang, why)
+    if u.about_call == CALL_FIRST and state["booked"] and not (u.is_request or _pending(state)):
+        return _to_desk(lang, "wants a call before the delivery")  # the booking is written, and its note with it
     if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
         return _to_desk(lang, "wrote again")  # an "ok" does not take the case back from the desk
     if _missed(state) and (u.unknown or u.no or u.asks_something) and not (u.is_request or u.abuse):
@@ -583,6 +594,10 @@ def _about_somebody(order: Order, state: dict, lang: str, allowed: Answer | None
         return allowed.text(lang)
     paid = state["prepaid"] or "prepaid" in state["done"]
     return say("with_somebody_prepaid" if paid else "with_somebody", lang, amount=order.amount)
+
+
+def _about_the_call(state: dict, lang: str) -> str:
+    return say("call_first" if state["about_call"] == CALL_FIRST else "no_call", lang)
 
 
 def _also(order: Order, state: dict, u: Understanding, lang: str, step: Step, allowed: Answer | None = None) -> Step:
@@ -880,9 +895,11 @@ def _writes(order: Order, state: dict) -> list[tuple[str, dict[str, Any]]]:
 
 def _note(state: dict) -> str:
     """For the courier, in the TMS. In our own words, because what the customer wrote may hold a name or a number."""
-    where = state.get("leave_with")
-    wish = "" if not where else ". Asks to give it to nobody else" if where == NOBODY_ELSE else f". Asks to leave it {where}"
-    return f"Confirmed by customer on chat{wish}"
+    where, call = state.get("leave_with"), state.get("about_call")
+    wishes = [("Asks to give it to nobody else" if where == NOBODY_ELSE else f"Asks to leave it {where}")] if where else []
+    if call:
+        wishes.append("Asks for a call before coming" if call == CALL_FIRST else "Needs no call before")
+    return ". ".join(["Confirmed by customer on chat", *wishes])
 
 
 def suggestions(order: Order, state: dict, status: str, lang: str, rules: Rules = STANDARD) -> list[str]:
@@ -935,6 +952,8 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
         note_done(state, r)
         if r.action == "reattempt":
             said.append(_done_reattempt(state, lang, rules))
+            if state.pop("tell_call", False):
+                said.append(_about_the_call(state, lang))
         else:
             said.append(done(order, r, lang, rules))
     if any(r.action == "prepaid" and not r.response.get("payment_link") for r in results):

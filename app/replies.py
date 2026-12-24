@@ -276,6 +276,16 @@ TEXT = {
         "hinglish": "Maine yeh note kar liya hai, par iska vaada nahi kar sakta. Wahan parcel lene aur Rs {amount} dene ke liye koi hona chahiye.",
         "hi": "मैंने यह नोट कर लिया है, पर इसका वादा नहीं कर सकता। वहाँ पार्सल लेने और Rs {amount} देने के लिए कोई होना चाहिए।",
         "ta": "இதைக் குறித்துக்கொண்டேன், ஆனால் உறுதி சொல்ல முடியாது. பார்சலை வாங்கி Rs {amount} கொடுக்க அங்கே ஒருவர் இருக்க வேண்டும்."},
+    "call_first": {
+        "en": "I have noted for the courier that you want a call first, but I cannot promise it.",
+        "hinglish": "Maine courier ke liye note kar liya hai ki aane se pehle call karein, par iska vaada nahi kar sakta.",
+        "hi": "मैंने कूरियर के लिए नोट कर लिया है कि आने से पहले कॉल करें, पर इसका वादा नहीं कर सकता।",
+        "ta": "வருவதற்கு முன் அழைக்கும்படி கூரியருக்குக் குறிப்பு எழுதியுள்ளேன், ஆனால் உறுதி சொல்ல முடியாது."},
+    "no_call": {
+        "en": "I have noted that no call is needed.",
+        "hinglish": "Maine note kar liya hai ki call ki zaroorat nahi.",
+        "hi": "मैंने नोट कर लिया है कि कॉल की ज़रूरत नहीं।",
+        "ta": "அழைப்பு தேவையில்லை என்று குறித்துக்கொண்டேன்."},
     "with_somebody_prepaid": {
         "en": "I have noted that, but I cannot promise it. Somebody has to be there to take the parcel.",
         "hinglish": "Maine yeh note kar liya hai, par iska vaada nahi kar sakta. Wahan parcel lene ke liye koi hona chahiye.",

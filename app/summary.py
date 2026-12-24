@@ -11,7 +11,7 @@ from . import dates
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, RUDE, WAITING
 from .core import BOOKED, DELIVERED, FAILED_AGAIN, ON_ITS_WAY, RETURNED
 from .db import Conversation, TmsWrite, utc
-from .leave_with import NOBODY_ELSE
+from .leave_with import CALL_FIRST, NOBODY_ELSE
 
 WENT_WRONG = {
     "CUSTOMER_NOT_REACHABLE": "the courier could not reach {name}", "ADDRESS_ISSUE": "the courier could not find the address of {name}",
@@ -92,6 +92,9 @@ def _story(c: Conversation, writes: Sequence[TmsWrite], first_told: datetime | N
 
     if where := c.state.get("leave_with"):
         said.append(f"They asked the courier to {'give it to nobody else' if where == NOBODY_ELSE else f'leave it {where}'}.")
+
+    if call := c.state.get("about_call"):
+        said.append("They want a call before the courier comes." if call == CALL_FIRST else "They need no call before the courier comes.")
 
     if about := c.state.get("about_courier"):
         said.append(f"They say that {'the courier was rude or asked for more money' if about == RUDE else 'nobody came or called'}.")

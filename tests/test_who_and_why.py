@@ -13,7 +13,7 @@ from app.brands import tidy
 from app.db import Conversation, TmsWrite
 from app.desk import Desk
 from app.escalation import URGENT
-from app.leave_with import leave_with
+from app.leave_with import CALL_FIRST, NO_CALL, leave_with
 from app.replies import TEXT
 from app.words import normalise
 from tests.test_answers_to_a_summary import lists
@@ -55,6 +55,16 @@ def test_we_do_not_ask_for_a_day_if_it_is_there_already():
     for text in ("the parcel is with the guard", "guard ko de diya hai", "गार्ड को दे दिया है"):
         step, _, _ = says(text)
         assert step.status == "needs_desk", text
+
+
+@pytest.mark.parametrize("plan, wish, text", LISTS["call me before you come"], ids=ids("call me before you come"))
+def test_a_call_before_they_come_is_a_note_for_the_courier(plan, wish, text):
+    step, state, language = says(text)
+    known = {CALL_FIRST: "first", NO_CALL: "none", None: "-"}[state.get("about_call")]
+    assert known == wish
+    if plan != "-":  # "-": what they say about the last visit
+        assert (f"{state['day'][-2:]} {state['slot'] or ''}".strip() if state["day"] else "day") == plan and step.status == "waiting"
+        assert step.replies[0] == TEXT["call_first" if wish == "first" else "no_call"][language]
 
 
 # -- why nobody opened, and what the courier did ------------------------------------------------------------------
@@ -123,6 +133,54 @@ def test_the_wish_is_read_out_and_goes_to_the_courier_as_a_note(chat):
     assert notes(c) == ["Confirmed by customer on chat. Asks to leave it with the guard"]
     assert events(c, "WISH_FOR_THE_COURIER") == ["with the guard"]
     assert "They asked the courier to leave it with the guard." in story(c)
+
+
+@pytest.mark.parametrize("language, day, yes", [
+    ("en", "tomorrow evening", "Yes, but please call me before you come"), ("hinglish", "kal shaam", "haan, aane se pehle call kar lena"),
+    ("hi", "कल शाम", "हाँ, आने से पहले फ़ोन कर लेना"), ("ta", "நாளை மாலை", "ஆமா, வர்றதுக்கு முன்னாடி கால் பண்ணுங்க")])
+def test_a_yes_with_a_wish_for_a_call_books_at_once_and_says_that_it_is_only_noted(chat, language, day, yes):
+    c = chat()
+    c.says(day)
+    said = c.says(yes)
+    assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
+    assert said.endswith(TEXT["call_first"][language])
+    assert notes(c) == ["Confirmed by customer on chat. Asks for a call before coming"]
+    assert events(c, "WISH_FOR_THE_COURIER") == ["call before coming"]
+    assert "They want a call before the courier comes." in story(c)
+
+
+def test_both_wishes_go_into_one_note(chat):
+    c = chat()
+    c.says("tomorrow evening, leave it with the guard and call me before coming", "yes")
+    assert notes(c) == ["Confirmed by customer on chat. Asks to leave it with the guard. Asks for a call before coming"]
+
+
+def test_we_say_it_once(chat):
+    c = chat()
+    assert "you want a call first" in c.says("call me before you come")
+    assert "call first" not in c.says("tomorrow evening, and call me before you come") + c.says("yes")
+    assert notes(c)[0].endswith("Asks for a call before coming")
+
+
+def test_a_wish_for_a_call_after_the_booking_goes_to_a_person_because_the_note_is_written(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "call me before you come")
+    assert c.status == "needs_desk" and c.count("REATTEMPT_SCHEDULED") == 1
+    assert c.says("tomorrow evening") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+@pytest.mark.parametrize("text", ["no need to call", "call karne ki zaroorat nahi", "कॉल करने की ज़रूरत नहीं", "கால் பண்ண தேவையில்லை"])
+def test_no_need_to_call_after_the_booking_changes_nothing(chat, text):
+    c = chat()
+    c.says("tomorrow evening", "yes", text)
+    assert c.status == "resolved" and c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_a_call_before_you_come_is_no_yes_to_a_return(chat):
+    c = chat("CUSTOMER_REFUSED")
+    c.says("nahi chahiye")
+    assert "wapas bhejna" in c.says("haan, aane se pehle call karna")
+    assert c.shipment["status"] == "NDR"
 
 
 def test_only_to_me_is_a_note_too_and_needs_no_warning(chat):

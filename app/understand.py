@@ -13,7 +13,7 @@ from datetime import date
 from .address import ADDRESS_WORD, NEW_ADDRESS, NO_OTHER_ADDRESS, find_address, has_time
 from .agreed import ADDRESS_RIGHT, PLAIN_DELIVERY, besides_yes, more_than_yes
 from .explains import AND_SO, COMPLAINS, DAMAGED, DENIES, OTHERS_NO, TURNED_AWAY, without_explanation, without_what_happened
-from .leave_with import IS_THERE, NOBODY_ELSE, leave_with
+from .leave_with import IS_THERE, NOBODY_ELSE, about_a_call, leave_with
 from .numerals import plain_numbers
 from .optout import STOP_PHRASE, opts_out
 from .when import (
@@ -86,6 +86,7 @@ class Understanding:
     unknown: set[str] = field(default_factory=set)         # words that mean nothing to these rules
     about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why"
     leave_with: str = ""                 # "with the guard", "at the gate": who should take the parcel, or NOBODY_ELSE
+    about_call: str = ""                 # CALL_FIRST or NO_CALL: "call me before you come"
 
     @property
     def is_request(self) -> bool:
@@ -467,6 +468,9 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     low, u.leave_with = leave_with(low)
     if u.leave_with:
         text = leave_with(text)[0]
+    low, u.about_call = about_a_call(low)
+    if u.about_call:
+        text = about_a_call(text)[0]
     bare = NOT_WORDS.sub("", low).strip()
 
     told = opts_out(text, low, INSULTS)
@@ -552,7 +556,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.no = bool(NO.search(answer)) and not (u.rto or never_refused)  # "no, I never refused it"
     u.yes = (bool(YES.search(answer)) or u.keeps_order) and not u.no
     u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))
-    u.keeps_order = u.keeps_order or u.wants_it or u.leave_with not in ("", IS_THERE)
+    u.keeps_order = u.keeps_order or u.wants_it or u.leave_with not in ("", IS_THERE) or bool(u.about_call)
     u.besides_yes = more_than_yes(without_changes) if u.yes or without_changes != answer else besides_yes(answer)
     besides_no = besides_yes(re.sub(rf"(?:{NO.pattern})[\u0B80-\u0BFF]*", " ", LATER_THAN_NOW.sub(" ", answer)))
     u.unknown = set() if asks_for_time or asks_if_it_came else {word for word in besides_no - HELLO if re.search(r"[^\W\d_]", word)}
