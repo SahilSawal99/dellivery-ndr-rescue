@@ -25,7 +25,7 @@ from .monitor import Monitor
 from .reader import Reader
 from .service import Service
 from .shared import Counts, SharedLimit, SharedTmsLimiter
-from .tms import TmsClient
+from .tms import SPREAD, TmsClient
 from .vault import Vault
 
 __all__ = ["DEMO_PASSWORD", "STATIC", "VERSION", "WRONG_LINKS", "Pace", "app", "create_app", "stay_awake"]
@@ -47,7 +47,7 @@ def _own_service(config: Settings) -> Service:
         log.info("%s TMS keys are now locked with the newest master key", moved)
         with db.session() as s:
             s.add(AuditLog(at=dates.now(), who="server", action="KEYS_ROTATED", target="", detail=f"{moved} TMS keys"))
-    connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key)),
+    connect = lambda key: TmsClient(config.tms_base_url, key, limiter=SharedTmsLimiter(counts, vault.fingerprint(key), spread=SPREAD),
                                      watch=partial(monitor.timed, "tms"))
     return Service(db, connect, timedelta(minutes=config.reminder_after_minutes), reader, vault, counts, monitor, config.chat_link_days)
 

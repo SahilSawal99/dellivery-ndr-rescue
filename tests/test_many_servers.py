@@ -10,7 +10,9 @@ from sqlalchemy import select, update
 
 from app import migrate, shared
 from app.auth import Auth
+from app.config import Settings
 from app.db import Claim, Conversation, Database, Lease, TmsWrite
+from app.main import _own_service
 from app.service import Service
 from app.shared import Busy, Counts, LockLost, Locks, SharedLimit, SharedTmsLimiter
 from tests.test_conversations import Chat, clean_database
@@ -186,6 +188,30 @@ def test_the_tms_is_never_asked_more_often_than_it_allows(tmp_path):
     waits = [w for part in together(*(lambda x=x: [x.wait_time(0) for _ in range(5)] for x in limiters)) for w in part]
     assert waits.count(0.0) == 10 and all(50 < w <= 60 for w in waits if w)
     assert SharedTmsLimiter(Counts(db), "another key").wait_time(0) == 0
+
+
+def test_the_last_requests_of_a_minute_are_spread_for_all_servers_together(tmp_path):
+    db = clean_database(tmp_path)
+    limiters = [SharedTmsLimiter(Counts(db), "k", limit=9, window=60, spread=3) for _ in range(3)]
+    waits = [w for part in together(*(lambda x=x: [x.wait_time(0) for _ in range(5)] for x in limiters)) for w in part]
+    assert waits.count(0.0) == 6 and all(10 < w <= 15 for w in waits if w)  # and not a minute
+
+
+def test_every_server_knows_that_a_key_is_busy(tmp_path):
+    db = clean_database(tmp_path)
+    here, there, other = (SharedTmsLimiter(Counts(db), key, limit=4) for key in ("k", "k", "another key"))
+    assert not there.busy(0)
+    here.wait_time(0), here.wait_time(0)
+    assert not there.busy(0)
+    here.wait_time(0)
+    other.pause(0, 1)
+    assert there.busy(0) and other.busy(0) and not SharedTmsLimiter(Counts(db), "a third").busy(0)
+
+
+def test_the_app_itself_spreads_its_requests(tmp_path):
+    config = Settings("http://tms", f"sqlite:///{tmp_path}/own.db", False, 60, False, app_secret="s")
+    limiter = _own_service(config).tms("k")._limiter
+    assert isinstance(limiter, SharedTmsLimiter) and (limiter.limit, limiter.window, limiter.spread) == (30, 60, 10)
 
 
 def test_when_the_tms_says_slow_down_every_server_does(tmp_path):

@@ -20,7 +20,7 @@ from sqlalchemy import Float, cast, delete, func, literal_column, select, update
 
 from .db import Database, Lease, RateLimit, new_id, upsert
 from .limits import Limit
-from .tms import LIMIT_PER_MINUTE
+from .tms import LIMIT_PER_MINUTE, is_busy, until_a_place
 
 log = logging.getLogger(__name__)
 LEASE, BEAT = 45.0, 10.0
@@ -135,17 +135,22 @@ class Counts:
                 index_elements=[RateLimit.name], set_={"at": _now(s)}).returning(RateLimit.calls, RateLimit.paused_until, RateLimit.at)).one()
             yield calls, paused, now, lambda **new: s.execute(update(RateLimit).where(RateLimit.name == row).values(**new))
 
-    def wait(self, name: str, count: int, seconds: float, add: bool = True) -> float:
+    def wait(self, name: str, count: int, seconds: float, add: bool = True, spread: int = 0) -> float:
         """Count this call and return 0, or return how many seconds until one is allowed."""
         with self._locked(name) as (calls, paused, now, save):
             calls = [t for t in calls if now - t < seconds]
             if paused > now:
                 return paused - now
-            if len(calls) >= count:
-                return max(0.001, seconds - (now - calls[0]))
+            if wait := until_a_place(calls, now, count, seconds, spread):
+                return wait
             if add:
                 save(calls=[*calls, round(now, 3)])
             return 0.0
+
+    def busy(self, name: str, count: int, seconds: float) -> bool:
+        with self.db.session() as s:
+            row = s.execute(select(RateLimit.calls, RateLimit.paused_until, _now(s)).where(RateLimit.name == self._row(name))).first()
+        return row is not None and is_busy(*row, count, seconds)
 
     def pause(self, name: str, seconds: float) -> None:
         with self._locked(name) as (_, paused, now, save):
@@ -181,11 +186,14 @@ class SharedLimit(Limit):
 class SharedTmsLimiter:
     """The TMS's 30 requests a minute, shared by all servers that use the same key. Same methods as tms.RateLimiter."""
 
-    def __init__(self, counts: Counts, key: str, limit: int = LIMIT_PER_MINUTE, window: float = 60.0) -> None:
-        self._counts, self._name, self.limit, self.window = counts, f"tms:{key}", limit, window
+    def __init__(self, counts: Counts, key: str, limit: int = LIMIT_PER_MINUTE, window: float = 60.0, spread: int = 0) -> None:
+        self._counts, self._name, self.limit, self.window, self.spread = counts, f"tms:{key}", limit, window, spread
 
     def wait_time(self, _: float) -> float:
-        return self._counts.wait(self._name, self.limit, self.window)
+        return self._counts.wait(self._name, self.limit, self.window, spread=self.spread)
+
+    def busy(self, _: float) -> bool:
+        return self._counts.busy(self._name, self.limit, self.window)
 
     def pause(self, _: float, seconds: float) -> None:
         self._counts.pause(self._name, seconds)

@@ -1,8 +1,10 @@
 """The TMS client under the failures the brief warns about."""
+from itertools import pairwise
+
 import httpx
 import pytest
 
-from app.tms import RateLimiter, TmsClient, TmsRejected, TmsUnavailable
+from app.tms import SPREAD, RateLimiter, TmsClient, TmsRejected, TmsUnavailable
 from evals.fake_tms import FakeTms
 
 BOOK = {"slot": "evening", "note": ""}
@@ -75,6 +77,57 @@ def test_429_waits_as_long_as_the_server_asks(tms):
     tms.faults, clock = ["429"], Clock()
     client(tms, clock).get_shipment("A1")
     assert clock.t >= 2
+
+
+def many_requests(tms, limiter):
+    """95 in a row, and when each was sent."""
+    clock, sent = Clock(), []
+
+    def record(request):
+        sent.append(clock.t)
+        return tms.transport.handler(request)
+    c = TmsClient("http://tms", "key", transport=httpx.MockTransport(record), limiter=limiter, sleep=clock.sleep, clock=clock)
+    for _ in range(95):
+        c.get_shipment("A1")
+    return sent
+
+
+def test_the_last_requests_of_a_minute_are_spread_so_that_nobody_waits_for_all_of_it(tms):
+    longest = lambda sent: max(after - before for before, after in pairwise(sent))
+    at_once, spread = many_requests(tms, RateLimiter()), many_requests(tms, RateLimiter(spread=SPREAD))
+    assert max(sum(1 for t in spread if start <= t < start + 60) for start in spread) == 30
+    assert longest(at_once) == 60 and longest(spread) < 6 and spread[-1] <= at_once[-1] + 6, "and all of them together take as long"
+
+
+def test_on_a_quiet_key_nothing_waits(tms):
+    assert many_requests(tms, RateLimiter(spread=SPREAD))[:20] == [0.0] * 20
+
+
+def test_a_key_is_busy_from_half_of_its_limit_on_and_after_a_429(tms):
+    clock = Clock()
+    c = client(tms, clock)
+    for _ in range(15):
+        c.get_shipment("A1")
+    assert not c.busy()
+    c.get_shipment("A1")
+    assert c.busy()
+    clock.t += 61
+    assert not c.busy()
+    tms.faults = ["429"]  # somebody else uses this key too
+    c.get_shipment("A1")
+    assert c.busy()
+
+
+def test_a_look_at_a_parcel_is_remembered_for_two_minutes(tms):
+    clock = Clock()
+    c = client(tms, clock)
+    assert c.heard_lately("A1") == ""
+    c.get_shipment("A1")
+    clock.t += 100
+    c.write("A1", "reattempt", booking(), "k")
+    assert c.heard_lately("A1") == "NDR"  # a write is no look: a key that is used again gets the old answer
+    clock.t += 21
+    assert c.heard_lately("A1") == ""
 
 
 def test_never_more_than_30_requests_in_any_minute(tms):

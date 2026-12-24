@@ -135,6 +135,8 @@ class Bookings(Core):
         new = [row for row in rows if row.action != "opt_out" and row.tried_at is None]
         if not new or len(new) < len(rows):  # one that may have arrived is settled first, with its own key
             return []
+        if self._open_a_moment_ago(c):
+            return []
         try:
             shipment = self._tms_of(c).get_shipment(c.awb)
         except TmsUnavailable as exc:
@@ -151,6 +153,15 @@ class Bookings(Core):
             self._event(s, c, "TMS_CHANGE_NOT_SENT", now, BY_POLLING, said_at)
             self._set_outcome(s, s.get(Conversation, c.id), now, BY_POLLING, said_at)
         return [WriteResult(new[-1].action, "rejected", new[-1].payload, {"parcel": now}, "PARCEL_CLOSED")]
+
+    def _open_a_moment_ago(self, c: Conversation) -> bool:
+        """
+        On a key that is near its limit one more look makes a customer wait, so there our look of the last two
+        minutes will do. On a quiet key, and for a parcel that we closed ourselves, it never does.
+        """
+        tms, closed = self._tms_of(c), (DELIVERED, RETURNED)
+        heard = tms.heard_lately(c.awb)
+        return heard != "" and TMS_STATUS.get(heard) not in closed and c.outcome not in closed and tms.busy()
 
     @staticmethod
     def _writes_of(s, conversation_id: str, *status: str) -> list[TmsWrite]:

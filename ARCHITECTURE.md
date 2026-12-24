@@ -79,7 +79,7 @@ Everything that must happen once is decided by the database, not by a server's m
 |---|---|
 | Two servers answer the same customer at once | A **lease** for each conversation. It ends by itself, so a server that dies blocks nobody for long. Before each save and each TMS call, the server checks that the lease is still its own |
 | One failed delivery opens two chats | A **claim**: one row for each NDR, and the primary key lets only one server have it. Polling, webhooks and clicks all go through it |
-| The TMS gets more than 30 requests a minute | One list of call times for each TMS key, shared by all servers. The limits on logins, chats and AI readings work the same way |
+| The TMS gets more than 30 requests a minute | One list of call times for each TMS key, shared by all servers. The last ten requests of a minute are spread over the rest of it. The limits on logins, chats and AI readings use the same table |
 | A write is done twice | It is saved with its key before it is sent, and sent again with the same key |
 
 PostgreSQL does this, and not Redis: we need the database anyway, a second service is one more thing to fail, and 30 TMS requests a minute is no load for it. `python -m evals.cluster` proves it with three real servers.
@@ -205,6 +205,13 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 
 The TMS adds new NDRs to the **last** page. Each minute the poller reads that page, plus one page of the backlog, and contacts up to 10 customers. That is about 13 requests, which leaves 17 for customers who are replying. At this rate the 2,000 old events take over three hours, so "within 30 minutes" holds for new failures, not for the backlog.
 
+**A busy key** has used more than half of its minute, or was told to slow down. Two things keep its customers from waiting long ([tms.py](app/tms.py)):
+
+- **Fewer requests.** Before each change we look at the parcel. On a busy key our look of the last two minutes counts, so a booking costs one request and not two. On a quiet key we always look.
+- **No cliff.** All 30 sent at once would leave the next customer waiting for up to a minute. The last ten are spread out, so one request waits less than six seconds when customers come one after another (`tests/test_tms.py`).
+
+This makes the queue even, not shorter than the limit allows: several customers at once on one busy key can still wait up to a minute. After 75 seconds they hear "not confirmed yet", and the background job finishes it.
+
 ## Who can see what
 
 - **Customer:** only their own chat, through a link with a random key, `/chat#<key>`. What stands after `#` is not sent to a server, so it is in no log; the page passes it in a header. We store only its hash. It ends after 7 days, or when the desk ends it ([links.py](app/links.py)). The page never receives the phone, address or AWB.
@@ -220,7 +227,8 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 
 - A reused idempotency key returns the first result, **even if the body changed**.
 - A new key on a booked shipment books again and adds a second timeline entry.
-- It accepts a booking for a parcel that is already going back. So we look at the parcel before a change is sent for the first time, and send nothing if it was returned or delivered meanwhile.
+- It accepts a booking for a parcel that is already going back. So we look at the parcel before a change is sent for the first time, and send nothing if it was returned or delivered meanwhile. On a busy key a look from the last two minutes will do.
+- It counts requests in fixed minutes: after 30 it answers 429 with the seconds that are left, and then takes 30 more. We keep to 30 in any 60 seconds, which is stricter, because the real TMS may count differently.
 - An address update does not schedule a re-attempt.
 - It rejects bad dates, 5-digit pincodes and unserviceable pincodes, but not a pincode from the wrong city.
 - After an opt-out, a booking is refused with 409.

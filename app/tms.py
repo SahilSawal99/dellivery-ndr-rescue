@@ -4,7 +4,8 @@ Client for the Dellivery TMS.
 The TMS allows 30 requests a minute per key, fails at random, and can apply a
 write and then lose the response. So:
 
-* every request waits its turn in a per-key rate limiter;
+* every request waits its turn in a per-key rate limiter, which spreads the last ones of a minute,
+  so that nobody has to wait for the whole of it;
 * timeouts, 5xx and 429 are retried with growing, jittered waits;
 * every write needs an idempotency key, and retries reuse the SAME key, so a
   write that already happened is not repeated.
@@ -17,12 +18,14 @@ import random
 import threading
 import time
 from collections import deque
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from typing import Any
 
 import httpx
 
 LIMIT_PER_MINUTE = 30
+SPREAD = LIMIT_PER_MINUTE // 3  # so many of them are not sent at once: until_a_place
+JUST_NOW = 120.0  # seconds: heard_lately
 
 
 class TmsError(Exception):
@@ -41,13 +44,31 @@ class TmsRejected(TmsError):
         self.status, self.code = status, code
 
 
+def until_a_place(sent: Sequence[float], now: float, limit: int, window: float, spread: int = 0) -> float:
+    """
+    Seconds until one more request may go, after those of the last `window` seconds. The last `spread` places are
+    shared out over the time that is left. Used up at once, they would make the next customer wait for almost a minute.
+    """
+    left = limit - len(sent)
+    if not sent or left > spread:
+        return 0.0
+    oldest_ends = window - (now - sent[0])
+    wait = oldest_ends if left <= 0 else oldest_ends / (left + 1) - (now - sent[-1])
+    return max(0.001, wait) if wait > 0 else 0.0  # never so little that a clock does not move
+
+
+def is_busy(sent: Sequence[float], paused_until: float, now: float, limit: int, window: float) -> bool:
+    """More than half of this minute's requests are used, or the TMS told us to slow down: one more may make somebody wait."""
+    return paused_until > now - window or 2 * sum(now - at < window for at in sent) > limit
+
+
 class RateLimiter:
     """At most `limit` requests in any `window` seconds, shared between threads."""
 
-    def __init__(self, limit: int = LIMIT_PER_MINUTE, window: float = 60.0) -> None:
-        self.limit, self.window = limit, window
+    def __init__(self, limit: int = LIMIT_PER_MINUTE, window: float = 60.0, spread: int = 0) -> None:
+        self.limit, self.window, self.spread = limit, window, spread
         self._sent: deque[float] = deque()
-        self._paused_until = 0.0
+        self._paused_until = -window
         self._lock = threading.Lock()
 
     def wait_time(self, now: float) -> float:
@@ -57,10 +78,14 @@ class RateLimiter:
                 return self._paused_until - now
             while self._sent and now - self._sent[0] >= self.window:
                 self._sent.popleft()
-            if len(self._sent) >= self.limit:
-                return self.window - (now - self._sent[0])
+            if wait := until_a_place(self._sent, now, self.limit, self.window, self.spread):
+                return wait
             self._sent.append(now)
             return 0.0
+
+    def busy(self, now: float) -> bool:
+        with self._lock:
+            return is_busy(self._sent, self._paused_until, now, self.limit, self.window)
 
     def pause(self, now: float, seconds: float) -> None:
         with self._lock:
@@ -102,6 +127,8 @@ class TmsClient:
         self._max_attempts = max_attempts
         self._deadline_seconds = deadline_seconds
         self._sleep, self._clock, self._watch = sleep, clock, watch
+        self._heard: dict[str, tuple[float, str]] = {}  # parcel: when we last looked at it, and its status
+        self._guard = threading.Lock()
 
     def close(self) -> None:
         self._http.close()
@@ -186,7 +213,22 @@ class TmsClient:
         self._request("POST", "/v1/webhooks", body={"url": url})
 
     def get_shipment(self, awb: str) -> dict[str, Any]:
-        return self._request("GET", f"/v1/shipments/{awb}")
+        shipment = self._request("GET", f"/v1/shipments/{awb}")
+        with self._guard:
+            self._heard.pop(awb, None)
+            self._heard[awb] = self._clock(), str(shipment.get("status") or "")
+            if len(self._heard) > 1000:
+                del self._heard[next(iter(self._heard))]
+        return shipment
+
+    def heard_lately(self, awb: str) -> str:
+        """The parcel's status when we looked at it, if that is less than two minutes ago. Otherwise nothing."""
+        with self._guard:
+            at, status = self._heard.get(awb, (0.0, ""))
+        return status if status and self._clock() - at < JUST_NOW else ""
+
+    def busy(self) -> bool:
+        return self._limiter.busy(self._clock())
 
     def is_serviceable(self, pincode: str) -> bool:
         result = self._request("GET", f"/v1/pincodes/{pincode}")

@@ -14,7 +14,8 @@ from app.config import Settings
 from app.db import Conversation, TmsWrite
 from app.desk import Desk, NotAllowed, Taken
 from app.main import create_app
-from tests.test_conversations import TUE, Chat, set_time
+from app.tms import RateLimiter
+from tests.test_conversations import ADDRESS, TUE, Chat, set_time
 
 WED = "2026-12-23"
 GONE = {"status": "NDR", "next_attempt": None}
@@ -369,3 +370,67 @@ def test_a_parcel_closed_while_the_change_waited_is_not_booked_later(chat):
     chat.shipment["status"] = "RTO_CONFIRMED"
     chat.service.finish_pending_writes()
     assert chat.count("REATTEMPT_SCHEDULED") == 0 and states(chat) == ["FAILED"] and saved(chat).outcome == "returned"
+
+
+# -- a key near its limit: 30 requests a minute. One look less there, and never one too few ------------
+
+def busy(chat):
+    """60 of 100 are used: busy, and still nobody has to wait."""
+    chat.client._limiter = RateLimiter(100)
+    for _ in range(60):
+        chat.client._limiter.wait_time(chat.client._clock())
+
+
+def later(chat, seconds):
+    now = chat.client._clock
+    chat.client._clock = lambda: now() + seconds
+
+
+def requests(chat):
+    names = {"A1": "look", "ndr": "ndr", "411021": "pincode"}
+    return [names.get(last := path.split("/")[-1], last) for _, path in chat.tms.requests]
+
+
+def test_a_quiet_key_looks_before_every_change(chat):
+    book(chat)
+    assert requests(chat) == ["ndr", "look", "look", "reattempt"]
+
+
+def test_a_busy_key_does_not_look_twice_within_two_minutes(chat):
+    busy(chat)
+    assert "booked" in book(chat) and chat.booked == (TUE, "evening")
+    assert requests(chat) == ["ndr", "look", "reattempt"]
+
+
+def test_a_new_address_and_a_booking_on_a_busy_key(tmp_path):
+    chat = Chat(tmp_path, "ADDRESS_ISSUE")
+    busy(chat)
+    chat.says(ADDRESS, "yes", "tomorrow evening", "yes")
+    assert requests(chat) == ["ndr", "look", "pincode", "address", "reattempt"]
+    assert chat.shipment["address"]["pincode"] == "411021" and chat.booked == (TUE, "evening")
+
+
+@pytest.mark.parametrize("status", ["RTO_CONFIRMED", "DELIVERED"])
+def test_a_busy_key_looks_again_when_the_last_look_is_old(chat, status):
+    chat.says("tomorrow evening")
+    later(chat, 121)
+    busy(chat)
+    chat.shipment["status"] = status
+    assert "booked" not in chat.says("yes") and chat.booked is None
+    assert requests(chat) == ["ndr", "look", "look"] and states(chat) == ["FAILED"]
+
+
+def test_a_busy_key_looks_again_when_the_last_look_said_closed(chat):
+    chat.says("tomorrow evening")
+    chat.shipment["status"] = "RTO_CONFIRMED"
+    chat.client.get_shipment(chat.awb)
+    busy(chat)
+    assert "booked" not in chat.says("yes") and chat.count("REATTEMPT_SCHEDULED") == 0
+
+
+def test_a_parcel_that_we_send_back_ourselves_is_not_booked_on_a_busy_key(chat):
+    busy(chat)
+    chat.says("cancel the order", "yes")
+    assert chat.count("RTO_CONFIRMED") == 1 and requests(chat) == ["ndr", "look", "rto"]
+    result, = chat.service._write(saved(chat), [("reattempt", {"date": TUE, "slot": "evening", "note": ""})])
+    assert (result.outcome, result.code) == ("rejected", "PARCEL_CLOSED") and chat.count("REATTEMPT_SCHEDULED") == 0
