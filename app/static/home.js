@@ -36,14 +36,17 @@ function nextDay() { // for the calendar in the story: tomorrow, but no Sunday
 async function build() {
   const canvas = $("scene");
   try {
-    const [three, made] = await Promise.all([import(`/static/three.mjs${version}`), import(`/static/scene.mjs${version}`),
+    const [three, kit, made] = await Promise.all([import(`/static/three.mjs${version}`), import(`/static/scene-kit.mjs${version}`), import(`/static/scene.mjs${version}`),
       ...['700 40px "Anek Latin"', '400 40px "Anek Devanagari"', '400 40px "Anek Tamil"'].map((font, n) => document.fonts.load(font, ["a", "क", "க"][n]))]);
-    scene = made.mount(three, canvas, { night: document.documentElement.dataset.theme === "dark", still: reduced.matches, day: nextDay() });
+    scene = await made.mount(three, kit.kit, canvas, { night: document.documentElement.dataset.theme === "dark", still: reduced.matches, day: nextDay() });
     canvas.classList.add("ready");
-    new MutationObserver(() => scene.night(document.documentElement.dataset.theme === "dark"))
-      .observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    const dress = () => scene.night(document.documentElement.dataset.theme === "dark");
+    new MutationObserver(dress).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    dress(); // the visitor may have changed the theme, or written to the agent, while the scene was being built
+    if (talk.length) { scene.chat(talk); scene.show(2); }
     follow();
-  } catch { // no WebGL here: a still picture of the same scene
+  } catch (error) { // no WebGL here: a still picture of the same scene
+    console.warn(error);
     canvas.hidden = true;
     canvas.parentElement.classList.add("flat");
   }
