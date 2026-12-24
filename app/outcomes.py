@@ -164,7 +164,7 @@ class Outcomes(Core):
     def _follow_up(self, news: WebhookEvent, api_key: str, max_contacts: int) -> str:
         if news.kind.startswith("ndr"):
             with self.db.session() as s:
-                if self.paused(s):
+                if self.held_back or self.paused(s):
                     return "skipped"  # polling finds it again once the agent goes on
             ndr = self.tms(api_key).get_ndr(news.awb)
             if ndr is None:

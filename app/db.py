@@ -204,6 +204,16 @@ class OptOut(Base):
     at: Mapped[datetime]
 
 
+class Consent(Base):
+    """This person agreed to be written to on WhatsApp (consent.py). No row: we do not know of a yes, so there is none."""
+    __tablename__ = "consents"
+    phone_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    source: Mapped[str] = mapped_column(String(60))  # where they said it
+    agreed_at: Mapped[datetime]
+    recorded_at: Mapped[datetime]
+    recorded_by: Mapped[str] = mapped_column(String(30))
+
+
 class Claim(Base):
     """
     Which conversation has this? One row for each NDR, and one for each parcel that

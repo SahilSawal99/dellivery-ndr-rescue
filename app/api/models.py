@@ -56,6 +56,15 @@ class NewIncident(BaseModel):
     note: str = Field("", max_length=1000)
 
 
+class Numbers(BaseModel):
+    numbers: list[Annotated[str, Field(max_length=30)]] = Field(min_length=1, max_length=500)
+
+
+class NewConsent(Numbers):
+    source: str = Field(max_length=60, pattern=NO_NUL)
+    agreed_on: Date
+
+
 class Finding(BaseModel):
     finding: Annotated[str, Field(min_length=1, max_length=1000), AfterValidator(_storable)]
 

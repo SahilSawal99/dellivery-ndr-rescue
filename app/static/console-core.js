@@ -1,6 +1,6 @@
 // What every page of the console needs: who is signed in, what is shown, loading and drawing.
 const PAGE = 100;
-const view = { limit: PAGE, page: "", split: "reason", source: "pilot", status: "", id: undefined, frame: "", choosing: false, scale: "count", picks: {}, cases: 20 };
+const view = { limit: PAGE, skip: 0, page: "", split: "reason", source: "pilot", status: "", id: undefined, frame: "", choosing: false, scale: "count", picks: {}, cases: 20 };
 let me = { role: "viewer", people: [], may_delete: false };
 const RANK = { viewer: 0, agent: 1, admin: 2 };
 const may = (role) => RANK[me.role] >= RANK[role];
@@ -139,10 +139,10 @@ async function load() {
     return () => { kept.set("brands", brands); drawBrands(brands); };
   }
   if (view.page === "system") {
-    const [system, audit, givenUp, pilot] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit"), api("/api/ops/given-up"), api("/api/ops/pilot")]);
-    return () => { drawSystem(system, audit); drawGivenUp(givenUp); drawPilot(pilot); drawTeam(); };
+    const [system, audit, givenUp, pilot, days, consents] = await Promise.all([api("/api/ops/system"), may("admin") && api("/api/ops/audit"), api("/api/ops/given-up"), api("/api/ops/pilot"), api("/api/ops/daily"), api("/api/ops/consents")]);
+    return () => { drawSystem(system, audit); drawGivenUp(givenUp); drawPilot(pilot); drawNeeds(pilot.needs); drawPilotDays(days); drawConsents(consents); drawTeam(); };
   }
-  const query = new URLSearchParams({ source: view.source, status: view.status, search: await searchWords(), limit: view.limit });
+  const query = new URLSearchParams({ source: view.source, status: view.status, search: await searchWords(), limit: view.limit, skip: view.skip });
   FILTERS.forEach((f) => query.set(f, $(f).value));
   const [list, m, talk] = await Promise.all([api(`/api/ops/conversations?${query}`), api(`/api/ops/metrics?source=${view.source}`),
     view.id && api(`/api/ops/conversations/${view.id}`).catch((error) => { if (error.status !== 404) throw error; return "gone"; })]);
@@ -185,6 +185,7 @@ function showKept() {
 
 function reload() { // what is on screen no longer matches the choice, so it fades until the answer is here
   view.limit = PAGE;
+  view.skip = 0;
   $("console").classList.add("loading");
   return refresh();
 }

@@ -85,3 +85,10 @@ def test_every_setting_is_explained_in_the_example_file():
 def test_the_example_file_holds_no_real_secret():
     for name, value in re.findall(r"^([A-Z_]*(?:KEY|SECRET|TOKEN|PASSWORD|KEYS|TOTP))=(.*)$", (ROOT / ".env.example").read_text(), re.M):
         assert value in ("", "change-me", "ndr-desk-demo"), name
+
+
+def test_the_consoles_scripts_do_not_overwrite_each_other():
+    """They share one space for names. The same `function` twice is no error, and the later one silently wins."""
+    named = [name for file in sorted((ROOT / "app/static").glob("console*.js"))
+             for name in re.findall(r"^(?:async )?(?:function|const|let) (\w+)", file.read_text(encoding="utf-8"), re.M)]
+    assert len(named) > 100 and not {name for name in named if named.count(name) > 1}

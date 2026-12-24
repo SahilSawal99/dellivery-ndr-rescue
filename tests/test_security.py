@@ -257,7 +257,8 @@ def test_phone_search_finds_the_customer_and_leaves_no_trace_of_the_number(chat,
 # -- settings of production -----------------------------------------------------------------------------
 
 def production(**more):
-    good = dict(app_env="production", ops_users=USERS, app_secret="x" * 40, credential_keys="2027=k")
+    good = dict(app_env="production", ops_users=USERS, ops_totp="fatima=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+                app_secret="x" * 40, credential_keys="2027=k")
     return Settings("https://tms", "postgresql+psycopg://db/x", False, 60, True, **good | more)
 
 

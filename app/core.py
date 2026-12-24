@@ -83,6 +83,8 @@ class Core:
         self._last_page = 0
         self._bad_ndrs: set[str] = set()  # could not be read, so do not try them on every run
         self.outreach = "off"  # for /ready
+        self.consent_required = False  # WhatsApp only to people whose yes is recorded (consent.py)
+        self.held_back = False  # in production, until everything a pilot needs is there (pilot.py): nobody new is contacted
         self.only_brand = ""  # a pilot begins with one brand (PILOT_BRAND)
         self.channel = None  # WhatsApp, if it is set up (channel.make). Without it, and for tests, everything is the web chat
         self.monitor = monitor or Monitor(db)

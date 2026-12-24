@@ -391,3 +391,32 @@ def test_the_desk_works_on_a_phone(desk, sign_in):
     expect(page.get_by_role("button", name="Book re-attempt")).to_be_visible()
     page.get_by_role("button", name="Back to the list").click(force=True)
     expect(rows(page).first).to_be_visible()
+
+
+# -- the pilot's list, its days, and consent --------------------------------------------------------
+
+def test_the_pilot_shows_what_is_missing_and_what_each_day_brought(desk, sign_in):
+    page = sign_in(desk, "fatima", place="#system")
+    expect(page.locator("#needs-title")).to_contain_text("missing")
+    page.locator("#needs-title").click()
+    expect(page.locator("#needs")).to_contain_text("WhatsApp connected")
+    today = page.locator("#day-table tbody tr").first
+    expect(today).to_contain_text("Today")
+    expect(today.locator("td")).to_have_text(["4", "4", "3", "2", "1", "0", "0", "1", "0", "0", "–", "–"])
+
+
+def test_an_admin_records_who_agreed_and_a_wrong_number_is_named_as_such(desk, sign_in):
+    page = sign_in(desk, "fatima", place="#system")
+    page.get_by_role("button", name="Record consents").click()
+    page.get_by_label("Mobile numbers, one on each line").fill("98765 43210\n12345")
+    page.get_by_label("Where they agreed").fill("Checkout of Snitch")
+    page.get_by_label("When", exact=True).fill("2026-12-20")
+    page.get_by_role("button", name="Record", exact=True).click()
+    expect(page.locator("#consent-count")).to_contain_text("1 person has agreed")
+    expect(page.locator("#toast")).to_contain_text("1 could not be read")
+
+
+def test_only_an_admin_sees_the_button_for_consents(desk, sign_in):
+    page = sign_in(desk, "anil", place="#system")
+    expect(page.locator("#consent-count")).to_contain_text("0 people")
+    expect(page.locator("#consent-open")).to_be_hidden()

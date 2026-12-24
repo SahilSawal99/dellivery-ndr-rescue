@@ -5,8 +5,9 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import StringConstraints
 
+from .. import dates
 from ..charts import PICKS
-from .models import NO_NUL, Finding, Pause
+from .models import NO_NUL, Finding, NewConsent, Numbers, Pause
 from .site import Site
 
 Source = Literal["pilot", "test", "demo"]
@@ -53,6 +54,26 @@ def routes(site: Site) -> APIRouter:
         site.not_the_public_login(by, "close an incident")
         site.pilot.close(incident_id, body.finding, by)
         return site.pilot.incidents()
+
+    @ops.get("/daily")
+    def daily(source: Literal["pilot", "test"] = "pilot", days: Annotated[int, Query(ge=1, le=31)] = 7) -> dict:
+        """One line for each day in India, today first."""
+        return {"days": site.daily.days(dates.today(), days, source, site.config.pilot_brand if source == "pilot" else "")}
+
+    @ops.get("/consents")
+    def consents() -> dict:
+        """How many people's yes to WhatsApp is recorded. Whose, nobody can read back: only hashes are stored."""
+        return site.consents.figures()
+
+    @ops.post("/consents")
+    def record_consents(body: NewConsent, by: str = Depends(admin)) -> dict:
+        site.not_the_public_login(by, "record a consent")
+        return site.consents.record(body.numbers, body.source, body.agreed_on, by)
+
+    @ops.post("/consents/withdraw")
+    def withdraw_consents(body: Numbers, by: str = Depends(admin)) -> dict:
+        site.not_the_public_login(by, "change a consent")
+        return site.consents.withdraw(body.numbers, by)
 
     @ops.get("/system")
     def system() -> dict:

@@ -33,6 +33,7 @@ WHY = {
     "changed_elsewhere": ("somebody changed the booking in the TMS", "Tell them what changed, and ask whether it suits them."),
     "paused": ("the agent was paused", "Answer in its place."),
     "messages": ("they want fewer messages", "Agree with them on how to go on."),
+    "no_consent": ("There is no consent for WhatsApp on record, so nobody wrote to them", "Phone them."),
     "undelivered": ("WhatsApp could not reach them", "Find another way to reach them."),
     "unanswered": ("their message could not be worked on", "Read it and answer them."),
 }

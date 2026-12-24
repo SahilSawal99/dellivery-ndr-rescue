@@ -100,6 +100,7 @@ class Figures(DeskCore):
                 "agent_resolved": by_agent, "agent_resolved_percent": share(by_agent), "handed_to_desk_percent": share(desk_cases),
                 "returned_percent": share(len(returned)), "reattempts_booked": len(did("reattempt")),
                 "tms_writes": {name: writes.get(name, 0) for name in ("ok", "pending", "rejected", "expired", "dead", "cancelled")},
+                "integration_failures": self._not_worked(writes, on_whatsapp, undelivered),
                 "whatsapp": {"messages": on_whatsapp, "failed": undelivered},
                 "ai_cost_usd": {"total": round(ai_cost, 6), "per_conversation": round(ai_cost / len(contacted), 6) if contacted else None},
                 "basis": BASIS,
@@ -112,6 +113,14 @@ class Figures(DeskCore):
                 "average_minutes_to_resolve": round(sum(minutes) / len(minutes), 1) if minutes else None,
                 "status": {name: sum(r.status == name for r in rows) for name in
                            (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
+
+    @staticmethod
+    def _not_worked(writes: dict[str, int], messages: int, undelivered: int) -> dict[str, Any]:
+        """Of the changes and messages whose end is known: how many did not work out. What the customer replaced was no failure."""
+        lost, ended = sum(writes.get(name, 0) for name in ("rejected", "expired", "dead")), writes.get("ok", 0) + writes.get("cancelled", 0)
+        share = lambda bad, of: round(100 * bad / of, 1) if of else None
+        return {"changes": lost + ended, "changes_failed": lost, "changes_failed_percent": share(lost, lost + ended),
+                "messages_failed_percent": share(undelivered, messages)}
 
     @staticmethod
     def _recovery(rows: list, booked: set[str], with_desk: set[str]) -> dict[str, Any]:

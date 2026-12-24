@@ -54,6 +54,10 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 | GET | `/api/ops/pilot` | viewer | Paused or not, incidents, and the pilot beside the time before |
 | POST | `/api/ops/automation` | admin | `{"paused", "reason"}`. Stops the agent, or lets it go on. Not the demo login |
 | POST | `/api/ops/incidents/{incident_id}/close` | admin | `{"finding"}`. Not the demo login |
+| GET | `/api/ops/daily` | viewer | One line for each day, today first: `days` up to 31. A case counts on the day when something happened to it |
+| GET | `/api/ops/consents` | viewer | How many people's yes to WhatsApp is recorded, and whether it is required |
+| POST | `/api/ops/consents` | admin | `{"numbers", "source", "agreed_on"}`, up to 500 numbers. Only their hashes are kept. Not the demo login |
+| POST | `/api/ops/consents/withdraw` | admin | `{"numbers"}`. They took it back. Not the demo login |
 | GET | `/api/ops/system` | viewer | How the TMS, the AI, webhooks and waiting changes do, and the alerts |
 | GET | `/api/ops/audit` | admin | Who did what, 50 at a time. `before` is the last number you have |
 | GET | `/api/ops/given-up` | viewer | Changes and webhooks that failed too often |
@@ -79,7 +83,7 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 | POST | `/api/ops/brands/try` | viewer | What the agent would say with these settings. Nothing is saved |
 | POST | `/api/ops/test-shipments` | agent | `{"reason", "language", "brand"}`. A failed delivery in the sandbox. Not in production |
 
-**Filters.** `/dashboard` and `/metrics` take `source` (`pilot`, `test`, `demo`), `brand`, `since` and `until`: days in India, both included, about when the parcel came to us. `/conversations` takes `source`, `status`, `reason`, `language`, `brand`, `outcome`, `search`, `limit`, and `only`: `mine`, `late`, `risk`, `urgent`, `replied`, `open` or `people`.
+**Filters.** `/dashboard` and `/metrics` take `source` (`pilot`, `test`, `demo`), `brand`, `since` and `until`: days in India, both included, about when the parcel came to us. `/conversations` takes `source`, `status`, `reason`, `language`, `brand`, `outcome`, `search`, `limit`, `skip` for the next page, and `only`: `mine`, `late`, `risk`, `urgent`, `replied`, `open` or `people`.
 
 **`/cases`** takes the same filters as `/dashboard`, `limit` (up to 200, normally 20), and `pick` as often as needed: a word, a colon and a value. All of them have to fit. The words are `day` (`2026-12-21`, or `2026-12-21..2026-12-27`), `stage` (`delivered`, `booked`, `returned`, `open`, `ended`), `reply` (`5`, `15`, `60`, `180`, `720`, `later`, `never`), `time` (`0-9` is Monday from 6 pm), `why`, `outcome`, `reason`, `language`, `brand`, `city` and `pincode`. The answer has `total` and `cases`; those who wait for a person come first. The [definitions](metrics.md) are the same as in the charts.
 
@@ -95,4 +99,4 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 
 ## What changed on 24 December 2026
 
-Nothing was removed or renamed. New: `cases`, `charts` in the dashboard, `story` in a conversation, `sign-out-everywhere`, `phone-key`, `assign-many`, `incident`, `pilot`, `automation`, `incidents/{incident_id}/close`; the filters `brand`, `since`, `until`, `outcome` and four new words for `only`; `code` at sign-in; `asked_for_person` in the chat.
+Nothing was removed or renamed. New: `cases`, `charts` in the dashboard, `story` in a conversation, `sign-out-everywhere`, `phone-key`, `assign-many`, `incident`, `pilot`, `automation`, `incidents/{incident_id}/close`, `daily`, `consents`, `consents/withdraw`, `needs` in the pilot, `integration_failures` in the figures; the filters `brand`, `since`, `until`, `outcome` and four new words for `only`; `code` at sign-in; `asked_for_person` in the chat.

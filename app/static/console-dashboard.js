@@ -39,6 +39,7 @@ function openList(list) { // the conversations behind a figure
   Object.entries(list).forEach(([name, value]) => { if (name !== "status") $(name).value = value; });
   $("brand").value = $("day-brand").value;
   view.limit = PAGE;
+  view.skip = 0;
   markFilters();
   location.hash = "conversations";
 }

@@ -10,7 +10,9 @@ from app.main import create_app
 from tests.test_conversations import Chat
 from tests.test_desk_work import web
 
-GOOD = Settings("https://tms", "postgresql+psycopg://x/y", False, 60, True, "production", ops_users="ritu=long-password-2",
+GOOD = Settings("https://tms", "postgresql+psycopg://x/y", False, 60, True, "production",
+                ops_users="ritu=long-password-2,omar:viewer=long-password-3",
+                ops_totp="ritu=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
                 app_secret="a" * 40, credential_keys="2027=x")
 
 
@@ -27,6 +29,8 @@ def test_a_proper_setup_starts():
     ({"app_secret": "local-development"}, "APP_SECRET"), ({"app_secret": "change-me"}, "APP_SECRET"), ({"app_secret": "short"}, "APP_SECRET"),
     ({"ops_password": "ndr-desk-demo"}, "OPS_PASSWORD"), ({"ops_users": ""}, "OPS_USERS"), ({"credential_keys": ""}, "CREDENTIAL_KEYS"),
     ({"database_url": "sqlite:///ndr.db"}, "DATABASE_URL"), ({"sample_data": True}, "SAMPLE_DATA"),
+    ({"ops_totp": ""}, "OPS_TOTP"), ({"ops_users": "ritu=long-password-2,sam:admin=long-password-4"}, "OPS_TOTP"),
+    ({"ops_users": "ritu=ndr-desk-demo"}, "OPS_USERS"), ({"whatsapp_token": "meta-token-1"}, "WHATSAPP_CONSENT_REQUIRED"),
     ({"eval_hooks_enabled": True}, "EVAL_HOOKS_ENABLED"), ({"tms_base_url": "http://tms"}, "TMS_BASE_URL")])
 def test_production_does_not_start_with(wrong, named):
     bad = replace(GOOD, **wrong)

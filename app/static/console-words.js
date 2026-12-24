@@ -34,7 +34,7 @@ const WRITE = { reattempt: "Book a re-attempt", address: "Change the address", p
 const WHY = {
   no_reply: "Never replied", went_quiet: "Went quiet halfway", wants_person: "Asked for a person", not_understood: "Not understood three times", claim: "Says it is paid, or not them",
   question: "A business rule passes it on", brand_setting: "The brand wants a person", after_booking: "Wrote again after booking", tms_refused: "The TMS refused it",
-  tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", paused: "The agent was paused", messages: "Wants fewer messages", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
+  tms_down: "The TMS did not answer", changed_elsewhere: "Somebody changed the booking in the TMS", paused: "The agent was paused", messages: "Wants fewer messages", no_consent: "No consent for WhatsApp, phone them", undelivered: "WhatsApp could not reach them", unanswered: "Their message could not be worked on", other: "Another reason",
 };
 const AUDIT = {
   SIGNED_IN: "Signed in", SIGN_IN_FAILED: "Wrong name or password", BRAND_ADDED: "Added a brand", BRAND_REMOVED: "Removed a brand", BRAND_CHANGED: "Changed a brand",
@@ -42,6 +42,7 @@ const AUDIT = {
   ADDRESS_ASKED: "Changed an address", ONLINE_PAYMENT_ASKED: "Asked for online payment", ALERT: "Alert sent", ALERT_OVER: "Alert over",
   REATTEMPT_ASKED: "Asked for a re-attempt", RETURN_ASKED: "Asked for a return", PERSONAL_DATA_DELETED: "Deleted personal data", CHAT_LINK_MADE: "Made a chat link", CHAT_LINKS_REVOKED: "Ended chat links", KEYS_ROTATED: "Locked the TMS keys anew",
   NOTE_ADDED: "Wrote a note", PRIORITY_CHANGED: "Changed the urgency", TRIED_AGAIN: "Tried again", SET_ASIDE: "Set aside",
+  CONSENT_RECORDED: "Recorded consents", CONSENT_WITHDRAWN: "Took back consents", DAILY_REPORT: "Sent the daily report",
   AGENT_PAUSED: "Paused the agent", AGENT_RESUMED: "Let the agent go on", INCIDENT_REPORTED: "Reported an incident", INCIDENT_CLOSED: "Closed an incident", SESSIONS_ENDED: "Signed out everywhere",
 };
 const FILTERS = ["reason", "language", "brand", "only", "outcome"];

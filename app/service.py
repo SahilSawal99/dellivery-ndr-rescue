@@ -14,6 +14,7 @@ from .core import BOOKED, DELIVERED, FAILED_AGAIN, ON_ITS_WAY, OUTCOMES, SAMPLE,
 from .db import (
     BrandSettings,
     Claim,
+    Consent,
     Conversation,
     Message,
     OptOut,
@@ -77,11 +78,10 @@ class Service(Bookings, Outcomes, Retention):
             state["awaiting"] = "change" if state["booked"] else "start"
             phone_hash = hash_phone(customer["phone"])
             on_whatsapp = self.channel is not None and source == "pilot" and self.channel.may_write_to(customer["phone"])
-            if on_whatsapp:
-                self.channel.remember(customer["phone"])
-
             with self.db.session() as s:
                 rules = self.rules(s, order)
+                not_asked = on_whatsapp and self.consent_required and s.get(Consent, phone_hash) is None
+                on_whatsapp = on_whatsapp and not not_asked
                 opted_out = shipment.get("opted_out") or (source == "pilot" and s.get(OptOut, phone_hash))
                 returned = shipment["status"] == "RTO_CONFIRMED"
                 # Two servers can both have come this far. Only one of them gets the claims.
@@ -106,7 +106,11 @@ class Service(Bookings, Outcomes, Retention):
                 s.add(conversation)
                 s.flush()
                 self._event(s, conversation, "NDR_RECEIVED", order.reason)
-                if conversation.status == WAITING:
+                if conversation.status == WAITING and not_asked:
+                    self.to_desk(s, conversation, "no consent for WhatsApp on record, so nobody wrote to them")
+                elif conversation.status == WAITING:
+                    if on_whatsapp:
+                        self.channel.remember(customer["phone"])
                     order.name or not on_whatsapp or (order := replace(order, name="customer"))  # Meta refuses an empty name
                     self._say(s, conversation, agent.opening(order, language, state["booked"], rules), whatsapp.opening(
                         conversation.language, rules.tone, agent.first_question(order, language, state["booked"], rules),
@@ -265,8 +269,8 @@ class Service(Bookings, Outcomes, Retention):
         leaving the rest for customers who are replying.
         """
         with self.db.session() as s:
-            if self.paused(s):
-                self.outreach, self._polled_at = "paused", self._now()
+            if self.held_back or self.paused(s):
+                self.outreach, self._polled_at = "not ready" if self.held_back else "paused", self._now()
                 return 0
         left = self._contacts_left(max_contacts)
         budget, started = min(per_run, left), 0

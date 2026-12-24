@@ -8,6 +8,8 @@ from .. import webhooks
 from ..auth import COOKIE, Auth
 from ..background import Pace
 from ..config import DEMO_PASSWORD, PRODUCTION, Settings
+from ..consent import Consents
+from ..daily import Daily
 from ..desk import Desk
 from ..limits import caller
 from ..links import LinkEnded, NoLink
@@ -26,6 +28,9 @@ class Site:
         self.desk, self.pace = Desk(service, config.prices, config.desk_sla_minutes), Pace(config.sleepy_database)
         service.only_brand = config.pilot_brand
         self.pilot = Pilot(service, config.prices, config.desk_sla_minutes)
+        self.consents, self.daily = Consents(service), Daily(service)
+        service.consent_required = config.whatsapp_consent_required
+        service.held_back = config.app_env == PRODUCTION and not all(need["done"] for need in self.pilot.needs(config))
         self.sessions = Sessions(service.db)
         self.auth = Auth(config.ops_password, config.app_secret, config.ops_users, service.limit, self.sessions, config.ops_totp)
         self.per_chat, self.per_caller = service.limit("chat", 60), service.limit("caller", 300)  # a minute

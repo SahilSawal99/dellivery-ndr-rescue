@@ -14,7 +14,7 @@ REASONS = {  # our words in the notes that agent.py and service.py write -> what
     "not understood": "not_understood", "asked: ": "question",
     "says it is": "claim", "asked for a person": "wants_person",
     "wants fewer": "messages", "the TMS refused": "tms_refused", "the TMS did not": "tms_down", "went quiet": "went_quiet", "no reply": "no_reply",
-    "WhatsApp: we could not": "unanswered", "WhatsApp: ": "undelivered", "sent ": "not_understood",
+    "no consent": "no_consent", "WhatsApp: we could not": "unanswered", "WhatsApp: ": "undelivered", "sent ": "not_understood",
     "changed in the TMS": "changed_elsewhere", "the agent is paused": "paused", "wrote ": "after_booking", "wants ": "after_booking",
 }
 

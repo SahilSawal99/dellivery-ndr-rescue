@@ -40,7 +40,7 @@ def _environment(url: str) -> str:
 
 
 def _flag(name: str, default: str) -> bool:
-    return os.getenv(name, default).strip().lower() in {"1", "true", "yes", "on"}
+    return (os.getenv(name, "").strip() or default).lower() in {"1", "true", "yes", "on"}
 
 
 @dataclass(frozen=True)
@@ -82,11 +82,14 @@ class Settings:
     whatsapp_verify_token: str = ""
     whatsapp_to: str = ""
     whatsapp_api_version: str = "v27.0"
+    whatsapp_consent_required: bool = False
+    auto_stop: bool = False
     alert_url: str = ""
 
 
 def load() -> Settings:
     url = os.getenv("DATABASE_URL", "sqlite:///ndr.db")
+    environment = _environment(url)
     # Hosts hand out postgres:// or postgresql://; SQLAlchemy needs the driver named.
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):
@@ -97,7 +100,7 @@ def load() -> Settings:
         eval_hooks_enabled=_flag("EVAL_HOOKS_ENABLED", "false"),
         reminder_after_minutes=_number("REMINDER_AFTER_MINUTES", 60, 1),
         worker_enabled=_flag("WORKER_ENABLED", "true"),
-        app_env=_environment(url),
+        app_env=environment,
         eval_hooks_in_production=_flag("EVAL_HOOKS_IN_PRODUCTION", "false"),
         tms_api_key=os.getenv("TMS_API_KEY", ""),
         tms_webhook_secret=os.getenv("TMS_WEBHOOK_SECRET", ""),
@@ -132,8 +135,20 @@ def load() -> Settings:
         whatsapp_verify_token=os.getenv("WHATSAPP_VERIFY_TOKEN", "").strip(),
         whatsapp_to=os.getenv("WHATSAPP_TO", "").strip(),
         whatsapp_api_version=os.getenv("WHATSAPP_API_VERSION", "").strip() or Settings.whatsapp_api_version,
+        whatsapp_consent_required=_flag("WHATSAPP_CONSENT_REQUIRED", "true"),
+        auto_stop=_flag("AUTO_STOP", str(environment == PRODUCTION)),
         alert_url=os.getenv("ALERT_URL", "").strip(),
     )
+
+
+def _names(pairs: str) -> set[str]:
+    return {pair.strip().partition("=")[0] for pair in pairs.split(",") if pair.strip()}
+
+
+def _admins_without_a_code(config: Settings) -> bool:
+    """An admin can read, change and delete everything, so in production a stolen password must not be enough."""
+    admins = {name for name, _, role in (who.partition(":") for who in _names(config.ops_users)) if role in ("", "admin")}
+    return bool(admins - _names(config.ops_totp))
 
 
 def problems(config: Settings) -> list[str]:
@@ -147,6 +162,9 @@ def problems(config: Settings) -> list[str]:
         (not config.credential_keys, "CREDENTIAL_KEYS must be set, so that the TMS keys are not locked with APP_SECRET."),
         (config.ops_password, "OPS_PASSWORD is a login that people share. Remove it, and give everybody their own in OPS_USERS."),
         (not config.ops_users, "OPS_USERS must name the people who may use the console."),
+        (_admins_without_a_code(config), "OPS_TOTP must hold a one-time code for every admin in OPS_USERS. Make one with: python -m app.auth name"),
+        (DEMO_PASSWORD in config.ops_users, "OPS_USERS holds the password of the public demo."),
+        (config.whatsapp_token and not config.whatsapp_consent_required, "WHATSAPP_CONSENT_REQUIRED must be on."),
         (config.sample_data, "SAMPLE_DATA must be off: made-up customers do not belong beside real ones."),
         (config.eval_hooks_enabled and not config.eval_hooks_in_production,
          "EVAL_HOOKS_ENABLED opens the test hooks to everybody. If that is really meant, set EVAL_HOOKS_IN_PRODUCTION=true too."),

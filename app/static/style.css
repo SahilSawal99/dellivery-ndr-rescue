@@ -326,6 +326,11 @@ tbody th { font-weight: 560; white-space: nowrap; }
 .phone .human { display: block; min-height: 40px; margin: 0 auto; padding: 4px 14px max(12px, env(safe-area-inset-bottom)); color: var(--soft); font-size: 15.5px; }
 .phone .notice { margin: 10px 14px 0; }
 
+/* the pilot: its list, its days, consent */
+#pilot-card > details { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); } #pilot-card .wide { overflow-x: auto; margin-top: 8px; } #day-table :is(td, th) { white-space: nowrap; }
+.ticks { list-style: none; display: grid; gap: 7px; margin: 12px 0 0; padding: 0; } .ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; } .ticks .good > :first-child { color: var(--green-ink); }
+#consent-numbers { min-height: 118px; } .consents { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+
 /* dialog and toast */
 dialog { width: min(420px, calc(100vw - 32px)); padding: 22px; border: 1px solid var(--line); background: var(--paper); border-radius: 14px; color: inherit; box-shadow: 0 18px 60px var(--shade); }
 dialog::backdrop { background: rgb(0 0 0 / .55); }

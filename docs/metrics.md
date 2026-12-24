@@ -51,6 +51,7 @@ Percentages are of the customers **contacted**, unless it says something else.
 | Agent alone, with a person (`recovery`) | Customers, bookings and deliveries, split by whether a person ever had the case | As above |
 | Answered in time (`desk.on_time_percent`) | Of the cases that came to the desk, those that a person took within `DESK_SLA_MINUTES`. The customer's latest case counts | Counted. The 60 minutes are our assumption |
 | Changes refused, expired or given up (`tms_writes`) | Per change, not per parcel | Counted |
+| Integration failures (`integration_failures`) | Changes that the TMS refused, that expired or were given up, of all whose end is known; and WhatsApp messages that did not arrive, of all sent. What a customer replaced with another wish is no failure. How often single calls failed is on the System page and in the daily report | Counted |
 | WhatsApp not delivered (`whatsapp`) | Of all messages that went to WhatsApp | Reported by Meta |
 
 ## Money

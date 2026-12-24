@@ -107,7 +107,9 @@ def start(site, stop: threading.Event) -> list[threading.Thread]:
         if config.sample_data:
             background(TIDY_SECONDS, "sample data", samples.refresh)
         watch = partial(desk.watch, to_chat(config.alert_url)) if config.alert_url else desk.system
-        background(TIDY_SECONDS, "checking for trouble", watch, service.monitor.forget_old)
+        brake = [site.pilot.stop_if_unsafe] if config.auto_stop else []
+        report = [partial(site.daily.tell, to_chat(config.alert_url), config.pilot_brand)] if config.alert_url else []
+        background(TIDY_SECONDS, "checking for trouble", *brake, watch, *report, service.monitor.forget_old)
         if config.retention_days:
             background(TIDY_SECONDS, "deleting old personal data", lambda: service.forget_old(
                 config.retention_days, config.queue_retention_days, config.audit_retention_days), service.counts.forget_old, site.sessions.forget_old)

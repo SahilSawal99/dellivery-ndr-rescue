@@ -16,6 +16,7 @@
   <script src="/static/console-charts.js" defer></script>
   <script src="/static/console-brands.js" defer></script>
   <script src="/static/console-system.js" defer></script>
+  <script src="/static/console-pilot.js" defer></script>
   <script src="/static/console-queue.js" defer></script>
   <script src="/static/console-talk.js" defer></script>
   <script src="/static/console.js" defer></script>
@@ -126,7 +127,10 @@
       <p class="soft">Is everything we depend on well, and does anything wait? The last 24 hours.</p>
       <div id="alert-list" role="status"></div>
       <section id="health" class="cards" aria-label="Health"><p class="wait">Loading...</p></section>
-      <section id="pilot-card" class="card"><div class="card-head"><h2>The pilot with real customers</h2><button id="pause" hidden></button></div><div id="pilot"><p class="wait">Loading...</p></div></section>
+      <section id="pilot-card" class="card"><div class="card-head"><h2>The pilot with real customers</h2><button id="pause" hidden></button></div><div id="pilot"><p class="wait">Loading...</p></div>
+        <details><summary id="needs-title">Before a real pilot can start</summary><ul id="needs" class="ticks"></ul></details>
+        <details open><summary>Day by day</summary><div id="day-table" class="wide"></div></details>
+        <div class="consents"><p><strong>Consent for WhatsApp.</strong> <span id="consent-count" class="soft"></span></p><button id="consent-open" hidden>Record consents</button></div></section>
       <section id="given-up" class="card" hidden><h2>Given up, for a person to decide</h2><p class="soft small">Tried many times without an answer. A change keeps its key, so trying again can never do it twice.</p><div id="given-up-table" class="scroll" tabindex="0" role="region" aria-label="Given up"></div></section>
       <section id="team" class="card"><h2>Team</h2><p class="soft small">Who may sign in and what they may do is set on the server, in OPS_USERS. Here you can end their sessions, for example after a computer is lost.</p><div id="team-table" class="scroll" tabindex="0" role="region" aria-label="Team"></div></section>
       <section id="audit" class="card" hidden><h2>Audit log</h2><p class="soft small">Who did what. It never holds what a customer said.</p><div id="audit-table" class="scroll" tabindex="0" role="region" aria-label="Audit log"></div><button id="audit-more" hidden>Show older entries</button></section>
@@ -197,6 +201,20 @@
     </form>
   </dialog>
 
+  <dialog id="consent-dialog" aria-labelledby="consent-title">
+    <form id="consent-form">
+      <h2 id="consent-title">Record who agreed to WhatsApp</h2>
+      <p class="soft">Only people who said yes themselves. The numbers are kept as a code that nobody can read back.</p>
+      <label for="consent-numbers">Mobile numbers, one on each line</label>
+      <textarea id="consent-numbers" rows="5" required></textarea>
+      <label for="consent-source">Where they agreed</label>
+      <input id="consent-source" required minlength="5" maxlength="60" placeholder="Checkout of Snitch">
+      <label for="consent-day">When</label>
+      <input id="consent-day" type="date" required>
+      <p id="consent-error" class="error" role="alert"></p>
+      <div class="buttons"><button type="button" id="consent-cancel">Cancel</button><button id="consent-save" class="main">Record</button></div>
+    </form>
+  </dialog>
   <dialog id="incident-dialog" aria-labelledby="incident-title">
     <form id="incident-form">
       <h2 id="incident-title">Report what went wrong</h2>

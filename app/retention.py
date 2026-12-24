@@ -10,6 +10,7 @@ from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, WAITING
 from .core import BOOKED, DELETED, RETURNED, SAMPLE, Core, NotFound, Unconfirmed
 from .db import (
     AuditLog,
+    Consent,
     Conversation,
     Credential,
     Event,
@@ -113,6 +114,7 @@ class Retention(Core):
                     sent = select(Message.wamid).where(Message.conversation_id.in_(ids), Message.wamid.is_not(None))
                     s.execute(delete(Incoming).where(or_(
                         Incoming.phone_hash.in_(people), Incoming.user_hash.in_(people), Incoming.reply_to.in_(sent))))
+                    s.execute(delete(Consent).where(Consent.phone_hash.in_(people)))
                 self._forget(s, theirs)
                 for each in theirs:
                     self.audit(s, by, "PERSONAL_DATA_DELETED", each.awb)

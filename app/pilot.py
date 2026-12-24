@@ -8,13 +8,19 @@ conversations are not touched.
 
 A serious incident pauses the agent at once. It can only go on when somebody has looked into
 each of them. Nothing here ever makes a pilot larger: that is a person's decision.
+
+With AUTO_STOP, which is on in production, the server pauses the agent itself when the TMS or
+WhatsApp breaks down. Only a person lets it go on. And in production nobody new is contacted
+until everything on the list in `missing` is there.
 """
+from datetime import timedelta
 from typing import Any
+from urllib.parse import urlsplit
 
 from sqlalchemy import func, select
 
-from .config import Settings
-from .db import Conversation, Incident, Switch
+from .config import PRODUCTION, Settings
+from .db import Conversation, Incident, Switch, TmsWrite, utc
 from .desk_core import DeskCore, NotAllowed, iso
 from .service import SAMPLE, SHARED, NotFound
 
@@ -28,6 +34,11 @@ STOPS = {  # these pause the agent
     "wrong_message": "The agent told a customer something wrong, or wrote after STOP",
     "integration": "The TMS or WhatsApp did not do what it had confirmed",
 }
+SANDBOX_HOST = "d2fx6o52qv8n2b.cloudfront.net"
+# When the server pauses the agent itself: at least so many calls in the last hour, of which more than half failed.
+ENOUGH_CALLS = {"tms": 20, "whatsapp": 5}
+TOO_MANY_LOST = 3  # changes given up, or customers' messages that could not be answered
+REST = timedelta(hours=1)  # after a person let it go on. The figures of the last hour still hold what was wrong before
 KINDS = {**STOPS, "complaint": "The customer complained"}
 
 
@@ -46,6 +57,41 @@ class Pilot(DeskCore):
             if left := s.scalar(select(func.count(Incident.id)).where(Incident.closed_at.is_(None), Incident.stopped)):
                 raise NotAllowed(f"Serious incidents that are still open: {left}. Look into each of them first.")
             self._switch(s, False, "", by)
+
+    def stop_if_unsafe(self) -> str:
+        """Pause the agent if what it depends on is broken. Returns why, or nothing."""
+        now = self.service._now()
+        with self.db.session() as s:
+            row = s.get(Switch, PAUSE)
+            if row and (row.on or utc(row.at) > now - REST):
+                return ""
+            lost = s.scalar(select(func.count(TmsWrite.id)).where(TmsWrite.status == "dead", TmsWrite.tried_at > now - timedelta(days=1)))
+        hour = self.service.monitor.figures(hours=1)
+        broken = lambda name: hour[name]["calls"] >= ENOUGH_CALLS[name] and hour[name]["failed"] > hour[name]["calls"] / 2
+        why = next((text for wrong, text in (
+            (broken("tms"), "the TMS fails in more than half of our calls"),
+            (broken("whatsapp"), "WhatsApp fails in more than half of our calls"),
+            (lost >= TOO_MANY_LOST, f"{lost} changes were given up in one day"),
+            (hour["whatsapp"]["unanswered"] >= TOO_MANY_LOST, "several customers' messages could not be answered"),
+        ) if wrong), "")
+        if why:
+            self.pause(f"stopped by itself: {why}", "server")
+        return why
+
+    @staticmethod
+    def needs(config: Settings) -> list[dict[str, Any]]:
+        """What has to be there before real customers are contacted, as far as the settings show it. docs/pilot-readiness.md has the rest."""
+        return [{"what": what, "done": bool(done)} for what, done in (
+            ("A production server of its own, apart from the public demo", config.app_env == PRODUCTION),
+            ("The production TMS, not the sandbox", config.tms_api_key and urlsplit(config.tms_base_url).hostname != SANDBOX_HOST),
+            ("WhatsApp connected", config.whatsapp_token),
+            ("Only customers whose consent is recorded", config.whatsapp_consent_required),
+            ("One brand chosen", config.pilot_brand),
+            ("The delivery rate from before the pilot", config.pilot_baseline_percent),
+            ("A limit on how many customers are contacted", 0 < config.max_auto_contacts <= 500),
+            ("The agent stops by itself when an integration breaks", config.auto_stop),
+            ("Alerts reach the team's chat", config.alert_url),
+        )]
 
     def _switch(self, s, on: bool, reason: str, by: str) -> None:
         row = s.get(Switch, PAUSE)
@@ -98,7 +144,8 @@ class Pilot(DeskCore):
         before, now = float(config.pilot_baseline_percent) if config.pilot_baseline_percent else None, metrics["delivered_percent"]
         found = self.incidents(source)
         ended = metrics["outcomes"]["delivered"] + metrics["outcomes"]["failed_again"] + metrics["returned"]
-        return {"paused": self.paused(), "incidents": found, "brand": config.pilot_brand, "most_customers": config.max_auto_contacts,
+        return {"paused": self.paused(), "incidents": found, "needs": self.needs(config),
+                "brand": config.pilot_brand, "most_customers": config.max_auto_contacts,
                 "contacted": metrics["contacted"], "baseline_percent": before, "delivered_percent": now if ended else None,
                 "better_by": round(now - before, 1) if before is not None and ended else None, "known_results": ended,
                 "median_hours_to_delivery": metrics["recovery"]["median_hours"], "handed_to_desk_percent": metrics["handed_to_desk_percent"],
