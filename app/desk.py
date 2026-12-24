@@ -1,58 +1,28 @@
 """What the ops desk can see and do. Used by the console's API."""
 import re
-from collections import Counter
 from collections.abc import Callable
-from datetime import UTC, date, datetime, timedelta
-from statistics import median
+from datetime import date, timedelta
 from typing import Any
 
 from sqlalchemy import case, func, select
 
 from . import agent, dates
 from .agent import HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order, done, hand_over, suggestions
-from .brands import ACTIONS, STANDARD, Answer, Rules, one_line, tidy
-from .costs import Prices, cost
-from .db import AuditLog, BrandSettings, Conversation, Event, Incoming, Message, Note, TmsWrite, WebhookEvent, utc
-from .escalation import HIGH, NORMAL, PRIORITIES, RESOLUTIONS, is_late
-from .reader import system_prompt
-from .replies import LANGUAGES, TONES, day_name, say
-from .service import DELIVERED, OUTCOMES, SAMPLE, SHARED, NotFound, Service, Unconfirmed
+from .brand_desk import BrandDesk
+from .brands import one_line
+from .db import AuditLog, Conversation, Incoming, Message, Note, TmsWrite, WebhookEvent, utc
+from .desk_core import NeedsConfirmation, NotAllowed, Taken, iso
+from .escalation import HIGH, NORMAL, PRIORITIES, RESOLUTIONS
+from .figures import Figures
+from .service import SHARED, NotFound, Unconfirmed
 from .understand import offers_money
 
-BRAND_NAME = re.compile(r"[^\W_][\w .,&'’+!()/-]{0,59}")
-MAX_BRANDS, MAX_NOTES = 200, 100
+MAX_NOTES = 100
 SLOW = {"webhooks": timedelta(minutes=10), "incoming": timedelta(minutes=5), "outgoing": timedelta(minutes=10)}  # when a queue is too slow
-GOAL_MINUTES = 30  # "reach every NDR customer within 30 minutes of the failed attempt": client_brief.md
-CALLED = {"tone": "tone", "languages": "languages", "actions": "what the agent may do", "answers": "business rules", "notes": "notes for the AI"}
-ROUTINE = ("NDR_RECEIVED", "CUSTOMER_CONTACTED", "REMINDER_SENT", "AI_READ", "APP_READ", "BRAND_ANSWERED",
-           "CONVERSATION_RESOLVED", "CONVERSATION_OPTED_OUT", "CONVERSATION_WAITING")
+__all__ = ["Desk", "NeedsConfirmation", "NotAllowed", "Taken"]
 
 
-BASIS = {"rescued": "confirmed: the TMS accepted our booking. Not a delivery", "delivered": "verified: the TMS reported the delivery",
-         "returned": "confirmed: the TMS accepted the return", "cost": "estimated: our counts times the prices in the settings",
-         "ai_cost_usd": "measured: what the AI's provider charged for answered calls"}
-
-
-class NotAllowed(Exception):
-    """The desk asked for something that must not happen. The text is shown to them."""
-
-
-class Taken(NotAllowed):
-    """A colleague has this case. Whoever still wants it has to name them, so that nobody takes one by accident."""
-
-    def __init__(self, owner: str) -> None:
-        super().__init__(f"{owner} has this conversation.")
-        self.owner = owner
-
-
-class NeedsConfirmation(Exception):
-    """Allowed, but the desk has to say they are sure."""
-
-
-class Desk:
-    def __init__(self, service: Service, prices: Prices = Prices(), sla_minutes: int = 60) -> None:
-        self.service, self.db, self.prices, self.sla = service, service.db, prices, sla_minutes
-
+class Desk(Figures, BrandDesk):
     # -- reading ------------------------------------------------------------------
 
     def conversations(self, *, status: str = "", reason: str = "", language: str = "", brand: str = "",
@@ -112,268 +82,6 @@ class Desk:
                 "assigned_to": c.assigned_to, "desk_reason": c.desk_reason, "priority": c.priority, "resolution": c.resolution,
                 "due_at": iso(due) if due and not c.desk_answered_at else None,
                 "forgotten": c.forgotten, "created_at": iso(c.created_at), "updated_at": iso(c.updated_at)}
-
-    def best_view(self) -> str:
-        """Sandbox customers never reply, so a pilot there looks dead. Then the tests say more."""
-        with self.db.session() as s:
-            answered = set(s.scalars(select(Conversation.source).where(Conversation.customer_replied_at.is_not(None)).distinct()))
-        return "test" if "test" in answered and "pilot" not in answered else "pilot"
-
-    def metrics(self, source: str = "pilot") -> dict[str, Any]:
-        """
-        Three figures that must not be mixed up:
-        "rescued": the TMS accepted a re-attempt from us and the parcel was not
-        returned. A booking, shown as "Booked". The name is from our first version;
-        "outcomes": where those parcels are now, as the TMS last told us;
-        "delivered": the TMS said so. Only this is a real rescue.
-
-        Everything is counted from what is stored, so a restart changes nothing. "basis" says
-        for the figures that could be misread whether somebody confirmed them or we estimate.
-        """
-        with self.db.session() as s:
-            rows = s.execute(select(Conversation.id, Conversation.status, Conversation.created_at, Conversation.resolved_at, Conversation.failed_at,
-                                    Conversation.customer_replied_at, Conversation.outcome, Conversation.desk_since, Conversation.desk_reason,
-                                    Conversation.desk_answered_at, Conversation.resolution, Conversation.ai_cost_usd,
-                                    ).where(Conversation.source == source)).all()
-            ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
-                Conversation.source == source, TmsWrite.status == "ok")).all()
-            contacted = set(s.scalars(select(Message.conversation_id).join(Conversation).where(
-                Conversation.source == source, Message.sender == "agent").distinct()))
-            sent = s.scalar(select(func.count(Message.id)).join(Conversation).where(
-                Conversation.source == source, Message.sender != "customer"))
-            ours = Event.conversation_id.in_(select(Conversation.id).where(Conversation.source == source))
-            with_desk = set(s.scalars(select(Event.conversation_id).where(
-                Event.type.in_(("CONVERSATION_NEEDS_DESK", "DESK_TOOK_OVER")), ours).distinct()))
-            desk_cases = len(with_desk)
-            writes = dict(s.execute(select(TmsWrite.status, func.count(TmsWrite.id)).join(Conversation).where(
-                Conversation.source == source).group_by(TmsWrite.status)).all())
-            undelivered, on_whatsapp = s.execute(select(func.count(case((Message.delivery == "failed", 1))), func.count(Message.id)).join(
-                Conversation).where(Conversation.source == source, Message.delivery != "")).one()
-            ai_readings = s.scalar(select(func.count(Event.id)).where(Event.type == "AI_READ", ours))
-            told = case((Message.delivery == "", Message.at), (Message.delivery.in_(("sent", "delivered", "read")), Message.sent_at))
-            first_told = dict(s.execute(select(Message.conversation_id, func.min(told)).join(Conversation).where(
-                Conversation.source == source, Message.sender == "agent").group_by(Message.conversation_id)).all())
-        did = lambda action: {i for i, a in ok if a == action}
-        returned, rescued = did("rto"), did("reattempt") - did("rto")
-        minutes = [(utc(r.resolved_at) - utc(r.created_at)).total_seconds() / 60 for r in rows if r.resolved_at]
-        share = lambda part: round(100 * part / len(contacted), 1) if contacted else 0.0
-        resolved = sum(r.resolved_at is not None for r in rows)
-        replied = sum(r.customer_replied_at is not None for r in rows)
-        outcomes = {name: sum(r.outcome == name for r in rows) for name in OUTCOMES}
-        by_agent = sum(r.resolved_at is not None and r.id not in with_desk for r in rows)
-        ai_cost = sum(r.ai_cost_usd for r in rows)
-        delivered, spent = outcomes[DELIVERED], dict(messages=sent, desk_cases=desk_cases, ai_readings=ai_readings)
-        return {"received": len(rows), "contacted": len(contacted), "replied": replied, "replied_percent": share(replied),
-                "resolved": resolved, "resolved_percent": share(resolved),
-                "rescued": len(rescued), "rescued_percent": share(len(rescued)), "returned": len(returned),
-                "messages_sent": sent, "handed_to_desk": desk_cases, "ai_readings": ai_readings,
-                "agent_resolved": by_agent, "agent_resolved_percent": share(by_agent), "handed_to_desk_percent": share(desk_cases),
-                "returned_percent": share(len(returned)), "reattempts_booked": len(did("reattempt")),
-                "tms_writes": {name: writes.get(name, 0) for name in ("ok", "pending", "rejected", "expired", "dead")},
-                "whatsapp": {"messages": on_whatsapp, "failed": undelivered},
-                "ai_cost_usd": {"total": round(ai_cost, 6), "per_conversation": round(ai_cost / len(contacted), 6) if contacted else None},
-                "basis": BASIS,
-                "outcomes": outcomes, "delivered": delivered, "delivered_percent": share(delivered),
-                "cost": cost(self.prices, rescued=len(rescued), **spent),
-                "cost_per_delivered": cost(self.prices, rescued=delivered, **spent)["per_rescue_with_desk"],
-                "desk": self._desk_figures([r for r in rows if r.desk_since]), "speed": self._speed(rows, first_told),
-                "median_minutes_to_resolve": round(median(minutes), 1) if minutes else None,
-                "average_minutes_to_resolve": round(sum(minutes) / len(minutes), 1) if minutes else None,
-                "status": {name: sum(r.status == name for r in rows) for name in
-                           (WAITING, NEEDS_DESK, HUMAN, RESOLVED, "closed", OPTED_OUT)}}
-
-    @staticmethod
-    def _speed(rows: list, first_told: dict[str, datetime]) -> dict[str, Any]:
-        """
-        From the courier at the door to our first message. The client asked for 30 minutes.
-        Parcels that had failed before we were switched on are left out.
-        """
-        started = min((utc(r.created_at) for r in rows), default=None)
-        waits = [max(0.0, (utc(first_told[r.id]) - utc(r.failed_at)).total_seconds() / 60)
-                 for r in rows if r.failed_at and first_told.get(r.id) and utc(r.failed_at) >= started]
-        return {"counted": len(waits), "within": GOAL_MINUTES, "median_minutes": round(median(waits), 1) if waits else None,
-                "in_time_percent": round(100 * sum(w <= GOAL_MINUTES for w in waits) / len(waits), 1) if waits else None}
-
-    def _desk_figures(self, cases: list) -> dict[str, Any]:
-        """How fast people answered, and why the cases came. A customer's latest case counts."""
-        now = self.service._now()
-        late = [r for r in cases if is_late(utc(r.desk_since), r.desk_answered_at and utc(r.desk_answered_at), now, self.sla)]
-        waits = [(utc(r.desk_answered_at) - utc(r.desk_since)).total_seconds() / 60 for r in cases if r.desk_answered_at]
-        return {"sla_minutes": self.sla, "cases": len(cases), "late_now": sum(r.desk_answered_at is None for r in late),
-                "on_time_percent": round(100 * (len(cases) - len(late)) / len(cases), 1) if cases else None,
-                "median_wait_minutes": round(median(waits), 1) if waits else None,
-                "reasons": dict(Counter(r.desk_reason for r in cases).most_common()),
-                "open": sum(r.status in (NEEDS_DESK, HUMAN) for r in cases), "delivered": sum(r.outcome == DELIVERED for r in cases),
-                "resolutions": dict(Counter(r.resolution for r in cases if r.resolution).most_common())}
-
-    def dashboard(self, source: str = "pilot") -> dict[str, Any]:
-        """The metrics, the same results split by reason, language and brand, and what happened last."""
-        c = Conversation
-        with self.db.session() as s:
-            rows = s.execute(select(c.id, c.language, c.order["reason"].as_string(), c.order["brand"].as_string(),
-                                    c.customer_replied_at, c.outcome).where(c.source == source)).all()
-            ok = s.execute(select(TmsWrite.conversation_id, TmsWrite.action).join(Conversation).where(
-                c.source == source, TmsWrite.status == "ok")).all()
-            newest = Event.at if source == SAMPLE else Event.id  # the sample is not written in the order it happened
-            # Left out: first contacts, which would push everything else off, and what a TMS line already says.
-            latest = s.execute(select(Event, c.order["name"].as_string(), c.order["brand"].as_string()).join(
-                Conversation, Event.conversation_id == c.id).where(
-                c.source == source, Event.type.not_in(ROUTINE)).order_by(newest.desc()).limit(5)).all()
-        returned = {i for i, action in ok if action == "rto"}
-        rescued = {i for i, action in ok if action == "reattempt"} - returned
-
-        def split(name: Callable) -> list[dict[str, Any]]:
-            groups: dict[str, dict[str, Any]] = {}
-            for row in rows:
-                group = groups.setdefault(name(row), {"name": name(row), "customers": 0, "replied": 0, "rescued": 0, "delivered": 0, "returned": 0})
-                group["customers"] += 1
-                group["replied"] += row.customer_replied_at is not None
-                group["rescued"] += row.id in rescued
-                group["delivered"] += row.outcome == DELIVERED
-                group["returned"] += row.id in returned
-            return sorted(groups.values(), key=lambda g: (-g["customers"], g["name"]))
-
-        return {"metrics": self.metrics(source),
-                "groups": {"reason": split(lambda r: r[2]), "language": split(lambda r: r.language), "brand": split(lambda r: r[3])},
-                "activity": [{"id": e.id, "conversation_id": e.conversation_id, "name": name, "brand": brand,
-                              "event": e.type, "detail": e.detail, "at": iso(e.at)} for e, name, brand in latest]}
-
-    # -- settings per brand ---------------------------------------------------------
-
-    def brands(self) -> dict[str, Any]:
-        """Every brand that was added or had a customer, with its settings, and how each tone sounds."""
-        with self.db.session() as s:
-            names = self._with_customers(s)
-            saved = {row.brand: row for row in s.scalars(select(BrandSettings))}
-        return {"brands": [{**self._brand(name, saved.get(name)), "customers": names[name]} for name in sorted({*names, *saved}, key=str.lower)],
-                "ai_model": self.service.reader is not None,
-                "examples": {tone: say("hello", "en", tone, name="Asha", brand="{brand}", item="Kurta", amount=399) for tone in TONES}}
-
-    @staticmethod
-    def _with_customers(s) -> Counter:
-        brand = Conversation.order["brand"].as_string()
-        return Counter(dict(s.execute(select(brand, func.count()).where(Conversation.source != SAMPLE).group_by(brand)).all()))
-
-    def add_brand(self, name: str, by: str = "") -> str:
-        """A new brand with the standard settings, or a removed one with its old settings. Returns its name."""
-        name = one_line(name)
-        if not BRAND_NAME.fullmatch(name):
-            raise NotAllowed("Use letters, numbers and simple signs for the brand's name, 60 at most.")
-        with self.service._lock("brands"), self.db.session() as s:
-            saved = {row.brand.lower(): row for row in s.scalars(select(BrandSettings))}
-            row = saved.get(name.lower())
-            if (row and row.active) or (not row and name.lower() in map(str.lower, self._with_customers(s))):
-                raise NotAllowed(f"{name} is already on the list.")
-            if len(saved) >= MAX_BRANDS:
-                raise NotAllowed(f"There can be {MAX_BRANDS} brands at most.")
-            if row:
-                row.active, row.changed_at, row.changed_by = True, self.service._now(), by
-            else:
-                row = self._standard(name, by)
-                s.add(row)
-            self.service.audit(s, by, "BRAND_ADDED", row.brand)
-            return row.brand
-
-    def remove_brand(self, name: str, by: str = "") -> None:
-        """
-        Nobody new is contacted for it. Conversations that are open go on with its
-        settings, because those customers were promised an answer. A brand that never
-        had a customer is really deleted.
-        """
-        with self.service._lock("brands"), self.db.session() as s:
-            row, customers = s.get(BrandSettings, name), self._with_customers(s)[name]
-            if row is None and not customers:
-                raise NotFound(name)
-            if customers:
-                row = row or s.merge(self._standard(name, by))
-                row.active, row.changed_at, row.changed_by = False, self.service._now(), by
-            else:
-                s.delete(row)
-            self.service.audit(s, by, "BRAND_REMOVED", name, "its settings are kept" if customers else "it had no customers")
-
-    def _standard(self, name: str, by: str) -> BrandSettings:
-        return BrandSettings(brand=name, tone=STANDARD.tone, languages=list(STANDARD.languages), actions=list(STANDARD.actions),
-                             answers=[], notes="", active=True, changed_at=self.service._now(), changed_by=by)
-
-    @staticmethod
-    def _brand(name: str, row: BrandSettings | None) -> dict[str, Any]:
-        rules = row or STANDARD
-        return {"name": name, "tone": rules.tone, "languages": list(rules.languages), "actions": list(rules.actions),
-                "answers": list(rules.answers), "notes": rules.notes, "active": row.active if row else True,
-                "changed_at": iso(row.changed_at) if row else None, "changed_by": row.changed_by if row else ""}
-
-    def set_brand(self, name: str, tone: str, languages: list[str], actions: list[str], by: str = "",
-                  answers: list[dict[str, Any]] | None = None, notes: str | None = None) -> None:
-        """`answers` and `notes` are the brand's business rules. None leaves them as they are."""
-        if name not in {brand["name"] for brand in self.brands()["brands"]}:
-            raise NotFound(name)
-        if answers is not None:
-            answers = self._tidy(answers, name)
-        languages, actions = [x for x in LANGUAGES if x in languages], [x for x in ACTIONS if x in actions]
-        if tone not in TONES or not languages:
-            raise NotAllowed("Choose a tone and at least one language.")
-        with self.service._lock(f"brand:{name}"), self.db.session() as s:
-            row = s.get(BrandSettings, name)
-            if row is None:
-                row = self._standard(name, by)
-                s.add(row)
-            new = {"tone": tone, "languages": languages, "actions": actions}
-            if answers is not None:
-                new["answers"] = answers
-            if notes is not None:
-                new["notes"] = notes.replace("\x00", "").strip()
-            changed = [CALLED[key] for key, value in new.items() if getattr(row, key) != value]
-            for key, value in new.items():
-                setattr(row, key, value)
-            row.changed_at, row.changed_by = self.service._now(), by
-            self.service.audit(s, by, "BRAND_CHANGED", name, ", ".join(changed) or "saved without a change")
-
-    @staticmethod
-    def _tidy(answers: list[dict[str, Any]], brand: str) -> list[dict[str, Any]]:
-        try:
-            return tidy(answers, brand)
-        except ValueError as exc:
-            raise NotAllowed(str(exc)) from None
-
-    def try_brand(self, name: str, tone: str, languages: list[str], actions: list[str], answers: list[dict[str, Any]],
-                  notes: str, text: str = "") -> dict[str, Any]:
-        """
-        What the agent would say with these settings, before anyone saves them:
-        the first message of a made-up customer who was not at home. Without the
-        AI model, and nothing is stored or sent.
-        """
-        rules = Rules(tone, tuple(languages), tuple(actions), tuple(map(Answer.load, self._tidy(answers, name))), notes.strip())
-        result: dict[str, Any] = {"prompt": system_prompt(rules, name)}
-        if text := one_line(text):
-            order = Order(name, "Kurta", 399, "CUSTOMER_NOT_REACHABLE", "", "Pune", "", "Asha")
-            step, language = agent.handle(order, agent.new_state() | {"awaiting": "start"}, text, rules.language("en"), lambda _: True, rules)
-            reading, unknown = step.reading, (say("not_understood", language), say("redirect", language, brand=name))
-            result["says"] = " ".join(step.replies) or say("opted_out", language)
-            result["by"] = ("rule" if reading and reading.by == "brand" else "unknown" if result["says"].startswith(unknown)
-                            else "reader" if reading and reading.intent != "unclear" else "agent")
-            result["because"] = str(reading) if result["by"] in ("rule", "reader") else ""
-        return result
-
-    def try_agent(self, texts: list[str]) -> dict[str, Any]:
-        """
-        The front page's "write as a customer": the real agent and a made-up order. The page sends
-        everything the visitor wrote, so nothing is stored here. Nothing is sent to an AI or to the
-        TMS either: `would` names what a yes would now have written there.
-        """
-        order, state, language = Order("Snitch", "Kurta", 399, "CUSTOMER_NOT_REACHABLE", "", "Pune", "", "Asha"), agent.new_state(), "en"
-        state["awaiting"] = "start"
-        for text in texts:
-            step, language = agent.handle(order, state, text, language, lambda _: True)
-            if step.writes or step.status in (OPTED_OUT, NEEDS_DESK, RESOLVED):
-                break
-        day = state["day"] and date.fromisoformat(state["day"])
-        wish = ("stop" if step.status == OPTED_OUT else "person" if step.status == NEEDS_DESK else "return" if state["rto"]
-                else "online" if state["prepaid"] else "address" if state["address"] else "day" if day or state["slot"] else "")
-        return {"says": " ".join(step.replies) or (say("opted_out", language) if step.status == OPTED_OUT else ""), "language": language,
-                "wish": wish, "day": day_name(day, "en") if day else "", "slot": state["slot"] or "",
-                "by": "reader" if step.reading and step.reading.intent != "unclear" else "rules",
-                "asks_for_yes": state["awaiting"] == "confirm" and not step.writes, "would": [action for action, _ in step.writes],
-                "answers": [] if step.writes else suggestions(order, state, step.status, language)}
 
     # -- acting. `by` is who did it, kept in the timeline; empty for the shared login. ----
 
@@ -649,28 +357,3 @@ class Desk:
                 row.status = "replaced"
             self.service.audit(s, by, action, row.awb, row.action)
 
-    @staticmethod
-    def _must_be_ours(c: Conversation, by: str) -> None:
-        if c.status == OPTED_OUT:
-            raise NotAllowed("This customer opted out. Nobody may message them.")
-        if c.status != HUMAN:
-            raise NotAllowed("Take over the conversation first.")
-        if c.assigned_to not in ("", by or SHARED):
-            raise Taken(c.assigned_to)
-
-    def _get_to_change(self, s, conversation_id: str) -> Conversation:
-        c = self._get(s, conversation_id)
-        if c.source == SAMPLE:
-            raise NotAllowed("This customer is made up, so nothing can be changed here. Use “Try as a customer” to work on a real conversation.")
-        return c
-
-    @staticmethod
-    def _get(s, conversation_id: str) -> Conversation:
-        c = s.get(Conversation, conversation_id)
-        if c is None:
-            raise NotFound(conversation_id)
-        return c
-
-
-def iso(value: datetime) -> str:
-    return utc(value).astimezone(UTC).isoformat()  # PostgreSQL hands times back in its own zone
