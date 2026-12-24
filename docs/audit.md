@@ -124,7 +124,7 @@ The evening of 24 December, on the live version `6c47e3a`, with 82 new conversat
 | 3 | Addresses were saved with words that do not belong to them | Fixed for all 72 in our list ([tests/everyday_addresses.txt](../tests/everyday_addresses.txt)). Real ones will be stranger |
 | 4 | "I already got this parcel" was offered a return | Fixed: a person gets the case |
 | 5 | No AI language model on the live site | **Open:** the account has no credit |
-| 6 | At the TMS's limit one answer took 52 seconds | Better: on a busy key we ask less, and spread the last requests of a minute. On the live site, with 12 customers one after another, the slowest answer now took 10 seconds. More than 30 requests a minute is still a queue |
+| 6 | At the TMS's limit one answer took 52 seconds | Better: on a busy key we ask less, and spread the last requests of a minute. On the live site, with 12 customers one after another, the slowest answer now took 10 seconds in one run and 15 in another. More than 30 requests a minute is still a queue |
 | 7 | The uptime check came after 5 to 9 hours, and the documents promised 3 | The documents say what happens, and we ask GitHub for every hour. A real pilot needs a monitor outside of GitHub |
 | 8 | A README of 4,900 words | 1,500, and the details have their own pages |
 | 9 | WhatsApp, the production TMS and a real delivery were never tried | **Open:** it needs Dellivery and Meta |

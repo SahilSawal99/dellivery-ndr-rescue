@@ -116,7 +116,7 @@ def find_day(text: str, refused: set[str] | None = None) -> date | None:
     return _pick(found, text, refused, narrower=tuple(SLOT_WORDS.values()))
 
 
-# "Before 5", "5 baje ke baad mat aana", "at work till 5": the hour they name is where their time starts or ends, and not when they want us.
+# "After 2 days", "by 3 people", "before 24 Dec": a number, but no hour.
 _NOT_AN_HOUR = (r"(?! ?(?:(?:st|nd|rd|th|days?|din|hours?|hrs?|ghante?|min\w*|weeks?|haft\w*|months?|mahin\w*|times?|baar|attempts?|tries|calls?|people|persons?|orders?|items?|pieces?|pcs|rs|rupees?|"
                 rf"(?:{MONTHS})[a-z]*)(?![a-z])|दिन|घंट|मिनट|हफ|महीन|बार|நாள்|நாட்|நிமிஷ|நிமிட|வார|மாச|மாத|மணி நேர))")
 
@@ -414,6 +414,7 @@ def _away_that_day(marked: str) -> list[re.Match]:
 
 # -- hours: "before 5", "5 baje ke baad mat aana", "at work till 5" --------------
 
+# The hour they name is where their time starts or ends, and not when they want us.
 HOUR = re.compile(rf"(?<![\w/:.,-])(\d{{1,2}})(?:[:.][0-5]\d)?(?![\d/]){_NOT_AN_HOUR}(?: ?(am|pm|a\.m\.?|p\.m\.?|o'?clock|noon|baje|bje|बजे|mani|மணி))?|(?<![a-z])noon(?![a-z])")
 _AT = r"(?:%+|#~*)"  # an hour, or a part of the day
 EDGE_OF_DAY = re.compile(

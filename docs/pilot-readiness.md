@@ -83,6 +83,8 @@ The version of commit `9854255`, after all checks on GitHub had passed:
 
 **The version after the first audit** (the same day): the live check again 8 of 8, and `evals.pilot --sandbox` 4 of 4. In a browser: the dashboard with what waits now, a customer who pressed **Talk to a person** and came to the desk as urgent, and the public login, which was refused when it tried to pause the agent.
 
+**The version after [the third look](audit.md#third-look-the-finished-product)** (commit `001fb3b`, the same evening): the live check 8 of 8. Then 17 conversations about what that look had found, in four languages and in wording that the agent knew: all right in the TMS, with an answer after 0.3 seconds. Then 12 customers one after another on one key, more than the TMS's 30 requests a minute allow: all right, typically after 0.4 seconds. The slowest answer took 15 seconds, and 10 in an earlier run. Before the change for a busy key it had been 52.
+
 ## The evidence
 
 | Claim | Where |

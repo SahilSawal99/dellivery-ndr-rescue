@@ -35,12 +35,13 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 4,045 passed on SQLite (one more needs PostgreSQL), 4,046 on PostgreSQL |
+| Unit and integration tests | 4,046 passed on SQLite (one more needs PostgreSQL), 4,047 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
 | **The real TMS sandbox against what our pretend one assumes** | 17 of 17 |
 | 8 conversations on the live site, with the real sandbox | 8 right |
+| 29 more there, about the latest changes and on a busy key, in wording that the agent knew | 29 right. [How long they took](pilot-readiness.md#seen-on-the-live-site-24-december-2026) |
 | A real webhook from the TMS, on the live site | Arrived within 20 seconds of a new failed delivery, and was accepted |
 | Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
 | Database restored from an encrypted backup | Every row the same. A booking and a STOP made after the backup were not forgotten |

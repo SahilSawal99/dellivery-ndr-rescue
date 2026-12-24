@@ -212,7 +212,7 @@ The TMS adds new NDRs to the **last** page. Each minute the poller reads that pa
 **A busy key** has used more than half of its minute, or was told to slow down. Two things keep its customers from waiting long ([tms.py](app/tms.py)):
 
 - **Fewer requests.** Before each change we look at the parcel. On a busy key our look of the last two minutes counts, so a booking costs one request and not two. On a quiet key we always look.
-- **No cliff.** All 30 sent at once would leave the next customer waiting for up to a minute. The last ten are spread out, so one request waits less than six seconds when customers come one after another (`tests/test_tms.py`).
+- **No cliff.** All 30 sent at once would leave the next customer waiting for up to a minute. The last ten are spread out, so one request waits less than six seconds when customers come one after another (`tests/test_tms.py`). An answer may need two or three: on the live site the slowest took 15 seconds.
 
 This makes the queue even, not shorter than the limit allows: several customers at once on one busy key can still wait up to a minute. After 75 seconds they hear "not confirmed yet", and the background job finishes it.
 
