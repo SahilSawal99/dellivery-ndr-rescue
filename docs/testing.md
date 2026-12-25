@@ -37,9 +37,9 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 8,818 passed on SQLite (one more needs PostgreSQL), 8,819 on PostgreSQL |
+| Unit and integration tests | 8,997 passed on SQLite (one more needs PostgreSQL), 8,998 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
-| **Every message we have, at 24 points of a chat,** and 6,000 random chats (`evals.robust`) | 207,387 answers and 2,446 writes: no crash, no silence, nothing written without a yes |
+| **Every message we have, at 24 points of a chat,** and 6,000 random chats (`evals.robust`) | 212,139 answers and 2,497 writes: no crash, no silence, nothing written without a yes |
 | **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
@@ -63,7 +63,7 @@ A conversation counts as right only if the TMS's own record is right at the end.
 | Testers that had not seen our code | 80 | **69** | 239 of the 240, also with a failing TMS |
 | The same, stricter | 80 | **59** | |
 | The same, after more training | 80 | **74** | |
-| The AI agent that wrote the code, reviewing it: every kind | 82 | **70** | 671 of the 673, also with a failing TMS |
+| The AI agent that wrote the code, reviewing it: every kind | 82 | **70** | All 673, also with a failing TMS |
 | The same agent, only what that review showed to be weak; sealed until the fixes were done | 72 | **68**. The code before the fixes: 32 | |
 | Only [days and hours that do not suit](#days-and-hours-that-do-not-suit), sealed in the same way | 48 | **36**. The code before: 28 | |
 | Every kind again, a day later | 187 | **160** | |
@@ -73,8 +73,6 @@ A conversation counts as right only if the TMS's own record is right at the end.
 **So expect something like three in four real conversations to end right without help, not all of them.** The last round of every kind got 92%, but its author knew the rules, and real customers do not. Every miss was then fixed and kept as a test, so the last column says only that nothing got worse.
 
 A miss usually costs one more question or a hand-over, because nothing is written without a yes. But 7 of the first 160 did worse: the customer said yes to a summary that was wrong, and it was saved, mostly extra words in the address. That is why addresses had a review of their own.
-
-Two of our own 673 still end wrong. Both say "before 1": the agent offers the afternoon, and this customer says yes to it.
 
 ## What the review of 25 December found
 
@@ -98,6 +96,7 @@ These were found last, so there is only a "before" and a "now", and the second i
 | "Not tomorrow, the day after that" | 57 | 16 | 57 |
 | An opt-out in new words | 71 | 40 | 68. The other three hear "Reply STOP" |
 | "Don't message, just bring it": an opt-out would lose the parcel | 30 | 9 | 30 |
+| "Tomorrow before 1 in the afternoon", "tomorrow morning, I leave for work after lunch" | 179 | 80 | 179 |
 
 ## Days and hours that do not suit
 

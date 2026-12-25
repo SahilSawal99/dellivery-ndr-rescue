@@ -311,6 +311,29 @@ confirm 22 evening         | tomorrow evening but before 8
 confirm 22 evening         | don't send anyone before 4 tomorrow
 confirm 22 afternoon       | tomorrow after 12:30
 confirm 22 morning         | we leave home at 1 tomorrow so before that
+confirm 22 morning         | tomorrow before 1 in the afternoon
+confirm 22 morning         | come before 1 tomorrow afternoon
+confirm 22 morning         | tomorrow afternoon before 1 please
+confirm 22 morning         | before 1 pm tomorrow afternoon
+confirm 22 morning         | could you deliver by 1 in the afternoon tomorrow
+confirm 22 afternoon       | tomorrow before 5 in the evening
+confirm 22 morning         | nobody is home after 1 in the afternoon tomorrow
+confirm 22 evening         | tomorrow before 8 in the evening
+confirm 22 afternoon       | tomorrow before 3 in the afternoon
+confirm 22 afternoon       | I am in a meeting before 1 tomorrow, so afternoon is best
+confirm 22 afternoon       | not before 1, tomorrow afternoon please
+confirm 22 afternoon       | tomorrow afternoon, but don't come before 1
+confirm 22 afternoon       | tomorrow after 1 in the afternoon
+confirm 22 afternoon       | tomorrow at 1 in the afternoon
+confirm 22 afternoon       | I get home before 1, tomorrow afternoon is fine
+confirm 22 afternoon       | tomorrow after lunch
+confirm 22 morning         | tomorrow before lunch
+confirm 22 morning         | tomorrow before 2 in the afternoon
+confirm 22 afternoon       | tomorrow afternoon, but before 2
+confirm 22 afternoon       | tomorrow afternoon before 3
+confirm 22 afternoon       | I'm free tomorrow afternoon till 2
+confirm 22 evening         | tomorrow night before 10
+confirm 22 evening         | tomorrow, I come home in the evening
 
 [The hour is an edge: before, after, until: Hinglish]
 confirm 22 morning         | kal 12 baje se pehle aa jana
@@ -333,6 +356,22 @@ confirm 23 evening         | parso shaam 7 baje se pehle
 confirm 22 morning         | kal lunch se pehle aa jana
 confirm 22 morning         | kal subah 11 baje se pehle aana
 confirm 22 evening         | kal 6 baje tak kaam pe rahunga uske baad aana
+confirm 22 morning         | kal dopahar 1 baje se pehle aa jana
+confirm 22 afternoon       | kal shaam 5 baje se pehle aa jana
+confirm 22 morning         | kal dopahar 2 baje se pehle aa jana
+confirm 22 afternoon       | kal shaam 6 baje se pehle aa jana
+confirm 22 morning         | kal dopahar ko 1 baje se pehle bhej do
+confirm 22 morning         | kal dopahar 1 baje tak aa jao
+confirm 22 morning         | dopahar ek baje se pehle kal
+confirm 22 morning         | kal dopahar 1 baje ke baad ghar pe koi nahi hoga
+confirm 22 evening         | kal shaam 7 baje se pehle
+confirm 22 afternoon       | kal dopahar 3 baje se pehle aana
+confirm 22 afternoon       | kal dopahar 1 baje ke baad aana
+confirm 22 afternoon       | kal dopahar 1 baje se pehle mat aana
+confirm 22 afternoon       | kal dopahar 1 baje
+confirm 22 morning         | kal dopahar 12 baje se pehle aana
+confirm 22 afternoon       | kal dopahar me 2 baje tak free hu
+confirm 22 evening         | kal raat 9 baje se pehle aana
 
 [The hour is an edge: before, after, until: Hindi]
 confirm 22 morning         | कल 12 बजे से पहले आ जाइए
@@ -348,6 +387,15 @@ confirm 22 afternoon       | कल 4 बजे के बाद घर पर �
 confirm 23 evening         | परसों 6 बजे के बाद ही आना
 confirm 22 evening         | कल 5 बजे से पहले घर नहीं पहुँचूँगा
 confirm 22 evening         | कल शाम 7 बजे से पहले आ जाना
+confirm 22 morning         | कल दोपहर 1 बजे से पहले आ जाइए
+confirm 22 morning         | कल दोपहर एक बजे से पहले भेज दीजिए
+confirm 22 morning         | कल दोपहर 1 बजे तक आ जाना
+confirm 22 afternoon       | कल शाम 5 बजे से पहले आ जाइए
+confirm 22 morning         | कल दोपहर 1 बजे के बाद घर पर कोई नहीं होगा
+confirm 22 afternoon       | कल दोपहर 1 बजे के बाद आइए
+confirm 22 afternoon       | कल दोपहर 1 बजे से पहले मत आना
+confirm 22 morning         | कल दोपहर 2 बजे से पहले आ जाइए
+confirm 22 morning         | कल दोपहर 12 बजे से पहले आइए
 
 [The hour is an edge: before, after, until: Tamil]
 confirm 22 morning         | நாளைக்கு 12 மணிக்கு முன்னாடி வாங்க
@@ -367,6 +415,145 @@ confirm 22 evening         | நாளைக்கு 5 மணிக்கு �
 confirm 22 evening         | naalaikku 5 manikku munnadi varadheenga
 confirm 22 evening         | naalaikku 6 manikku apram vaanga
 confirm 22 morning         | naalaikku 11 manikulla vaanga
+confirm 22 morning         | நாளைக்கு மதியம் 1 மணிக்கு முன்னாடி வந்தா நல்லது
+confirm 22 morning         | நாளைக்கு மதியம் ஒரு மணிக்கு முன்னாடி வாங்க
+confirm 22 morning         | நாளைக்கு மத்தியானம் 1 மணிக்குள்ள வாங்க
+confirm 22 morning         | naalaikku madhiyam 1 manikku munnadi vaanga
+confirm 22 morning         | naalaikku madhiyam oru manikku munnadi vandha nalladhu
+confirm 22 afternoon       | நாளைக்கு சாயங்காலம் 5 மணிக்கு முன்னாடி வாங்க
+confirm 22 morning         | நாளைக்கு மதியம் 1 மணி வரைக்கும் வீட்ல இருப்பேன்
+confirm 22 morning         | நாளைக்கு மதியம் 1 மணிக்கு மேல வீட்ல யாரும் இருக்க மாட்டாங்க
+confirm 22 afternoon       | நாளைக்கு மதியம் 1 மணிக்கு மேல வாங்க
+confirm 22 afternoon       | நாளைக்கு மதியம் 1 மணிக்கு முன்னாடி வேண்டாம்
+confirm 22 afternoon       | நாளைக்கு மதியம் 1 மணிக்கு வாங்க
+confirm 22 evening         | naalaikku saayangalam vaanga
+confirm 22 morning         | நாளைக்கு மதியம் 2 மணிக்குள்ள வாங்க
+confirm 22 morning         | நாளைக்கு மதியம் 12 மணிக்கு முன்னாடி வாங்க
+
+[They leave then, so that part of the day does not suit: English]
+confirm 22 morning         | Could he come before 1? I leave for my shift after lunch. Tomorrow is best
+slot? 22                   | tomorrow is good. I leave for work after lunch
+confirm 22 morning         | I leave for my shift after lunch, so tomorrow before that
+slot? 22                   | tomorrow, but I go to work after lunch
+confirm 22 morning         | tomorrow before 1, my shift starts in the afternoon
+confirm 22 afternoon       | tomorrow before 5, I leave for my night shift in the evening
+confirm 22 afternoon       | busy before 1, come tomorrow afternoon
+confirm 22 afternoon       | I leave for work in the morning, come tomorrow after lunch
+confirm 22 evening         | I leave for work after lunch and am back by 6, tomorrow evening please
+confirm 22 morning         | tomorrow morning, I leave for my shift after lunch
+confirm 22 evening         | I finish my shift after lunch, come tomorrow evening
+confirm 22 morning         | Could he come before 1? I'm at work after lunch. Tomorrow is best
+confirm 22 morning         | tomorrow morning please, I go to college in the afternoon
+confirm 22 morning         | tomorrow morning, my class is in the afternoon
+confirm 22 morning         | tomorrow morning please. I have to go to the bank after lunch
+confirm 22 morning         | tomorrow morning is best, my wife leaves for work in the afternoon
+confirm 22 afternoon       | tomorrow after lunch, we go to the temple in the evening
+confirm 22 evening         | tomorrow evening, my exam is in the morning
+confirm 22 evening         | tomorrow evening please, I go to work in the morning
+slot? 22                   | tomorrow, but after lunch I go to work
+slot? 22                   | tomorrow. My shift starts in the afternoon
+confirm 22 morning         | tomorrow I leave for work after lunch, please come before that
+confirm 22 afternoon       | we leave in the evening tomorrow, so come before that
+confirm 22 evening         | tomorrow, I leave office in the evening
+confirm 22 evening         | tomorrow. I leave from work in the evening
+confirm 22 evening         | tomorrow, I go home in the evening
+confirm 22 evening         | I go to work and come back in the evening, so tomorrow then
+confirm 22 evening         | I go to work in the morning and I'm back in the evening, tomorrow is fine
+confirm 22 evening         | tomorrow, my shift ends in the evening
+confirm 22 evening         | tomorrow, my shift gets over in the evening
+confirm 22 afternoon       | leave it at the gate tomorrow afternoon
+confirm 22 afternoon       | tomorrow afternoon, I leave for work in the morning
+confirm 22 afternoon       | come tomorrow in the afternoon, I go to the gym in the morning
+confirm 22 evening         | tomorrow, I'll go to the gate in the evening and take it
+confirm 22 evening         | can he go to my neighbour tomorrow evening?
+confirm 22 evening         | we leave the door open in the evening, tomorrow please
+confirm 22 morning         | I leave for work at 10 tomorrow, come before that
+confirm 22 morning         | I leave tomorrow at 11, so before that
+confirm 22 afternoon       | I'm at work in the morning, come before 1 tomorrow
+confirm 22 afternoon       | I'm busy in the morning, come before 5 tomorrow
+confirm 22 evening         | I'd go for the evening tomorrow
+confirm 22 evening         | I'll go for tomorrow evening
+confirm 22 evening         | tomorrow, I will go with the evening slot
+confirm 22 morning         | tomorrow, we go for the morning slot
+confirm 22 evening         | tomorrow, let's go for an evening slot
+confirm 22 evening         | Tomorrow evening please, I leave my house at 9 in the morning
+confirm 22 evening         | tomorrow evening, I leave for work at 9 every morning
+confirm 22 evening         | tomorrow evening. I go to work every morning
+slot? 22                   | tomorrow is fine, but my wife leaves for work in the afternoon
+confirm 22 morning         | tomorrow morning is fine, but my wife leaves for work in the afternoon
+confirm 22 evening         | tomorrow evening is fine, but my wife goes to office in the morning
+slot? 22                   | I'm on night shift, come tomorrow
+confirm 22 morning         | I have night duty, so tomorrow morning is best
+confirm 22 evening         | my shift is in the morning, come tomorrow evening
+confirm 21 evening         | my flight is tomorrow morning, please come today evening
+confirm 22 morning         | I have to go to the airport tomorrow evening, send it in the morning
+confirm 22 afternoon       | we go out for dinner in the evening, come tomorrow after lunch
+confirm 22 afternoon       | my party is in the evening, please deliver tomorrow afternoon
+slot? 22                   | tomorrow is fine but I'm at work after lunch
+slot? 22                   | tomorrow is fine but I'm at work in the afternoon and evening
+slot? 22                   | tomorrow please, nobody is home after lunch
+slot? 22                   | tomorrow, I won't be home after lunch
+slot? 22                   | tomorrow, not after lunch
+confirm 22 evening         | tomorrow, I get off work in the evening
+slot? 22                   | I'm at work after lunch, don't come after 5 tomorrow
+slot? 22                   | tomorrow, I'm at work in the morning and nobody is home after 1
+confirm 22 morning         | I leave for work not before lunch, so come before that tomorrow
+confirm 22 morning         | tomorrow, I leave for work after lunch not in the morning, come before that
+confirm 22 evening         | tomorrow evening, in the morning I go to work
+confirm 22 morning         | come before 1 tomorrow, in the afternoon we go to the hospital
+confirm 22 morning         | before 1 tomorrow. After lunch I leave
+
+[They leave then, so that part of the day does not suit: Hinglish]
+confirm 22 morning         | kal 1 baje se pehle aana, dopahar ko main nikal jata hu
+slot? 22                   | kal aana, lunch ke baad main office chala jaunga
+confirm 22 morning         | kal subah aana, dopahar ko main nikal jaunga
+confirm 22 morning         | kal subah bhejna, lunch ke baad main office chala jaunga
+confirm 22 morning         | kal subah bhej do, dopahar ko duty pe jana hai
+confirm 22 afternoon       | kal dopahar me aana, shaam ko main duty pe jata hu
+confirm 22 afternoon       | kal dopahar ko aana, shaam ko nikalna hai mujhe
+confirm 22 morning         | kal subah bhejna, dopahar se meri shift hai
+confirm 22 afternoon       | kal shaam ko main nikal jaunga, usse pehle aana
+confirm 22 evening         | kal, main office se shaam ko nikalta hu
+confirm 22 evening         | kal, shaam ko office se nikal jata hu
+confirm 22 evening         | kal shaam ko main ghar chala jaunga, tab aana
+confirm 22 evening         | kal shaam ko mil jaunga
+confirm 22 morning         | kal subah 10 baje nikal jaunga, usse pehle aana
+confirm 22 morning         | kal 11 baje nikal jaunga, usse pehle aa jana
+confirm 22 evening         | kal shaam ko aana, main subah 9 baje nikal jata hu
+confirm 22 morning         | meri night duty hai, kal subah aana
+confirm 22 morning         | kal subah aana, raat ki shift hai meri
+slot? 22                   | kal aana, dopahar ke baad main office me hota hu
+confirm 22 morning         | kal subah aana, dopahar me main office me hota hu
+confirm 22 evening         | kal shaam ko aana, main office se nikal jata hu tab
+slot? 22                   | kal lunch ke baad koi nahi hoga
+confirm 22 evening         | shaam ko aana kal, subah college jaati hu
+confirm 22 evening         | kal shaam ko aana, subah jaana hai bahar
+
+[They leave then, so that part of the day does not suit: Hindi]
+confirm 22 morning         | कल 1 बजे से पहले आइए, दोपहर में मैं निकल जाता हूँ
+confirm 22 morning         | कल सुबह आइए, दोपहर को मैं ऑफिस चला जाऊँगा
+confirm 22 afternoon       | कल दोपहर में भेजिए, शाम को ड्यूटी पर जाना है
+confirm 22 morning         | कल सुबह भेजिए, दोपहर से मेरी शिफ्ट है
+confirm 22 afternoon       | कल शाम को मैं निकल जाऊँगा, उससे पहले आइए
+confirm 22 evening         | कल शाम को मैं घर चला जाऊँगा, तब आइए
+confirm 22 evening         | कल शाम को आइए, मैं सुबह 9 बजे निकल जाता हूँ
+confirm 22 morning         | कल सुबह आइए, दोपहर में मैं ऑफिस में होता हूँ
+confirm 22 evening         | कल शाम को आइए, सुबह जाना है बाहर
+
+[They leave then, so that part of the day does not suit: Tamil]
+confirm 22 morning         | நாளைக்கு 1 மணிக்கு முன்னாடி வாங்க, மதியம் நான் கிளம்பிடுவேன்
+confirm 22 morning         | naalaikku 1 manikku munnadi vaanga, madhiyam naan velaikku poiduven
+confirm 22 morning         | நாளைக்கு காலைல வாங்க, மதியம் நான் வேலைக்கு போயிடுவேன்
+confirm 22 afternoon       | நாளைக்கு மதியம் வாங்க, சாயங்காலம் நான் கிளம்பணும்
+confirm 22 morning         | naalaikku kaalaila vaanga, madhiyam naan kilambiduven
+confirm 22 afternoon       | naalaikku madhiyam vaanga, saayangalam naan velaikku poiduven
+confirm 22 afternoon       | நாளைக்கு சாயங்காலம் நான் கிளம்பிடுவேன், அதுக்கு முன்னாடி வாங்க
+confirm 22 afternoon       | naalaikku saayangalam naan kilambiduven, adhukku munnadi vaanga
+confirm 22 evening         | நாளைக்கு சாயங்காலம் வீட்டுக்கு போயிடுவேன், அப்போ வாங்க
+confirm 22 evening         | naalaikku saayangalam veetuku poiduven, appo vaanga
+confirm 22 evening         | நாளைக்கு சாயங்காலம் வாங்க, காலைல 9 மணிக்கு கிளம்பிடுவேன்
+confirm 22 evening         | naalaikku saayangalam vaanga, kaalaila 9 manikku kilambiduven
+confirm 22 evening         | நாளைக்கு சாயங்காலம் ஆபீஸ்லேருந்து கிளம்பிடுவேன், அப்புறம் வாங்க
 
 [Kal: tomorrow or yesterday? The verb tells]
 confirm 21 evening         | kal main ghar pe nahi tha, aaj shaam bhej do
