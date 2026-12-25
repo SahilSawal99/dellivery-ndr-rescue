@@ -2,6 +2,31 @@
 # so we can come on the 21st, 22nd, 23rd and 24th. tests/test_numbers.py says how each part is checked.
 
 [days and times: the day of the month, the part of the day, "-" for neither, "not 24" for what they refuse, "desk" for a person]
+# What they count is no day, and offices call the time before and after lunch the first and second half
+-              | 2nd time you did not come
+-              | 3rd attempt also failed
+-              | this is my 2nd order
+-              | yeh 3rd baar hai
+-              | I am the 2nd person on that number
+-              | it's the 4th day I am waiting
+-              | 3rd party ko mat dena
+-              | take it to the 2nd house
+-              | 3rd floor pe koi nahi tha
+-              | the lift stops at the 5th floor only
+-              | 2nd time try karo
+-              | 1st tell me what is in it
+24             | 24th delivery kar do
+23             | 23rd order bhej dena
+24             | 24th attempt karna
+24             | 2nd attempt on 24th please
+22             | 3rd time try kal
+afternoon      | in the 2nd half
+morning        | first half of the day please
+22 afternoon   | tomorrow 2nd half
+22 morning     | kal first half me
+24 afternoon   | 24th 2nd half
+23 morning     | 23rd 1st half
+22 afternoon   | come tomorrow in the second half
 # Latin letters
 24 evening     | 24 evening
 24             | 24 ko bhej do

@@ -9,7 +9,7 @@ import re
 from datetime import date, timedelta
 
 from . import dates
-from .words import ABOUT_DELIVERY, FINE, HELLO, MONTH, PLAIN, SAYS_LATER, WORDS, hindi, rx
+from .words import ABOUT_DELIVERY, FINE, FLOORS, HELLO, MONTH, PLAIN, SAYS_LATER, WORDS, hindi, rx
 
 # -- the words -------------------------------------------------------------------
 
@@ -45,7 +45,16 @@ SLOT_WORDS = {
 GREETING = rx("(?:good|gud|gd|shubh) ?(?:morning|afternoon|evening|night|prabhat|sandhya)(?: (?:ji|sirji))?|(?:have|hv) an? (?:very )?(?:nice|good|great|lovely|wonderful|pleasant) (?:day|evening|afternoon|morning|night|weekend|week|one)(?: ahead)?",  # "ji" alone is a yes
                "(?:शुभ (?:प्रभात|संध्या)|सुप्रभात|गुड ?(?:मॉर्निंग|मार्निंग|मोर्निंग|इवनिंग|ईवनिंग|आफ्टरनून|नाइट))(?: जी)?|(?:காலை|மாலை|மதிய) வணக்கம்|குட் ?(?:மார்னிங்|ஈவினிங்|நைட்)")
 # "Shaniwar Peth" and "Morning Star Apartments" are places.
-DAY_IN_A_NAME = re.compile(r"(?<![a-z])(?:\w+(?:vaa?r|waa?r)|\w+day|morning|evening|noon|shyam) (?=(?:peth|pet|bazaa?r|market|road|marg|chowk|street|nagar|star|heights|towers?|apartments?|society|villa|vihar|colony|bha[vw]an|ni[vw]as|kunj|sundar|complex|plaza|residency|enclave|lane|gali)(?![a-z]))", re.I)
+# "The 3rd time nobody came", "my 2nd order", "on the 5th floor": that counts something, and is no day. "26th delivery" is one.
+_PLACES = rf"{FLOORS}|main|cross|street|st|road|rd|block|blk|phase|stage|avenue|ave|lane|galli|gali|sector|wing|ward|tower|seaward|link|trust"
+COUNTED = (r"times?|tym|baar|bar|dafa|attempts?|try|tries|visits?|trip|round|chance|orders?|parcels?|packages?|packets?|delivery|deliveries|shipments?|items?|products?|pieces?|copy|hand|"
+           r"messages?|msgs?|sms|mails?|emails?|calls?|reminder|notice|complaints?|tickets?|requests?|mistakes?|issues?|problems?|questions?|reason|things?|steps?|options?|choice|preference|priority|one|slot|shift|"
+           r"party|person|people|man|guy|boy|agent|customer|caller|child|baby|kid|son|daughter|brother|sister|years?|yr|sem|semester|class|standard|months?|weeks?|days?(?! ?time)|hours?|"
+           r"बार|ऑर्डर|आर्डर|पार्सल|தடவ|முறை|ஆர்டர்|பார்சல்")
+_THINGS = rf"{COUNTED}|house|flat|door|shop|building|bldg|gate|room|lift|left|stop|pole|place|position"
+DAY_IN_A_NAME = re.compile(
+    r"(?<![a-z])(?:\w+(?:vaa?r|waa?r)|\w+day|morning|evening|noon|shyam) (?=(?:peth|pet|bazaa?r|market|road|marg|chowk|street|nagar|star|heights|towers?|apartments?|society|villa|vihar|colony|bha[vw]an|ni[vw]as|kunj|sundar|complex|plaza|residency|enclave|lane|gali)(?![a-z]))|"
+    rf"(?<![\d/.:-])(?:\d{{1,2}} ?(?:st|nd|rd|th)(?=[ -]?(?:{_PLACES})(?![a-z]))|\d ?(?:st|nd|rd|th)(?=[ -]?(?:{_THINGS})(?![a-z]))|1 ?st(?= (?:of all|you|u|tell|check|let|ask|show|refund)(?![a-z])))", re.I)
 NEGATION = rx(r"not|can'?t|cannot|won'?t|will not|unavailable|nah?i?n?|mat|vendam", "नहीं|मत|வேண்டாம்|முடியாது|இல்லை|மாட்டேன்")
 OR = rx("or|ya", r"(?<![\u0900-\u0963])या(?![\u0900-\u0963])|அல்லது")
 # Hindi has one word for tomorrow and yesterday. The verb tells: "kal main ghar pe nahi tha", "कल मैं माँ को डॉक्टर के पास लेकर गया था".

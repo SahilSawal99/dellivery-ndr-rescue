@@ -8,7 +8,7 @@ import re
 
 from .agreed import PLAIN_DELIVERY, besides_yes
 from .numerals import dates_in, plain_numbers
-from .when import DAY_IN_A_NAME, RELATIVE, SLOT_WORDS, WEEKDAYS, find_day, find_slot
+from .when import COUNTED, DAY_IN_A_NAME, RELATIVE, SLOT_WORDS, WEEKDAYS, find_day, find_slot
 from .words import ASKING, HELLO, PLAIN, QUESTION, WORDS, fix_typos, normalise, rx
 
 # "The address is wrong", "I want to change my address": they have not sent the right one yet, so we ask for it.
@@ -96,6 +96,8 @@ STORY = rx(r"because|as the|since the|looking for|dhoo?nd\w*|theditt?\w*|thedin\
 # Whoever says "I", "please" or "call" in a part without a number is talking, and not writing an address.
 TALKING = rx(r"i|you|me|he|she|they|we|will|please|pls|plz|call|ring|come|send|deliver|bring|can|could|thanks?|mujhe|aap|bhej\w*|dena|aana|aao|kar(?:o|na|iye)|yahan|yahin|here",
               "मुझे|मैं|आप|भेज|दीजिए|यहाँ|यहां|यहीं|நான்|என்ன|அனுப்ப|வாங்க|இங்க")
+# "This is the 2nd time", "he had to climb 3 floors", "she is 70 years old": none of these numbers is a house.
+HOW_OFTEN = re.compile(rf"(?<![\w/.-])\d{{1,3}} ?(?:st|nd|rd|th)? ?(?:{COUNTED}|floors|flights|stairs|storeys|rooms|members|kids|children|minutes?|mins?|kms?|met(?:er|re)s?)(?![a-z])")
 HERE = set("""
     here there over itself place now nowadays currently these days abhi ab aajkal yahan yahin yaha yahi idhar isi wahan wahin waha wahi vahan vahin udhar usi us jagah pe par ko hi soon fast jaldi asap kripya
     अब अभी आजकल यहाँ यहां यहीं इधर इसी इस वहाँ वहां वहीं उधर उसी उस जगह को पर पे
@@ -196,7 +198,7 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
                     pieces[-1] = (piece, street, talk if street else piece)
                     if not street:
                         continue  # "the road is dug up"
-                low = street.lower()
+                low = HOW_OFTEN.sub(" ", street.lower())
                 if ONLY_A_HOME.fullmatch(LEAD_IN.sub("", low).strip(" .!-")):
                     continue  # "new house, flat 8": the address is what follows
                 digits, named, has_day = re.search(r"\d", low), ADDRESS_WORD.search(low), has_time(low)

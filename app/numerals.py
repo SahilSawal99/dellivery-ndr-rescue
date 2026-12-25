@@ -8,7 +8,7 @@ import re
 from datetime import timedelta
 
 from . import dates
-from .when import WEEKDAYS, find_day
+from .when import DAY_IN_A_NAME, WEEKDAYS, find_day
 from .words import MONTH
 
 
@@ -73,6 +73,8 @@ _AFTER_A_WORD = re.compile(  # "at five", "after six", "around four thirty", "be
     rf"(?P<number>{_ENGLISH_HOUR})(?: {_HALF})?"  # but "from one side", "in two days"
     r"(?= ?(?:$|[.,;!?\n]|(?:and|or|to|on|if|in the|is|works?|would|will|sharp|please|pls|then|when|as|because|so|but|only|onwards|today|tomorrow|kal|thanks?|thank)(?![a-z])))")
 _HALF_PAST = re.compile(rf"(?<![a-z])(?:at )?(?:a )?(?:half|quarter) (?P<to>past|to) (?P<number>{_ENGLISH_HOUR}|\d{{1,2}}){_ENDS}")
+# "In the second half": so offices count the day, before and after lunch. Not "the first half of the month".
+_HALF_A_DAY = re.compile(r"(?<![a-z\d])(?:the )?(?:(?P<first>1 ?st|first|pehl[ae]|pahl[ae])|2 ?nd|second|sec|dusr[ae]|doosr[ae])[ -]?half(?: of (?:the |my )?day)?(?! of)(?![a-z])")
 _DATE_IN_WORDS = re.compile(
     rf"{_STARTS}(?:(?P<tens>twenty|thirty)[ -]?(?:(?P<nth>{_one_of(_ORDINALS)})(?![a-z]){_NOT_A_DATE}|(?P<one>{_one_of(_ONES)})(?=(?: of)? {MONTH}(?![a-z])))|"
     rf"(?P<day>{_one_of(_DATES)})(?: ?{_TAREEKH}{_ENDS}|(?= (?:ko|ki|ke|को|की|के|{_PART}|(?:of )?{MONTH}){_ENDS})|(?<=th)(?![a-z]){_NOT_A_DATE})|"
@@ -107,7 +109,7 @@ _WRITTEN_DATES = [re.compile(pattern) for pattern in (
 
 def dates_in(text: str) -> list[tuple[int, int]]:
     """Where dates stand in `text`, which is in small letters and as they wrote it."""
-    found = []
+    found, text = [], DAY_IN_A_NAME.sub(lambda m: "." * len(m.group()), text)
     if not (re.search(r"\d", text) or _DATE_IN_WORDS.search(text) or _ORDINAL_DATE.search(text)):
         return []
     for pattern in (*_WRITTEN_DATES, _DATE_IN_WORDS, _ORDINAL_DATE, _DATE_IN_DIGITS, _LATE_DATE, *_WEEKDAY_AND_NUMBER):
@@ -172,6 +174,7 @@ def plain_numbers(text: str) -> str:
     if re.search("[\u0900-\u0D7F]", text):
         for words, name in _MONTHS_INDIC.items():
             text = re.sub(rf"(?<![\u0900-\u0963\u0B80-\u0BFF])(?:{words})(?![\u0900-\u0963\u0B80-\u0BFF])", name, text)
+    text = _HALF_A_DAY.sub(lambda m: "morning" if m["first"] else "afternoon", text)
     text = _BEFORE_UNIT.sub(_hour, _HALF_PAST.sub(_half_past, text))
     text = _RANGE.sub(lambda m: f"{HOURS.get(m['number'], m['number'])} {m['to']} {HOURS.get(m['until'], m['until'])}", text)
     text = _DATE_IN_WORDS.sub(_date_in_words, _AFTER_A_WORD.sub(_after_a_word, _ORDINAL_DATE.sub(_ordinal_date, text)))

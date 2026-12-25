@@ -455,6 +455,7 @@ def only_a_time(text: str) -> bool:
     text = GREETING.sub(" ", NOT_YOU.sub(" can ", plainly(_clean(normalise(text)))))
     if SAYS_LATER.search(text) or NEGATION.search(text) or NO.search(text):
         return False
+    text = re.sub(r"(?<!\d)\d{1,2}(?:st|nd|rd|th)(?![a-z])", " ", text) if find_day(text) else text  # "26th delivery"
     return not besides_yes(SUITS.sub(" ", THERE_IS.sub(" ", text))) - HELLO - ASKING - PLAIN_DELIVERY - {"?"}
 
 

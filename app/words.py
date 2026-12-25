@@ -20,6 +20,13 @@ def hindi(words: str) -> str:
 MONTH = (r"(?:jan(?:\w{0,3}r[iy])?|feb(?:\w{0,4}r[iy])?|mar(?:ch)?|apr(?:i?l)?|may(?! (?:be|come|not|work|suit|do|i|we|you|he|they|have|need|also|go|take)(?![a-z]))|june?|july?|"
          r"aug(?:u?st)?|sep(?:t|t?\w{0,2}mb?\w?r)?|oct(?:\w{0,3}b?\w?r)?|nov(?:\w{0,2}mb?\w?r)?|dec(?:\w{0,3}mb?\w?r)?)")
 INDIC = r"\u0900-\u0963\u0966-\u0D7F"  # letters and vowel signs, without the Hindi full stop (।)
+# "2nd", "ground", "dusri", "दूसरी", "மூன்றாவது", and what stands behind it in "2nd floor"
+NTH = (r"(?:\d{1,2} ?(?:st|nd|rd|th)|ground|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|top|last|"
+        r"pehl[aei]|pahl[aei]|dusr[aei]|doosr[aei]|teesr[aei]|tisr[aei]|chau?t+h[aei]|paa?nchv?[aei]n?|\d{1,2} ?(?:v?i|va|ve|ven|vin|vaa?n|a?avadh?u|vadh?u|vathu)|"
+        r"mudhal|muthal|irandavadh?u|rendavadh?u|moonavadh?u|moondravadh?u|naalavadh?u|anjavadh?u|"
+        r"ग्राउंड|ग्राउण्ड|पहल[ाीे]|दूसर[ाीे]|तीसर[ाीे]|चौथ[ाीे]|(?:पाँ|पां)चव[ाीे][ँं]?|छठ[ाीे]|\d{1,2} ?(?:वीं|वी|वें|वे|वां|वाँ|वा)|"
+        r"முதல்|முதலாவது|முதலாம்|இரண்டாவது|இரண்டாம்|ரெண்டாவது|மூன்றாவது|மூன்றாம்|மூணாவது|நான்காவது|நான்காம்|நாலாவது|ஐந்தாவது|அஞ்சாவது|தரை|கீழ்|மேல்|\d{1,2} ?(?:வது|ஆவது|ஆம்|ம்))")
+FLOORS = r"floor|flr|manzil|manjil|manzeel|maala|mala|maadi|madi|फ्लोर|फ़्लोर|मंज़?िल|मंजिल|माला|மாடி|தளம்|தள|ஃப்ளோர்|பிளோர்"
 WORDS = re.compile(rf"[\w{INDIC}]+")
 NOT_WORDS = re.compile(rf"[^\w\s{INDIC}]")
 # At the confirm step only a clear yes counts: every word must be on this list, or repeat the day and time.
