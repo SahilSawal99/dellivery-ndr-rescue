@@ -158,6 +158,7 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     if u.about_call and state["rto"]:
         u.about_call, u.keeps_order, u.besides_yes = "", False, u.besides_yes | {"call"}  # nobody comes for a return: is it one?
     wishes_call = u.about_call not in ("", state.get("about_call"))
+    only_to_them = u.leave_with == NOBODY_ELSE
     if u.about_call:
         state["about_call"] = u.about_call
     if awaiting == "landmark" and is_a_spot(text):
@@ -205,6 +206,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         step.replies.insert(0, say("sorry_for_the_wait", lang))
     if wishes_call and step.replies and step.status == WAITING:
         step.replies.insert(0, _about_the_call(state, lang))
+    if only_to_them and step.replies and step.status == WAITING and not state["rto"]:
+        step.replies.insert(0, say("nobody_else", lang))
     if wishes_call and step.writes:
         state["tell_call"] = True  # we say it with the booking
     if step.status == NEEDS_DESK:
@@ -404,6 +407,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         return _to_desk(lang, why)
     if u.about_call == CALL_FIRST and state["booked"] and not (u.is_request or _pending(state)):
         return _to_desk(lang, "wants a call before the delivery")  # the booking is written, and its note with it
+    if u.leave_with == NOBODY_ELSE and state["booked"] and not (u.is_request or _pending(state)):
+        return _to_desk(lang, "wants it given to nobody else")
     if state.get("with_desk") and not ((u.day and u.slot) or u.address or u.prepaid or u.rto):
         return _to_desk(lang, "wrote again")  # an "ok" does not take the case back from the desk
     waits = u.waited or bool(without_the_wait(text)[1])  # "I'm waiting for my parcel" is one of these too
@@ -506,6 +511,9 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         elif state["booked"] and not _pending(state) and awaiting in (None, "change", "stop") and not (
                 u.asks_something or u.wants_change or (awaiting == "change" and u.yes)):  # those want something
             return Step([say("all_set", lang, rules.tone)], status=RESOLVED)
+        elif state["booked"] and not _pending(state) and u.asks_something and not (
+                u.no or u.is_request or u.wants_change or no_online or (awaiting == "change" and u.yes and not u.keeps_order)):
+            return _off_topic(order, state, u, lang, rules)  # "will it be late?": the answer, and for when it is booked
         elif not (u.yes or u.no or u.keeps_order or u.is_request or u.wants_change or no_online):
             return _off_topic(order, state, u, lang, rules)
 

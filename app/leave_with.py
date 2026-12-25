@@ -55,7 +55,7 @@ _HO = r"(?: (?:ko(?: hi| bhi)?|ke?(?: hi)? (?:paa?s|pass|ghar|flat|yaha+n?|ha+th
 _NAHI = r"(?:mat|nah?i?n?|nhi|na)"
 _KEEPS = rf"((?: (?!(?:{_NAHI}|bol|bata|keh|kah|bola|phone|call|ring|bula|puch|pooch|aur|ya|lekin|magar|kyu?n?ki|gaa?li\w*|dhamki|dhakka)(?![a-z]))\w+){{0,5}}?)"
 _DENA = (r"(?:de|dedo|dede|dena|dedena|dijiye|dijiyega|dijiega|dedijiye|do|dein|den|rakh|rakhna|rakho|rakhiye|rakhwa|rakhwana|chh?o[dr]h?|chh?o[dr]h?na|chh?o[dr]h?o|chh?o[dr]iye|"
-         r"thama|pakda|saup|saunp|submit|drop|deliver|hand ?over|jama)(?: (?:kar|ke|kr|do|de|dena|dijiye|dijiyega|dijiega|dein|den|jaana|jana|jao|jaiye|sakte|sakta|denge|dunga|dungi|"
+         r"thama|thamana|thamao|pakda|pakdana|pakdao|saup|saunp|submit|drop|deliver|hand ?over|jama)(?: (?:kar|ke|kr|do|de|dena|dijiye|dijiyega|dijiega|dein|den|jaana|jana|jao|jaiye|sakte|sakta|denge|dunga|dungi|"
          r"karo|karna|karke|karwa|diya (?:karo|jaye|jaaye|kariye)|hai|hain|ho|kya|na))*(?![a-z]| rah[aei](?![a-z]))")
 _HO_HI = r" ?(?:को(?: ही| भी)?|के (?:पास|घर|यहाँ|यहां|हाथ)(?: (?:पर|में|ही))?|पर|पे|में)" + _H_END
 _NAHI_HI = "(?:मत|नहीं|न|ना)"
@@ -90,6 +90,31 @@ _NOT_THERE = _patterns(
     rf"{_HINDI}{_HO_HI}{_KEEPS_HI} (?:{_NAHI_HI} {_DENA_HI}|{_DENA_HI} (?:मत|नहीं){_H_END})", rf"{_PERSON_HI}(?: [^\s.,;:!?।]+){{0,2}}? नहीं (?:ले|रख|रिसीव)[\u0900-\u0963]*(?: (?:है|हैं|कर[\u0900-\u0963]*))*",
     rf"{_TAMIL}(?: ?கிட்ட{_T})?(?: [^\s.,;:!?]+){{0,3}}? (?:குடுக்க|கொடுக்க|வைக்க|விட)(?:ாதீ|ாதி| ?வேண்டாம்| ?வேணாம்|க் ?கூடாது| ?கூடாது){_T}",
     rf"(?<![a-z]){_LATIN}{_KITTA}(?: \w+){{0,3}}? (?:k[ou]duk+a|v[ae]i?k+a|vida)(?:a?[dt]h?[ei]+\w*| ?(?:vendam|venam|koodadhu|kudadhu))(?![a-z])")
+# "Don't give it to anyone else", "sirf mujhe hi dena", "vera yaarukkum kudukkadhinga".
+_ANYONE = (r"(?:any ?(?:one|body)|some ?(?:one|body)|others?|(?:an?|any) ?other (?:person|people|man|guy|member)|another (?:person|man|guy)|(?:an? |any |the |some )?(?:(?:third|3rd)[ -]?part(?:y|ies)|strangers?))"
+           r"(?: (?:else|(?:other than|except|except for|apart from|besides|but) (?:me|us|myself)))*")
+_OVER = r"(?: (?:over|off|down))?"
+_ME = r"(?:me|us|myself|my (?:own )?hands?)"
+_ONLY_ME_H = r"(?:mujhe|mujhko|mereko|mere ko|hame|hume|humko|hamko|(?:mere|hamare) ha+th (?:me|mein|mai))"
+_KISI_AUR = (r"(?:kis+i(?: bhi)?(?: (?:aur|or|dus+re|doosre|anya|bahar ?wale|third party|3rd party))?|(?:dus+re|doosre|aur|third party|3rd party)(?: kis+i)?|(?:mere|hamare|mujhe|mujhko) (?:alawa|alava|siwa+y?e?|chh?od ?(?:kar|ke))(?: aur)? kis+i(?: (?:aur|bhi|or|dus+re))*)"
+             r" (?:ko|ke (?:paa?s|ha+th)(?: (?:me|mein|pe))?)(?: bhi)?")
+_KISI_AUR_HI = ("(?:किसी(?: भी)?(?: (?:और|दूसरे|अन्य))?|(?:दूसरे|और)(?: किसी)?|(?:मेरे|हमारे|मुझे) (?:अलावा|सिवा(?:य)?|छोड़ ?कर|छोड़के)(?: और)? किसी(?: (?:और|भी|दूसरे))*)"
+                " (?:को|के (?:पास|हाथ)(?: में)?)(?: भी)?")
+_NOBODY_ELSE = _patterns(
+    rf"(?<![a-z])(?:do not|do ?n'?t|never|not)(?: (?:just|ever|please|to|have to|need to))* {_GIVE}(?:{_IT})?{_OVER}((?: (?!(?:to|with)(?![a-z]))\w+){{0,3}}?) (?:to|with) {_ANYONE}(?![a-z])",
+    rf"(?<![a-z]){_GIVE}(?:{_IT})?{_OVER}(?: (?:only|directly|personally|just|strictly))+(?: (?:to|with|in(?:to)?))? {_ME}(?![a-z])",
+    rf"(?<![a-z])(?:{_GIVE}(?:{_IT})?{_OVER} )?(?:to|with|in(?:to)?) {_ME}(?: (?:only|directly|personally|alone))+(?![a-z])(?:(?:,| and)? (?:not?|never)(?: to)? {_ANYONE}(?![a-z]))?",
+    rf"(?<![a-z])(?:only|just|strictly) (?:to|with) {_ME}(?![a-z])|(?<![a-z])(?:not (?:to|with)|nobody|no one) {_ANYONE}(?![a-z])",
+    rf"(?<![a-z])(?:nobody|no one|no other person)(?: (?:else|(?:other than|except|apart from|but) (?:me|us|myself)))+(?: (?:should|can|will|may|must|shall|is|be|allowed|going|to))+ {_TAKE}(?![a-z])",
+    rf"(?<![a-z])only (?:i|me)(?: (?:will|can|should|shall|must|am going to))? {_TAKE}(?![a-z])",
+    rf"(?<![a-z]){_KISI_AUR}{_KEEPS} (?:{_NAHI} {_DENA}|{_DENA} (?:mat|nah?i?n?)(?![a-z]))", rf"(?<![a-z])(?:mat|na) {_DENA} {_KISI_AUR}(?![a-z])",
+    rf"(?<![a-z])(?:sirf|only|bas|keval) {_ONLY_ME_H}(?: hi)?{_KEEPS} {_DENA}|(?<![a-z]){_ONLY_ME_H} hi{_KEEPS} {_DENA}",
+    rf"{_KISI_AUR_HI}{_KEEPS_HI} (?:{_NAHI_HI} {_DENA_HI}|{_DENA_HI} (?:मत|नहीं){_H_END})",
+    rf"(?:सिर्फ़|सिर्फ|केवल|बस) (?:मुझे|मुझको|हमें|(?:मेरे|हमारे) हाथ में)(?: ही)?{_KEEPS_HI} {_DENA_HI}|(?:मुझे|मुझको|हमें|(?:मेरे|हमारे) हाथ में) ही{_KEEPS_HI} {_DENA_HI}",
+    r"(?<![a-z])(?:(?:v[ae]r[aeu]|vaera|v[ae]ru) )?ya+r(?:u|uk+u|ukk?u|kit+a\w*|itta\w*|idam)?(?:um|m|yum|aiyum)?(?: \w+){0,2}? (?:(?:k[ou]duk+a|thara|deliver(?:y)? pan+a+)(?:a?[dt]h?[aei]+\w*| ?(?:ve+ndam|ve+nam|koodadhu|kudadhu)))(?![a-z])",
+    rf"(?<![a-z])(?:en ?kit+a|enak+u|ennidam|engak+it+a|engaluk+u)(?:ye|ya)? ?(?:mat+um|mattum|dha+n|tha+n|than)(?: \w+){{0,2}}? (?:{_KUDU}|k[ou]duk+a ?(?:n[uo]m|vendum|venum|la+m)(?![a-z]))",
+    rf"(?:(?:வேற|வேறு|வேறே) ?)?யா(?:ர்|ரு)(?:க்கு|கிட்ட|ிடம்|கிட்டே)?(?:யும்|வும்|ும்|ம்){_T}(?: [^\s.,;:!?]+){{0,2}}? (?:குடுக்க|கொடுக்க|தர|டெலிவரி பண்ண)(?:ாதீ|ாதி|ாதே| ?வேண்டாம்| ?வேணாம்|க்? ?கூடாது){_T}",
+    rf"(?:என் ?கிட்ட|என்னிடம்|எனக்கு|எங்ககிட்ட|எங்களுக்கு)(?:யே|ே)? ?(?:மட்டும்|மட்டுமே|தான்)(?: [^\s.,;:!?]+){{0,2}}? {_KUDU_TA}")
 _WISHES = _patterns(
     rf"(?<![a-z])(?:{_GIVE}|{_MAY} {_GAVE})(?:{_IT}|{_CASH})?(?: (?:over|off|down|there))?{_BESIDE}{_AT}{_THE} {_LATIN}(?![a-z]){_FLAT}(?: of(?![a-z]))?",
     rf"(?<![a-z]){_GAVE}{_CASH}{_BESIDE}{_AT}{_THE} {_PERSON}(?![a-z])",
@@ -132,12 +157,17 @@ def leave_with(text: str) -> tuple[str, str]:
     The message without that wish, and where the parcel should go: "with the guard", "at the gate" ... `NOBODY_ELSE` if they do
     not want that, or say that it is not possible. `IS_THERE`, and the message as it was, if they say that the parcel is there.
     """
-    if not (any(words.search(text.lower()) for words in _WHERE.values()) or _OUTSIDE.search(text)):
-        return text, ""
     found = ""
-    for pattern in _NOT_THERE:
+    for pattern in _NOBODY_ELSE:
         text, n = pattern.subn(_beside, text)
         found = NOBODY_ELSE if n else found
+    if not (any(words.search(text.lower()) for words in _WHERE.values()) or _OUTSIDE.search(text)):
+        return text, found
+    for pattern in _NOT_THERE:
+        for m in reversed([*pattern.finditer(text)]):
+            if _where(m.group()) == DOOR and not _LEFT_ALONE.search(m.group()):
+                continue  # "he does not deliver to my door" is a complaint, and no wish
+            text, found = text[:m.start()] + _beside(m) + text[m.end():], NOBODY_ELSE
     if any(not (re.match(_MAY, m.group(), re.I) or _PAYS_THERE.search(m.group().lower())) for pattern in _THERE for m in pattern.finditer(text)):
         return text, IS_THERE
     for pattern in _WISHES:
@@ -184,7 +214,7 @@ _SOON = r"(?:some|a few|few|five|ten|fifteen|twenty|thirty|half an|an|1|2|5|10|1
 # "And please make sure the delivery boy can": what leads up to the wish, and says nothing without it.
 _LEADS_TO_IT = re.compile(r"(?<![a-z])(?:(?:please|pls|kindly|just|and|but|also|only|or|you|can|could|will|would|should|must|make|sure|that|the|your|courier|delivery|boy|guy|man|person|"
                           r"he|they|him|them|to|tell|ask|have|bas|par|lekin|aur|bhai|ji) )+$|(?:(?:और|बस|पर|लेकिन|कृपया) )+$", re.I)
-_NAMES_A_CALL = re.compile("call|phone|fon|ring|msg|message|inform|buzz|text|let (?:me|us) know|sollu|bata|फ़ोन|फोन|कॉल|मैसेज|सूचित|बता|போன்|ஃபோன்|கால்|மெசேஜ்|தகவல்|சொல்லு|கூப்பிடு|அழை", re.I)
+_NAMES_A_CALL = re.compile("call|phone|fon|ring|msg|message|inform|intimat|buzz|text|tell|notice|notif|confirm|let(?:ting)? (?:me|us) know|sol+[ua]|ke+k+a+m|சொல்லா|bata|pu+c+h|pooch|पूछे|सूचना|கேக்காம|கேட்காம|फ़ोन|फोन|कॉल|मैसेज|सूचित|बता|போன்|ஃபோன்|கால்|மெசேஜ்|தகவல்|சொல்லு|கூப்பிடு|அழை", re.I)
 _CALLS_FIRST = _any_case(
     rf"{_CALL}(?: (?:me|us|on (?:this|my|the same) (?:number|phone)|on \+?\d[\d -]{{6,13}}\d|once|first|up))*"
     rf"(?: (?:{_SOON} )?(?:before|when|once|while|as soon as) (?:(?:you|he|they|the \w+)(?:'?re| are| have|'?ve| is|'?s)? )?(?:the |your |my )?{_COMES}| {_SOON} ?(?:before|earlier|ahead|prior|in advance)(?: (?:you come|coming|that|reaching|delivery))?)|"
@@ -197,6 +227,23 @@ _CALLS_FIRST = _any_case(
     rf"(?:दस|पाँच|पांच|पंद्रह|बीस|आधा|\d+)(?: (?:मिनट|मिनिट|घंटा|घंटे))? पहले(?: (?:से|एक बार|मुझे|हमें))* {_FON_HI}{_KARNA_HI}|"
     rf"{_VARUM_TA}(?: (?:ஒரு|எனக்கு|ஒருமுறை|தயவுசெய்து|கொஞ்சம்))* {_FON_TA}(?: (?:பண்ணுங்க|பண்ணுங்கள்|பண்ணவும்|பண்ணிடுங்க|செய்யுங்கள்|அடிங்க|சொல்லுங்க|பண்ணிட்டு வாங்க))+|{_VARUM_TA}(?: (?:ஒரு தடவை|எனக்கு|என்னை))* (?:கூப்பிடு|அழை)(?:ங்க|ங்கள்|யுங்கள்)|{_FON_TA} பண்ணிட்டு வாங்க|"
     rf"(?:பத்து|அஞ்சு|ஐந்து|பதினைந்து|\d+) ?(?:நிமிஷம்|நிமிடம்|நிமிஷத்துக்கு|நிமிடத்துக்கு|நிமிடங்கள்) ?(?:முன்னாடி|முன்னால|முன்பு|முன்)(?: (?:போன்|கால்|பண்ணுங்க|பண்ணுங்கள்|சொல்லுங்க))+")
+# "Don't come without calling", "bina phone kiye delivery mat karna": the opposite of "come without calling".
+_NOTICE = r"(?:call(?:ing)?|inform(?:ing)?|phon(?:e|ing)|ring(?:ing)?|messag(?:e|ing)|text(?:ing)?|tell(?:ing)?|notify(?:ing)?|(?:let|letting) (?:me|us) know|(?:an?|any|prior|the) (?:prior |phone )?(?:call|notice|message|intimation|information)|intimat(?:e|ing|ion)|confirm(?:ing)?|ask(?:ing)?)"
+_FON_KIYE = r"(?:(?:phone|fon|call|message|msg|inform|ring|confirm)(?: (?:kiye|kie|kiya|kare|kar[ae]|kar|diye))?(?: hue)?|bata(?:ye|e|aye|aaye)?|puchh?e|poochh?e|pucche)"
+_MAT_AANA = (r"(?:(?: (?:hi|ke|ghar|parcel|order|delivery|deliver|kal|aaj|please|bhi|kabhi|koi|is baar))*) (?:mat|na|nah?i?n?)(?: (?:deliver|delivery|le))? "
+             r"(?:a+na|a+o|aa?iye(?:ga)?|a+ ?ja+na|la+na|la+o|la+iye(?:ga)?|bhej\w*|kar(?:na|o|iye|iyega|ein|en)|kijiye(?:ga)?|dena|dijiye(?:ga)?|chh?o[dr]h?\w*)")
+_FON_KIYE_HI = "(?:(?:फ़ोन|फोन|कॉल|मैसेज|सूचित|कन्फर्म)(?: (?:किए|किये|करे|दिए|दिये|के))?(?: हुए)?|बताए|बताये|पूछे|सूचना(?: (?:दिए|के))?)"
+_MAT_AANA_HI = ("(?: (?:ही|के|घर|पार्सल|ऑर्डर|डिलीवरी|डिलीवर|कल|आज|प्लीज़|प्लीज|भी|कभी|कोई))* (?:मत|न|ना|नहीं)(?: (?:डिलीवर|डिलीवरी|ले))? "
+                rf"(?:आना|आओ|आइए|आइये|आइएगा|आएँ|आएं|लाना|लाओ|लाइए|भेजना|भेजो|भेजिए|करना|करो|करें|कीजिए|कीजिएगा|करिए|देना|दें|दीजिए|छोड़ना){_H_END}")
+_VARADHINGA = r"(?:(?:kondu ?)?vara+|anup+a+|deliver(?:y)? pan+a+|thara+)(?:(?:dh?|th)(?:ee?|ii?|a)(?:nga\w*|ngo|rgal)?| ?(?:ve+n[dn]?a+m|koodadhu|kudadhu))"
+_NOT_WITHOUT_A_CALL = _any_case(
+    rf"(?:please |pls )?(?:do ?n'?t|do not|never|(?:should|must)(?: ?n'?t| not))(?: (?:just|ever|please|you))* (?:come|deliver\w*|bring|send|leave|visit|show up|turn up|attempt)(?:{_IT}| (?:any ?one|any ?body|some ?one|him|(?:the|your|any) (?:courier |delivery )?(?:boy|guy|man|person|agent)))?"
+    rf"(?: (?:here|over|again|home|up|directly|today|tomorrow|at all|to (?:my|the) \w+))* (?:without|before|until|unless|till)(?: (?:first|you|he|they|the \w+|have|has|giving|making|sending|doing))* {_NOTICE}(?: (?:me|us|with me|first|up|once|before|in advance|before ?hand|call))*|"
+    rf"(?:bina|bagair|bagher|bin|without) {_FON_KIYE}{_MAT_AANA}|{_FON_KIYE} (?:bina|bagair|bagher){_MAT_AANA}|(?:phone|fon|call|message) ke (?:bina|bagair){_MAT_AANA}|"
+    rf"(?:(?:call|phone|message|msg|inform|confirm)(?: ?pan+a+ma+(?:l|le|lae)?)|sol+a+ma+(?:l|le|lae)?|ke+k+a+ma+(?:l|le)?)(?: (?:veetuk+u|veettuk+u|parcel|delivery))* {_VARADHINGA}",
+    rf"(?:बिना|बगैर|बग़ैर) {_FON_KIYE_HI}{_MAT_AANA_HI}|{_FON_KIYE_HI} (?:बिना|बगैर|बग़ैर){_MAT_AANA_HI}|"
+    rf"(?:(?:போன்|ஃபோன்|கால்|மெசேஜ்|தகவல்) ?(?:பண்ணாம|செய்யாம|அடிக்காம|சொல்லாம|போடாம)(?:ல்|லே)?|சொல்லாம(?:ல்|லே)?|கேக்காம(?:ல்)?|கேட்காம(?:ல்)?|கூப்பிடாம(?:ல்)?|அழைக்காம(?:ல்)?)(?: (?:வீட்டுக்கு|பார்சல்|டெலிவரி))* "
+    rf"(?:(?:கொண்டு ?)?வர|அனுப்ப|(?:டெலிவரி )?பண்ண|தர)(?:ாதீங்க|ாதீர்கள்|ாத| ?வேண்டாம்| ?வேணாம்){_T}")
 _NEEDS_NO_CALL = _any_case(
     r"(?:and |but |also |there is |theres |there's )*(?:no need|not necessary) (?:to|of|for)(?: an?| any)? (?:call(?:ing)?|ring(?:ing)?|phon(?:e|ing))(?: me| us)?(?: (?:before|when|while) (?:you )?(?:com\w*|deliver\w*|arriv\w*|reach\w*))?|"
     r"(?:and |but |you )*(?:need not|need ?n'?t|(?:do ?n'?t|do not) (?:need|have) to) (?:call|ring|phone)(?: me| us)?(?: (?:before|when|while) (?:you )?(?:com\w*|deliver\w*|arriv\w*|reach\w*))?|"
@@ -213,9 +260,9 @@ def about_a_call(text: str) -> tuple[str, str]:
     """The message without "call me before you come" (`CALL_FIRST`) or "no need to call" (`NO_CALL`). "Nobody called before coming" is neither."""
     if not _NAMES_A_CALL.search(text):
         return text, ""
-    for wish, pattern in ((NO_CALL, _NEEDS_NO_CALL), (CALL_FIRST, _CALLS_FIRST)):
+    for wish, pattern in ((CALL_FIRST, _NOT_WITHOUT_A_CALL), (NO_CALL, _NEEDS_NO_CALL), (CALL_FIRST, _CALLS_FIRST)):
         for m in pattern.finditer(text):
             before = text[:m.start()]
-            if wish == NO_CALL or not _DID_NOT.search(_DO_NOT_FORGET.sub(" ", re.split(r"[.,;!?।\n]", before)[-1])):
+            if pattern is not _CALLS_FIRST or not _DID_NOT.search(_DO_NOT_FORGET.sub(" ", re.split(r"[.,;!?।\n]", before)[-1])):
                 return f"{before[:-80]}{_LEADS_TO_IT.sub('', before[-80:])} {text[m.end():]}", wish
     return text, ""

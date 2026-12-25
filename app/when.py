@@ -82,9 +82,11 @@ _NOT_NOW = rx(r"not|never|cannot|no need|(?:do|does|did|is|are|was|were|ca|wo|co
 
 # "Abhi nahi kal bhejo", without a comma: the "no" belongs to "now", and not to tomorrow.
 _RIGHT_NOW = r"(?:(?:right |just )?now|at (?:the|this) (?:moment|minute)|(?:at )?this (?:moment|minute|instant))"
-LATER_THAN_NOW = rx(rf"not {_RIGHT_NOW}|(?:hold|keep|leave)(?: (?:it|this|on|the \w+|my \w+))?(?: with (?:you|the courier))? for now|(?:do not|don'?t|(?:should|must|need) ?n'?t|(?:should|must|need) not|no need (?:to|for)|not (?:possible|able) to|can'?t|cannot)(?: (?:him|you|them))?(?: to)? (?:come|coming|send|deliver|bring|take|receive|collect|accept|attend)(?: (?:it|him|them|this|over|here|by|the \w+|my \w+))* {_RIGHT_NOW}|"
+LATER_THAN_NOW = rx(rf"not {_RIGHT_NOW}|(?:come|deliver|send|bring|try)(?: (?:it|this|the \w+|my \w+|again|back))* (?:later(?! (?:today|than|in|by|on|at|tomorrow|this)(?![a-z]))|after (?:some ?time|a while|a few days)|(?:some|an)?(?: ?other) (?:day|time))|(?:hold|keep|leave)(?: (?:it|this|on|the \w+|my \w+))?(?: with (?:you|the courier))? for now|(?:do not|don'?t|(?:should|must|need) ?n'?t|(?:should|must|need) not|no need (?:to|for)|not (?:possible|able) to|can'?t|cannot)(?: (?:him|you|them))?(?: to)? (?:come|coming|send|deliver|bring|take|receive|collect|accept|attend)(?: (?:it|him|them|this|over|here|by|the \w+|my \w+))* {_RIGHT_NOW}|"
+                    r"(?:(?<!ke )(?<!k )baa?d (?:me|mein|mai)|(?:thod[ai]|kuch) (?:der|time|din) (?:ke )?baa?d|phir kabhi|fir kabhi|kis+i aur din) (?:a+na|a+o|aa?iye(?:ga)?|la+na|la+o|bhej(?:na|o|iye| dena| do)|deliver kar(?:na|o))|(?:(?<!ku )(?:ap+[ua]?ra+m|pin+a+di)|konjam neram kazhi[ch]+u|v[ae]ra oru naal) (?:va+nga|anup+unga|kondu ?va+nga)|"
                     r"abhi+ (?:to )?(?:nah?i?n?|nhi|mat)(?: (?:a+na|a+o|aa?iye|la+na|bhej\w*))?|(?:mat|nah?i?n?|nhi) (?:a+na|a+o|aa?iye|la+na|bhej(?:na|o|iye)) abhi+|"
-                    r"ip+o(?:dhu|thu)? (?:(?:vara|anuppa|kondu ?vara) ?)?(?:ve+ndam|ve+nam|venda|illa|mudiyathu|mudiyadhu)|(?:vara|anuppa|kondu ?vara) ?(?:ve+ndam|ve+nam|venda) ip+o(?:dhu|thu)?|ip+o(?:dhu|thu)? (?:vara+dh?ee?nga|anuppa+dh?ee?nga)|(?:vara+dh?ee?nga|anuppa+dh?ee?nga) ip+o(?:dhu|thu)?",
+                    r"ip+o(?:dhu|thu)? (?:(?:vara|anuppa|kondu ?vara) ?)?(?:ve+ndam|ve+nam|venda|illa|mudiyathu|mudiyadhu)|(?:vara|anuppa|kondu ?vara) ?(?:ve+ndam|ve+nam|venda) ip+o(?:dhu|thu)?|ip+o(?:dhu|thu)? (?:vara+(?:dh?|th)(?:ee?|ii?)nga|anuppa+(?:dh?|th)(?:ee?|ii?)nga)|(?:vara+(?:dh?|th)(?:ee?|ii?)nga|anuppa+(?:dh?|th)(?:ee?|ii?)nga) ip+o(?:dhu|thu)?",
+                    "(?:(?<!के )बाद में|(?:थोड़ी|कुछ) (?:देर|दिन)(?: के)? बाद|फिर कभी|किसी और दिन) (?:आना|आओ|आइए|आइएगा|लाना|लाओ|भेजना|भेजो|भेजिए)|(?:(?<!கு )(?<!க்கு )(?:அப்புறம்|அப்பறம்|பிறகு|பின்னாடி)|வேற ஒரு நாள்) (?:வாங்க|அனுப்புங்க|கொண்டு ?வாங்க)|"
                     "अभी (?:तो )?(?:नहीं|मत)(?: (?:आना|आओ|आइए|लाना|भेजना|भेजो|भेजिए))?|(?:मत|नहीं) (?:आना|आओ|आइए|लाना|भेजना|भेजो|भेजिए) अभी|"
                     "இப்(?:போது|போ|ப) ?(?:(?:வர|அனுப்ப|கொண்டு ?வர) ?)?(?:வேண்டாம்|வேணாம்|இல்ல|முடியாது)|இப்(?:போது|போ|ப) (?:கொண்டு ?)?(?:வராதீங்க|அனுப்பாதீங்க)|(?:(?:வர|அனுப்ப) ?(?:வேண்டாம்|வேணாம்)|(?:கொண்டு ?)?வராதீங்க|அனுப்பாதீங்க) இப்(?:போது|போ|ப)")
 
@@ -241,11 +243,59 @@ NOT_LATE = rx(
     r"(?:do not|don'?t|no|without|avoid)(?: (?:any|more|further|please|the|a))* delay(?:s|ing)?(?: (?:it|this|any ?more|any|again|further|longer|please|the (?:parcel|order|delivery)|my (?:parcel|order|delivery)))*|(?:do not|don'?t) (?:make|keep) (?:me|us) wait(?:ing)?(?: (?:again|any ?more|any longer|longer|like last time))*|"
     rf"(?:(?:bahut|bohot|bahot|zyada|jyada|jada|itna|itni|phir se|fir se|dobara|aur|ab|please|pls) )*{_LATE}(?: (?:se|me|mein))? (?:mat|nah?i?n?|nhi|na) (?:a+na|a+o|aa?iye(?:ga)?|aa?iyega|karna|karo|kariye(?:ga)?|kariyega|kijiye(?:ga)?|kijiyega|kar dena|kare+n?|ho ?jana|hona(?: chahiye)?|bhejna|bhejo|bhejiye|la+na|la+o|laga+na|laga+o)|"
     rf"(?:mat|na) {_LATE}(?: se)? (?:a+na|a+o|karna|karo|kariye(?:ga)?|kijiye(?:ga)?|hona)|(?:intez+a+r|intz+a+r|intaz+a+r|wait) (?:mat|na) (?:kar(?:w?a|v?a)\w*)|"
-    r"(?:(?:romba|innum|ini|inime+l?|please|pls) )*(?:late|leat|tha+ma+dh?am|thamatham|seekira+m|sikira+m)[ -]?(?:aa?h?|aaga|agi)? ?(?:pan+a+(?:dh?|th)ee?nga|pan+a ve+n[dn]?am|vara+(?:dh?|th)ee?nga|vara ve+n[dn]?am|ve+n[dn]?am|aa?ga+(?:dh?|th)ee?nga|a+k+a+(?:dh?|th)ee?nga|pan+a+ma+l?|aa?ga+ma+l?)",
+    r"(?:(?:romba|innum|ini|inime+l?|please|pls) )*(?:late|leat|tha+ma+dh?am|thamatham|seekira+m|sikira+m)[ -]?(?:aa?h?|aaga|agi)? ?(?:pan+a+(?:dh?|th)(?:ee?|ii?)nga|pan+a ve+n[dn]?am|vara+(?:dh?|th)(?:ee?|ii?)nga|vara ve+n[dn]?am|ve+n[dn]?am|aa?ga+(?:dh?|th)(?:ee?|ii?)nga|a+k+a+(?:dh?|th)(?:ee?|ii?)nga|pan+a+ma+l?|aa?ga+ma+l?)",
     "(?:(?:बहुत|ज\u093c?्यादा|इतना|इतनी|फिर से|दोबारा|और|अब|प्लीज\u093c?) )*(?<![\u0900-\u0963])(?:लेट|देर|देरी|डिले|जल्दी)(?: (?:से|में))? (?:मत|नहीं|न|ना) (?:आना|आओ|आइए|आइएगा|करना|करो|कीजिए|कीजिएगा|करें|करिए|करिएगा|होना|हो जाना|भेजना|भेजो|लाना|लगाना|लगाओ)(?![\u0900-\u0963])|(?:इंतज\u093c?ार|वेट) मत कर(?:वाना|वाओ|वाइए|ाना|ाओ)|"
     "(?:(?:ரொம்ப|இன்னும்|இனி|இனிமே|இனிமேல்|ப்ளீஸ்) )*(?:லேட்|லேட்டா|லேட்டாக|தாமதம்|தாமதமா|தாமதமாக|சீக்கிரம்|சீக்கிரமா) ?(?:பண்ணாதீங்க|பண்ண ?வேண்டாம்|பண்ண ?வேணாம்|பண்ணாம(?:ல்)?|வராதீங்க|வர ?வேண்டாம்|வர ?வேணாம்|வேண்டாம்|வேணாம்|ஆக்காதீங்க|ஆகாம(?:ல்)?|செய்யாதீங்க|செய்யாதீர்கள்)")
+# "Will it be late?", "time pe aa jayega na?": we can only say that we book a part of the day. "Time pe aana" asks nothing.
+_ABOUT_IT = r"(?:it|he|she|they|you|u|this|that|there|(?:(?:the|my|your|this|that|ur) )?(?:\w+ )?(?:delivery|parcel|order|package|courier|boy|guy|man|agent|partner|person|shipment))"
+_LATE_OR_NOT = (r"(?:late|delayed|any delays?|a delay|(?:right |exactly |always )?(?:on|in) ?time|punctual|on schedule|as (?:promised|scheduled)|at the (?:right|correct|given|same|promised|exact|said) time|within the time|"
+                r"(?:take|taking) (?:(?:too|so|very|that|much|a) )*(?:long|(?:lot of )?time|more time|ages|forever))")
+ASKS_IF_LATE = rx(
+    rf"(?:will|would|is|are|does|do|can|could|might|may|gonna|going to|won'?t|isn'?t|aren'?t|shall)(?> (?:not|n't)(?![a-z]))? {_ABOUT_IT}(?> (?:be|get|come|coming|reach|reaching|arriv(?:e|ing)|deliver(?:ed|ing)?|going to|gonna|again|also|too|still|surely|really|"
+    rf"actually|able to|definitely|usually|always|even|it|here|home|the parcel|my parcel|my order|today|tomorrow|this time|not)(?![a-z]))* {_LATE_OR_NOT}(?! (?:morning|afternoon|evening|night|if|because|than|so|at night)(?![a-z]))|"
+    rf"how (?:late|long|much (?:late|delay|time))(?: (?:more|will|would|is|are|can|does|do|did|should|must|it|he|they|you|be|the|my|parcel|order|delivery|boy|come|get|take|i|we|wait|to|going|for|this|have))*(?=\s*(?:\?|$))|"
+    rf"(?:{_ABOUT_IT} )?(?:will|would|'ll) (?:be|come|reach|arrive|deliver)(?: (?:it|again|here|home))* (?:late|delayed|on ?time|in time)(?: (?:right|na|no|correct|or not|again|today|tomorrow))* ?\?|"
+    r"(?:late|der|deri|delay)(?: (?:se|to|toh|phir|fir|bhi|aur|kitn[ai]|nah?i?n?|nhi|mat))* (?:hoga|hogi|ho ?ja+(?:ye|e)?g[ai]|karoge|karenge|karega|lagega|lagegi|lagao ?ge|aaoge|aaog[ei]|aayega|aaega|aayenge|aaenge|hone wal[ai]|aane wal[ai]|ho (?:raha|rahi)|hai)"
+    r"(?: (?:hai|h|dobara|phir se|fir se|aaj|kal))*(?: (?:kya|na|naa|kahin)(?![a-z])(?: ?\?)?| ?\?)|(?:kya|kahin|kitn[ai]|aur kitn[ai])(?: (?:phir se|fir se|phir|fir|aaj|kal|delivery|parcel|order|aap|log|ye|yeh|bhi|to|toh|aur|itn[ai]))* (?:late|der|deri|delay)(?: (?:se|to|toh|bhi|aur))*"
+    r" (?:hoga|hogi|ho ?ja+(?:ye|e)?g[ai]|karoge|karenge|karega|lagega|lagegi|aaoge|aayega|aaega|aayenge|aaenge|hone wal[ai]|hai)|"
+    r"(?:(?:sahi|theek|exact|diye (?:hue|gaye)|bataye) )?(?:on ?time|time|waqt|samay)(?: (?:pe|par|se|me|mein))?(?: (?:hi|to|toh))* (?:aa ?ja+(?:ye|e|o|yen|en)?g[aei]|aaoge|aayega|aaega|aayegi|aayenge|aaenge|mil ?ja+(?:ye|e)?g[ai]|milega|milegi|pahu?n?ch\w*|deliver (?:hoga|karoge|karenge)|"
+    r"ho ?ja+(?:ye|e)?g[ai]|hoga|hogi|doge|denge|laoge|laayenge)(?: (?:hai))?(?: (?:kya|na|naa)(?![a-z])(?: ?\?)?| ?\?)|kya(?: (?:aap|delivery|parcel|order|log|ye|yeh|courier|boy|wala|is baar|kal|aaj))* (?:on ?time|(?:time|waqt|samay) (?:pe|par|se))(?: (?:hi))? (?:aa\w*|mil\w*|pahu?n?ch\w*|deliver\w*|ho\w*|de\w*)|"
+    r"(?:late|leat|delay|thamadham|thaamadham|tha+ma+dh?am)(?: ?(?:aa?h?|aaga|agi|a))? ?(?:aaguma?|aguma?a?|aagudha?|aa?yi(?:du|ru)m?a+|aa?gi(?:du|ru)m?a+|varuma+|varuv(?:ee?|i)nga(?:la+)|varuvaa?nga(?:la+)|varuvaa?ra+|pannuv(?:ee?|i)nga(?:la+)|irukkuma+|aagadhu ?la|aagadha+|aagathu ?la)(?: ?\?)?|"
+    r"(?:(?:sariyana|correct|crt|right|sonna|exact) ?(?:ah|aana|ana)? )?(?:time|neram|nerath)(?: ?(?:ku+|k+u|la|ukku|thuku|thukku|dhukku|ukk?u|kulla))? (?:varuv(?:ee?|i)nga(?:la+)|varuvaa?nga(?:la+)|varuma+|varuvaa?ra+|van[dt]h?[iu]?(?:du|ru)(?:v(?:ee?|i)nga(?:la+)|ma+|m)|kidaikk?uma+|deliver(?:y)? (?:aaguma+|pannuv(?:ee?|i)nga(?:la+)))(?: ?\?)?",
+    "(?:लेट|देर|देरी|डिले)(?: (?:से|तो|फिर|भी|और|कितनी|नहीं))* (?:होगा|होगी|हो जाएगा|हो जाएगी|हो जायेगा|हो जायेगी|लगेगी|लगेगा|करोगे|करेंगे|आओगे|आएगा|आएगी|आएँगे|आएंगे|होने वाला|होने वाली|हो रहा|हो रही)(?: (?:है|आज|कल))*(?: (?:क्या|ना|न)(?![\u0900-\u0963])(?: ?\\?)?| ?\\?)|"
+    "(?:क्या|कहीं|कितनी|कितना)(?: (?:फिर से|फिर|आज|कल|डिलीवरी|पार्सल|ऑर्डर|आप|लोग|यह|ये|भी|तो|और|इतनी))* (?:लेट|देर|देरी)(?: (?:से|तो|भी|और))* (?:होगा|होगी|हो जाएगा|हो जाएगी|लगेगी|करोगे|करेंगे|आओगे|आएगा|आएगी|आएँगे|आएंगे|होने वाला|होने वाली|है)|"
+    "(?:(?:सही|ठीक|बताए|दिए) )?(?:समय|टाइम|वक़्त|वक्त|ऑन टाइम)(?: (?:पर|पे|से))?(?: (?:ही|तो))* (?:आ जाओगे|आ जाएगा|आ जाएगी|आ जाएँगे|आ जाएंगे|आओगे|आएगा|आएगी|आएँगे|आएंगे|मिल जाएगा|मिलेगा|मिलेगी|पहुँच\\S*|पहुंच\\S*|होगा|होगी|हो जाएगी|दोगे|देंगे|लाओगे)(?: (?:क्या|ना|न)(?![\u0900-\u0963])(?: ?\\?)?| ?\\?)|"
+    "क्या(?: (?:आप|डिलीवरी|पार्सल|ऑर्डर|लोग|यह|ये|इस बार|कल|आज))* (?:ऑन टाइम|(?:समय|टाइम|वक़्त|वक्त) (?:पर|पे|से))(?: ही)? (?:आ|मिल|पहुँच|पहुंच|डिलीवर|हो|दे)\\S*|"
+    "(?:லேட்|தாமதம்|டிலே)(?:டா|ஆ|ா|மா|டாக|மாக)? ?(?:ஆகுமா|ஆகாதா|ஆகிடுமா|ஆயிடுமா|ஆயிருமா|வருமா|வருவீங்களா|வருவாங்களா|வருவாரா|பண்ணுவீங்களா|இருக்குமா|ஆகுதா)|தாமதமாகுமா|"
+    "(?:(?:சரியான|கரெக்ட்|கரெக்டான|சொன்ன) )?(?:நேரத்துக்கு|நேரத்திற்கு|நேரத்துல|நேரத்தில்|டைமுக்கு|டைம்க்கு|டைம்ல|டைமுல|டைம்|கரெக்டா) (?:வருவீங்களா|வருவாங்களா|வருமா|வருவாரா|வந்துடுவீங்களா|வந்துடுமா|வந்துருமா|வந்துவிடுமா|கிடைக்குமா|டெலிவரி (?:ஆகுமா|பண்ணுவீங்களா))")
+# "Come late", "thoda der se aana": in the last part of the day, unless they name another.
+_TO_COME = r"(?:come|deliver|bring|send|drop|arrive)(?: (?:it|this|that|(?:the|my) \w+|over|here|home|today|tomorrow|please|pls))*"
+COME_LATE = rx(
+    rf"(?P<verb>{_TO_COME})(?: (?:a|bit|little|lil|slightly|some ?what|very|quite|really|as|by))* late(?: (?:in the day|as (?:possible|you can)))?(?! (?:morning|afternoon|evening|night|again|every|always|than|or|because|like|last)(?![a-z]))|late in the day|"
+    r"(?:(?:thod[ai]|jara|zara|thodi si|thoda sa) )?(?:late|der|deri)(?: (?:se|me|mein|hi))* (?:a+na|a+o|aa?iye(?:ga)?|a+ ?ja+(?:na|o|iye)|a+ sakt[aei] (?:ho|hai|hain)|bhej(?:na|o|iye| dena| do| dijiye)|la+(?:na|o|iye)|deliver(?:y)? kar(?:na|o|iye|iyega| do| dena)|de(?:na| dena|liver kare+n))(?! (?:nah?i?n?|mat|band|chhod)(?![a-z]))|"
+    r"(?:konjam |koncham )?(?:late|leat)(?: ?(?:aa?h?|aaga|agi|a))? ?(?:va+nga|va+(?![a-z])|varavum|varalaam|anup+unga|kondu ?va+nga|deliver(?:y)? pan+unga)",
+    "(?:(?:थोड़ा|थोड़ी|ज़रा|जरा) )?(?:लेट|देर)(?: (?:से|में|ही))* (?:आना|आओ|आइए|आइये|आइएगा|आ जाना|आ सकते (?:हो|हैं)|भेजना|भेजो|भेजिए|लाना|लाओ|डिलीवर करना|डिलीवरी करना)(?![\u0900-\u0963])(?! (?:मत|नहीं|बंद))|"
+    "(?:கொஞ்சம் )?(?:லேட்|தாமத)(?:டா|டாக|மா|மாக|ஆ|ா)? ?(?:வாங்க|வாருங்கள்|வரவும்|வரலாம்|அனுப்புங்க|கொண்டு ?வாங்க|டெலிவரி பண்ணுங்க)")
+_NO_WISH_FOR_LATE = re.compile(  # "why do you come late", "you always come late", "it will come late"
+    r"(?<![a-z])(?:why|always|every ?time|again|did|does|do|if|when|will|would|won'?t|not|never|no|sorry|because|(?:he|she|it|they|boys?|guys?|courier|parcel|order|people|agents?)(?! (?:can|could|may))|(?<!can )(?<!could )(?<!may )(?:you|u)(?! (?:can|could|may))|i|we|to|kyu+n?|kyo+n?|hamesha|har ?baar|roz|itn[aei]|"
+    r"phir se|fir se|agar|yen)(?![a-z])|क्यों|हमेशा|हर बार|इतनी|इतना|फिर से|अगर|ஏன்|எப்பவும்|எப்பவுமே|தினமும்")
+
+
+
+def _late_is_evening(text: str) -> str:
+    """The message with "evening" for "come late". It is that part of the day when nobody would call it early."""
+    if any(slot.search(text) for slot in SLOT_WORDS.values()):
+        return text
+    for m in COME_LATE.finditer(text):
+        if not _NO_WISH_FOR_LATE.search(re.split(r"[.,;:!?।\n]", text[:m.start()])[-1]):
+            return f"{text[:m.start()]}{' '.join(re.findall('today|tomorrow', m['verb'] or ''))} evening {text[m.end():]}"
+    return text
+
+
 RATHER_NOT = re.compile(r"(?<![a-z])((?:rather|(?:better|prefer|like|nice|great|good|best|appreciate)(?: it)? if) you) (?:did not|didn'?t)(?![a-z])")  # it is about the time to come
-CANT_YOU = re.compile(r"(?<![a-z])not(?= (?:be )?(?:possible|ok|okay|fine|available|feasible|doable|good|work\w*|suit\w*)[^.!?]*\?)|(?<![a-z])why (?:not|can'?t|don'?t)(?: (?:you|it|we|he))?(?![a-z])|(?<![a-z])nah?i?n?(?= (?:\w+ )?(?:sakt[aei]|sakoge|sakenge|hoga|aaoge|aaenge|milega)(?: \w+){0,2} ?(?:kya(?![a-z])|\?))|"
+CANT_YOU = re.compile(r"(?<![a-z])(?:(?:are|is|will|do|does)(?:n'?t| not)|won'?t) (?:you|u|he|they|it|anyone|anybody|someone|somebody|(?:the|your|my) \w+)(?= (?:be |also |even )*(?:com|deliver|bring|send|arriv|reach)\w*[^.!?]*\?)|"
+                      r"(?<![a-z])(?:(?:are|is|will) (?:you|u|he|they|it|(?:the|your|my) \w+)|(?:you|u|he|they|it|(?:the|your|my) (?:courier|delivery|parcel|order|boy))(?: ?(?:'re|'s|are|is|will|'ll))?) not(?= (?:be |also |even )*(?:com|deliver|bring|send|arriv|reach)\w*[^.!?]*\?)|"
+                      r"(?<![a-z])not(?= (?:be )?(?:possible|ok|okay|fine|available|feasible|doable|good|work\w*|suit\w*)[^.!?]*\?)|(?<![a-z])why (?:not|can'?t|don'?t)(?: (?:you|it|we|he))?(?![a-z])|(?<![a-z])nah?i?n?(?= (?:\w+ )?(?:sakt[aei]|sakoge|sakenge|hoga|aaoge|aaenge|milega)(?: \w+){0,2} ?(?:kya(?![a-z])|\?))|"
                       r"नहीं(?= (?:\S+ )?(?:सकते|सकता|सकती|सकोगे|सकेंगे|होगा|आओगे|आएँगे|आएंगे|मिलेगा)(?: \S+){0,2} ?(?:क्या|\?))")
 # "I won't be home tomorrow, but my wife will": then tomorrow is fine. "Come tomorrow, or else don't come" is no refusal of tomorrow either.
 SOMEBODY_IS = rx(r"(?:but|though|par|pr|lekin|magar)(?: (?:my|our|the|a|meri|mera|mere|hamari|hamara|some|ghar (?:pe|par)))* (?:wife|husband|mother|mom|mummy|mum|father|dad|papa|brother|sister|son|daughter|parents|family|roommate|flatmate|"
@@ -262,7 +312,7 @@ def plainly(text: str) -> str:
         if other := SOMEBODY_IS.search(text):
             text = NEGATION.sub(" ", text[:other.start()]) + text[other.start():]
         text = CANT_YOU.sub(" can ", NOT_BUSY.sub(" free ", text))
-    return _plain_hours(text)
+    return _plain_hours(_late_is_evening(text))
 
 
 # -- days and times that do not suit ---------------------------------------------
@@ -284,7 +334,18 @@ def _mark(text: str) -> str:
 
 
 _THE_PARCEL = r"(?:it|this|that|you|him|them|anyone|anybody|someone|(?:the |my |a |any )?(?:parcel|delivery|order|package|time))"
+# "aaj parcel nahi chahiye", "not needed today": another day, and no return.
+_THE_THING = r"(?:delivery|parcel|order|packet|saa?ma+n|ye|yeh|wo|woh|it|the (?:parcel|delivery|order))"
+_THEY_SAY_NO_MORE = r"(?=(?: (?:ko|to|toh|hi|please|pls|plz|bhai|bhaiya|ji|sir|yaar|thanks|को|तो|ही|जी|भाई|सर))*\s*(?:[.,;:!?।\n]|$))"
+_NOT_WANTED_THEN = (
+    rf"{_TIMES}(?> (?:ko|to|toh|hi|bhi|mujhe|mujhko|hume|hame|humein|hamein|ghar pe|ghar par|{_THE_THING})(?![a-z])){{0,5}} (?:nah?i?n?|nhi) cha+h?iye(?![a-z])|"
+    rf"(?<![a-z])(?:{_THE_THING} )?(?:nah?i?n?|nhi) cha+h?iye(?: (?:mujhe|hume|hame|ye|yeh))? {_TIMES}{_THEY_SAY_NO_MORE}|"
+    rf"{_TIMES}(?> (?:को|तो|ही|भी|मुझे|हमें|घर पर|डिल[ीि]वरी|पार्सल|ऑर्डर|आर्डर|सामान|ये|यह|वो)(?![\u0900-\u0963])){{0,5}} नहीं चाहिए(?![\u0900-\u0963])|"
+    rf"(?:(?:डिल[ीि]वरी|पार्सल|ऑर्डर|आर्डर|सामान|ये|यह) )?नहीं चाहिए(?: (?:मुझे|हमें))? {_TIMES}{_THEY_SAY_NO_MORE}|"
+    rf"(?<![a-z])(?:{_THE_THING} )?(?:is )?(?:not|isn'?t) (?:needed|required|wanted|necessary) {_TIMES}{_THEY_SAY_NO_MORE}|"
+    rf"{_TIMES}(?: {_THE_THING})?(?: is)? (?:not|isn'?t) (?:needed|required|wanted|necessary)(?![a-z])")
 REFUSES = re.compile(
+    rf"{_NOT_WANTED_THEN}|"
     rf"(?<!why )(?<!is it )(?<!can you )(?<!could you )(?<![a-z])(?:can'?t|cannot|can not|won'?t|will not|do not|don'?t|couldn'?t|not)(?: (?:really|even|going to|gonna))?"
     rf"(?: (?:be able to|able to|want(?: {_THE_PARCEL})? to|possible|convenient))?(?: (?:be(?! late)|make|do|manage|take|get|receive|accept|collect|meet|come|deliver|send|bring|visit|attempt|try|want|need|have)(?: {_THE_PARCEL})?"
     rf"(?: (?:here|over|by|again|around|to (?:my|the) (?:house|home|place)))*)? {_TIMES}(?!\s*\?)|"
@@ -299,12 +360,12 @@ REFUSES = re.compile(
     rf"{_TIMES}(?> (?:को|का दिन|का|तो|थोड़ा|बहुत|में|दोनों|दिन)(?![\u0900-\u0963]))* (?:रहने (?:दो|दीजिए|दें)|(?:मुश्किल|दिक्कत|परेशानी|असंभव)(?: (?:है|होगा|होगी|रहेगा|रहेगी))*)(?![\u0900-\u0963])|"
     # "kal mat aana", "shaam ko nahi", but not "kal nahi aaye the" (they did not come yesterday)
     rf"{_TIMES}(?: (?:ko|me|mein|mai|tak|bhi|to|toh|hi|main|hum|mujhe|dono|din|bilkul|ghar (?:pe|par|me|mein)))* (?:mat|nah?i?n?|nhi)(?![a-z])(?! (?:\w+ )?(?:aaya|aaye|aayi|mila|mili|tha|thi|the|hua|hui|kiya|gaya|diya|bola|kaha)(?![a-z]))"
-    r"(?: (?:aana|aao|aaiye|aaiyega|bhej\w*|lana|laana|lao|chahiye|ho ?pa\w+|ho ?sak\w+|hoga|ho|chaleg\w*|milung\w|milenge|rahung\w|rahenge|paung\w|payenge|theek|thik|sahi|possible|karna|karo|hai|h|hu|hoon)(?![a-z]))*|"
+    r"(?> (?:aana|aao|aaiye|aaiyega|bhej\w*|lana|laana|lao|chahiye|ho ?pa\w+|ho ?sak\w+|hoga|ho|chaleg\w*|milung\w|milenge|rahung\w|rahenge|paung\w|payenge|theek|thik|sahi|possible|karna|karo|hai|h|hu|hoon)(?![a-z]))*|"
     rf"{_TIMES}(?: (?:को|में|तक|भी|तो|ही|मैं|हम|मुझे|दोनों|दिन|बिल्कुल|घर पर|घर में))* (?:मत|नहीं|न|ना)(?![\u0900-\u0963])(?! (?:\S+ )?(?:आया|आए|आई|मिला|मिली|था|थी|थे|हुआ|हुई|किया|गया|दिया|कहा)(?![\u0900-\u0963]))"
     r"(?: (?:आना|आओ|आइए|आइएगा|आएँ|आएं|भेज[\u0900-\u0963]*|लाना|लाओ|लाइए|चाहिए|हो|पाएगा|पाएगी|सकता|सकेगा|होगा|चलेगा|मिलूँगा|मिलूंगा|मिलूँगी|मिलूंगी|मिलेंगे|रहूँगा|रहूंगा|रहूँगी|रहूंगी|रहेंगे|पाऊँगा|पाऊंगा|ठीक|सही|हूँ|हूं|है|हैं|करना|करो)(?![\u0900-\u0963]))*|"
     rf"{_TIMES}[\u0B80-\u0BFF]*(?: (?:எனக்கு|எங்களுக்கு|நான்|நாங்க|நாங்கள்|வீட்ல|வீட்டில்|வீட்டுல|வந்தா|வந்தால்|யாரும்|மட்டும்|நேரம்|ஊர்ல|ஊரில்|ரெண்டு நாளும்|இரண்டு நாளும்)){{0,3}}(?: (?:வர|கொண்டு வர|அனுப்ப|எடுக்க|வாங்க|இருக்க))? ?"
     r"(?:வேண்டாம்|வேணாம்|முடியாது|வராதீங்க|வராதீர்கள்|கொண்டு வராதீங்க|அனுப்பாதீங்க|அனுப்பாதீர்கள்|மாட்டேன்|மாட்டோம்|மாட்டாங்க|மாட்டார்கள்|இல்ல|இல்லை|வசதிப்படாது|சரிப்படாது|சரி ?வராது|சரிவராது|ஒத்து ?வராது|கஷ்டம்)(?![\u0B80-\u0BFF])|"
-    rf"{_TIMES}(?: (?:enakku|enaku|engalukku|naan|naanga|veetla|veetula|oorla|oorula|vandh?a|vantha|neram|yaarum|yarum|mattum)){{0,3}}(?: (?:vara|anuppa|kondu vara|edukka|vaanga|iruk+a))? (?:vendam|venda|venam|mudiya(?:th|dh)u|vara+dh?ee?nga|varathinga|anuppa+dh?ee?nga|illai?|(?:iruk+a ?)?maa?t+(?:en|om|a+nga)|kashtam|sari ?vara(?:th|dh)u|set aa?ga(?:th|dh)u)(?![a-z])")
+    rf"{_TIMES}(?: (?:enakku|enaku|engalukku|naan|naanga|veetla|veetula|oorla|oorula|vandh?a|vantha|neram|yaarum|yarum|mattum)){{0,3}}(?: (?:vara|anuppa|kondu vara|edukka|vaanga|iruk+a))? (?:vendam|venda|venam|mudiya(?:th|dh)u|vara+(?:dh?|th)(?:ee?|ii?)nga|varathinga|anuppa+(?:dh?|th)(?:ee?|ii?)nga|illai?|(?:iruk+a ?)?maa?t+(?:en|om|a+nga)|kashtam|sari ?vara(?:th|dh)u|set aa?ga(?:th|dh)u)(?![a-z])")
 # "I'm out tomorrow": not tomorrow, unless they add when they are back.
 _BE = r"(?:'ll be| will be|'m| am|'re| are|'s| is)"
 _FAMILY_IS = r"(?:my|our)(?: whole| entire)? (?:family|wife|husband|mother|father|mom|dad|brother|sister|son|daughter|parents|roommate|flatmate|maid)"
@@ -318,6 +379,10 @@ _SOMEWHERE = (r"(?<![a-z'-])(?:(?!(?:ghar|yaha|yahan|yahin|idhar|building|societ
               r"(?<![\u0B80-\u0BFF])(?!வீட்|இங்க|ஊர்|லீவ்)[\u0B80-\u0BFF]+(?:ல|ல்)(?: தான்)? (?:இருப்பேன்|இருப்போம்|இருக்கேன்|இருக்கோம்|இருக்கிறேன்)")
 _THERE = rx("there|wah[ai]+n?|vah[ai]+n?|udhar", "वहाँ|वहां|वहीं|उधर|அங்க")
 _NOT_THERE = rf"(?!.*(?:{_THERE.pattern}))"
+# "I won't get home today", "not coming back tomorrow". "You are not coming today?" is about us.
+_NOT_COMING = (rf"(?:(?<![a-z]){_US}(?:'ll| will|'m| am|'re| are|'s| is)?(?: (?:also|probably|actually|unfortunately|still|all|both|just))*|(?:^|(?<=[.,;:!?\n])) ?(?:(?:sorry|no|actually|but|and|so|because|as|ok|yes) )*)"
+               r" ?(?:will not|won'?t|wont|can ?not|can'?t|cant|could not|couldn'?t|am not|are not|aren'?t|is not|isn'?t|not|may not|might not|unable to)(?: (?:be|going to|gonna|able to|even|to))*"
+               r" (?:(?:com(?:e|ing)|get(?:ting)?|return(?:ing)?|reach(?:ing)?|travel(?:ling)?|go(?:ing)?)(?: (?:back|home|to (?:my |the |our )?(?:home|house|place|flat|city|town|address)|there))+|return(?:ing)?|reach(?:ing)?)")
 # The same without a day: "we'll be at church", "ghar pe koi nahi milega".
 AWAY_THEN = re.compile(
     rf"(?<![a-z]){_US}{_BE}(?: (?:also|all|both|probably))* {_ELSEWHERE}(?: [\w'-]+){{0,4}}|(?<![a-z])(?:nobody|no one|noone|none of us)(?:'s| is|'ll be| will be| will| can)(?: \w+){{0,3}}|"
@@ -339,16 +404,17 @@ AWAY = re.compile(rf"(?<![a-z]){_US}{_BE}(?: (?:also|still|again|both|all|actual
                   rf"{_TIMES}(?: (?!नहीं|मत|ले )[^\s.,!?।]+){{0,4}}? (?:जा|निकल) (?:रहा|रही|रहे) (?:हूँ|हूं|हैं|है)(?![\u0900-\u0963])|"
                   rf"{_TIMES}(?: (?:को|तो|घर|गेट|दुकान|ऑफिस|पर|में|मेरा|हमारा|दिन))* (?:बंद|ताला|लॉक)(?: लगा)? (?:है|होगा|होगी|रहेगा|रहेगी|रहेंगे)(?![\u0900-\u0963])|"
                   rf"{_TIMES}{_TAMIL}(?: [^\s.,!?]+){{0,3}}? (?:போறேன்|போறோம்|போகிறேன்|போகிறோம்|போவேன்|போவோம்|போகணும்|கிளம்புறேன்|கிளம்புறோம்)|{_TIMES}(?: \w+){{0,3}}? (?:poren|porom|pogiren|pogirom|poven|poganum|kelamburen|kelamburom)(?![a-z])|"
+                  rf"{_NOT_COMING} {_TIMES}|{_TIMES},? {_NOT_COMING}(?![a-z])|"
                   rf"(?<!was )(?<!were )(?<![a-z])(?:busy|away|unavailable|out(?: of (?:town|station|city))?|(?:not|won'?t be|can'?t be) (?:at )?(?:home|available|free|there|here|in|around|in town))(?: (?:all|the whole))? {_TIMES}")
 
 # -- "mat aana kal", "ghar pe nahi hu kal shaam ko": many name the day last ---------
 
 DONT_COME = rx(
     r"(?:do not|don'?t|no need (?:to|for)|need(?: not|n'?t)|(?:do|does)(?: not|n'?t) (?:have|need) to|not to|(?:should|must)(?: not|n'?t)|(?:nobody|no ?one) (?:should|has to|needs to)|avoid|bother) (?:come|coming|send|sending|deliver|delivering|bring|bringing|visit|attempt|try)|"
-    r"(?:mat|na) (?:aayei?n?|la+ye|bhejei?n?)|(?:mat|nah?i?n?|nhi|na) (?:(?:le ?)?(?:a+na|a+o|aa?iye(?:ga)?|aa?iyega|la+na|la+o|la+iye(?:ga)?)|bhej(?:na|o|iye|iyega| dena| do| dijiye)|bhi?je?wana|rakh(?:na|o|iye|iyega)|deliver kar(?:na|o|iye))|(?:a+na|bhejna|la+na|deliver karna) (?:mat|nah?i?n?|nhi)|bhej (?:mat|na) (?:dena|do|dijiye)|"
-    r"(?:vara|anuppa) ?(?:ve+ndam|ve+nda|ve+nam)|(?:vara+|anuppa+)(?:dh?ee?|thi|dhi)nga",
-    r"(?<![\u0900-\u0963])(?:(?:मत|न|ना) (?:आएं|आएँ|आए|भेजें|भेजे|लाएं|लाए)|(?:मत|न|ना|नहीं) (?:(?:ले )?(?:आना|आओ|आइएगा|आइए|आइयेगा|आइये)|भेजना|भेजो|भेजिएगा|भेजिए|भेज (?:देना|दो|दीजिए)|भिजवाना|लाना|लाओ|लाइएगा|लाइए|रखना|रखो|रखिएगा|रखिए)|(?:आना|भेजना|लाना) (?:मत|नहीं))(?![\u0900-\u0963])|"
-    "(?:வர|அனுப்ப) ?(?:வேண்டாம்|வேணாம்)|(?:வரா|அனுப்பா)(?:தீங்க|தீர்கள்)")
+    r"(?:mat|na) (?:aayei?n?|la+ye|bhejei?n?)|(?:mat|nah?i?n?|nhi|na) (?:(?:le ?)?(?:a+na|a+o|aa?iye(?:ga)?|aa?iyega|la+na|la+o|la+iye(?:ga)?)|bhej(?:na|o|iye|iyega| dena| do| dijiye)|bhi?je?wana|rakh(?:na|o|iye|iyega)|deliver kar(?:na|o|iye))|(?:a+na|bhejna|la+na|deliver karna) (?:mat|nah?i?n?|nhi)|bhej (?:mat|na) (?:dena|do|dijiye)|deliver(?:y)? (?:mat|nah?i?n?|nhi|na) (?:kar(?:na|o|iyega|iye|ei?n|een|wana|wao)|ki+jiye(?:ga)?|kar (?:dena|do|dijiye))|"
+    r"(?:vara|anuppa|(?:deliver(?:y)? )?pan+a) ?(?:ve+ndam|ve+nda|ve+nam)|deliver(?:y)? pan+a+(?:dh?ee?|thi|dhi|thee)nga|(?:vara+|anuppa+)(?:dh?ee?|thi|dhi)nga",
+    r"(?<![\u0900-\u0963])(?:(?:मत|न|ना) (?:आएं|आएँ|आए|भेजें|भेजे|लाएं|लाए)|(?:मत|न|ना|नहीं) (?:(?:ले )?(?:आना|आओ|आइएगा|आइए|आइयेगा|आइये)|भेजना|भेजो|भेजिएगा|भेजिए|भेज (?:देना|दो|दीजिए)|भिजवाना|लाना|लाओ|लाइएगा|लाइए|रखना|रखो|रखिएगा|रखिए)|(?:आना|भेजना|लाना) (?:मत|नहीं)|डिल[ीि]वर(?:ी)? (?:मत|न|ना|नहीं) (?:करना|करो|करिए|करें|करवाना|कीजिएगा|कीजिए|कीजिये|कर (?:देना|दो|दीजिए)))(?![\u0900-\u0963])|"
+    "(?:வர|அனுப்ப|டெலிவரி பண்ண|டெலிவரி செய்ய) ?(?:வேண்டாம்|வேணாம்)|(?:வரா|அனுப்பா|டெலிவரி பண்ணா|டெலிவரி செய்யா)(?:தீங்க|தீர்கள்)")
 _WORK = r"(?:office|duty|kaam|college|school|hospital|gaon|meeting|shaa?di|exams?|paper|function|class|interview|pariksha|flight|train|poo?ja)"
 _WORK_HI = "(?:ऑफ\u093c?िस|दफ\u093c?्तर|ड्यूटी|काम|कॉलेज|स्कूल|अस्पताल|गाँव|गांव|मीटिंग|शादी|परीक्षा|पेपर|क्लास|इंटरव्यू|फ्लाइट|ट्रेन|पूजा)"
 NOBODY_THERE = rx(
@@ -357,7 +423,7 @@ NOBODY_THERE = rx(
     r"(?:nah?i?n?|nhi) (?:milung[ai]|milenge|rahung[ai]|rahenge|(?:ho|aa|le|mil) ?pa(?:yega|yegi|ega|egi|unga|ungi|yenge|enge|ta|ti)|ho ?sak(?:ta|ti|ega|egi)|chalega|chalegi|jamega|hoga|hogi)|"
     rf"(?:busy|bahar|baahar|safar|travel|{_WORK})(?: (?:me|mein|mai|pe|par|jaa?na)){{0,2}} (?:hu|hun|hoon|hoo|hai|hain|hoga|rahega|rahung[ai]|rahenge|jaung[ai]|jayenge)|"
     r"(?:ghar|gate|dukaa?n|office)(?: (?:pe|par))? (?:band|bandh|lock(?:ed)?|taa?la)(?: laga)? (?:hai|hoga|rahega|rahegi|rahenge)|"
-    r"(?:iruk+a|vaanga|edukka|vara) ?(?:maa?t+(?:en|om|a+nga)|mudiya(?:th|dh)u)|(?:veetla|veetu?la|yaa?rum|oorla|oorula)(?: \w+)? illai?|(?:busy|veliya|veliyoor\w*|velai\w*|office ?la)(?: \w+)? (?:iruk+(?:en|ken|om|kom|iren|irom)|irup+(?:en|om)|poren|porom)|(?:velai|kalyanam|office|meeting|exam|duty|function) iruk+u\w*",
+    r"vee?t+uk+u (?:naa?n |naanga )?varala|(?:iruk+a|vaanga|edukka|vara) ?(?:maa?t+(?:en|om|a+nga)|mudiya(?:th|dh)u)|(?:veetla|veetu?la|yaa?rum|oorla|oorula)(?: \w+)? illai?|(?:busy|veliya|veliyoor\w*|velai\w*|office ?la)(?: \w+)? (?:iruk+(?:en|ken|om|kom|iren|irom)|irup+(?:en|om)|poren|porom)|(?:velai|kalyanam|office|meeting|exam|duty|function) iruk+u\w*",
     r"(?<![\u0900-\u0963])(?:(?:घर|यहाँ|यहां|कोई|मैं|हम)(?: (?!नहीं)[^\s.,;:!?।]+){0,2} नहीं (?:हूँ|हूं|हु|हैं|है|होगा|होंगे|रहेगा|रहेंगे|रह(?:ूँ|ूं)ग[ाी]|मिलेगा|मिलेंगे)|नहीं (?:मिल(?:ूँ|ूं)ग[ाी]|मिलेंगे|रह(?:ूँ|ूं)ग[ाी]|रहेंगे|(?:हो|आ|ले|मिल) पा(?:एगा|येगा|एगी|ऊँग[ाी]|ऊंग[ाी]|एंगे|एँगे)|हो सक(?:ता|ती|ेगा)|चलेग[ाी]|होग[ाी])|"
     rf"(?:व्यस्त|बिज\u093c?ी|बाहर|{_WORK_HI})(?: (?:में|पर|पे|जाना)){{0,2}} (?:हूँ|हूं|हैं|है|होग[ाी]|रहेग[ाी]|रह(?:ूँ|ूं)ग[ाी]|रहेंगे|जा(?:ऊँ|ऊं)ग[ाी]|जाएंगे|जाएँगे)|(?:घर|गेट|दुकान|ऑफ\u093c?िस) (?:बंद|ताला|लॉक) (?:है|होगा|रहेग[ाी]))(?![\u0900-\u0963])|"
     r"(?:இருக்க|வாங்க|எடுக்க|வர) ?(?:மாட்டேன்|மாட்டோம்|மாட்டாங்க|மாட்டார்கள்|முடியாது)|(?:வீட்ல|வீட்டுல|வீட்டில்|யாரும்|ஊர்ல|ஊரில்)(?: (?:யாரும்|நான்|நாங்க))? ?(?:இல்லை|இல்ல)|(?:பிஸி|வெளிய|வேலை|ஆபீஸ்|ஆபிஸ்)[\u0B80-\u0BFF]*(?: [^\s.,;:!?]+)? (?:இருக்கேன்|இருக்கோம்|இருப்பேன்|இருப்போம்|போறேன்|போறோம்)|(?:வேலை|ஆபீஸ்|ஆபிஸ்|மீட்டிங்|கல்யாணம்|எக்ஸாம்|டியூட்டி) ?(?:இருக்குது|இருக்கு)")

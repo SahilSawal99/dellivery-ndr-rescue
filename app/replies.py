@@ -295,6 +295,11 @@ TEXT = {
         "hinglish": "Maine courier ke liye note kar liya hai ki aane se pehle call karein, par iska vaada nahi kar sakta.",
         "hi": "मैंने कूरियर के लिए नोट कर लिया है कि आने से पहले कॉल करें, पर इसका वादा नहीं कर सकता।",
         "ta": "வருவதற்கு முன் அழைக்கும்படி கூரியருக்குக் குறிப்பு எழுதியுள்ளேன், ஆனால் உறுதி சொல்ல முடியாது."},
+    "nobody_else": {
+        "en": "I have noted for the courier to give it to nobody else.",
+        "hinglish": "Maine courier ke liye note kar liya hai ki parcel kisi aur ko na dein.",
+        "hi": "मैंने कूरियर के लिए नोट कर लिया है कि पार्सल किसी और को न दें।",
+        "ta": "பார்சலை வேறு யாருக்கும் கொடுக்க வேண்டாம் என்று கூரியருக்குக் குறிப்பு எழுதியுள்ளேன்."},
     "no_call": {
         "en": "I have noted that no call is needed.",
         "hinglish": "Maine note kar liya hai ki call ki zaroorat nahi.",

@@ -12,13 +12,17 @@ from datetime import date
 
 from .address import ADDRESS_WORD, NEW_ADDRESS, NO_OTHER_ADDRESS, find_address, has_time
 from .agreed import ADDRESS_RIGHT, PLAIN_DELIVERY, SAYS_NO, besides_yes, more_than_yes
+from .dont_bring import DONT_BRING, NOT_NOW, RETURN, dont_bring
 from .explains import AND_SO, COMPLAINS, DAMAGED, DENIES, OTHERS_NO, TURNED_AWAY, without_explanation, without_what_happened
 from .leave_with import IS_THERE, NOBODY_ELSE, about_a_call, leave_with
 from .numerals import plain_numbers
 from .optout import STOP_PHRASE, opts_out
+from .refused import ASKED, WANTS_IT, without_a_refusal_not_theirs
 from .waited import AGAIN, NOTHING_MORE, SOME_TIME, TIMES, WAITED, WHAT_HAPPENED, WHY, how_often, without_the_wait
 from .when import (
     ANY_TIME,
+    ASKS_IF_LATE,
+    COME_LATE,
     GREETING,
     LATER_THAN_NOW,
     NEGATION,
@@ -87,7 +91,7 @@ class Understanding:
     any_time: bool = False               # "any time", "as soon as possible"
     address: dict[str, str] = field(default_factory=dict)  # line1, landmark, pincode
     unknown: set[str] = field(default_factory=set)         # words that mean nothing to these rules
-    about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why"
+    about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why" and "exact_time"
     leave_with: str = ""                 # "with the guard", "at the gate": who should take the parcel, or NOBODY_ELSE
     about_call: str = ""                 # CALL_FIRST or NO_CALL: "call me before you come"
     waited: bool = False                 # "I've been waiting for 4 days", "nobody came again"
@@ -126,14 +130,15 @@ HINGLISH = rx("hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar
                "kab|kahan|kidhar|kis|kisi|koi|kyu|kyun|kaise|kitna|kitne|meri|aapka|aapko|pata|badal|badlo|batao|"
                "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye|"
                "bahut|bohot|ga?ya|ga?yi|ga?ye|hua|hui|mila|mili|aaya|aayi|aaye|itn[aei]|maine|humne|hamara|hamare|hamari|kuch|phir|dobara|tak|liye|rahi|karke|dein|"
-               "maaf|zaroor|bol|bola|bolo|batana|pehle|baad")
+               "maaf|zaroor|bol|bola|bolo|batana|pehle|baad|hamesha|har ba+r|aa?t[aei] (?:ho|hai|hain)|kart[aei] (?:ho|hai|hain)")
 TAMIL_ROMAN = rx(r"naalai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|apo|pan+uren|panren|panlaam?a?|anup+u\w*|vaangi\w*|konjam|kammi|ennaku|thappu|maathanum|maathunga|"
                   r"pakkathula|pesanum|nandri|romba|podhum|kidaikka\w*|kodunga|sonna\w*|idhu|adhu|venumnga|pannalaam|anna(?:i)?ku|vendam|venum|vendum|seri|aama|aamam|illai|"
+                  r"\w+a+(?:dh|th)(?:ee?|ii?)nga\w*|v[ae]r[ae]|ya+ruk+\w*|sol+a+ma\w*|pan+a+ma\w*|ev+[ae]?l+[ao]v?u?|neram\w*|aagum\w*|varuv\w+|k[ou]dunga|en ?kit+a|"
                   "innaiku|indru|vaanga|anuppunga|enaku|enakku|mathiyam|marunaal|"
                   "epo|eppo|eppodhu|varum|varuma|varuvinga|varuveenga|enga|neenga|yaaru|venda|irukku|iruku|"
                   "kudunga|pannunga|mudiyathu|mudiyadhu|sollunga|"
                   r"in+um|nethu|nethikku|vara(?:la|lai|vill?ai|ve ?ill?a\w*)|kidaik+ala\w*|kidaikavill?ai|aa?chu|aa?yidu?chu|aa?yiru?chu|aa?gala|aa?gudhu|enna|yaarum|yarum|marupadi\w*|thada?va\w*|rendu|moonu|"
-                  r"mani ?neram\w*|pan+(?:en|om|inen|inom)|naan(?!s)|naanga|nanga|veet(?:la|ula|uku|ukku)|theriya(?:la|dhu|thu)|mudiyala|irundh\w*|iruk+(?:en|ein|om|anga|eenga)|pan+a(?:la|num)|sol+(?:u|i)\w*|vand(?:hu|a|haanga)\w*|poidu\w*|epd[ie]|ep+adi|yen (?:in+um|vara\w*|late|ivlo)")
+                  r"mani ?neram\w*|pan+(?:en|om|inen|inom)|naan(?!s)|naanga|nanga|veet(?:la|ula|uku|ukku)|theriya(?:la|dhu|thu)|mudiyala|irundh\w*|iruk+(?:en|ein|om|anga|eenga)|pan+a(?:la|num)|sol+(?:u|i)\w*|vand(?:hu|a|haanga)\w*|poidu\w*|epd[ie]|ep+adi|yen (?:in+um|vara\w*|late|ivlo)|eppavum\w*|v[ae]r[ei]+nga")
 ENGLISH = rx("the|is|are|i|you|my|it|please|can|will|not|this|tomorrow|today|want|come|deliver|yes|"
               "address|what|send|give|and|near|landmark|cancel|order|never|return|online")
 
@@ -226,7 +231,7 @@ RTO_STRONG = rx(
     r"(?:take|collect|pick)(?: up)? (?:it|this|that|(?:the|your|my|this|that)(?: \w+)? (?:parcel|order|package|packet|courier|stuff|thing|item|product))(?: \w+){0,3} back|reject (?:it|this|(?:the|your|my) (?:parcel|order))|(?:have|keep) your (?:\w+ )?(?:parcel|order|package|packet|stuff|thing|item|product)|"
     r"send (?:this|that|(?:the|your|my|this)(?: \w+)? (?:parcel|order|package|packet|item|product)) back|(?:mangwaya|mangaya|mangvaya) (?:hi |to |bhi )?nah?i?n?|(?:did ?n'?t|did not|never) placed? (?:this|the|any|an|that)? ?order|(?:not|no longer) (?:needed|required)|"
     r"(?:already )?(?:bought|purchased) (?:it )?(?:elsewhere|somewhere else|from)|(?:did ?n[o']?t|did not|have ?n'?t|not) order(?:ed)?|(?:is ?n'?t|not) (?:my (?:order|parcel)|mine)|mera (?:order |parcel )?nah?i?n? hai|cancel\w*|refuse\w*|"
-    r"return (?:it|this|the|my|order|parcel|kar\w*)|(?:take|send) it back|"
+    r"return (?:it|this|the|my|order|parcel|kar\w*)|(?:take|send) it back|mark (?:(?:it|this|that|the \w+|my \w+) )?(?:as )?(?:returned|return|rto)|"
     r"order (?:hi )?nah?i?n? (?:kiya|diya|kia)|order (?:\w+ ){0,2}(?:kiya|kia|diya) (?:hi |to |bhi )?nah?i?n?|nah?i?n? (?:mangwaya|mangaya|mangvaya)|maine nah?i?n? (?:kiya|mangaya)|order (?:to )?(?:maine|mene|humne) (?:to )?nah?i?n? (?:diya|dia)|"
     r"(?:idhu |ithu |adhu )?en(?:noda|nudaiya)? (?:order|parcel) illa\w*|en+(?:oda|udaiya)dh?u illa\w*|(?:edhuvum|ethuvum|onnum|order) (?:\w+ )?(?:podala|pannala|podave ?illa|pannave ?illa|vaangala)|thiru?p+i (?:anup+[iu]\w*|edu\w*)",
     r"मेरा (?:ऑर्डर |पार्सल )?नहीं है|என் (?:ஆர்டர்|பார்சல்) இல்ல|(?:என்னுடையது|என்னோடது|என்னுது|எங்களுடையது|எங்களோடது|எங்களுது) இல்ல|म[ंँ]ग(?:व)?ा(?:या|ई|यी) (?:ही |तो |भी )?नहीं|ऑर्डर (?:ही )?नहीं|आर्डर (?:ही )?नहीं|(?:ऑर्डर|आर्डर) (?:तो )?(?:मैंने|मैने|हमने) (?:तो )?नहीं (?:किया|दिया|मंगाया|मंगवाया)|(?:ऑर्डर|आर्डर) किया (?:ही |तो )?नहीं|नहीं मंगवाया|नहीं मंगाया|नहीं मँगवाया|रद्द|कैंसिल|कैंसल|लौटा|"
@@ -248,41 +253,20 @@ RTO_WEAK = rx(
     r"nah?i?n? (?:chahiye|chaiye|chahie|lena|lunga|lungi|leni)|mat bhej\w*|wapas (?:le|lo|kar|bhej|man+g(?:w|v)?a|bula)\w*",
     r"नहीं चाहिए|नहीं लेना|नहीं लूँग|नहीं लूंग|मत भेज|वापस|வேண்டாம்")
 # "Don't send it back", but not "don't come back".
-_BACK = r"(?:cancel\w*|return\w*|refus\w*|(?:send|sending|take|taking|give|giving|go|going)(?: (?:it|this|that|them|(?:the|my)(?: \w+)?))? back)"
+_BACK = r"(?:cancel\w*|return\w*|refus\w*|stop(?:ping)?(?: it|(?: (?:the|my|this|that|your))? (?:delivery|order|parcel|package))|(?:send|sending|take|taking|give|giving|go|going)(?: (?:it|this|that|them|(?:the|my)(?: \w+)?))? back)"
 NOT_RTO = rx(
     rf"(?:do not|don'?t|not|never|no need (?:to|for|of)|why|without|stop|instead of|rather than|(?:should|must|can) ?n'?t)(?: (?:you|to|be|get|let|want|need|have|him|them|anyone|are you|it|this|(?:the|my) (?:parcel|order)))* {_BACK}|"
-    r"(?:cancel|return|w?v?aa?pas) (?:(?:kar\w*|bhej\w*|le ja\w*|le|la) )?(?:mat|nah?i?n?|na)(?! aa)(?: \w+)?|(?:mat|na) (?:bhej\w*|kar\w*|le ja\w*|lo) (?:cancel|return|w?v?aa?pas)|"
-    r"(?:thiru?p+i anup+a|cancel pan+a|return pan+a|reject pan+a) ?(?:vendam|venam|venda|dh?ee?nga|koodadhu)",
-    r"(?:रद्द|कैंसिल|कैंसल|वापस|रिटर्न)(?: (?:करना|करने|कर|भेजना|भेजने|भेज|ले जाना))?(?: की ज\u093c?रूरत)? (?:मत|न(?![\u0900-\u097F])|नहीं)(?! आ)|मत (?:रद्द|कैंसिल|कैंसल|(?:भेज|कर)\S* वापस)|"
+    r"(?:delivery|parcel|order) (?:ko )?(?:mat|na) rok\w*|(?:mat|na) rok\w* (?:delivery|parcel|order)|niruth+a+(?:dh?|th)(?:ee?|ii?)nga|(?:cancel|return|w?v?aa?pas) (?:(?:kar\w*|bhej\w*|le ja\w*|le|la) )?(?:mat|nah?i?n?|na)(?! aa)(?: \w+)?|(?:mat|na) (?:bhej\w*|kar\w*|le ja\w*|lo) (?:cancel|return|w?v?aa?pas)|"
+    r"(?:thiru?p+i anup+a|cancel pan+a|return pan+a|reject pan+a) ?(?:vendam|venam|venda|(?:dh?|th)(?:ee?|ii?)nga|koodadhu)",
+    r"(?:डिलीवरी|पार्सल|ऑर्डर) (?:को )?(?:मत|न) रोक\S*|நிறுத்தாதீ[\u0B80-\u0BFF]*|(?:रद्द|कैंसिल|कैंसल|वापस|रिटर्न)(?: (?:करना|करने|कर|भेजना|भेजने|भेज|ले जाना))?(?: की ज\u093c?रूरत)? (?:मत|न(?![\u0900-\u097F])|नहीं)(?! आ)|मत (?:रद्द|कैंसिल|कैंसल|(?:भेज|कर)\S* वापस)|"
     r"(?<![\u0B80-\u0BFF])(?:திருப்பி|ரிட்டர்ன்|கேன்சல்|ரத்து|வாபஸ்)[\u0B80-\u0BFF]*(?: (?:அனுப்ப|பண்ண|செய்ய|எடுத்துட்டு போக|எடுக்க))?(?:ாதீ[\u0B80-\u0BFF]*| ?வேண்டாம்| ?வேணாம்| ?கூடாது)")
 
-# "I never refused it", "maine mana nahi kiya": they are answering what the courier wrote down, and they want the parcel.
-_REFUSE = r"(?:refus(?:e|ed|ing)|reject(?:ed|ing)?|cancel(?:l?ed|l?ing)?|return(?:ed|ing)?|declin(?:e|ed|ing)|den(?:y|ied)|turn(?:ed)? (?:it |him |them )?(?:down|away))"
-_SEND_BACK = rf"(?:{_REFUSE}|take it back|send it back|not to (?:come|deliver)|go (?:away|back))"
-_MANA = r"(?:mana+|refuse|reject|cancel|return|inkaa?r|wapas)"
-_MANA_HI = "(?:मना|कैंसिल|कैंसल|रद्द|रिजेक्ट|रिफ्यूज|इनकार|इंकार|वापस|रिटर्न)"
-_MARU = "(?<![\u0B80-\u0BFF])(?:மறு|ரத்து|ரிஜெக்ட்|கேன்சல்|கான்சல்|ரிட்டர்ன்|ரெஃப்யூஸ்|திருப்பி)"
-NEVER_REFUSED = rx(
-    rf"(?:did ?n[o']?t|did not|have ?n'?t|have not|had ?n'?t|had not|never|(?:was|were)(?: ?n'?t| not) (?:me|us|the one|(?:my|our) \w+) (?:who|that)|(?:nobody|no ?one|none of us)(?: here| (?:at|in|from) (?:my |our )?(?:home|house|family|place))?)(?: (?:has|had|have|ever|even|really|actually|myself|personally|want to|ask(?:ed)? to|try to|mean to|say to))* {_REFUSE}(?: (?:it|this|that|him|them|anything|any (?:order|parcel|delivery)|(?:the|my|this|your) (?:order|parcel|delivery|package|courier)))?|"
-    r"(?:did ?n'?t|did not|have ?n'?t|have not|never) (?:(?:send|sent|give|gave) (?:it|this|the \w+|my \w+) back|(?:say|said) no(?: to (?:it|this|him|the \w+|any\w*))?(?! (?:one|thing)))|"
-    rf"(?:did ?n'?t|did not|have ?n'?t|have not|never) (?:say|said|tell|told|ask|asked)(?: (?:him|her|them|you|anyone|anybody|the \w+|that|i|we|any such thing))* (?:to )?{_SEND_BACK}(?: (?:it|this|the \w+))?|"
-    r"(?:did ?n'?t|did not|have ?n'?t|have not|never) (?:say|said|tell|told)(?: (?:him|her|them|you|anyone|anybody|the \w+|that))*(?: (?:i|we))? (?:do ?n[o']?t|did ?n[o']?t|do not|did not) (?:want|need)(?: (?:it|this|the \w+|my \w+))?|"
-    rf"(?:who (?:said|says|told|wrote|claims)|when did|why (?:do|does|did)|how can)(?: (?:you|him|he|it|they|the \w+|that|say|says|think|write))* (?:i|we)(?: (?:have|had|ever|say|said|tell|told|you|him|that|i|we))* (?:{_REFUSE}|(?:do ?n[o']?t|did ?n[o']?t|do not|did not) want)(?: (?:it|this|that|the \w+|my \w+))?|"
-    rf"{_MANA}(?: (?:karne|karna|bhejne|karwane))?(?: (?:ko|ka|ke liye|to|toh|bhi|hi))?(?: (?:kiya|kia|kara|ki))?(?: (?:to|toh|hi|bhi))* (?:nah?i?n?|nhi) (?:kiya|kia|kari|kara|karaya|karwaya|bola|kaha|ki|tha|hai|hua)(?: (?:tha|thi|hai|maine|humne))*|{_MANA} (?:kiya|kia|kara) (?:to |toh |hi )*(?:nah?i?n?|nhi)(?: (?:tha|hai))?|"
-    rf"(?:maine|mene|main ne|humne|hum ne)(?: (?:kabhi|to|toh|aisa|kisi ko|usko|unko))* nah?i?n? (?:bola|kaha)(?: (?:tha|ki|ke|kabhi))* (?:mujhe |parcel |order )?(?:nah?i?n? (?:chahiye|chaiye|lena|lunga|lungi)|mat (?:bhej|la)\w*|{_MANA}\w*)|{_MANA} kis ?ne (?:kiya|kia)|"
-    rf"(?:nah?i?n?|nhi) (?:kiya|kia) (?:tha |hai )?{_MANA}|(?:kab|kisne kaha|kis ?ne bola|kaun bola|kisne bola)(?: (?:ki|ke|maine|mene|main ne|humne|hum ne|mai ne))* {_MANA}(?: (?:kiya|kia|kar diya|bola|kaha))*|"
-    r"(?:cancel|reject|refuse|return)(?: ?ah?)? (?:pan+a|seiya|sei[yj]a)(?:la|lai|ve ?illa\w*|villai\w*)|v[ae]n(?:da+|na+|a+)(?>m n?nu|mnu|nnu|nu|m)+(?: \w+)? (?:sol+a(?:la|lai|ve ?illa\w*|villai\w*))|yaa?ru? son+a\w*(?: \w+){0,2} v[ae]n(?:da+|na+|a+)m?n*u?(?: son+[ea]\w*)?",
-    rf"{_MANA_HI}(?: (?:करने|भेजने|को|का|के लिए|तो|ही|भी|किया|की|कराया))* नहीं (?:किया|की|कराया|करवाया|बोला|कहा|था|हुआ)(?: (?:था|थी|है|मैंने|हमने))*|{_MANA_HI} (?:किया|की) (?:तो |ही )*नहीं(?: (?:था|है))?|नहीं (?:किया|की) (?:था |है )?{_MANA_HI}|"
-    rf"(?:मैंने|मैने|हमने)(?: (?:कभी|तो|ऐसा|किसी को|उसको|उनको))* नहीं (?:कहा|बोला)(?: (?:था|कि|की|कभी))* (?:मुझे |पार्सल |ऑर्डर )?(?:नहीं (?:चाहिए|लेना|लूँगा|लूंगा|लूँगी|लूंगी)|मत (?:भेज|ला)\S*|{_MANA_HI}\S*)|{_MANA_HI} किसने (?:किया|की)|"
-    rf"(?:कब|किसने (?:कहा|बोला|बताया|लिखा))(?: (?:कि|मैंने|मैने|हमने))* {_MANA_HI}(?: (?:किया|की|कर दिया|कहा|बोला))*|"
-    rf"வே(?:ண்டா|ணா)(?:ம்னு|ம்ன்னு|ம் ?என்று|ம் ?என)(?: \S+)? சொல்ல(?:ல(?![\u0BBE-\u0BCC])|லை|வில்லை|வே ?இல்ல)[\u0B80-\u0BFF]*|{_MARU}[\u0B80-\u0BFF]*(?: (?:அனுப்ப|செய்ய|பண்ண|கொடுக்க))?(?:ல(?![\u0B80-\u0BFF])|லை|லைங்க|லங்க|வில்லை|வே ?இல்ல)[\u0B80-\u0BFF]*|"
-    r"யார் சொன்ன[\u0B80-\u0BFF]*(?: \S+){0,2} வே(?:ண்டா|ணா)ம்[\u0B80-\u0BFF]*(?: சொன்ன[\u0B80-\u0BFF]*)?")
-
-# "Parcel chahiye mujhe": they want it, but do not say when.
-WANTS_IT = rx(r"(?:i|we) (?:still |do |really |just |also |would |will )*(?:want|need|take) (?:it|this|that|(?:the|my|this|that) (?:order|parcel|package|delivery|item|product))(?! (?:back|gone|to go|removed|cheaper))|"
-               r"(?:parcel|order|saa?maa?n|product) (?:to |toh |abhi |mujhe )?(?:chahiye|venum|vendum)|mujhe (?:to |toh |ye |yeh |wo )?chahiye|"
-               r"(?:enak+u|ennaku) (?:kandippa |adhu |athu |parcel |order )?(?:venum|vendum)",
-               r"(?:पार्सल|ऑर्डर|सामान) (?:तो |अभी |मुझे )?चाहिए|मुझे (?:तो |यह |ये )?चाहिए|(?:பார்சல்|ஆர்டர்|பொருள்|எனக்கு)\S* (?:கண்டிப்பா |இன்னும் |அது |பார்சல் |ஆர்டர் )?(?:வேணும்|வேண்டும்|வேணுங்க)")
+# "Why don't you bring it?" They want it.
+WHY_NOT_BRING = rx(
+    r"why (?:(?:do|did|have|has|are|is|can|could|will|would)(?:n'?t| not) (?:you|u|they|he|anyone|the \w+)|(?:do|did|have|has|are|is|can|will) (?:you|u|they|he|the \w+) not)"
+    r"(?: (?:just|simply|yet|even|people|guys))* (?:bring|brought|deliver|com(?:e|ing)|came|send|sent|attempt|dispatch|ship|reach|arriv)\w*|"
+    r"(?:delivery|parcel|order|saa?maa?n)?(?: ?(?:kyu+n?|kyo+n?)) (?:nah?i?n?|nhi) (?:kar|kr|la|bhej|aa|de|deliver kar) ?(?:rahe|rhe|raha|rahi|te|ta|ti|a rahe)(?: (?:ho|hai|hain))?",
+    "क्य(?:ों|ूँ|ूं) नहीं (?:कर|ला|भेज|आ|दे|डिलीवर कर) ?(?:रहे|रहा|रही|ते|ता)(?: (?:हो|हैं|है))?|ஏன் (?:கொண்டு ?வர|அனுப்ப|டெலிவரி பண்ண|வர) ?(?:மாட்டேங்கிறீங்க|மாட்டேங்குறீங்க|மாட்றீங்க|ல|லை)")
 
 # "Why was my order cancelled?" asks about a return; it does not ask for one.
 ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)(?![a-z])[^.!]*(?:cancel|return|refus)[^.!]*\?|agar (?:return|cancel)|"
@@ -322,7 +306,7 @@ NEW_TIME = rx(r"re-?schedul\w*|postpone\w*|prepone\w*|(?:change|shift|move|edit|
                r"(?:நேர|தேதி)\S* (?:\S+ )?(?:மாற்ற|மாத்த)|வே(?:று|ற) (?:ஒரு )?(?:நாள்|நேரம்|தேதி)|(?:இன்னொரு|மற்றொரு) நாள்")
 NOT_CHANGE = rx(r"(?:do not|don'?t|not|no need to|never) (?:(?:want|need|have) to )?(?:re-?schedule|postpone|change|shift|move)|"
                  r"(?:change|badal\w*|badl\w*|re-?schedule) (?:(?:kar\w*|ki (?:koi )?(?:zar|jar)[ou]+rat) )?(?:mat|nah?i?n?)|(?:nah?i?n?|mat|na) (?:change|badal\w*|badl\w*)|"
-                 r"maa?t+h?a+ ?(?:vendam|venam|venda|vendaam|theva ?illa\w*|dh?ee?nga)",
+                 r"maa?t+h?a+ ?(?:vendam|venam|venda|vendaam|theva ?illa\w*|(?:dh?|th)(?:ee?|ii?)nga)",
                  r"(?:बदल\S*|चेंज)(?: की (?:कोई )?ज\u093c?रूरत)? (?:मत|नहीं)|(?:मत|नहीं) (?:बदल|चेंज)|மா(?:ற்ற|த்த) ?(?:வேண்டாம்|வேணாம்|தேவையில்ல)|மா(?:ற்றா|த்தா)தீ[\u0B80-\u0BFF]*")
 _OLD = r"(?:old|earlier|previous|original|existing|booked|current)"
 _TIME = r"(?:one|day|time|timings?|slot|date|booking|schedule|plan)"
@@ -417,7 +401,7 @@ def _change_of_mind(u: Understanding, low: str) -> None:
         u.prepaid, u.pays_cash = not u.already_paid, False
     elif u.prepaid and CASH.search(later):
         u.prepaid, u.pays_cash = False, True
-    back = bool(RTO_STRONG.search(later) or RTO_WEAK.search(later) or NOT_NEEDED.search(later)) and not NOT_RTO.search(later)
+    back = bool(RTO_STRONG.search(later) or RTO_WEAK.search(later) or NOT_NEEDED.search(later) or dont_bring(later) == RETURN) and not NOT_RTO.search(later)
     timed = bool(find_day(later) or find_slot(later))
     if back and not timed and u.rto:
         u.day = u.slot = None
@@ -527,7 +511,8 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.wants_change = bool(CHANGE_IT.fullmatch(NOT_WORDS.sub("", NO_COMMA.sub("", low)).strip()))
     u.several_times = sum(bool(pattern.search(rest)) for pattern in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values())) > 1
     u.hour = named_hour(rest)
-    everything = without_what_happened(said := plainly(rest))
+    said, not_theirs = without_a_refusal_not_theirs(plainly(rest))  # "I never refused it", "who cancelled my order?"
+    everything = without_what_happened(said)
     happened = bool(waited) or everything != said  # "nobody came today" is no wish for today
     not_now = (later := LATER_THAN_NOW.sub(" ", everything)) != everything
     if not_now and (find_day(later) or find_slot(later)):
@@ -547,8 +532,6 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
         u.day, u.maybe_day = None, u.day  # "Aaj match kaun jeeta?" names a day but not for a delivery
     u.off_topic = bool(QUESTION.search(low)) and not (u.day or ABOUT_DELIVERY.search(low))
 
-    without = NEVER_REFUSED.sub(" ", rest)
-    never_refused, rest = without != rest, without
     u.keeps_order = bool(NOT_RTO.search(rest))
     without = OTHERS_NO.sub(" ", ASKS_ABOUT_RTO.sub(" ", NOT_RTO.sub(" ", STOP_PHRASE.sub(" ", rest))))  # "message mat bhejo" is not about the parcel
     if u.damaged:
@@ -556,18 +539,19 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     if not_now:
         without = LATER_THAN_NOW.sub(" ", without)  # "don't bring it now"
     kept, without = without, LEAVES_IT.sub(" ", NOT_CHANGE.sub(" ", without))  # nor is "cancel the change"
+    says_no = "" if u.refused or not_then or u.leave_with not in ("", IS_THERE) or u.about_call else dont_bring(without)  # "don't deliver it"
     if NOT_NEEDED.fullmatch(without.strip(" .,!")):
         u.not_needed = True  # what? agent.py knows what we had asked
     u.rto = not u.stop and bool(RTO_STRONG.search(without) or (
-        (RTO_WEAK.search(without) or NOT_NEEDED.search(without)) and not (u.day or u.slot or u.address or kept != without)))
+        (RTO_WEAK.search(without) or NOT_NEEDED.search(without) or says_no == RETURN) and not (u.day or u.slot or u.address or kept != without)))
     u.wrong_number = u.wrong_number and not (u.rto and A_GUESS.search(low))
     u.wants_it = bool(WANTS_IT.search(without) or NOT_LATE.search(low)) and not (u.rto or u.stop)  # "der mat karo": they want it, and soon
-    u.keeps_order = u.keeps_order or (never_refused and not u.rto)
+    u.keeps_order = u.keeps_order or (bool(not_theirs) and not u.rto)
     u.prepaid = bool(PREPAID.search(low)) and not NOT_PREPAID.search(low) and not u.already_paid
     u.pays_cash = bool(NOT_PREPAID.search(low) or (CASH_NOW.search(low) and not PREPAID.search(low)))
     _change_of_mind(u, low)
     if not (u.day or u.slot or u.any_time or u.rto or u.address or u.new_address or NOT_CHANGE.search(rest)):
-        u.new_time = not_then == "day" or no_hurry or not_now or bool(NEW_TIME.search(rest))
+        u.new_time = not_then == "day" or no_hurry or not_now or says_no == NOT_NOW or bool(NEW_TIME.search(rest))
         u.new_slot = not_then == "slot" and not u.new_time
 
     answer = NO_PROBLEM.sub(" yes ", SAME_TIME.sub(" ", GREETING.sub(" ", rest)))
@@ -579,13 +563,15 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
         u.leaves_it = "part"
     if YES.search(without_changes):
         answer = without_changes  # "yes, no changes"
-    u.no = bool(NO.search(answer)) and not (u.rto or never_refused)  # "no, I never refused it"
-    u.yes = (bool(YES.search(answer)) or u.keeps_order) and not u.no
+    u.no = bool(NO.search(answer)) and not (u.rto or not_theirs)  # "no, I never refused it"
+    u.yes = (bool(YES.search(answer)) or (u.keeps_order and not not_theirs)) and not u.no  # "I never refused it" is no yes to a day
     u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))
     u.keeps_order = u.keeps_order or u.wants_it or u.leave_with not in ("", IS_THERE) or bool(u.about_call)
     u.besides_yes = more_than_yes(without_changes) if u.yes or without_changes != answer else besides_yes(answer)
+    if COME_LATE.search(low) and u.slot == "evening":
+        u.besides_yes = u.besides_yes | {"late"}  # "yes, come late": they hear once more that this is the evening
     u.yes_first = u.yes and bool(YES.match(answer.strip(" ,.!-"))) and not (SAYS_NO.search(answer) or QUESTION.search(low))
-    besides_no = besides_yes(re.sub(rf"(?:{NO.pattern})[\u0B80-\u0BFF]*", " ", LATER_THAN_NOW.sub(" ", answer)))
+    besides_no = besides_yes(re.sub(rf"(?:{NO.pattern})[\u0B80-\u0BFF]*", " ", LATER_THAN_NOW.sub(" ", DONT_BRING.sub(" ", answer) if says_no else answer)))
     u.unknown = set() if asks_for_time or asks_if_it_came else {word for word in besides_no - HELLO if re.search(r"[^\W\d_]", word)}
     if (u.puzzling or (happened and not u.rto)) and (left := without_explanation(low)) != low and not (
             besides_yes(left) - HELLO - AND_SO - PLAIN_DELIVERY - (NOTHING_MORE if waited or TIMES.search(low) else set())):
@@ -595,6 +581,13 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
         u.waited = u.waited or only_time or for_nothing or bool(TIMES.search(low))
         asks_why = u.denies or (bool(waited) and bool(WHY.search(low)))
         u.about = "why" if asks_why and not u.is_request else ""  # "nobody called me": we only know what the courier reported
+    if not_theirs == ASKED:
+        u.besides_yes = u.besides_yes | {"?"}  # "yes who cancelled it": the answer first, and then their yes once more
+        u.about = u.about if u.is_request else "why"
+    if WHY_NOT_BRING.search(low) and not (u.about or u.is_request):
+        u.about, u.keeps_order, u.off_topic = "why", True, False  # "why don't you bring it?"
+    if (ASKS_IF_LATE.search(low) or ASKS_IF_LATE.search(text.lower())) and not (u.about or u.rto):  # "time pe aaoge na": _clean() takes the "na" away
+        u.about, u.keeps_order, u.off_topic = "exact_time", True, False  # "will it be late again?"
     if WHAT_HAPPENED.fullmatch(low):
         u.about, u.off_topic, u.unknown = "why", False, set()
     return u

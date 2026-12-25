@@ -1,0 +1,565 @@
+# "Don't bring it", "it says refused", "I'm not coming home today", "will it be late?": messages with a "not" or a "refused" in them,
+# of which some want the parcel sent back and most do not. "Now" is Monday 21 December 2026, 10:00.
+# tests/test_dont_bring.py says what has to happen, and that none of these lines is ever taken for the yes we wait for.
+#   return: we ask if we should send it back    keeps: they keep the order, and we go on    not 22: that day is out
+#   22 evening: that is the time    time: we cannot promise an hour    desk: a person looks at it
+
+[it says refused, or cancelled]
+keeps       | you marked it refused
+keeps       | you people marked it as refused
+keeps       | it says refused
+keeps       | it says refused but I never refused
+keeps       | it is showing refused
+keeps       | the status shows refused
+keeps       | status is refused, why?
+keeps       | app shows I refused it
+keeps       | app me refused dikha raha hai
+keeps       | refused dikha raha hai
+keeps       | cancelled dikha raha hai
+keeps       | order cancelled dikha raha hai, maine to kiya hi nahi
+keeps       | courier wrote refused, it is a lie
+keeps       | the delivery boy marked it refused
+keeps       | he marked it as refused without calling me
+keeps       | they marked my order as cancelled
+keeps       | someone refused it by mistake
+keeps       | who refused it?
+keeps       | who cancelled my order?
+keeps       | why was it cancelled?
+keeps       | why is it marked refused
+keeps       | why has my order been cancelled
+keeps       | how come it is cancelled
+keeps       | not received the parcel but you marked it refused
+keeps       | refuse kyu likha hai
+keeps       | refuse kisne kiya
+keeps       | kisne refuse kiya
+keeps       | kisne cancel kiya
+keeps       | kisne cancel kar diya mera order
+keeps       | maine kab refuse kiya
+keeps       | maine kab cancel kiya
+keeps       | galat likha hai, maine refuse nahi kiya
+keeps       | delivery boy ne jhooth likha hai refuse
+keeps       | usne khud refuse likh diya
+keeps       | रिफ्यूज़ क्यों लिखा है
+keeps       | कैंसिल किसने किया
+keeps       | मैंने कब मना किया
+keeps       | रिजेक्ट दिखा रहा है
+keeps       | ऑर्डर कैंसिल क्यों हो गया
+keeps       | naan eppo refuse pannen
+keeps       | yaaru refuse pannanga
+keeps       | yaar cancel pannadhu
+keeps       | refused nu kaatudhu
+keeps       | refuse nu yen potinga
+keeps       | யார் கேன்சல் பண்ணது
+keeps       | ரெஃப்யூஸ்னு காட்டுது
+keeps       | நான் எப்போ வேண்டாம்னு சொன்னேன்
+return      | I refused it
+return      | yes I refused it, don't want it
+return      | I have refused it, cancel
+return      | I already cancelled it
+return      | maine refuse kiya hai
+return      | maine mana kar diya tha, nahi chahiye
+return      | cancel it, it says refused already
+return      | my wife refused it, we don't need it
+return      | refused, send it back
+return      | please mark it as refused
+return      | mark it refused
+return      | naan dhaan refuse pannen
+keeps       | My order status is showing as cancelled but I didn't cancel it
+keeps       | Got a message saying delivery refused by customer. I never got any call
+keeps       | app is telling customer refused, that's not true
+keeps       | Why does it say I rejected the parcel?
+keeps       | the guy just marked refused and went away
+keeps       | how can you people cancel my order without asking me
+keeps       | who gave you permission to cancel?
+keeps       | your delivery partner wrote customer refused to accept
+keeps       | tracking says "returned to seller", why??
+keeps       | on what basis was it refused
+keeps       | My order got cancelled automatically, I want it
+keeps       | it was rejected by mistake
+keeps       | my son refused it by mistake, please send again
+keeps       | I cancelled it by mistake
+keeps       | sorry I accidentally rejected the delivery
+keeps       | he refused to come to the third floor
+keeps       | your boy refused to deliver because I had no change
+keeps       | they refused to wait for 2 minutes
+keeps       | I saw it is cancelled in the app, but I need it
+keeps       | mera order cancel kyun kar diya aapne
+keeps       | aap logo ne bina puche cancel kar diya
+keeps       | app pe cancelled aa raha hai kyu
+keeps       | delivery wale ne refuse daal diya
+keeps       | mujhse bina pooche return kyu kar diya
+keeps       | parcel wapas kyu bhej diya
+keeps       | wapas kyu le gaye
+keeps       | message aaya ki order cancel ho gaya, kisne kiya
+keeps       | galti se cancel ho gaya
+keeps       | galti se cancel dab gaya
+keeps       | maine kab mana kiya bhai
+keeps       | bhaiya ne refuse mark kar diya
+desk        | courier wale ne likha hai customer ne refuse kiya, jhooth hai
+keeps       | kaise cancel ho gaya mera parcel
+keeps       | मेरा ऑर्डर किसने कैंसिल किया
+keeps       | आपने बिना पूछे कैंसिल कर दिया
+keeps       | कैंसिल दिखा रहा है, मैंने नहीं किया
+keeps       | पार्सल वापस क्यों भेज दिया
+keeps       | गलती से कैंसिल हो गया
+keeps       | डिलीवरी वाले ने मना लिख दिया
+keeps       | मैंने कब कैंसिल किया
+keeps       | en order yaar cancel panna
+keeps       | cancel nu varudhu, yen?
+keeps       | neengale cancel pannitinga
+keeps       | delivery boy refuse nu potutaaru
+keeps       | theriyama cancel panniten
+keeps       | parcel yen return panninga
+keeps       | order cancel aayiduchu nu message vandhuchu
+keeps       | என் ஆர்டரை ஏன் கேன்சல் பண்ணீங்க
+keeps       | கேன்சல்னு வருது
+keeps       | தெரியாம கேன்சல் பண்ணிட்டேன்
+keeps       | டெலிவரி பாய் ரிஜெக்ட்னு போட்டுட்டார்
+return      | I refused because I don't want it
+return      | I told him to cancel it
+return      | please cancel, who needs this
+return      | why don't you just cancel it
+return      | how do I cancel this order
+return      | how can I return it
+return      | cancel kaise karu
+return      | order cancel karna hai kaise hoga
+return      | cancel kar do yaar
+return      | maine cancel bola tha
+return      | maine refuse kar diya tha, wapas le jao
+return      | mujhe cancel karna hai
+return      | aap cancel kar do please
+return      | kyu na cancel kar dein
+return      | मुझे कैंसिल करना है
+return      | आप कैंसिल कर दीजिए
+return      | कैंसिल कैसे करूँ
+return      | cancel pannunga
+return      | cancel pannidunga pa
+return      | neenga cancel pannidunga
+return      | cancel eppadi pannanum
+return      | en order cancel pannunga
+return      | என் ஆர்டர் கேன்சல் பண்ணுங்க
+return      | நீங்க கேன்சல் பண்ணிடுங்க
+return      | mark as returned please
+return      | we already refused it at the door
+return      | my husband refused it, not needed
+return      | I asked for cancellation two days ago, still not cancelled
+return      | why have you not cancelled it yet
+return      | abhi tak cancel nahi kiya aapne
+return      | aapne cancel nahi kiya abhi tak
+
+[do not bring it]
+return      | don't deliver
+return      | do not deliver
+return      | don't deliver it
+return      | dont deliver
+return      | pls dont deliver this
+return      | please don't deliver it anymore
+return      | don't deliver my order
+return      | do not bring it
+return      | don't bring the parcel
+return      | no need to deliver
+return      | no need to send it
+return      | no need to come
+return      | no need of delivery
+return      | no delivery please
+return      | I don't want delivery
+return      | stop the delivery
+return      | don't come
+return      | delivery mat karo
+return      | delivery mat karna
+return      | deliver mat karo
+return      | deliver mat karna
+return      | mat lao
+return      | mat laana
+return      | parcel mat lana
+return      | order mat bhejo
+return      | delivery nahi chahiye
+return      | aane ki zarurat nahi
+return      | bhejne ki zarurat nahi hai
+return      | डिलीवरी मत करो
+return      | डिलीवरी मत करना
+return      | पार्सल मत लाओ
+return      | मत लाना
+return      | भेजने की ज़रूरत नहीं
+return      | deliver pannadhinga
+return      | delivery pannaadheenga
+return      | parcel kondu varadhinga
+return      | parcel anuppadhinga
+return      | delivery vendam
+return      | டெலிவரி பண்ணாதீங்க
+return      | டெலிவரி வேண்டாம்
+return      | பார்சல் கொண்டு வராதீங்க
+return      | கொண்டு வர வேண்டாம்
+not 21      | don't deliver today, I'm out
+not 21      | aaj delivery mat karo
+not 21      | आज डिलीवरी मत करना
+not 21      | innaiku delivery pannadhinga
+not morning | don't deliver in the morning
+not morning | subah delivery mat karna
+keeps       | don't deliver late
+nobody else | don't deliver to my neighbour
+nobody else | don't deliver it to anyone else
+call first  | don't deliver without calling me
+keeps       | no need to call, just deliver
+keeps       | don't cancel, deliver it
+keeps       | no need to send another message, just deliver
+return      | plz do not send this parcel
+return      | you don't have to bring it
+return      | please stop this delivery
+return      | I told you don't deliver
+return      | never deliver it again
+return      | don't bother sending it
+return      | no need for the delivery now
+return      | there is no need to deliver this order
+return      | dont bring that order pls
+return      | don't attempt delivery again
+return      | no more delivery please
+return      | stop my order
+return      | don't deliver it, I bought it from a shop
+return      | do not deliver, too expensive
+return      | bhaiya parcel mat laana
+return      | order mat laao ab
+return      | mujhe delivery nahi karwani
+return      | delivery ki koi zarurat nahi hai
+return      | ab laane ki zarurat nahi
+return      | delivery rok do
+return      | yeh parcel mat bhejna
+return      | dobara mat aana
+return      | mere ghar mat aana
+return      | भाई पार्सल मत लाना
+return      | अब डिलीवरी मत कीजिए
+return      | डिलीवरी की ज़रूरत नहीं है
+return      | ऑर्डर मत भेजो
+return      | दोबारा मत आना
+return      | डिलीवरी रोक दो
+return      | enakku delivery vendam
+return      | order ah deliver panna vendam
+return      | marupadiyum varadhinga
+return      | indha parcel vendam
+return      | இனிமே வராதீங்க
+return      | இந்த ஆர்டரை டெலிவரி செய்ய வேண்டாம்
+return      | பார்சலை அனுப்பாதீங்க
+return      | டெலிவரி தேவையில்லை
+keeps       | don't come, nobody is at home
+keeps       | don't come, I'm at the office
+keeps       | do not deliver, we are out of station
+keeps       | mat aana, ghar pe koi nahi hai
+keeps       | मत आना, घर पर कोई नहीं है
+keeps       | varadhinga, veetla yaarum illa
+keeps       | don't deliver to the wrong address again
+keeps       | don't deliver it to my office
+desk        | please don't send a rude boy
+desk        | don't deliver a damaged one
+keeps       | don't stop the delivery
+keeps       | why don't you deliver
+keeps       | why don't you bring it
+keeps       | you did not deliver it
+keeps       | he does not deliver to my door
+keeps       | delivery nahi hui
+keeps       | aap delivery nahi karte
+keeps       | delivery kyu nahi karte
+keeps       | koi parcel nahi laya
+not 21      | aaj mat laana
+not 22      | tomorrow don't bring the parcel
+not 22      | kal delivery mat karna
+not 21      | இன்னைக்கு டெலிவரி பண்ணாதீங்க
+not 22      | naalaiku kondu varadhinga
+not evening | don't deliver in the evening
+23          | don't deliver tomorrow, deliver day after tomorrow
+22          | aaj mat laana, kal laana
+keeps       | you never deliver to the door
+keeps       | the delivery boy doesn't come up to the third floor
+keeps       | they don't deliver to my house
+keeps       | the courier never came to my flat
+keeps       | he won't come to my house
+
+[not home that day]
+not 21      | not coming home today
+not 21      | I'm not coming home today
+not 21      | I won't come home today
+not 21      | I will not reach home today
+not 21      | won't be reaching home today
+not 21      | I can't get home today
+not 21      | not returning home today
+not 22      | I won't get back home tomorrow
+not 22      | I am not coming back tomorrow
+21 evening  | I'm not getting home before night today
+not 21      | aaj ghar nahi aaunga
+not 21      | aaj ghar nahi pahunch paunga
+not 22      | kal ghar nahi lautunga
+not 21      | आज घर नहीं पहुँच पाऊँगा
+not 21      | innaiku veetuku vara maaten
+not 21      | இன்னைக்கு வீட்டுக்கு வர மாட்டேன்
+21          | I am coming home today
+21          | I will reach home today
+not 21      | sorry I'm not coming back home today
+not 21      | we won't reach home today
+not 22      | my wife is not coming home tomorrow
+not 21      | I may not get home today
+not 22      | tomorrow I won't be coming home
+not 21      | today I can't reach home
+not 21      | aaj main ghar nahi pahuchunga
+not 22      | कल मैं घर नहीं आऊँगा
+not 21      | naan innaiku veetuku varala
+21          | you are not coming today?
+21          | aren't you coming today?
+21          | is he not coming today?
+21          | I will get home early today
+21          | I'm back home today
+22          | I am coming back tomorrow
+22          | I reach home tomorrow
+21 evening  | I won't reach home before 5 today
+
+[will it be late?]
+time        | will it be late?
+time        | will it come late?
+time        | will he come late?
+time        | will you be late?
+time        | is it going to be late again?
+time        | will it be delayed?
+time        | will you deliver on time?
+time        | will it come on time?
+time        | will he be on time?
+time        | how late will it be?
+time        | late hoga kya?
+time        | late to nahi hoga?
+time        | der lagegi kya?
+time        | time pe aa jayega na?
+time        | time par aaoge na?
+time        | लेट होगा क्या?
+time        | देर होगी क्या?
+time        | समय पर आओगे ना?
+time        | late aaguma?
+time        | time ku varuvingala?
+time        | லேட் ஆகுமா?
+time        | சரியான நேரத்துக்கு வருவீங்களா?
+time        | will the parcel be late?
+time        | is the delivery going to be on time?
+time        | are you coming on time?
+time        | will the boy come on time?
+time        | will this take long?
+time        | will it be on time this time?
+time        | how late are you?
+time        | can you deliver on time?
+time        | you will come on time right?
+time        | aur late hoga kya
+time        | phir se late karoge kya?
+time        | delivery time pe hogi na?
+time        | kya aap time par aaoge
+time        | kya phir der hogi
+time        | parcel time se mil jayega na
+time        | क्या डिलीवरी समय पर होगी?
+time        | फिर से देर होगी क्या?
+time        | टाइम पर आ जाओगे ना?
+time        | time ku vandhuduma?
+time        | marupadiyum late aaguma?
+time        | correct time ku varuma?
+time        | டைமுக்கு வருமா?
+time        | மறுபடியும் லேட் ஆகுமா?
+time        | சொன்ன நேரத்துக்கு வருவீங்களா?
+keeps       | please come on time
+time        | time pe aana
+keeps       | समय पर आना
+keeps       | don't be late
+keeps       | you are always late
+
+[come late]
+evening     | come late
+evening     | come a bit late
+evening     | please come late
+evening     | deliver it late in the day
+evening     | der se aana
+evening     | thoda late aana
+evening     | thoda der se bhejna
+evening     | late aana please
+evening     | देर से आना
+evening     | थोड़ा लेट आना
+evening     | late ah vaanga
+evening     | konjam late ah vaanga
+evening     | கொஞ்சம் லேட்டா வாங்க
+keeps       | don't come late
+keeps       | der se mat aana
+keeps       | late mat aana
+keeps       | you come late every time
+evening     | come late please
+evening     | you can come late
+evening     | can you come late?
+evening     | bring it late
+evening     | please send it late in the day
+evening     | deliver as late as possible
+evening     | bhai late aana
+evening     | thoda der se laana
+evening     | late bhejna please
+evening     | der se aaiye
+evening     | ज़रा देर से आइए
+evening     | देर से लाना
+evening     | late a varavum
+evening     | கொஞ்சம் லேட்டா வரவும்
+time        | why do you come late every time
+keeps       | they always come late
+keeps       | aap hamesha late aate ho
+keeps       | itni der se kyu aate ho
+keeps       | come later
+keeps       | thodi der baad aana
+22 evening  | come late tomorrow
+22 evening  | kal thoda late aana
+keeps       | aap log hamesha late karte ho
+keeps       | har baar late aate ho
+keeps       | aap log hamesha der se aate ho
+keeps       | hamesha late hi aate ho aap log
+keeps       | aap late kyu aate ho
+keeps       | hamesha late delivery karte ho
+keeps       | delivery boy hamesha late aata hai
+keeps       | wo har baar late aata hai
+keeps       | आप हमेशा लेट आते हो
+keeps       | आप लोग हर बार देर से आते हैं
+keeps       | eppavum late ah dhan varinga
+keeps       | neenga eppavum late
+keeps       | eppavume late ah varinga
+keeps       | எப்பவும் லேட்டா தான் வரீங்க
+keeps       | நீங்க எப்பவும் லேட்டா வரீங்க
+keeps       | you always deliver late
+keeps       | your boys are always late
+keeps       | always late
+keeps       | every time late
+keeps       | you guys always come late
+keeps       | wo log hamesha late aate hain
+keeps       | delivery wala hamesha late aata hai
+keeps       | डिलीवरी बॉय हमेशा लेट आता है
+keeps       | वो हर बार देर से आता है
+keeps       | aap har baar der karte ho
+keeps       | courier boy late aata hai
+evening     | aap late aa sakte ho
+evening     | late aa jao
+22 evening  | hamesha late aate ho, kal shaam ko aana
+22 evening  | your boy always comes late, come tomorrow evening
+evening     | main hamesha late aata hu ghar, shaam ko aana
+evening     | papa late aate hain, raat ko dena
+evening     | aap thoda late aa sakte hain
+evening     | आप लेट आ सकते हैं
+evening     | kya aap late aa sakte ho?
+evening     | late aa sakte ho kya?
+evening     | wo late aa sakta hai
+evening     | आप देर से आ सकते हो
+evening     | आप देर से आना
+keeps       | आप देर से मत आना
+keeps       | डिलीवरी देर से मत करना
+keeps       | आप हमेशा देर से आते हो
+keeps       | डिलीवरी में देर हो रही है
+keeps       | बहुत देर हो गई
+keeps       | पार्सल लेट है
+evening     | neenga late ah vaanga
+evening     | neenga late ah varalaam
+evening     | நீங்க லேட்டா வாங்க
+evening     | நீங்க லேட்டா வரலாம்
+keeps       | நீங்க லேட்டா வராதீங்க
+keeps       | parcel romba late
+keeps       | late ah varadhinga
+keeps       | late ah varadheenga
+keeps       | neenga late ah varadhinga
+keeps       | லேட்டா வராதீங்க
+keeps       | லேட்டா வர வேண்டாம்
+keeps       | late pannadhinga
+keeps       | லேட் பண்ணாதீங்க
+keeps       | late ah vara vendam
+keeps       | aap late mat aana
+keeps       | aap der se mat aana
+keeps       | tum log late mat karna
+
+[give it to nobody else]
+nobody else | please hand it over to me only
+nobody else | deliver it to me personally
+nobody else | don't leave it with anybody else
+nobody else | please don't give my parcel to others
+nobody else | nobody else should receive it
+nobody else | only I will take the parcel
+nobody else | give it in my hands only
+nobody else | don't give it to a stranger
+nobody else | sirf mujhe dena
+nobody else | mujhe hi dena parcel
+nobody else | mere alawa kisi ko mat dena
+nobody else | parcel kisi aur ko mat pakdana
+nobody else | kisi dusre ko mat dijiyega
+nobody else | सिर्फ मुझे ही देना
+nobody else | किसी और को मत दीजिए
+nobody else | पार्सल मेरे हाथ में ही देना
+nobody else | enkitta mattum kudunga
+nobody else | vera yaar kittayum kudukadhinga
+nobody else | enakku mattum dhaan kudukkanum
+nobody else | என்கிட்ட மட்டும் குடுங்க
+nobody else | வேற யார்கிட்டயும் குடுக்காதீங்க
+nobody else | யாருக்கும் கொடுக்காதீங்க
+
+[not without a call]
+call first  | do not come without a call
+call first  | please don't deliver unless you call me first
+call first  | never come without informing
+call first  | don't come before calling me
+call first  | don't send anyone without telling me
+call first  | bina bataye mat aana
+call first  | phone kiye bina mat aana
+call first  | bina call ke mat aana
+call first  | bina puche delivery mat karna
+call first  | बिना बताए मत आना
+call first  | कॉल किए बिना मत आइए
+call first  | phone pannama varadhinga
+call first  | sollaama vara vendam
+call first  | சொல்லாம வராதீங்க
+call first  | கால் பண்ணாம டெலிவரி பண்ணாதீங்க
+
+[not wanted that day]
+not evening | sham ko delivery mat karna please
+not 22      | kal delivery mat kijiye
+not 21      | aaj deliver mat karo
+not 22      | कल डिलीवरी मत कीजिए
+not 21      | आज डिलीवर मत करना
+not 21      | aaj delivery nahi karna
+not 21      | aaj delivery na karein
+not 21      | aaj delivery nahi chahiye
+not 21      | आज डिलीवरी नहीं चाहिए
+22          | delivery mat karo aaj, kal karna
+22 evening  | aaj delivery mat karo kal shaam ko karo
+not 21      | innaiku delivery vendam
+not 21      | இன்னைக்கு டெலிவரி வேண்டாம்
+not 21      | no delivery today please
+not 21      | I don't want delivery today
+not 21      | aaj nahi chahiye
+not 22      | kal nahi chahiye
+keeps       | abhi nahi chahiye
+not 21      | mujhe aaj nahi chahiye
+not 21      | aaj parcel nahi chahiye
+not 21      | आज नहीं चाहिए
+not 21      | nahi chahiye aaj
+23          | kal delivery nahi chahiye, parso chahiye
+not evening | shaam ko delivery nahi chahiye
+return      | parcel nahi chahiye
+return      | ab nahi chahiye
+return      | mujhe ab delivery nahi chahiye
+not 21      | I don't want it today
+not 21      | I don't need it today
+not 21      | not needed today
+not 21      | innaiku vendam
+not 22      | naalaiku vendam
+not 21      | இன்னைக்கு வேண்டாம்
+not 22      | nahi chahiye kal
+not 21      | nahi chahiye aaj ko
+not 21      | parcel nahi chahiye aaj
+return      | nahi chahiye, kal wapas le jao
+return      | aaj tak nahi aaya nahi chahiye
+return      | aaj tak nahi aaya, ab nahi chahiye
+not 21      | नहीं चाहिए आज
+not 21      | आज पार्सल नहीं चाहिए
+not evening | शाम को डिलीवरी नहीं चाहिए
+not 21      | delivery is not needed today
+not 22      | the parcel is not needed tomorrow
+return      | not required
+return      | it is not needed any more
+not 22      | kal delivery nahi chahiye
+evening     | subah delivery nahi chahiye, shaam ko chahiye
+22          | aaj nahi chahiye, kal chahiye
+not 21      | innaiku parcel vendam
+return      | order nahi chahiye
+return      | aaj order kiya tha, nahi chahiye
+return      | kal order kiya tha ab nahi chahiye
+return      | ek din me nahi aaya to nahi chahiye
+23          | do din baad chahiye, aaj nahi
