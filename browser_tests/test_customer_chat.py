@@ -96,3 +96,11 @@ def test_it_fits_every_screen(desk, open_page, width):
 def test_the_front_page_answers(desk, open_page):
     page = open_page(desk.url)
     expect(page).to_have_title(re.compile("Dellivery"))
+    page.get_by_label("Answer as the customer").fill("don't come tomorrow, and leave it with the guard at gate 2")
+    page.keyboard.press("Enter")
+    expect(page.locator("#trace")).to_contain_text("Not Tuesday 22 Dec")
+    expect(page.locator("#trace")).to_contain_text("with the guard, gate 2")
+    page.get_by_label("Answer as the customer").fill("Wednesday evening")
+    page.keyboard.press("Enter")
+    expect(page.locator("#trace")).to_contain_text("Wednesday 23 Dec, evening")
+    expect(page.locator("#trace")).to_contain_text("Nothing, until the customer says yes")

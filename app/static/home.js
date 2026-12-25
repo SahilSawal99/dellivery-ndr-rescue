@@ -87,8 +87,11 @@ function drawTalk(waiting) {
 
 function trace(said) {
   const when = [said.day, said.slot].filter(Boolean).join(", ");
+  const not = (said.not || []).map((what) => `not ${what}`).join(", ");
+  const wish = WISH[said.wish] || [when, not].filter(Boolean).join(", ") || "No wish yet";
   const rows = [
-    ["Understood", WISH[said.wish] || when || "No wish yet"],
+    ["Understood", wish[0].toUpperCase() + wish.slice(1)],
+    ...(said.for_the_courier ? [["For the courier", said.for_the_courier]] : []),
     ["Language", NAMES[said.language]],
     ["Read by", said.by === "reader" ? "our own small reader" : "fixed rules"],
     ["In the TMS", said.would.length ? "A real chat would write it now. This page does not." : "Nothing, until the customer says yes"],

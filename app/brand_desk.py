@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 from . import agent
 from .agent import NEEDS_DESK, OPTED_OUT, RESOLVED, Order, suggestions
 from .brands import ACTIONS, STANDARD, Answer, Rules, one_line, tidy
+from .dates import SLOTS
 from .db import BrandSettings, Conversation
 from .desk_core import DeskCore, NotAllowed, iso
 from .reader import system_prompt
@@ -150,8 +151,11 @@ class BrandDesk(DeskCore):
         day = state["day"] and date.fromisoformat(state["day"])
         wish = ("stop" if step.status == OPTED_OUT else "person" if step.status == NEEDS_DESK else "return" if state["rto"]
                 else "online" if state["prepaid"] else "address" if state["address"] else "day" if day or state["slot"] else "")
+        does_not_suit = [what if what in SLOTS else f"{day_name(date.fromisoformat(what[:10]), 'en')} {what[11:]}".strip()
+                         for what in state.get("refused", ())]
         return {"says": " ".join(step.replies) or (say("opted_out", language) if step.status == OPTED_OUT else ""), "language": language,
-                "wish": wish, "day": day_name(day, "en") if day else "", "slot": state["slot"] or "",
+                "wish": wish, "day": day_name(day, "en") if day else "", "slot": state["slot"] or "", "not": does_not_suit,
+                "for_the_courier": "; ".join(filter(None, (state.get("leave_with"), state.get("about_call")))),
                 "by": "reader" if step.reading and step.reading.intent != "unclear" else "rules",
                 "asks_for_yes": state["awaiting"] == "confirm" and not step.writes, "would": [action for action, _ in step.writes],
                 "answers": [] if step.writes else suggestions(order, state, step.status, language)}
