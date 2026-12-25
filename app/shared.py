@@ -66,7 +66,8 @@ class Locks:
                 time.sleep(pause)
                 pause = min(0.5, pause * 1.5)
             self._held[name] = token
-            self._start_beating()
+            if str(self.db.engine.url) != "sqlite://":  # one in memory (evals/) can be seen by its own thread only
+                self._start_beating()
             try:
                 yield
             finally:
