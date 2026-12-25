@@ -254,6 +254,9 @@ def test_flat_9_is_not_nine_o_clock():
 
 
 @pytest.mark.parametrize("text, cash", [("I will pay in cash", True), ("cash dunga", True), ("online nahi karna", True), ("cash only", True),
+                                        ("hey I'll be paying in cash", True), ("payment will be in cash", True), ("cash me dena hai", True),
+                                        ("cash me payment kar sakta hu?", True), ("paid in cash already", False),
+                                        ("I don't want to pay cash", False), ("not paying in cash", False), ("can I avoid paying cash?", False),
                                         ("I can't pay cash", False), ("cash nahi hai", False), ("don't have cash, will pay online", False)])
 def test_paying_in_cash(text, cash):
     assert understand(text).pays_cash is cash

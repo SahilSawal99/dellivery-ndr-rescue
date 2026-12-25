@@ -143,7 +143,8 @@ NOT_MEANT = rx(
     rf"{_DONE}(?> (?:it|this|that|the|my|order|parcel|delivery|package|was|got|already|just|only)(?![a-z]))* (?:by|in|due to|out of|because of)(?: an?| some| my)? {_MISTAKE}|"
     rf"(?:mistakenly|accidentally|wrongly|falsely|unknowingly|unintentionally|incorrectly|(?:by|in) {_MISTAKE})(?> (?:i|we|it|my|the|order|parcel|was|got|has|have|been|just|he|she|they)(?![a-z]))* (?:{_DONE}|(?<=got )cancel)(?: (?:it|this|that|the \w+|my \w+))?|"
     rf"(?:he|she|they|you|(?:(?:the|your|that|this|delivery|courier) ){{0,3}}(?:courier|boy|guy|man|person|driver|rider|agent|fellow|partner)(?: (?:boy|guy|man|person|agent|partner))?)(?: (?:has|had|have|just|simply|also|again|even|always|directly))* "
-    r"refus(?:ed|es|ing) to (?!(?:take|accept|receive|collect) (?:it|this|that|the (?:parcel|order|package|delivery)|my (?:parcel|order|package))(?![a-z]))\w+(?> (?:it|me|us|up|here|there|upstairs|inside|in|to|the \w+|my \w+)(?![a-z]))*|"
+    r"(?:refus(?:ed|es|ing) to (?!(?:take|accept|receive|collect) (?:it|this|that|the (?:parcel|order|package|delivery)|my (?:parcel|order|package))(?![a-z]))\w+(?> (?:it|me|us|up|here|there|upstairs|inside|in|to|the \w+|my \w+)(?![a-z]))*|"
+    r"refused(?= ?(?:[.,;!?]|$|(?:because|bcoz|coz|cuz|as|since|and|but|saying)(?![a-z]))))|"
     rf"{_GALTI}(?: (?:mer[aei]|order|parcel|ko|maine|mene|humne|kisi ne|usne|unhone|button|hi))* {_NO_H} (?:ho|hu[ai]|kiya|kia|k[a]?r (?:diya|dia|di)|likh\w*|bol (?:diya|dia)|dab\w*|mark\w*)(?![a-z]){_DID_H}|"
     rf"{_NO_H}(?: (?:order|ko|toh|to|hi|maine|mene|usne))* {_GALTI}(?: (?:ho|hu[ai]|kiya|kia|k[a]?r (?:diya|dia)|dab\w*)(?![a-z]))?{_DID_H}|"
     rf"(?:thappaa?|theri(?:y|i)?a+ma+l?|by mistake)(?: (?:order|parcel|ah|a|naan|en))* {_NO_TL}(?: ?ah)? (?:pan+it\w*|pan+i\w*en|pan+en|a+chu|aa?(?:gi|yi)?du?chu)",

@@ -301,6 +301,24 @@ TEXT = {
         "hinglish": "Maine courier ke liye note kar liya hai ki aane se pehle call karein, par iska vaada nahi kar sakta.",
         "hi": "मैंने कूरियर के लिए नोट कर लिया है कि आने से पहले कॉल करें, पर इसका वादा नहीं कर सकता।",
         "ta": "வருவதற்கு முன் அழைக்கும்படி கூரியருக்குக் குறிப்பு எழுதியுள்ளேன், ஆனால் உறுதி சொல்ல முடியாது."},
+    "bring_change": {
+        "en": "I have noted for the courier that you need {change}, but I cannot promise it.",
+        "hinglish": "Maine courier ke liye note kar liya hai ki aapko {change} chahiye, par iska vaada nahi kar sakta.",
+        "hi": "मैंने कूरियर के लिए नोट कर लिया है कि आपको {change} चाहिए, पर इसका वादा नहीं कर सकता।",
+        "ta": "உங்களுக்கு {change} தேவை என்று கூரியருக்குக் குறிப்பு எழுதியுள்ளேன், ஆனால் உறுதி சொல்ல முடியாது."},
+    "change": {"en": "change", "hinglish": "chhutta", "hi": "छुट्टा", "ta": "சில்லறை"},
+    "change_for": {"en": "change for Rs {much}", "hinglish": "Rs {much} ka chhutta", "hi": "Rs {much} का छुट्टा", "ta": "Rs {much}-க்கு சில்லறை"},
+    "in_change": {"en": "Rs {much} in change", "hinglish": "Rs {much} chhutta", "hi": "Rs {much} छुट्टा", "ta": "Rs {much} சில்லறை"},
+    "or_pay_online": {
+        "en": "To pay the Rs {amount} online instead, write \"{words}\".",
+        "hinglish": "Rs {amount} online dene ke liye \"{words}\" likhein.",
+        "hi": "Rs {amount} ऑनलाइन देने के लिए \"{words}\" लिखें।",
+        "ta": "Rs {amount} ஆன்லைனில் செலுத்த \"{words}\" என எழுதுங்கள்."},
+    "no_cash_needed": {
+        "en": "With online payment you need no cash at the door.",
+        "hinglish": "Online payment mein darwaze par cash ki zaroorat nahi.",
+        "hi": "ऑनलाइन भुगतान में दरवाज़े पर कैश की ज़रूरत नहीं।",
+        "ta": "ஆன்லைனில் செலுத்தினால் வாசலில் பணம் தேவையில்லை."},
     "nobody_else": {
         "en": "I have noted for the courier to give it to nobody else.",
         "hinglish": "Maine courier ke liye note kar liya hai ki parcel kisi aur ko na dein.",

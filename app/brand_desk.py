@@ -155,7 +155,7 @@ class BrandDesk(DeskCore):
                          for what in state.get("refused", ())]
         return {"says": " ".join(step.replies) or (say("opted_out", language) if step.status == OPTED_OUT else ""), "language": language,
                 "wish": wish, "day": day_name(day, "en") if day else "", "slot": state["slot"] or "", "not": does_not_suit,
-                "for_the_courier": "; ".join(filter(None, (state.get("leave_with"), state.get("about_call")))),
+                "for_the_courier": "; ".join(filter(None, map(state.get, ("leave_with", "about_call", "about_change")))),
                 "by": "reader" if step.reading and step.reading.intent != "unclear" else "rules",
                 "asks_for_yes": state["awaiting"] == "confirm" and not step.writes, "would": [action for action, _ in step.writes],
                 "answers": [] if step.writes else suggestions(order, state, step.status, language)}

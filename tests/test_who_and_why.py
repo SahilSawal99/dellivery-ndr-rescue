@@ -309,7 +309,9 @@ def test_nobody_came_is_written_down_and_we_go_on(chat):
     assert "They say that nobody came or called." in story(c)
 
 
-@pytest.mark.parametrize("text", ["wo parcel wapas le gaya", "he took the parcel back", "वो पार्सल वापस ले गया", "பார்சலை திரும்ப எடுத்துட்டு போயிட்டார்"])
+@pytest.mark.parametrize("text", ["wo parcel wapas le gaya", "he took the parcel back", "वो पार्सल वापस ले गया", "பார்சலை திரும்ப எடுத்துட்டு போயிட்டார்",
+                                  "वो वापस चला गया", "कूरियर वाला वापस चला गया था", "लड़का लेकर चला गया",
+                                  "your rider refused", "the delivery man refused because he was late"])
 def test_what_the_courier_did_with_it_is_no_wish_for_a_return(chat, text):
     c = chat()
     c.says(text)

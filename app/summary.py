@@ -97,6 +97,9 @@ def _story(c: Conversation, writes: Sequence[TmsWrite], first_told: datetime | N
     if call := c.state.get("about_call"):
         said.append("They want a call before the courier comes." if call == CALL_FIRST else "They need no call before the courier comes.")
 
+    if (change := c.state.get("about_change")) and "prepaid" not in c.state["done"]:
+        said.append(f"They need {change} at the door.")
+
     if about := c.state.get("about_courier"):
         said.append(f"They say that {'the courier was rude or asked for more money' if about == RUDE else 'nobody came or called'}.")
 

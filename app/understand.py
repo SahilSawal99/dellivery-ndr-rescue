@@ -98,6 +98,7 @@ class Understanding:
     about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why" and "exact_time"
     leave_with: str = ""                 # "with the guard", "at the gate": who should take the parcel, or NOBODY_ELSE
     about_call: str = ""                 # CALL_FIRST or NO_CALL: "call me before you come"
+    about_change: str = ""               # "change for Rs 500", if the courier should bring that. agent.py looks for it, before all else
     waited: bool = False                 # "I've been waiting for 4 days", "nobody came again"
 
     @property
@@ -127,7 +128,7 @@ class Understanding:
 
 # -- language -----------------------------------------------------------------
 
-HINGLISH = rx("hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar|haan|kya|karo|kar|kiya|"
+HINGLISH = rx("chh?utt[ae]|khull[ae]|hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar|haan|kya|karo|kar|kiya|"
                "bhej|bhejo|bhej do|mein|mai|ghar|chahiye|mat|aaj|theek|thik|bhaiya|bhai|abhi|wapas|galat|"
                "paas|toh|raha|rahe|mera|mujhe|tum|aap|kaun|ek|accha|acha|sahi|lunga|lungi|baje|tha|thi|"
                "wala|karna|aana|aao|jao|dena|nahi tha|ji|hoon|hu|aur|lekin|somvar|shaniwar|ravivar|"
@@ -135,7 +136,7 @@ HINGLISH = rx("hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar
                "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye|"
                "bahut|bohot|ga?ya|ga?yi|ga?ye|hua|hui|mila|mili|aaya|aayi|aaye|itn[aei]|maine|humne|hamara|hamare|hamari|kuch|phir|dobara|tak|liye|rahi|karke|dein|"
                "maaf|zaroor|bol|bola|bolo|batana|pehle|baad|ko|wal[ei]|walon|unko|usko|isko|chh?od(?:na|o)?|hamesha|har ba+r|aa?t[aei] (?:ho|hai|hain)|kart[aei] (?:ho|hai|hain)")
-TAMIL_ROMAN = rx(r"naalai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|apo|pan+uren|panren|panlaam?a?|anup+u\w*|vaangi\w*|konjam|kammi|ennaku|thappu|maathanum|maathunga|"
+TAMIL_ROMAN = rx(r"naalai\w*|(?:s|ch)ill?arai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|apo|pan+uren|panren|panlaam?a?|anup+u\w*|vaangi\w*|konjam|kammi|ennaku|thappu|maathanum|maathunga|"
                   r"pakkathula|pesanum|nandri|romba|podhum|kidaikka\w*|kodunga|sonna\w*|idhu|adhu|venumnga|pannalaam|anna(?:i)?ku|vendam|venum|vendum|seri|aama|aamam|illai|"
                   r"\w+a+(?:dh|th)(?:ee?|ii?)nga\w*|v[ae]r[ae]|ya+ruk+\w*|sol+a+ma\w*|pan+a+ma\w*|ev+[ae]?l+[ao]v?u?|neram\w*|aagum\w*|varuv\w+|k[ou]dunga|en ?kit+a|"
                   "innaiku|indru|vaanga|anuppunga|enaku|enakku|mathiyam|marunaal|"
@@ -282,17 +283,19 @@ WHY_NOT_BRING = rx(
 
 # "Why was my order cancelled?" asks about a return; it does not ask for one.
 ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)(?![a-z])[^.!]*(?:cancel|return|refus)[^.!]*\?|agar (?:return|cancel)|"
-                            r"(?:boy|courier|driver|guy|agent) (?:has |have )?refused|अगर (?:वापस|रद्द)")
+                            r"(?:boy|courier|driver|rider|guy|agent|man|person|partner|executive|fellow) (?:has |have |had |just )?refused|अगर (?:वापस|रद्द)")
 
 PREPAID = rx(r"upi|u p i|you (?:pee|pi) (?:eye|aa?i)|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|bhej\w* (?:do |dijiye )?link|(?:credit|debit) card|net ?banking|prepaid|"
               r"online (?:hi |la |le |mein |me |se )*(?:pay\w*|paise|kar\w*|de\w*|le (?:lo|lena|lijiye)|lelo)|(?:mobile|phone) (?:se|la) (?:pay\w*|paise)|link (?:de\w*|do|anup\w*)|pay\w* (?:\w+ )?online|(?:by|with|se) card|card se",
               r"ऑनलाइन|यूपीआई|यू पी आई|யு பி ஐ|पेटीएम|गूगल पे|फोनपे|लिंक|(?:मोबाइल|फोन|फ़ोन|कार्ड) से (?:\S+ )?(?:पेमेंट|भुगतान|पे |पैसे)|லிங்க்|ஆன்லைன|யுபிஐ|யூபிஐ|ஜிபே|கூகுள் பே")
 NOT_PREPAID = rx(r"(?:not|no|never|n'?t) (?:\w+ )?interest(?:ed)? in (?:an? |the |doing |making |paying )*(?:online|upi|prepaid|card|digital)(?: pay\w*)?|"
                   r"(?:online|upi|prepaid)(?: pay\w*)? (?:me|mein|la|ku|ke liye) (?:\w+ )?(?:interest(?:ed)?|viruppam|ishtam) (?:nah?i?n?|nhi|illa\w*)|"
-                  r"cash (?:mein |me |hi )?(?:pay|de|du|dunga|dungi|denge|hi)(?! nah)(?: (?!nah)\w+)?|(?<!not )(?<!n't )(?<!cant )(?<!wont )(?<!dont )pay (?:in |by |with )?cash|cash only|"
+                  r"cash (?:(?:mein|me|hi) ){0,2}(?:pay|payment|de|dena|deni|du|dunga|dungi|denge|hi)(?! nah)(?: (?!nah)\w+)?|(?<!not )(?<!n't )(?<!cant )(?<!wont )(?<!dont )(?:pay|paying|payment)(?: (?:is|will be|would be|only))? (?:in |by |with |through )?cash(?! on)|cash (?:me|mein)$|cash only|"
                   r"cash\w* (?:kudu\w*|tharen|tharom)|(?:can'?t|cannot|can not|won'?t|don'?t|do not|no|not) (?:want to )?(?:pay |do |have )?(?:online|upi|prepaid)(?: pay\w*)?|"
                   r"online (?:pay\w* )?nah?i?n?.*|upi nah?i?n?.*|no need (?:for|of|to send)(?: (?:the|a|any))? (?:link|online|upi)|(?:do not|don'?t) (?:need|want|send)(?: me)?(?: (?:the|a|any))? link|link (?:mat|na) \w+|link ki (?:z|j)aru?rat nah?i",
                   r"(?:कैश|नकद) (?:में |ही )?(?:दूँगा|दूंगा|दूँगी|दूंगी|देंगे|दे दूँ|दे दूं)|(?:கேஷ்|கேஷா|பணமா) (?:கொடு|தர|குடு)|ऑनलाइन (?:\S+ ){0,3}?(?:नहीं|मत)|ஆன்லைன\S* (?:\S+ ){0,3}?(?:முடியாது|வேண்டாம்|இல்ல)")
+
+NO_CASH = rx(r"(?:not|never|no|cannot|(?:do|does|did|ca|wo|would|could|is|are|am)n'?t|without|avoid|instead of|rather than)(?: (?:want|wanna|like|prefer|wish|able|going|planning|willing))?(?: to)?(?: be)? (?:pay|paying|do|doing|have|use|using)(?: (?:in|by|with|the|any))* cash")
 
 # "Actually no, I'll arrange cash": no word against paying online, but that is what it means after "can I pay online?".
 _WILL = r"(?: ?(?:'ll|will|can|shall|'ve|have|'d|would|am|'m|now|also|just|already|definitely|surely|rather|prefer to|like to|try to|going to|gonna|go and|managed to))*"
@@ -581,7 +584,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.wants_it = bool(WANTS_IT.search(without) or NOT_LATE.search(low)) and not (u.rto or u.stop)  # "der mat karo": they want it, and soon
     u.keeps_order = u.keeps_order or (bool(not_theirs) and not u.rto)
     u.prepaid = bool(PREPAID.search(low)) and not NOT_PREPAID.search(low) and not u.already_paid
-    u.pays_cash = bool(NOT_PREPAID.search(low) or (CASH_NOW.search(low) and not PREPAID.search(low)))
+    u.pays_cash = bool(NOT_PREPAID.search(low) or (CASH_NOW.search(low) and not PREPAID.search(low))) and not NO_CASH.search(low)
     _change_of_mind(u, low)
     if not (u.day or u.slot or u.any_time or u.rto or u.address or u.new_address or NOT_CHANGE.search(rest)):
         u.new_time = not_then == "day" or no_hurry or not_now or says_no == NOT_NOW or bool(NEW_TIME.search(rest))

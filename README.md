@@ -45,7 +45,7 @@ Only when `EVAL_HOOKS_ENABLED=true`, as on the live site:
 
 | | Result, 25 December 2026 |
 |---|---|
-| Tests, on SQLite, PostgreSQL and in a real browser | More than 8,900, all passed. Every push runs them |
+| Tests, on SQLite, PostgreSQL and in a real browser | More than 9,600, all passed. Every push runs them |
 | The brief's 300 sample conversations | 300 right, also with a third of the TMS's answers failing |
 | **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code. In our own reviews **70 of 82**, then **160 of 187** and **147 of 160** |
 | **320 single messages at first sight**, in four sets | **89.8%, 80.0%, 40.6%, 85.0%** right. After the fixes: 94.4% |

@@ -191,10 +191,9 @@ class Service(Bookings, Outcomes, Retention):
                 if is_trick(text):
                     self._event(s, c, "SUSPICIOUS_MESSAGE", "it gives orders to a machine, so no AI was asked")
                     self.monitor.count("suspicious")
-                if state.get("leave_with") != c.state.get("leave_with"):
-                    self._event(s, c, "WISH_FOR_THE_COURIER", state["leave_with"])
-                if state.get("about_call") != c.state.get("about_call"):
-                    self._event(s, c, "WISH_FOR_THE_COURIER", state["about_call"])
+                for wish in ("leave_with", "about_call", "about_change"):
+                    if state.get(wish) != c.state.get(wish):
+                        self._event(s, c, "WISH_FOR_THE_COURIER", state[wish])
                 if state.get("about_courier") != c.state.get("about_courier"):
                     self._event(s, c, "ABOUT_THE_COURIER", state["about_courier"])
                 c.ai_cost_usd += (reading and reading.cost) or 0

@@ -72,7 +72,7 @@ def test_a_case_that_solves_itself_is_not_late(chat, desk, monkeypatch):
     ("the TMS gave no payment link", "no_link"),
     ("no reply after one reminder", "no_reply"),
     ("went quiet halfway", "went_quiet"), ("wrote after the booked time", "after_booking"), ("wants a call before the delivery", "after_booking"),
-    ("wants it given to nobody else", "after_booking"),
+    ("wants it given to nobody else", "after_booking"), ("wants change at the door", "after_booking"),
     ("says it is already paid", "claim"), ("?", "other")])
 def test_every_note_has_a_reason(note, code):
     assert reason_of(note) == code

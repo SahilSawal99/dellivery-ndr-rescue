@@ -37,7 +37,7 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 8,997 passed on SQLite (one more needs PostgreSQL), 8,998 on PostgreSQL |
+| Unit and integration tests | 9,622 passed on SQLite (one more needs PostgreSQL), 9,623 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
 | **Every message we have, at 24 points of a chat,** and 6,000 random chats (`evals.robust`) | 212,139 answers and 2,497 writes: no crash, no silence, nothing written without a yes |
 | **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |
@@ -97,6 +97,7 @@ These were found last, so there is only a "before" and a "now", and the second i
 | An opt-out in new words | 71 | 40 | 68. The other three hear "Reply STOP" |
 | "Don't message, just bring it": an opt-out would lose the parcel | 30 | 9 | 30 |
 | "Tomorrow before 1 in the afternoon", "tomorrow morning, I leave for work after lunch" | 179 | 80 | 179 |
+| "Bring change for 500", "mere paas sirf 500 ka note hai" (I only have a 500 note) | 224 | 0 | 224. Of 95 written after the rules, 67 at first sight |
 
 ## Days and hours that do not suit
 

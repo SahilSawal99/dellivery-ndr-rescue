@@ -55,7 +55,8 @@ def test_other_wishes(web, text, wish):
 @pytest.mark.parametrize("text, refused, note", [
     ("don't come tomorrow", ["Tuesday 22 Dec"], ""), ("not tomorrow evening", ["Tuesday 22 Dec evening"], ""), ("शाम को मत आना", ["evening"], ""),
     ("leave it with the guard at gate 2, tomorrow evening", [], "with the guard, gate 2"),
-    ("give it to flat 14 and call me before you come", [], "at flat 14; call before coming"), ("tomorrow evening", [], "")])
+    ("give it to flat 14 and call me before you come", [], "at flat 14; call before coming"), ("tomorrow evening", [], ""),
+    ("bring change for 500, but not tomorrow", ["Tuesday 22 Dec"], "change for Rs 500")])
 def test_what_does_not_suit_and_what_the_courier_should_know(web, text, refused, note):
     said = tried(web, text)
     assert (said["not"], said["for_the_courier"]) == (refused, note)

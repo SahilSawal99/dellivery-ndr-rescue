@@ -1,0 +1,370 @@
+# What customers write when they pay in cash and have only a large note, and what only sounds like it.
+# "Now" is Monday 21 December 2026, 10:00, and Rs 399 are to be paid. tests/test_small_change.py says what has to happen.
+
+[bring change: the plan, what the courier should know, the message]
+# English
+day | change for Rs 500 | bring change for 500
+day | change for Rs 500 | Please bring change for 500
+day | change | can you bring change?
+day | change | please bring change
+day | change for Rs 500 | I only have a 500 note
+day | change for Rs 500 | i have only 500 rs note, send change
+day | change for Rs 2000 | I have a 2000 rupee note, please carry change
+day | change for Rs 500 | do you have change for 500?
+day | change | will the delivery boy have change?
+day | Rs 101 in change | ask him to bring 101 rupees change
+22 morning | change | tomorrow morning, and tell the courier to carry change
+22 evening | change for Rs 500 | bring change for 500, come tomorrow evening
+day | change | I don't have change
+day | change | I don't have exact change
+day | change for Rs 500 | I have a 500 rupee note only
+day | change for Rs 500 | pls carry change of Rs 500
+day | change for Rs 500 | Need change for Rs. 500
+day | change for Rs 500 | change for 500 please
+day | change for Rs 500 | the courier had no change for 500
+day | change | he didn't have change
+day | change for Rs 500 | last time he had no change for my 500 note
+day | change | your guy never carries change
+22 | change | come tomorrow with change
+23 evening | change for Rs 2000 | Wednesday evening, and please keep change for 2000 ready
+day | change for Rs 500 | will he have change for a 500 rupee note
+day | change | ask the delivery guy to keep some change with him
+day | change | should I keep exact change or will he have change?
+22 evening | change for Rs 500 | tomorrow evening is fine but i have only a 500 note
+day | change | I have no loose cash
+day | change | no change with me
+day | change | Carry loose change please
+day | change for Rs 500 | I will pay with a 500 rupee note
+22 | change for Rs 500 | I have 500 rupee notes only, come tomorrow
+day | change | does the courier carry change?
+day | change | Make sure he has change
+day | change for Rs 500 | make sure the delivery person carries change for 500
+22 morning | change for Rs 500 | Come tomorrow morning. I only have 500 rupee note, so bring change.
+day | change | i dont have exact amount
+day | change | Can I get change from the delivery boy?
+day | change for Rs 500 | Can you give me change for 500?
+day | Rs 100 in change | bring 100 rs change
+day | change for Rs 500 | I need change for five hundred
+day | change for Rs 500 | I've got just one 500 rupee note, will that be ok?
+23 | change for Rs 500 | Come on Wednesday, bring change for ₹500
+day | change for Rs 2000 | change for Rs.2,000 needed
+day | change | kindly inform the courier to bring sufficient change
+# Hinglish
+day | change for Rs 500 | 500 ka chutta le aana
+day | change | chutta lekar aana
+day | change | khulle paise le aana
+day | change for Rs 500 | kya aapke paas 500 ka chutta hai?
+day | change | mere paas chutta nahi hai
+day | change for Rs 500 | mere paas sirf 500 ka note hai
+22 evening | change for Rs 500 | kal shaam ko aana, 500 ka khulla lana
+day | change | bhaiya chhutta lete aana
+day | change for Rs 500 | 500 ke note ka chutta chahiye
+day | change | delivery boy ko bolna change leke aaye
+day | change | change lekar aana please
+day | change for Rs 2000 | mere paas 2000 ka note hai, change le aana
+day | change | chutta hoga kya aapke paas?
+22 | change for Rs 500 | kal aa jao, par 500 ka change rakhna
+day | change for Rs 500 | 500 ka note dunga, chutta rakhna
+day | change | pichli baar uske paas chutta nahi tha
+day | change | courier wale ke paas change nahi tha
+day | change | chhutte paise laana
+day | change | khulla nahi hai mere paas
+day | change for Rs 500 | 500 ka chhutta milega?
+day | change for Rs 500 | sirf 500 ka note hai ghar pe
+23 morning | change | parso subah aana aur chhutta bhi lana
+day | change for Rs 500 | unko bolo 500 ka chutta saath laye
+day | change for Rs 500 | mujhe 500 ka chutta chahiye hoga
+day | change | ladke ko bolna khulle rakhe
+day | change | change nahi hai mere paas
+day | change | delivery wale ke paas khulle honge?
+day | change for Rs 500 | bas 500 ka note pada hai
+day | change | chillar nahi hai mere paas
+day | change for Rs 500 | 500 ka change hai kya?
+day | change for Rs 100 | 100 rupaye ka chutta le aana
+day | Rs 101 in change | 101 rupaye chutta le aana
+day | change for Rs 500 | paanch sau ka chutta laana
+22 evening | change for Rs 500 | haan kal shaam theek hai, 500 ka chhutta lete aaiyega
+# Hindi
+day | change for Rs 500 | 500 का छुट्टा ले आना
+day | change | छुट्टे पैसे लेकर आना
+day | change for Rs 500 | मेरे पास 500 का नोट है, छुट्टा लाइए
+day | change | मेरे पास छुट्टा नहीं है
+day | change | खुल्ले पैसे ले आइएगा
+day | change for Rs 500 | क्या आपके पास 500 का छुट्टा है?
+day | change | छुट्टा होगा क्या?
+22 evening | change for Rs 500 | कल शाम आ जाइए, 500 का छुट्टा लेते आइएगा
+day | change for Rs 500 | मेरे पास सिर्फ़ 500 का नोट है
+day | change for Rs 500 | पाँच सौ का छुट्टा लाना
+day | change | डिलीवरी वाले को बोलना छुट्टा लेकर आए
+day | change | उसके पास छुट्टा नहीं था
+day | change | कूरियर वाले के पास छुट्टे नहीं थे
+day | change | चेंज लेकर आना
+22 morning | change | कल सुबह आना और खुल्ले रखना
+day | change for Rs 2000 | 2000 का नोट है, छुट्टा चाहिए
+day | change for Rs 500 | मुझे 500 का छुट्टा चाहिए
+day | change | खुले पैसे नहीं हैं मेरे पास
+day | change for Rs 500 | 500 के छुट्टे मिलेंगे?
+day | change | छुट्टा रखिएगा भैया
+23 | change for Rs 500 | परसों आइए, मेरे पास बस 500 का नोट है
+day | change for Rs 500 | मैं ५०० का नोट दूँगा
+# Tamil
+day | change | சில்லறை கொண்டு வாங்க
+day | change for Rs 500 | 500 ரூபாய்க்கு சில்லறை கொண்டு வாங்க
+day | change for Rs 500 | என்கிட்ட 500 ரூபா நோட்டு தான் இருக்கு
+day | change | சில்லறை இருக்குமா?
+day | change | என்கிட்ட சில்லறை இல்லை
+22 evening | change | நாளைக்கு சாயங்காலம் வாங்க, சில்லறை எடுத்துட்டு வாங்க
+day | change for Rs 500 | 500க்கு சில்லறை இருக்கா?
+day | change | டெலிவரி பையன்கிட்ட சில்லறை இருக்குமா
+day | change | அவர்கிட்ட சில்லறை இல்லை
+day | change | போன தடவை அவர்கிட்ட சில்லறை இல்ல
+day | change for Rs 500 | ஐநூறு ரூபாய்க்கு சில்லறை வேணும்
+day | change | சில்லறை கொண்டு வர சொல்லுங்க
+day | change for Rs 2000 | 2000 ரூபாய் நோட்டு மட்டும் தான் இருக்கு, சில்லறை கொண்டு வரவும்
+22 morning | change for Rs 500 | நாளை காலை வாங்க, 500 ரூபாய் நோட்டு தான் இருக்கு
+day | change | சில்லறை தருவீங்களா?
+day | change | சேஞ்ச் கொண்டு வாங்க
+day | change for Rs 500 | 500 ரூபாய் நோட்டு தருவேன், சில்லறை வேண்டும்
+# Tamil in Latin letters
+day | change | sillarai kondu vaanga
+day | change for Rs 500 | 500 ku chillarai irukka
+day | change for Rs 500 | enkitta 500 note dhaan iruku, change kondu vaanga
+day | change | change irukuma?
+day | change | enkitta sillarai illa
+22 morning | change | naalaiku kaalaila vaanga, sillarai eduthuttu vaanga
+day | change | delivery boy kitta change irukkuma
+day | change for Rs 500 | 500 rubai note mattum dhaan iruku
+day | change for Rs 500 | sillarai venum 500 ku
+day | change | avarkitta change illa
+day | change for Rs 500 | 500 ku change kondu vara sollunga
+22 evening | change for Rs 500 | naalaiku saayangalam vaanga, 500 ku sillarai kondu vaanga
+# Written after the rules, to see what they do not know yet (docs/testing.md has that figure)
+day | change for Rs 500 | bhai 500 ka khula hoga na? mere paas aur kuch nahi
+day | change for Rs 500 | hi, pls ask ur boy to carry change for 500 i dont have small notes
+day | change | Is it possible for the rider to bring some change along?
+day | change for Rs 500 | i got only one five hundred note at home
+day | change | your delivery person said he doesn't have change and went away
+day | change | he was asking for exact change which i did not have
+22 | change for Rs 500 | deliver tomorrow, 500 note is there with me so bring change
+day | change for Rs 2000 | 2000 note chalega? change hai?
+day | change | chutte paise rakhna saath me please
+day | change | chhutta nhi tha isliye wapas chala gaya
+day | change for Rs 500 | mere pas 500 ka hi note h bhai chutta leke bhejna
+22 evening | change | kal shaam 6 baje bhejo aur unko bolna chutta leke jaye
+day | change for Rs 500 | 500 ka khulla mil jayega kya delivery wale se
+day | change | चिल्लर साथ में लेकर आना
+day | change for Rs 500 | पाँच सौ का नोट है भैया, छुट्टे ले आना
+day | change | पिछली बार छुट्टे की वजह से वापस चला गया था
+22 | change | कल आना और छुट्टा जरूर लाना
+day | change | सामने वाले के पास चेंज नहीं था
+day | change for Rs 500 | ५०० का खुल्ला लेते आना
+day | change for Rs 500 | 500 ரூபாய் தான் இருக்கு, மீதி சில்லறை கொண்டு வாங்க
+day | change | சில்லறை இல்லைன்னு திரும்பி போயிட்டார்
+day | change | வரும்போது சில்லறை எடுத்துட்டு வர சொல்லுங்க
+22 evening | change for Rs 500 | நாளைக்கு சாயங்காலம் வாங்க, 500 நோட்டுக்கு சில்லறை வேணும்
+day | change for Rs 500 | anna 500 rs note iruku sillara konduvanga
+day | change | sillarai illanu solli thirumbi poitaru
+day | change for Rs 500 | 500 rubaiku sillarai irukuma anna
+day | change | konjam sillarai eduthutu vara sollunga
+day | change for Rs 500 | Bring 500 change
+day | change for Rs 500 | need 500 change pls
+day | change for Rs 500 | Do u hv change of 500?
+day | change | The boy didn't have any change with him last time
+day | change | courier guy didnt have change so he left
+day | change | I will not have exact change
+day | change | not having change right now
+day | Rs 101 in change | keep 101 rs change ready
+day | Rs 101 in change | please send 101 rupees change with the delivery boy
+day | change for Rs 500 | I'm going to give a 500 rupee note so carry the balance
+day | change for Rs 500 | will pay with 500 note, need change
+day | change for Rs 500 | can he break a 500?
+day | change for Rs 1000 | bring change for 1000
+day | change | Kindly carry sufficient change, thanks
+day | change | change hona chahiye delivery boy ke paas
+day | change for Rs 500 | bhaiya se bolna 500 ka change lekar aaye
+23 morning | change for Rs 500 | wednesday morning ok, only have 500 note though
+22 morning | change for Rs 500 | tomorrow 10 am, change for 500 needed
+day | change | khula paisa nahi hai
+day | change | mere paas khule paise nahi hai
+day | change | chutta problem hai mere paas
+day | change for Rs 500 | 500 ka change rakhiyega apne paas
+day | change for Rs 500 | cash me 500 ka note hai mere paas
+day | change for Rs 500 | hey I'll be paying in cash, got a 500 note, does ur guy keep change?
+day | change | exact change is not there with me
+day | change | Your rider refused because he couldn't give me change
+day | change for Rs 200 | I've got a 200 rupee note, hope he can return the balance
+day | change | please make sure whoever comes is carrying change
+day | change | will change be available with him?
+day | change for Rs 500 | what if I only have a 500? will he have change
+22 evening | change for Rs 500 | Yes tomorrow evening works, he should carry change for 500
+day | change for Rs 2000 | I just have 2000 rs note, can he manage change?
+day | change | need small change
+day | change | I am out of change
+day | change | ran out of loose cash, he should bring some
+day | change for Rs 500 | mere pass 500 ka note h chutta milega kya
+day | change | bhaiya chhutta le ke aana iss baar
+day | change | us din chutte nahi the uske paas
+day | change for Rs 500 | 500 k chutte le aaiyega plz
+day | change | khulle nahi milte yahan, aap le aana
+day | change for Rs 500 | 500 ka note chalega na
+22 morning | change for Rs 500 | kal subah aa jana 500 ka change leke
+day | change | delivery boy ko bolo change rakhe
+day | change | chhuta nahi tha to wapas le gaya
+day | change | chutta lana mat bhulna
+day | change for Rs 500 | bas ek 500 ka note hai aur kuch nahi
+day | change | bina chutte ke mat aana
+day | change for Rs 500 | छुट्टा है क्या 500 का?
+day | change | भैया छुट्टे लेकर आना इस बार
+day | change for Rs 500 | मेरे पास 500 का ही नोट है
+day | change | खुल्ले नहीं हैं, आप ले आना
+22 evening | change for Rs 2000 | कल शाम को आ जाना, 2000 का छुट्टा रखना
+day | change | डिलीवरी बॉय के पास चेंज होना चाहिए
+day | change for Rs 500 | 500 रुपये का नोट दूँगी, बाकी पैसे ले आना
+day | change | छुट्टे न होने की वजह से पार्सल वापस चला गया
+day | change for Rs 500 | என்கிட்ட 500 நோட்டு தான் இருக்கு, சில்லறை கிடைக்குமா
+day | change | சில்லறை எடுத்துட்டு வர மறக்காதீங்க
+day | change | கையில சில்லறை இல்ல
+22 evening | change for Rs 500 | நாளைக்கு சாயங்காலம் வாங்க, ஐநூறுக்கு சில்லறை கொண்டு வாங்க
+day | change | அன்னைக்கு பையன்கிட்ட சில்லறை இல்ல
+day | change for Rs 500 | ஒரே ஒரு 500 ரூபாய் நோட்டு இருக்கு
+day | change for Rs 500 | 500 rupees note dhan iruku, sillarai iruka
+day | change | sillarai kondu vara solunga anna
+day | change | sillarai illama eppadi, neenga eduthutu vaanga
+22 morning | change for Rs 500 | nalaiku kaalaila vaanga 500 ku chillarai venum
+day | change | delivery anna kitta sillarai iruntha nalla irukkum
+
+[they pay online then, or do not want it]
+online | I only have a 500 note, can I pay online?
+online | I don't have change, send me the payment link
+online | he had no change, so I will pay by UPI
+online | chutta nahi hai, online kar deta hu
+online | mere paas sirf 500 ka note hai, UPI kar du?
+online | मेरे पास छुट्टा नहीं है, ऑनलाइन कर दूँ?
+online | என்கிட்ட சில்லறை இல்ல, ஆன்லைன்ல கட்டுறேன்
+online | sillarai illa, gpay pannidaren
+return | I don't have change, just cancel the order
+return | chutta nahi hai, wapas bhej do
+return | छुट्टा नहीं है, ऑर्डर कैंसिल कर दो
+online | chutta nahi hota hamesha, scanner bhej do main scan kar dunga
+online | no change so can i just upi
+online | he never has change. let me pay online
+online | छुट्टे का झंझट है, ऑनलाइन ले लो
+online | dont have change, will do upi
+online | change nahi hai toh online de deta hu
+online | 500 का छुट्टा नहीं है, यूपीआई कर दूँ?
+online | சில்லறை இல்ல, ஜிபே பண்றேன்
+
+[no wish for change]
+change the address
+change for tomorrow
+any change?
+no changes
+change it to 5
+change to 500081
+I have exact change
+I will keep exact change ready
+I'll keep change ready, come tomorrow
+I'll pay cash
+can you change the date?
+can I change it later?
+do you have any change in the timing?
+I need a change of address
+need to change the day
+there is a change in plan
+no need to bring change
+I have change now
+he can keep the change
+I kept the change ready, come tomorrow
+the address has changed
+please note, I am home after 5
+note down my new number
+500 rupees is too much
+I arranged change for 500, come tomorrow
+I am fine with the change
+bring it on the 24th, no change in address
+have you changed the date
+I got the change done at the shop, come tomorrow
+the change you made is right
+main chutti pe hu
+kal chutti hai, kal aao
+meri chhutti Thursday ko hai
+gate khulla hai, andar aa jana
+dukaan khuli rahegi kal
+parcel khula hua tha
+address change karna hai
+change kar do
+date change ho sakta hai?
+chutta hai mere paas
+chutta karwa liya hai, aa jao
+chutte ki zaroorat nahi
+main chutta rakhunga
+note kar lo
+500 ka note de diya tha usko
+ab khulle hai mere paas, kal aana
+कल छुट्टी है
+मेरी छुट्टी है, कल आ जाओ
+गेट खुला है
+पता चेंज करना है
+मेरे पास छुट्टा है
+छुट्टे पैसे रखूँगा
+छुट्टे की ज़रूरत नहीं
+नोट कर लीजिए
+पार्सल खुला हुआ था
+சில்லறை கடை பக்கத்துல
+சில்லறை வேண்டாம்
+சில்லறை ரெடியா வச்சிருக்கேன்
+என்கிட்ட சில்லறை இருக்கு
+sillarai vachiruken
+sillarai kadai pakkathula
+sillarai vendam
+aaj chutta nahi hai, kal aana
+I don't have change today, come on Wednesday
+my wife will give the exact change
+chutte paise ready hai, bhej do
+I have the change ready now
+change my delivery to thursday
+will there be any change in delivery date?
+there's been a change, come on Thursday
+what if I need to change something later
+aaj chutti hai, ghar pe hu
+kal office ki chutti hai to kal hi bhej do
+khula rakha hai gate, aa jao
+the colour should not change
+I noted it, thanks
+note: call me when you reach
+sillarai ready, vaanga
+சில்லறை இருக்கு, வாங்க
+கடையில சில்லறை மாத்திட்டேன், வாங்க
+मेरे पास छुट्टे हैं, आ जाओ
+छुट्टी के दिन आना
+no change required, thank you
+exact cash ready hai
+change of plans, come on Wednesday
+please change the slot to evening
+nothing has changed, same address
+I'd like to change my number
+don't change anything
+my number has not changed
+I will get change from the shop, come tomorrow
+i've exact 399 with me
+delivery ka time change nahi hoga kya
+address mein koi change nahi hai
+chhutti ke din hi ghar pe rehta hu
+kal chhutti nahi hai, shaam ko aao
+ghar khula hai aa jao
+gate khula nahi hoga, call karna
+मेरी छुट्टी नहीं है कल, शाम को आना
+पता नहीं बदला है
+time change பண்ணுங்க
+address change illa
+sillarai iruku, vaanga
+the box was open and the seal broke
+note the landmark, near SBI ATM
+he broke the seal, I want a return
+let us not change
+it should not change
+we will not change it
+don't change
+why did it not change
+he said he will bring the balance and vanished
+he said he will return the change and never came
