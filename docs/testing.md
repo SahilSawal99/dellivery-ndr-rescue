@@ -15,7 +15,7 @@ python -m evals.review                                       # 673 conversations
 python -m evals.ai_eval                                      # 320 held-out messages, without and with our own reader; --live adds the AI model
 python -m evals.unclear                                      # 120 unclear messages, with every reader we have
 python -m evals.unseen                                       # 400 more, and 347 questions about a brand's rules
-python -m evals.robust                                       # every message we have at 24 points of a chat, and 6,000 random chats
+python -m evals.robust                                       # every message we have at 25 points of a chat, and 6,000 random chats
 python -m evals.by_language                                  # each language by itself; fails below its floor
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
 python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
@@ -37,9 +37,9 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 9,622 passed on SQLite (one more needs PostgreSQL), 9,623 on PostgreSQL |
+| Unit and integration tests | 9,626 passed on SQLite (one more needs PostgreSQL), 9,627 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
-| **Every message we have, at 24 points of a chat,** and 6,000 random chats (`evals.robust`) | 212,139 answers and 2,497 writes: no crash, no silence, nothing written without a yes |
+| **Every message we have, at 25 points of a chat,** and 6,000 random chats (`evals.robust`) | 229,908 answers and 2,533 writes: no crash, no silence, nothing written without a yes |
 | **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |

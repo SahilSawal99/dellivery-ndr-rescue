@@ -135,10 +135,11 @@ The evening of 24 December, on the live version `6c47e3a`, with 82 new conversat
 
 | | Gap | Now |
 |---|---|---|
-| 1 | "I never refused it", as the answer to our summary, booked the delivery without a yes to the day | They hear the day once more. `evals.robust` now plays every message we have at 24 points of a chat |
+| 1 | "I never refused it", as the answer to our summary, booked the delivery without a yes to the day | They hear the day once more. `evals.robust` now plays every message we have at 25 points of a chat |
 | 2 | "its its its its ..." kept the server busy for minutes: 42 patterns could read the same words in two ways | None can, and a test tries every pattern of the app |
 | 3 | "Don't message, just come tomorrow" was an opt-out. After one, the TMS books nothing more, so the parcel was lost | We go on, and say how to stop the messages. "Never message me again" is still an opt-out, and the desk sees what else they wanted |
 | 4 | "Bina phone kiye mat aana" (do not come without calling) was noted for the courier as the opposite | Read right, in all 15 wordings of our list |
 | 5 | "Deliver it", without a day, was not understood in 60 of 100 wordings | All 100 lead to the question for a day. New wordings will still be missed |
 | 6 | At "Which landmark is near you?" every sentence was saved, also "I told you already" | Only a place is |
 | 7 | Tags and orders to a machine could stand in a saved address | They are taken out |
+| 8 | "In Telugu please", as the third message in a row that got us no further, brought in a person but left our question open. An "ok" to "a person will look at it" then booked the day. A random chat of `evals.robust` found it | The question is dropped, as whenever a person takes over, and the check now looks for that in every answer |

@@ -1,6 +1,6 @@
 """
 Nothing that a customer writes may break the agent. This is a part of `python -m evals.robust`, which does all of it in about a
-minute: here every message we know comes at one point of a conversation, there at all 24.
+minute: here every message we know comes at one point of a conversation, there at all 25.
 """
 import pytest
 
@@ -26,6 +26,7 @@ def test_the_check_finds_what_it_looks_for():
     asks = agent.new_state() | {"awaiting": "confirm"}
     assert robust.unfit(agent.Step(["Please confirm: . Is this correct?"]), asks) == "a half-empty text"
     assert robust.unfit(agent.Step(["Is this correct?"]), asks) == "a question about nothing" and robust.unfit(agent.Step(), asks) == "silent"
+    assert robust.unfit(agent.Step(["A person will look at it."], status="needs_desk"), asks | {"day": "2026-12-22"}).startswith("with a person")
     tuesday = {"date": "2026-12-22", "slot": "evening"}
     assert robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, evening")
     assert not robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, morning")

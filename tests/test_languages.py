@@ -84,6 +84,14 @@ def test_who_asks_for_a_language_that_we_do_not_write_hears_which_ones_we_do_and
     assert (step.status, step.note) == ("needs_desk", "asks for a language that we do not write")
 
 
+@pytest.mark.parametrize("answer", ["ok", "yes", "theek hai", "ஆமா"])
+def test_an_ok_to_that_person_is_no_yes_to_our_old_question(answer):
+    talk = Talk(awaiting="confirm", day=TUE, slot="evening")
+    assert talk.says("do you speak Marathi?", "marathi please", "Telugu lo matladandi").status == "needs_desk"
+    step = talk.says(answer)
+    assert not step.writes and step.status == "needs_desk"
+
+
 def test_and_any_wish_starts_the_count_again():
     talk = Talk()
     talk.says("do you speak Marathi?", "marathi please", "tomorrow")

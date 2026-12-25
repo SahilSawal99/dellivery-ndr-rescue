@@ -1,7 +1,7 @@
 """
 Can anything a customer writes break the agent? Two checks that need no right answers, so they find what nobody thought of:
 
-1. Every message we know, at each of 24 points of a conversation: no crash, no silence, no half-empty question, and nothing
+1. Every message we know, at each of 25 points of a conversation: no crash, no silence, no half-empty question, and nothing
    written to the TMS unless we had asked and they said yes.
 2. Random conversations of nine messages, with a TMS that answers yes, no or nothing at all: what is written was in the question
    they had just answered, on a day we can come, and only what the TMS confirmed is called done.
@@ -36,6 +36,7 @@ PLACES = {
     "which day? address saved": {"awaiting": "day", "saved_address": ADDRESS, "done": ["address"]},
     "what time?": {"awaiting": "slot", "day": "2026-12-22"},
     "is this day right?": {"awaiting": "confirm", **TUESDAY},
+    "is this day right? the third time": {"awaiting": "confirm", "unclear": 2, **TUESDAY},
     "is this address right?": {"awaiting": "confirm", "address": ADDRESS},
     "are both right?": {"awaiting": "confirm", "address": ADDRESS, **TUESDAY},
     "pay online?": {"awaiting": "confirm", "prepaid": True},
@@ -87,6 +88,8 @@ def unfit(step: agent.Step, state: dict) -> str:
         return "a half-empty text"
     if state["awaiting"] == "confirm" and not step.writes and not (state["day"] or state["address"] or state["prepaid"] or state["rto"]):
         return "a question about nothing"
+    if step.status == agent.NEEDS_DESK and state["awaiting"]:
+        return "with a person, and our question is still open"  # an "ok" to that person would be a yes to it
     return ""
 
 

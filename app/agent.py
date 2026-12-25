@@ -271,6 +271,7 @@ def _in_their_language(order: Order, state: dict, asked: str, lang: str, rules: 
     if not rules.writes(asked):
         state["unclear"] += 1
         if state["unclear"] >= MAX_UNCLEAR:
+            hand_over(state)
             return _to_desk(lang, "asks for a language that we do not write")
         return _tell(order, state, say("our_languages", lang, languages=language_names(rules.languages, lang)), lang, rules)
     if "rto" in state["done"]:
