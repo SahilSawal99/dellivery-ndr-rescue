@@ -98,6 +98,7 @@ TALKING = rx(r"i|you|me|he|she|they|we|will|please|pls|plz|call|ring|come|send|d
               "मुझे|मैं|आप|भेज|दीजिए|यहाँ|यहां|यहीं|நான்|என்ன|அனுப்ப|வாங்க|இங்க")
 # "This is the 2nd time", "he had to climb 3 floors", "she is 70 years old": none of these numbers is a house.
 HOW_OFTEN = re.compile(rf"(?<![\w/.-])\d{{1,3}} ?(?:st|nd|rd|th)? ?(?:{COUNTED}|floors|flights|stairs|storeys|rooms|members|kids|children|minutes?|mins?|kms?|met(?:er|re)s?)(?![a-z])")
+CAME = rx(r"when|while|until|came|went|rang|stops?|takes?|took", "आया|आए|आये|வந்தா|வந்தப்ப|போனப்ப")
 HERE = set("""
     here there over itself place now nowadays currently these days abhi ab aajkal yahan yahin yaha yahi idhar isi wahan wahin waha wahi vahan vahin udhar usi us jagah pe par ko hi soon fast jaldi asap kripya
     अब अभी आजकल यहाँ यहां यहीं इधर इसी इस वहाँ वहां वहीं उधर उसी उस जगह को पर पे
@@ -206,6 +207,8 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
                     continue
                 if has_day:
                     digits = re.search(r"\d", A_DATE.sub(" ", CLOCK.sub(" ", low)))  # "on Friday after 5" has no house number
+                if digits and not names_a_house(low) and (TALKING.search(low) or STORY.search(low) or CAME.search(low)):
+                    continue  # "my neighbour on the 3rd floor will take it"
                 # Once an address has started, later parts belong to it: "Flat 302, Shanti Nivas, Andheri".
                 goes_on = bool(chosen) and (chosen[-1] == len(pieces) - 2 and chosen[-1] >= first if complete else True)
                 if (digits and not complete) or not has_day and (named or (goes_on and not TALKING.search(low))):

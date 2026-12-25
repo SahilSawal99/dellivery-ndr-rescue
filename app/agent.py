@@ -34,7 +34,7 @@ from .agreed import (
     fits,
 )
 from .brands import ACTIONS, STANDARD, Answer, Rules
-from .correct import corrected, in_this_address, named_details, named_place
+from .correct import corrected, in_this_address, named_details, named_place, says_again
 from .guard import is_trick
 from .leave_with import CALL_FIRST, IS_THERE, NOBODY_ELSE, SOMEBODY
 from .masking import is_private, mask, mask_names
@@ -243,6 +243,8 @@ def _with_corrections(order: Order, state: dict, text: str, u: Understanding) ->
     if (u.day or u.refused) and not u.address and (state["day"] or state["awaiting"] in ("day", "slot", "change")):
         return u  # "the 23rd, not the 22nd" is about the day
     known = state["address"] if state["address"].get("line1") else state.get("saved_address") or {}
+    if (left := says_again(text, known.get("line1", ""))) is not None:  # "yes, flat 12, B wing" is a yes
+        return replace(understand(left, brand=order.brand, city=order.city), language=u.language)
     fixed, rest = corrected(text, known, asked_number=state["awaiting"] == "unit")
     if not fixed:
         street = u.address.get("line1", "")
@@ -511,7 +513,9 @@ def _ask_for(order: Order, state: dict, parts: set[str], lang: str, is_serviceab
         state["slot"] = None
     if "day" in parts:
         state["day"] = None
-    if parts & {"unit", "number"}:
+    if "detail" in parts:
+        state["awaiting"] = "what"  # the wing or the floor: which one is right?
+    elif parts & {"unit", "number"}:
         state["awaiting"] = "unit"
     elif parts & {"time", "day"}:
         state["awaiting"] = "slot" if state["day"] else "day"

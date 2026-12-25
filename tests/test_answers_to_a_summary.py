@@ -98,6 +98,70 @@ def test_what_is_no_correction_of_the_address_leaves_it_alone():
     assert [text for text in lists("corrections.txt")["no correction"] if corrected(text, known)[0]] == []
 
 
+# -- the wing, the floor, the lane -----------------------------------------------------------------------------------------
+
+WITH_A_WING = "Flat 12, 2nd floor, B Wing, Lotus Heights, Hill Road, near City Hospital, 400050"
+
+
+@pytest.mark.parametrize("text", [
+    "yes, B wing", "yes flat 12, B wing", "haan 2nd floor hai", "yes, 2nd floor, B wing", "ok flat 12, 2nd floor, b wing",
+    "haan ji, B wing, flat 12"])
+def test_a_yes_that_says_the_wing_again_is_a_yes(text):
+    asked = Asked("ADDRESS_ISSUE", WITH_A_WING)
+    before = asked.state["address"]
+    [(what, written)] = asked.says(text).writes
+    assert what == "address" and before.items() <= written.items()
+
+
+@pytest.mark.parametrize("text", [
+    "yes, C wing", "yes flat 12, C wing", "flat 12, B wing", "haan 3rd floor", "yes, B wing, but my father will decide"])
+def test_a_yes_with_another_wing_or_no_yes_at_all_is_none(text):
+    assert not Asked("ADDRESS_ISSUE", WITH_A_WING).says(text).writes
+
+
+@pytest.mark.parametrize("text", [
+    "main gate is closed at night", "the B wing guard will take it", "B wing ka guard le lega", "the lift stops at the 5th floor only",
+    "my neighbour on the 3rd floor will take it", "which floor did you write?", "a block away from the station", "we live in a tower",
+    "main 22 ko aaunga", "main 5 baje aaunga", "come after 2 din", "2 baar aaye the", "the 2nd, not the 3rd", "wait a sec", "2 mins",
+    "I was on the 5th floor when he came", "he went to the 3rd floor and came back", "I have an exam in block C", "this is the 2nd time"])
+def test_who_only_mentions_a_floor_or_a_gate_changes_no_address(text):
+    asked = Asked("ADDRESS_ISSUE", WITH_A_WING)
+    before = deepcopy(asked.state["address"])
+    assert not asked.says(text).writes and asked.state["address"] == before
+
+
+@pytest.mark.parametrize("text, line1", [
+    ("makan no 45, gali no 3, shiv mandir ke paas, 400038", "makan no 45, gali no 3"),
+    ("मकान नंबर 45, गली नंबर 3, शिव मंदिर के पास, 400038", "मकान नंबर 45, गली नंबर 3"), ("flat 7, sector 9, 400038", "flat 7, sector 9")])
+def test_a_house_in_a_lane_with_its_pincode_is_another_address(text, line1):
+    asked = Asked("ADDRESS_ISSUE", WITH_A_WING)
+    asked.says(text)
+    assert asked.state["address"]["line1"] == line1 and asked.state["address"]["pincode"] == "400038"
+
+
+@pytest.mark.parametrize("text", ["send it with 2 people", "3rd party ko mat dena", "it was 2 km away", "2 parcel aane the"])
+def test_what_they_only_count_is_no_house_number(text):
+    asked = Asked("ADDRESS_ISSUE", WITH_A_WING)
+    before = deepcopy(asked.state["address"])
+    assert not asked.says(text).writes and asked.state["address"] == before
+
+
+def test_a_complaint_with_an_age_and_three_floors_goes_to_a_person_and_into_no_address():
+    asked = Asked("ADDRESS_ISSUE", WITH_A_WING)
+    step = asked.says("Your fellow shouted at my mother because she asked him to climb 3 floors. She is 70 years old. Very bad behaviour")
+    assert step.status == "needs_desk" and not step.writes and not asked.state["address"]
+
+
+@pytest.mark.parametrize("text", [
+    "you forgot the wing", "floor nahi likha", "wing is wrong", "gali number galat hai", "wrong floor", "विंग लिखना भूल गए", "மாடி எழுதல"])
+def test_whoever_misses_the_wing_is_asked_which_one(text):
+    asked = Asked("ADDRESS_ISSUE", WITH_A_WING)
+    before = deepcopy(asked.state["address"])
+    assert not asked.says(text).writes and asked.question.startswith("what?") and asked.state["address"] == before
+    asked.says("C wing")
+    assert asked.question.startswith("confirm? line1=Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road")
+
+
 # -- "No", and then what is wrong ---------------------------------------------------------------------------------------
 
 DAY, SLOT = "day=2026-12-23", "slot=evening"

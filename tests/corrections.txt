@@ -316,6 +316,70 @@ Thilagar Theru dhaan | Flat 3, Gokulam Illam, Thilagar Theru | = | =
 திலகர் ரோடு | பிளாட் 3, கோகுலம் இல்லம், திலகர் ரோடு | = | =
 எல்லாம் சரி, ஆனா தெரு பெயர் திலகர் தெரு | பிளாட் 3, கோகுலம் இல்லம், திலகர் தெரு | = | =
 
+# The wing, the floor, the tower, the lane: each one replaces its own kind, or is put where it belongs.
+[Flat 12, Lotus Heights, Hill Road, near City Hospital, 400050]
+You didn't write the wing. It is C wing | Flat 12, wing C, Lotus Heights, Hill Road | = | =
+Please note it's on the 5th floor | Flat 12, 5th floor, Lotus Heights, Hill Road | = | =
+5th floor, lift hai | Flat 12, 5th floor, Lotus Heights, Hill Road | = | =
+floor 5 | Flat 12, floor 5, Lotus Heights, Hill Road | = | =
+floor no. 5 | Flat 12, floor no. 5, Lotus Heights, Hill Road | = | =
+Tower B, 5th floor | Flat 12, Tower B, 5th floor, Lotus Heights, Hill Road | = | =
+C wing mein hai, paanchvi manzil | Flat 12, C wing, paanchvi manzil, Lotus Heights, Hill Road | = | =
+wing likhna bhool gaye, C wing | Flat 12, C wing, Lotus Heights, Hill Road | = | =
+building no 7 bhi likho | Flat 12, building no 7, Lotus Heights, Hill Road | = | =
+building number 7 hai | Flat 12, building number 7, Lotus Heights, Hill Road | = | =
+hum teesri manzil pe rehte hain | Flat 12, teesri manzil, Lotus Heights, Hill Road | = | =
+gali number 3 | Flat 12, Lotus Heights, gali number 3, Hill Road | = | =
+3 number gali | Flat 12, Lotus Heights, 3 number gali, Hill Road | = | =
+gali no 3 mein hai | Flat 12, Lotus Heights, gali no 3, Hill Road | = | =
+4th cross | Flat 12, Lotus Heights, 4th cross, Hill Road | = | =
+it's 4th cross, 2nd main | Flat 12, Lotus Heights, 4th cross, 2nd main, Hill Road | = | =
+add sector 9 | Flat 12, Lotus Heights, Hill Road, sector 9 | = | =
+phase 1, not phase 2 | Flat 12, Lotus Heights, Hill Road, phase 1 | = | =
+use gate 4 | Flat 12, Lotus Heights, Hill Road, gate 4 | = | =
+flat 21, C wing | Flat 21, C wing, Lotus Heights, Hill Road | = | =
+flat 21 C wing 5th floor | Flat 21, C wing, 5th floor, Lotus Heights, Hill Road | = | =
+C wing, near Axis Bank | Flat 12, C wing, Lotus Heights, Hill Road | Axis Bank | =
+C wing and the pincode is 400051 | Flat 12, C wing, Lotus Heights, Hill Road | = | 400051
+No, 400051, C wing | Flat 12, C wing, Lotus Heights, Hill Road | = | 400051
+the landmark is Axis Bank and we are on the 5th floor | Flat 12, 5th floor, Lotus Heights, Hill Road | Axis Bank | =
+सी विंग लिखना भूल गए | Flat 12, सी विंग, Lotus Heights, Hill Road | = | =
+पाँचवीं मंज़िल | Flat 12, पाँचवीं मंज़िल, Lotus Heights, Hill Road | = | =
+5वीं मंजिल पर रहते हैं | Flat 12, 5वीं मंजिल, Lotus Heights, Hill Road | = | =
+गली नंबर 3 | Flat 12, Lotus Heights, गली नंबर 3, Hill Road | = | =
+C ब्लॉक है, B नहीं | Flat 12, C ब्लॉक, Lotus Heights, Hill Road | = | =
+5வது மாடி | Flat 12, 5வது மாடி, Lotus Heights, Hill Road | = | =
+ஐந்தாவது மாடில இருக்கோம் | Flat 12, ஐந்தாவது மாடி, Lotus Heights, Hill Road | = | =
+C பிளாக் தான் | Flat 12, C பிளாக், Lotus Heights, Hill Road | = | =
+C block la iruken | Flat 12, C block, Lotus Heights, Hill Road | = | =
+5vadhu maadi | Flat 12, 5vadhu maadi, Lotus Heights, Hill Road | = | =
+[Flat 12, 2nd floor, B Wing, Lotus Heights, Hill Road, near City Hospital, 400050]
+3rd floor | Flat 12, 3rd floor, B Wing, Lotus Heights, Hill Road | = | =
+floor is 3rd, not 2nd | Flat 12, 3rd floor, B Wing, Lotus Heights, Hill Road | = | =
+the floor is wrong, it's 3rd | Flat 12, 3rd floor, B Wing, Lotus Heights, Hill Road | = | =
+change 2nd floor to 3rd floor | Flat 12, 3rd floor, B Wing, Lotus Heights, Hill Road | = | =
+change the wing to C | Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road | = | =
+change wing B to C | Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road | = | =
+B wing nahi, C wing | Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road | = | =
+B ki jagah C wing kar do | Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road | = | =
+C wing, 3rd floor | Flat 12, 3rd floor, C Wing, Lotus Heights, Hill Road | = | =
+wing galat hai, C hai | Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road | = | =
+C not B | Flat 12, 2nd floor, C Wing, Lotus Heights, Hill Road | = | =
+तीसरी मंज़िल है, दूसरी नहीं | Flat 12, तीसरी मंज़िल, B Wing, Lotus Heights, Hill Road | = | =
+மூணாவது மாடி, ரெண்டாவது இல்ல | Flat 12, மூணாவது மாடி, B Wing, Lotus Heights, Hill Road | = | =
+[Plot 45, Sector 10, Shanti Nagar, near Water Tank, 110092]
+sector 12 | Plot 45, sector 12, Shanti Nagar | = | =
+sector 12 hai, 10 nahi | Plot 45, sector 12, Shanti Nagar | = | =
+block C, sector 10 | Plot 45, block C, Sector 10, Shanti Nagar | = | =
+it's in block C | Plot 45, block C, Sector 10, Shanti Nagar | = | =
+lane 4 | Plot 45, Sector 10, Shanti Nagar, lane 4 | = | =
+ground floor | Plot 45, ground floor, Sector 10, Shanti Nagar | = | =
+[12 MG Road, near Trinity Metro, 560001]
+2nd floor | 12 MG Road, 2nd floor | = | =
+it's the B block | 12 MG Road, B block | = | =
+we're on the top floor | 12 MG Road, top floor | = | =
+4th cross | 12 MG Road, 4th cross | = | =
+
 [no correction]
 evening, not morning
 tomorrow, not today

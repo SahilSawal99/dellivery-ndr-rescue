@@ -7,6 +7,7 @@ address.find_address(), and the customer sees the whole address again before any
 import re
 
 from .address import A_KIND, CALLED, HOME_IS_NEAR, KINDS, LANDMARK, ONLY_THIS, best_pincode, has_time, is_talk, says_a_name, tidy
+from .floors import DETAIL, NOT_WRITTEN, ONE_DETAIL, details_in, forgets_one, is_an_address, one_value, only_the_right_one, with_detail
 from .numerals import dates_in
 
 _NAME = "flat|house|door|plot|shop|room|makan|ghar|apartment|apt|unit|फ्लैट|मकान|घर|दुकान|வீட்டு|வீடு|கதவு|பிளாட்|ப்ளாட்"
@@ -34,10 +35,8 @@ REST_IS_RIGHT = re.compile(
     r"^(?:every ?thing|all|the rest|rest|others?|baa?ki|sab|sab ?kuch|बाकी|सब|सब कुछ|எல்லாம்|மத்தது)(?: (?:else|other|is|are|looks|sab|सब|sahi|theek|thik|correct|right|fine|ok|okay|good|hai|h|सही|ठीक|है|சரி|சரியா|இருக்கு|உள்ளது|எல்லாம்))*"
     r"(?:[ ,]*(?:except|except for|but|only|just|bas|sirf|lekin|par|बस|सिर्फ|लेकिन|पर|ஆனா))?(?:\s+|$)", re.I)
 # A new part begins at a comma or full stop, and at "and" only before a detail: "Bread and Butter Cafe" is one landmark.
-PARTS = re.compile(rf"\s*[,.;!।\n]+\s*|\s+(?:and|aur|और|மற்றும்|but|lekin|par|magar|aana|aanal|लेकिन|पर|मगर|ஆனா|ஆனால்)\s+(?=(?:the |my )?(?:(?:{_LABEL}|{_LANDMARK}|pin|पिन|பின்|near|floor)(?![a-z])|(?:{'|'.join(KINDS.values())}) (?:name|naam|ka naam|is|hai|should|का नाम|है|பெயர்|பேர்)))", re.I)
+PARTS = re.compile(rf"\s*[,.;!।\n]+\s*|\s+(?:and|aur|और|மற்றும்|but|lekin|par|magar|aana|aanal|लेकिन|पर|मगर|ஆனா|ஆனால்)\s+(?=(?:the |my )?(?:(?:{_LABEL}|{_LANDMARK}|pin|पिन|பின்|near|floor)(?![a-z])|(?:{'|'.join(KINDS.values())}) (?:name|naam|ka naam|is|hai|should|का नाम|है|பெயர்|பேர்)|(?:(?:we|i|it)(?:'re|'m|'s| are| am| is) (?:on |in |at )?(?:the )?)?{ONE_DETAIL}))", re.I)
 UNIT = re.compile(rf"^(?:(?P<label>{_LABEL})(?:\s*{_IS})*\s*)?(?P<number>{_NUMBER})$", re.I)
-FLOOR = re.compile(r"(?:\d{1,2}(?:st|nd|rd|th)|ground|first|second|third|fourth|fifth|sixth|top) floor|\d{1,2}(?:வது|ஆவது) (?:மாடி|தளம்)|(?:ग्राउंड|पहली|दूसरी|तीसरी|चौथी|पाँचवीं|\d{1,2}वीं) (?:फ्लोर|मंज़?िल)", re.I)
-WING = re.compile(r"(?:(?:wing|block|tower)[ -](?P<a>[a-z])|(?P<b>[a-z])[ -](?:wing|block|tower))", re.I)
 BEFORE_PIN = re.compile(r"(?:\s*(?<![a-z])(?:and|aur|the|my|new|correct|right|और|மற்றும்|नया|सही))*\s*$", re.I)  # "Flat 18 and the" pincode is 411007
 IS_LABEL, IS_LANDMARK = re.compile(rf"{_LABEL}", re.I), re.compile(_LANDMARK, re.I)
 IS_WRONG = re.compile(rf"^(?P<what>.+?)\s+(?:{_WRONG}|{_CHANGE})$", re.I)
@@ -111,18 +110,11 @@ def _with_unit(line1: str, label: str, number: str) -> str:
     return line1[:start] + number + line1[end:]
 
 
-def _with_floor(line1: str, floor: str) -> str:
-    if FLOOR.search(line1):
-        return FLOOR.sub(floor, line1, count=1)
-    first, comma, rest = line1.partition(",")
-    return f"{first}, {floor}{comma}{rest}" if re.search(r"\d", first) else f"{floor}, {line1}"
-
-
-def _with_wing(line1: str, letter: str) -> str | None:
-    if m := WING.search(line1):
-        return line1[:m.start()] + re.sub(r"(?<![a-z])[a-z](?![a-z])", letter, m.group(), flags=re.I) + line1[m.end():]
-    m = re.search(r"(?<![^\s,])[a-z](?=[ -]?\d)", line1, re.I)
-    return line1[:m.start()] + letter + line1[m.end():] if m else None
+def _with_details(line1: str, inside: list[tuple[str, str]]) -> str:
+    """"Flat 18, B wing" and "2nd floor", each in its place."""
+    for kind, said in inside:
+        line1 = _with_unit(line1, "", re.search(r"(?:(?<![a-z])[a-z][ -]?)?\d+[a-z]?$", said, re.I).group()) if kind == "unit" else with_detail(line1, kind, said)
+    return line1
 
 
 def _with_name(line1: str, kind: str, name: str) -> str:
@@ -147,8 +139,8 @@ def in_this_address(line1: str, said: str) -> str:
     """"Hill Road", after we read out "Flat 8, Rose Villa, Baner Road": the flat stays, and so does the building."""
     for part in said.split(", "):
         kind = next((kind for kind, words in CALLED.items() if words.search(part.lower())), None)
-        if FLOOR.fullmatch(part):
-            line1 = _with_floor(line1, part)
+        if inside := details_in(part)[0]:
+            line1 = _with_details(line1, inside)
         elif part.lower() not in line1.lower().split(", "):
             line1 = _with_name(line1, kind or "area", part)
     return line1
@@ -170,7 +162,9 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
         return {} if said_nothing else {"landmark": place}
     if m := HOME_IS_NEAR.fullmatch(part.strip()):
         return {"landmark": tidy(m[1])}
-    if (named := _named(part)) and named[1] and not WING.fullmatch(value):
+    if inside := details_in(part)[0]:
+        return {"line1": _with_details(line1, inside)}
+    if (named := _named(part)) and named[1]:
         return {"line1": _with_name(line1, *named)}
     if any(m := pattern.fullmatch(value) for pattern in LANDMARK):
         return {"landmark": tidy(m[1])}
@@ -178,10 +172,6 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
         # "It is 18" alone may be a day of the month
         if label or m["label"] or not m["number"].isdigit():
             return {"line1": _with_unit(line1, m["label"] or label, m["number"])}
-    elif FLOOR.fullmatch(value):
-        return {"line1": _with_floor(line1, value)}
-    elif (m := WING.fullmatch(value)) and (new := _with_wing(line1, (m["a"] or m["b"]).upper())):
-        return {"line1": new}
     more = {word.group().lower() for word in _words(value)}
     for part in line1.split(", "):  # "it should say Malad West", and we had "Malad"
         if {word.group().lower() for word in _words(part)} < more and len(more) < 5 and value.lower().startswith(part.lower()) and not re.search(r"\d", part):
@@ -224,6 +214,9 @@ def named_details(text: str, after_yes: bool = False) -> set[str]:
     found: set[str] = set()
     for part in PARTS.split(text.replace("?", " ")):
         part = part.strip()
+        if forgets_one(part):
+            found.add("detail")
+            continue
         said = _value(TO_BE.sub("", WANTS.sub("", LEAD.sub("", part + " "))))
         if m := IS_WRONG.match(said):
             said = _value(m["what"])
@@ -235,6 +228,12 @@ def named_details(text: str, after_yes: bool = False) -> set[str]:
     return found
 
 
+def says_again(text: str, line1: str) -> str | None:
+    """"Yes" for "yes, flat 12, B wing", if that is what the address says too. None if it says more, or something else."""
+    inside = details_in(text)[0]
+    return DETAIL.sub(" ", text) if inside and _with_details(line1, inside).lower() == line1.lower() else None
+
+
 def corrected(text: str, address: dict[str, str], asked_number: bool = False) -> tuple[dict[str, str], str]:
     """
     (the parts of the address that they change, the text that was not about that)
@@ -244,6 +243,8 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
         return {}, text  # "24/12/2026" is a day. "24/12" alone may be the house, so that one is read out to them
     now, new = dict(address), {}
     text = re.sub(r"[^\S\n]+", " ", text).strip()
+    if is_an_address(text) and (best_pincode(text) or any(pattern.search(text) for pattern in LANDMARK)):
+        return {}, text
     if pin := best_pincode(text):
         digits = re.sub(r"\D", "", pin[1] or pin[2])
         if len(digits) != 6:
@@ -251,6 +252,10 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
         if digits != address.get("pincode"):
             new["pincode"] = digits
         text = f"{BEFORE_PIN.sub('', text[:pin.start()])}, {text[pin.end():].strip()}"
+    text = only_the_right_one(text)
+    if (found := details_in(text))[0]:  # "you missed the floor, 2nd floor"
+        line1 = tidy(_with_details(address["line1"], found[0]))
+        return (new | {"line1": line1} if line1.lower() != address["line1"].lower() else new), found[1]
     parts = [part for part in PARTS.split(text) if part and part.strip()]
     used: set[int] = set()
 
@@ -268,8 +273,8 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
         return next((k for k in (n + 1, n - 1) if 0 <= k < len(parts) and k not in used and _value(parts[k])), None)
 
     for n, part in enumerate(parts):
-        if n in used:
-            continue
+        if n in used or NOT_WRITTEN.search(part.lower()):
+            continue  # "floor nahi likha" is no "not the floor, but likha"
         said = _value(part)
         if m := IS_WRONG.match(said):  # "the flat number is wrong, it is 18"
             k, label = neighbour(n), _value(m["what"])
@@ -302,8 +307,8 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
             wrong, right = bare, unit["number"]
         if not wrong or not right:
             continue
-        if (letter := WING.fullmatch(right)) and re.fullmatch("[a-z]", WING.sub(lambda w: w["a"] or w["b"], wrong), re.I):
-            fix({"line1": _with_wing(now["line1"], (letter["a"] or letter["b"]).upper()) or ""}, n, *([k] if k is not None else []))
+        if inside := details_in(one_value(wrong, right))[0]:  # "change wing A to B"
+            fix({"line1": _with_details(now["line1"], inside)}, n, *([k] if k is not None else []))
             continue
         for key in ("line1", "landmark"):
             for this in (wrong, re.sub(rf"^{_LABEL}\s+", "", wrong, flags=re.I), named_place(wrong)):
@@ -325,5 +330,7 @@ def corrected(text: str, address: dict[str, str], asked_number: bool = False) ->
             return {}, text
         for n in details:
             fix(_detail(now, label, parts[n]), n)
+            inside, beside = details_in(parts[n])
+            parts.append(beside if inside and n in used else "")  # "2nd floor pe aana kal shaam ko": the day is not lost
     rest = ", ".join(part for n, part in enumerate(parts) if n not in used and _value(part))
     return new, rest
