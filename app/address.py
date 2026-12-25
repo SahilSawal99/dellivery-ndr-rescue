@@ -10,7 +10,7 @@ from .agreed import PLAIN_DELIVERY, besides_yes
 from .landmark import LANDMARK_WORD, NONE, TALKING, place_in
 from .numerals import dates_in, plain_numbers
 from .when import COUNTED, DAY_IN_A_NAME, RELATIVE, SLOT_WORDS, WEEKDAYS, find_day, find_slot
-from .words import ASKING, HELLO, PLAIN, QUESTION, WORDS, fix_typos, normalise, rx
+from .words import ASKING, FLOORS, HELLO, NTH, PLAIN, QUESTION, WORDS, fix_typos, normalise, rx
 
 # "The address is wrong", "I want to change my address": they have not sent the right one yet, so we ask for it.
 _FAMILY = r"(?:parents?|sister|brother|friend|uncle|aunt\w*|mother|father|mom|dad|son|daughter|cousin|in-?laws?)"
@@ -152,6 +152,12 @@ CUT = "\x01"  # stands where the pincode was: that is where people end an addres
 STATE = re.compile(r"[\s,.-]*,\s*(?:india|bharat|maharashtra|karnataka|tamil ?nadu|delhi ncr|rajasthan|telangana|uttar pradesh|u\.?p\.?|bihar|haryana|भारत|महाराष्ट्र|कर्नाटक|राजस्थान|तेलंगाना|उत्तर प्रदेश|बिहार|तमिलनाडु|தமிழ்நாடு|இந்தியா)[\s.]*$", re.I)
 
 
+_DIGIT = re.compile(r"\d")
+_FLOOR = rf"(?:{NTH}) ?-?(?:{FLOORS})"  # it has to come first, or behind a name: "refused to climb to the fourth floor" is no address
+NO_STREET = re.compile(rf"(?:{UNIT.pattern})(?:,? {_FLOOR})?|{_FLOOR}", re.I)  # "flat 8", "ground floor", "flat 8, 2nd floor": only a part of an address
+_NUMBER_OR_FLOOR = re.compile(rf"\d|^\W*{_FLOOR}|^\W*(?:(?!(?:the|to|on|at|up|till|did|not|he|she|they|courier|pe|par|tak|nahi|for|my|a)(?![a-z]))[^\s,]+ ){{1,3}}{_FLOOR}\W*$", re.I)
+
+
 def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dict[str, str], str]:
     """Return (what was found of line1 / landmark / pincode, the text that was not address)."""
     found: dict[str, str] = {}
@@ -161,6 +167,7 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
         before, after = (PIN.sub(lambda other: "" if other[1] or len(re.sub(r"\D", "", other[2])) >= 5 else other.group(), part)
                          for part in (text[:m.start()], text[m.end():]))
         text = re.sub(r"(\d)(\s*[.!?])(?=\s+[^\W\d_])", "\\1\n", f"{before}\n{CUT}\n{after}")  # "Flat 8. Rose Villa"
+    a_number = _NUMBER_OR_FLOOR if expected or found else _DIGIT  # "second floor, Shalimar Tower" is one when we asked for it, or beside a pincode
     for pattern in LANDMARK:
         if m := pattern.search(text):
             landmark, talk = part_talk(m[1])
@@ -204,18 +211,18 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
                 low = HOW_OFTEN.sub(" ", street.lower())
                 if ONLY_A_HOME.fullmatch(LEAD_IN.sub("", low).strip(" .!-")):
                     continue  # "new house, flat 8": the address is what follows
-                digits, named, has_day = re.search(r"\d", low), ADDRESS_WORD.search(low), has_time(low)
+                digits, named, has_day = a_number.search(low), ADDRESS_WORD.search(low), has_time(low)
                 if COMPLAINT.search(low) and not digits or NOT_ADDRESS.search(low) and not named or HOW_IT_IS.search(low) and not digits:
                     continue
                 if has_day:
-                    digits = re.search(r"\d", A_DATE.sub(" ", CLOCK.sub(" ", low)))  # "on Friday after 5" has no house number
+                    digits = a_number.search(A_DATE.sub(" ", CLOCK.sub(" ", low)))  # "on Friday after 5" has no house number
                 if digits and not names_a_house(low) and (TALKING.search(low) or STORY.search(low) or CAME.search(low)):
                     continue  # "my neighbour on the 3rd floor will take it"
                 # Once an address has started, later parts belong to it: "Flat 302, Shanti Nivas, Andheri".
                 goes_on = bool(chosen) and (chosen[-1] == len(pieces) - 2 and chosen[-1] >= first if complete else True)
                 if (digits and not complete) or not has_day and (named or (goes_on and not TALKING.search(low))):
                     chosen.append(len(pieces) - 1)
-            if chosen and chosen[-1] >= first and not any(re.search(r"\d", pieces[n][1]) for n in chosen):
+            if chosen and chosen[-1] >= first and not any(a_number.search(pieces[n][1]) for n in chosen):
                 low = LEAD_IN.sub("", sentence).lower()
                 if expected and STREET.search(low) and len(WORDS.findall(low)) > 1 and not (
                         COMPLAINT.search(low) or NOT_ADDRESS.search(low) or HOW_IT_IS.search(low) or QUESTION.search(low) or NEW_ADDRESS.search(low) or STORY.search(low)):

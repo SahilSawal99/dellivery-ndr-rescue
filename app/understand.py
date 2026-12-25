@@ -130,7 +130,7 @@ HINGLISH = rx("hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar
                "kab|kahan|kidhar|kis|kisi|koi|kyu|kyun|kaise|kitna|kitne|meri|aapka|aapko|pata|badal|badlo|batao|"
                "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye|"
                "bahut|bohot|ga?ya|ga?yi|ga?ye|hua|hui|mila|mili|aaya|aayi|aaye|itn[aei]|maine|humne|hamara|hamare|hamari|kuch|phir|dobara|tak|liye|rahi|karke|dein|"
-               "maaf|zaroor|bol|bola|bolo|batana|pehle|baad|hamesha|har ba+r|aa?t[aei] (?:ho|hai|hain)|kart[aei] (?:ho|hai|hain)")
+               "maaf|zaroor|bol|bola|bolo|batana|pehle|baad|ko|wal[ei]|walon|unko|usko|isko|chh?od(?:na|o)?|hamesha|har ba+r|aa?t[aei] (?:ho|hai|hain)|kart[aei] (?:ho|hai|hain)")
 TAMIL_ROMAN = rx(r"naalai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|apo|pan+uren|panren|panlaam?a?|anup+u\w*|vaangi\w*|konjam|kammi|ennaku|thappu|maathanum|maathunga|"
                   r"pakkathula|pesanum|nandri|romba|podhum|kidaikka\w*|kodunga|sonna\w*|idhu|adhu|venumnga|pannalaam|anna(?:i)?ku|vendam|venum|vendum|seri|aama|aamam|illai|"
                   r"\w+a+(?:dh|th)(?:ee?|ii?)nga\w*|v[ae]r[ae]|ya+ruk+\w*|sol+a+ma\w*|pan+a+ma\w*|ev+[ae]?l+[ao]v?u?|neram\w*|aagum\w*|varuv\w+|k[ou]dunga|en ?kit+a|"
@@ -138,7 +138,7 @@ TAMIL_ROMAN = rx(r"naalai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|a
                   "epo|eppo|eppodhu|varum|varuma|varuvinga|varuveenga|enga|neenga|yaaru|venda|irukku|iruku|"
                   "kudunga|pannunga|mudiyathu|mudiyadhu|sollunga|"
                   r"in+um|nethu|nethikku|vara(?:la|lai|vill?ai|ve ?ill?a\w*)|kidaik+ala\w*|kidaikavill?ai|aa?chu|aa?yidu?chu|aa?yiru?chu|aa?gala|aa?gudhu|enna|yaarum|yarum|marupadi\w*|thada?va\w*|rendu|moonu|"
-                  r"mani ?neram\w*|pan+(?:en|om|inen|inom)|naan(?!s)|naanga|nanga|veet(?:la|ula|uku|ukku)|theriya(?:la|dhu|thu)|mudiyala|irundh\w*|iruk+(?:en|ein|om|anga|eenga)|pan+a(?:la|num)|sol+(?:u|i)\w*|vand(?:hu|a|haanga)\w*|poidu\w*|epd[ie]|ep+adi|yen (?:in+um|vara\w*|late|ivlo)|eppavum\w*|v[ae]r[ei]+nga")
+                  r"mani ?neram\w*|pan+(?:en|om|inen|inom)|naan(?!s)|naanga|nanga|veet(?:la|ula|uku|ukku)|theriya(?:la|dhu|thu)|mudiyala|irundh\w*|iruk+(?:en|ein|om|anga|eenga)|pan+a(?:la|num)|sol+(?:u|i)\w*|vand(?:hu|a|haanga)\w*|poidu\w*|epd[ie]|ep+adi|yen (?:in+um|vara\w*|late|ivlo)|eppavum\w*|v[ae]r[ei]+nga|v[ae]ch[ui]\w*")
 ENGLISH = rx("the|is|are|i|you|my|it|please|can|will|not|this|tomorrow|today|want|come|deliver|yes|"
               "address|what|send|give|and|near|landmark|cancel|order|never|return|online")
 
@@ -249,9 +249,9 @@ NOT_NEEDED = re.compile(
     rf"{_CLAUSE}{_SO_INDIC}(?:(?:ज़रूरत|जरूरत) (?:ही |भी |तो )?(?:नहीं|नही)(?: (?:है|रही|अब))*|தேவை ?(?:யில்லை|யில்ல|இல்லை|இல்ல|ப்படாது|ப்படல|ப்படலை|ப்படவில்லை)(?:ங்க|ப்பா|மா)?)(?=\s*(?:$|[.,!?;।]))")
 # These also appear next to a day: "nahi chahiye kal", "kal wapas bhejo" (= send it again).
 RTO_WEAK = rx(
-    r"(?:do not|don'?t|no longer|not) (?:want|need)(?! to)(?: it| this| the| them| anymore)*|(?:not|no longer) interested|(?:will not|won'?t|not going to) (?:accept|take|receive) (?:it|this|(?:the|your) (?:parcel|order))(?! (?:if|unless|until|till|without|before))|"
+    r"(?:do not|don'?t|no longer|not) (?:want|need)(?! to)(?: it| this| the| them| anymore)*|(?:not|no(?: longer)?|no more) interest(?:ed)?(?: in (?:it|this|(?:the|this|your) (?:parcel|order|product)))?(?! in(?![a-z]))|(?<!me )(?<!mein )(?<!la )interest(?:ed)? (?:hi )?(?:nah?i?n?|nhi|illa\w*)|(?<!la )(?:viruppam|virupam|ishtam) ?illa\w*|(?:will not|won'?t|not going to) (?:accept|take|receive) (?:it|this|(?:the|your) (?:parcel|order))(?! (?:if|unless|until|till|without|before))|"
     r"nah?i?n? (?:chahiye|chaiye|chahie|lena|lunga|lungi|leni)|mat bhej\w*|wapas (?:le|lo|kar|bhej|man+g(?:w|v)?a|bula)\w*",
-    r"नहीं चाहिए|नहीं लेना|नहीं लूँग|नहीं लूंग|मत भेज|वापस|வேண்டாம்")
+    r"(?<!में )(?:इंटरेस्ट|इंट्रेस्ट|दिलचस्पी|रुचि) नहीं|(?<!ல )(?<!ில் )(?:(?:விருப்பம்|இஷ்டம்) ?இல்ல|விருப்பமில்ல)|नहीं चाहिए|नहीं लेना|नहीं लूँग|नहीं लूंग|मत भेज|वापस|வேண்டாம்")
 # "Don't send it back", but not "don't come back".
 _BACK = r"(?:cancel\w*|return\w*|refus\w*|stop(?:ping)?(?: it|(?: (?:the|my|this|that|your))? (?:delivery|order|parcel|package))|(?:send|sending|take|taking|give|giving|go|going)(?: (?:it|this|that|them|(?:the|my)(?: \w+)?))? back)"
 NOT_RTO = rx(
@@ -275,10 +275,12 @@ ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)
 PREPAID = rx(r"upi|u p i|you (?:pee|pi) (?:eye|aa?i)|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|bhej\w* (?:do |dijiye )?link|(?:credit|debit) card|net ?banking|prepaid|"
               r"online (?:hi |la |le |mein |me |se )*(?:pay\w*|paise|kar\w*|de\w*|le (?:lo|lena|lijiye)|lelo)|(?:mobile|phone) (?:se|la) (?:pay\w*|paise)|link (?:de\w*|do|anup\w*)|pay\w* (?:\w+ )?online|(?:by|with|se) card|card se",
               r"ऑनलाइन|यूपीआई|यू पी आई|யு பி ஐ|पेटीएम|गूगल पे|फोनपे|लिंक|(?:मोबाइल|फोन|फ़ोन|कार्ड) से (?:\S+ )?(?:पेमेंट|भुगतान|पे |पैसे)|லிங்க்|ஆன்லைன|யுபிஐ|யூபிஐ|ஜிபே|கூகுள் பே")
-NOT_PREPAID = rx(r"cash (?:mein |me |hi )?(?:pay|de|du|dunga|dungi|denge|hi)(?! nah)(?: (?!nah)\w+)?|(?<!not )(?<!n't )(?<!cant )(?<!wont )(?<!dont )pay (?:in |by |with )?cash|cash only|"
+NOT_PREPAID = rx(r"(?:not|no|never|n'?t) (?:\w+ )?interest(?:ed)? in (?:an? |the |doing |making |paying )*(?:online|upi|prepaid|card|digital)(?: pay\w*)?|"
+                  r"(?:online|upi|prepaid)(?: pay\w*)? (?:me|mein|la|ku|ke liye) (?:\w+ )?(?:interest(?:ed)?|viruppam|ishtam) (?:nah?i?n?|nhi|illa\w*)|"
+                  r"cash (?:mein |me |hi )?(?:pay|de|du|dunga|dungi|denge|hi)(?! nah)(?: (?!nah)\w+)?|(?<!not )(?<!n't )(?<!cant )(?<!wont )(?<!dont )pay (?:in |by |with )?cash|cash only|"
                   r"cash\w* (?:kudu\w*|tharen|tharom)|(?:can'?t|cannot|can not|won'?t|don'?t|do not|no|not) (?:want to )?(?:pay |do |have )?(?:online|upi|prepaid)(?: pay\w*)?|"
                   r"online (?:pay\w* )?nah?i?n?.*|upi nah?i?n?.*|no need (?:for|of|to send)(?: (?:the|a|any))? (?:link|online|upi)|(?:do not|don'?t) (?:need|want|send)(?: me)?(?: (?:the|a|any))? link|link (?:mat|na) \w+|link ki (?:z|j)aru?rat nah?i",
-                  r"(?:कैश|नकद) (?:में |ही )?(?:दूँगा|दूंगा|दूँगी|दूंगी|देंगे|दे दूँ|दे दूं)|(?:கேஷ்|கேஷா|பணமா) (?:கொடு|தர|குடு)|ऑनलाइन (?:\S+ )?(?:नहीं|मत)|ஆன்லைன\S* (?:\S+ )?(?:முடியாது|வேண்டாம்|இல்லை)")
+                  r"(?:कैश|नकद) (?:में |ही )?(?:दूँगा|दूंगा|दूँगी|दूंगी|देंगे|दे दूँ|दे दूं)|(?:கேஷ்|கேஷா|பணமா) (?:கொடு|தர|குடு)|ऑनलाइन (?:\S+ ){0,3}?(?:नहीं|मत)|ஆன்லைன\S* (?:\S+ ){0,3}?(?:முடியாது|வேண்டாம்|இல்ல)")
 
 # "Actually no, I'll arrange cash": no word against paying online, but that is what it means after "can I pay online?".
 _WILL = r"(?: ?(?:'ll|will|can|shall|'ve|have|'d|would|am|'m|now|also|just|already|definitely|surely|rather|prefer to|like to|try to|going to|gonna|go and|managed to))*"
@@ -469,9 +471,9 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     text = normalise(raw)
     low = _clean(text)
     u = Understanding(language=detect_language(text) or detect_language(low))
-    low, u.leave_with = leave_with(low)
+    low, u.leave_with = leave_with(low, expects_address)
     if u.leave_with:
-        text = leave_with(text)[0]
+        text = leave_with(text, expects_address)[0]
     low, u.about_call = about_a_call(low)
     if u.about_call:
         text = about_a_call(text)[0]

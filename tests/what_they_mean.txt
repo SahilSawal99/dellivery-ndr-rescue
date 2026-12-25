@@ -111,6 +111,18 @@ bhai rehne do. stop
 enakku inimel message anuppa vendam
 message panradha niruthunga please
 indha number ku message anuppadhinga
+msg anupradha stop pannunga
+enakku viruppam illa, message anuppuradha niruthunga
+மெசேஜ் அனுப்புறத நிறுத்துங்க
+மெசேஜ் பண்றத நிறுத்துங்க
+இனி மெசேஜ் வேண்டாம்
+எனக்கு விருப்பம் இல்ல, மெசேஜ் அனுப்புறத நிறுத்துங்க
+எனக்கு விருப்பம் இல்லை, இனிமே மெசேஜ் அனுப்பாதீங்க
+not interested, stop messaging me
+I'm not interested, stop sending messages
+mujhe interest nahi hai, message bhejna band karo
+मुझे इंटरेस्ट नहीं है, मैसेज भेजना बंद करो
+मुझे कोई दिलचस्पी नहीं, मैसेज मत भेजो
 
 [stop, but not the messages]
 don't stop the delivery
@@ -311,6 +323,10 @@ paise nikal liye hain, kal shaam bhej do
 பணம் ரெடியா இருக்கு, நாளைக்கு சாயங்காலம் வாங்க
 cash ready pannidren, naalaiku saayangaalam
 cash ae kuduthuduren, naalaiku saayangaalam vaanga
+not interested in online payment, I will pay cash. Tomorrow evening
+online payment me interest nahi hai, kal shaam ko aana
+ऑनलाइन पेमेंट में इंटरेस्ट नहीं है, कल शाम आइए
+online payment la viruppam illa, naalaiku saayangaalam vaanga
 
 [still no cash]
 I don't have cash. Come tomorrow evening
@@ -539,6 +555,21 @@ is order ki ab zaroorat nahi hai
 ippo theva illa
 enakku thevai illai
 ini thevaillai
+not interested
+no interest
+I have no interest in this product
+no longer interested
+not interested in this order
+I am not interested in the product anymore
+interest nahi hai mujhe
+mujhe interest nahi
+मुझे इंटरेस्ट नहीं है
+मुझे कोई दिलचस्पी नहीं है
+எனக்கு விருப்பம் இல்ல
+எனக்கு விருப்பமில்லை
+enakku viruppam illa
+enakku ishtam illa
+enakku interest illa
 
 [no need of something else]
 no need to call
@@ -557,3 +588,10 @@ jaldi ki zaroorat nahi
 கால் பண்ண தேவையில்லை
 முகவரி மாற்ற தேவையில்லை
 call panna theva illa
+not interested in online payment, I will pay cash
+online payment me interest nahi hai
+ऑनलाइन पेमेंट में इंटरेस्ट नहीं है
+online payment la viruppam illa
+I am interested, deliver it
+I'm interested
+yes I am interested, send it tomorrow

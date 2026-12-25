@@ -405,3 +405,13 @@ A-12, Road No. 7, Jubilee Hills | landmark | A-12 >> Road No. 7, Jubilee Hills
 88, Laxmi Road | landmark | 88 >> 411030 >> Laxmi Road
 12A, Lake View Road | landmark | 12A >> Lake View Road
 12, Ward No 6, Shivaji Chowk | landmark | 12 >> Ward No 6, Shivaji Chowk
+ground floor | line1 | ground floor, 411001
+flat 8, ground floor | line1 | flat 8, ground floor, 411001
+flat no 5, first floor | line1 | flat no 5, first floor
+ground floor, Rose Villa, Baner Road | landmark | ground floor >> Rose Villa, Baner Road
+ground floor, 12, Rose Villa, Baner Road | landmark | ground floor >> 12, Rose Villa, Baner Road
+Flat 8, 2nd floor, Rose Villa, Baner Road | landmark | 2nd floor >> Flat 8, 2nd floor, Rose Villa, Baner Road
+45/2, MG Road, ground floor | landmark | ground floor >> 45/2 >> MG Road
+second floor, Rose Villa, Baner Road | confirm | second floor, near Orchid Hotel, 411001 >> Rose Villa, Baner Road
+दूसरी मंज़िल, रोज़ विला, बानेर रोड | landmark | दूसरी मंज़िल, 411001 >> रोज़ विला, बानेर रोड
+rendavadhu maadi, Rose Villa, Anna Nagar | landmark | rendavadhu maadi, 600040 >> Rose Villa, Anna Nagar

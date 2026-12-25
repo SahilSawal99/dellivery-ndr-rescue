@@ -7,7 +7,7 @@ the same words: the wish, "don't give it to the guard", and "you gave it to the 
 """
 import re
 
-from .words import rx
+from .words import NTH, rx
 
 NOBODY_ELSE, IS_THERE = "nobody else", "already there"
 _T, _T_END, _H_END = r"[\u0B80-\u0BFF]*", r"(?![\u0B80-\u0BFF])", r"(?![\u0900-\u0963])"
@@ -30,10 +30,14 @@ _SPOTS = {
     "at the reception": (
         r"reception(?:ist)?(?: (?:desk|counter|area|wale?))?|front desk|lobby|(?:society|building|maintenance)(?: k[ea])? office|mail ?room|parcel (?:room|counter)|office boy",
         r"रिसेप्शन(?:िस्ट)?|सोसा[इय]टी(?: के)? ऑफिस", rf"ரிச[ெ]?ப்ஷன்{_T}"),
-    "at the gate": (r"(?:(?:main|front|back|building|society) )?gate", "(?:मेन |मुख्य )?गेट", rf"(?:மெயின் )?கேட்(?:டுல|டில|ல|டுக்கு)?{_T_END}"),
+    "at the gate": (r"(?:(?:main|front|back|building|society) )?gate(?: ?(?:(?:no\.?|number|#) ?)?\d{1,2}(?![\w:]))?", r"(?:मेन |मुख्य )?गेट(?: ?(?:(?:नंबर|नम्बर) ?)?\d{1,2})?", rf"(?:மெயின் )?கேட்(?: ?(?:நம்பர் ?)?\d{{1,2}} ?)?(?:டுல|டில|ல|டுக்கு)?{_T_END}"),
     DOOR: (r"(?:(?:main|front|back) )?door(?: ?step| ?mat)?|porch|entrance|balcony|shoe ?rack|letter ?box|mail ?box|locker|darwaa?[zj][ae]|vaa?sal",
            "दरवाज़े|दरवाजे|बालकनी", f"வாசல்{_T}|வாசலில்|கதவு{_T}"),
 }
+# A flat or a floor: "give it to flat 14", "3rd floor wale ko de do".
+_A_FLAT = (rf"(?:(?:flat|house|door|room|unit|apartment|apt|shop|villa) ?(?:(?:no\.?|number|#) ?)?(?:[a-z]-?)?\d{{1,4}} ?-?[a-z]?(?![\w:])|{NTH} ?(?:floor|flr|manzil|manjil|manzeel|maala|mala|maadi|madi)(?![a-z]))")
+_A_FLAT_HI = rf"(?:(?:फ़्लैट|फ्लैट|मकान|रूम|दुकान) ?(?:(?:नंबर|नम्बर|नं\.?) ?)?\d{{1,4}}|{NTH} ?(?:फ़्लोर|फ्लोर|मंज़िल|मंजिल|माला)(?![\u0900-\u0963]))"
+_A_FLAT_TA = rf"(?:(?:ஃப்ளாட்|ஃபிளாட்|பிளாட்|ப்ளாட்|ரூம்) ?(?:நம்பர் ?)?\d{{1,4}}|{NTH} ?(?:மாடி|தளம்|தளத்|ஃப்ளோர்))"
 _LATIN, _HINDI, _TAMIL = (f"(?:{'|'.join(words[n] for words in _SPOTS.values())})" for n in range(3))
 _PERSON, _PERSON_HI, _PERSON_TA = (f"(?:{'|'.join(words[n] for name, words in _SPOTS.items() if name not in ('at the gate', DOOR))})" for n in range(3))
 _WHERE = {name: rx(latin + r"(?:kit+[ae]|la|ku)?", f"{hindi}|{tamil}") for name, (latin, hindi, tamil) in _SPOTS.items()}
@@ -47,7 +51,7 @@ _GIVE = r"(?:leav(?:e|ing)|drop(?:ping)?|keep(?:ing)?|put(?:ting)?|plac(?:e|ing)
 _GAVE = r"(?:left|gave|given|handed|dropped|kept|delivered|submitted|put|placed)"
 _MAY = r"(?:should|could|would|might|can|may|must|to|will|please|pls|plz|kindly|just|get|if)(?:n'?t)?(?:'ve| have)?(?: (?:you|he|they|it|the \w+))?(?:'ve| have)?(?: be| been| get)?"
 _BESIDE = r"((?: (?!(?:me|call|ring|buzz|bell|message|missed|phone|number|address|name|and|or|but|if|when|while|from|not)(?![a-z]))\w+){0,5}?)"
-_FLAT = r"(?: (?:in|of|from|at)(?: the)? (?:(?:flat|house|door|room|unit|no\.?|number) ?(?:no\.? ?)?\d{1,4}[a-z]?|\d{3,4}[a-z]?)(?![\w:]))?(?: (?:downstairs|upstairs|below|instead|for me|in my absence))*"
+_FLAT = r"(?: (?:in|of|from|at)(?: the)? (?:(?:flat|house|door|room|unit|gate|no\.?|number) ?(?:no\.? ?)?\d{1,4}[a-z]?|\d{3,4}[a-z]?)(?![\w:]))?(?: (?:downstairs|upstairs|below|instead|for me|in my absence))*"
 _AT = r" (?:with|to|at|by|near|in|inside|outside|on)"
 _TAKE = r"(?:take|collect|receive|accept|keep|hold|pick|get|sign)(?: (?:it|up|them|that|(?:the|my) \w+|for (?:it|me|us)|on my behalf))*"
 
@@ -63,9 +67,9 @@ _KEEPS_HI = rf"((?: (?!(?:{_NAHI_HI}|बोल|बता|कह|फोन|फ़
 _DENA_HI = ("(?:दे|रख|रखवा|छोड़|थमा|पकड़ा|सौंप|जमा|डिलीवर|ड्रॉप|दो|दें|दीजिए|दीजिये|देना|रखना|रखो|रखें|रखिए|छोड़ना|छोड़ो|छोड़ें|छोड़िए)"
             "(?> ?(?:दीजियेगा|दीजिएगा|दीजिये|दीजिए|देंगे|दूँगा|दूंगा|दूँगी|दूंगी|करके|देना|जाना|जाएँ|जाएं|जाइए|सकते|सकता|करना|क्या|दें|जाओ|करो|हैं|कर|के|दो|दे|है|हो|ना))*" + _H_END + "(?! रह[ाेी])")
 _KITTA = r"(?: ?(?:kit+a\w*|kit+e|kita|ta|la|ku|kku|idam))"
-_KUDU = (r"(?:k[ou]du(?!k+a)\w*|vai+\w*|vechu\w*|vachu\w*|vachi\w*|vittu\w*|vidu\w*|pottu\w*|thandhu\w*|thaa?nga|(?:drop|hand ?over|deliver) pan+\w*)"
+_KUDU = (r"(?:k[ou]du(?!k+a)\w*|vai+\w*|v[ae]ch[ui]\w*|vittu\w*|vidu\w*|pottu\w*|thandhu\w*|thaa?nga|(?:drop|hand ?over|deliver) pan+\w*)"
          r"(?: (?:pan+[ui]\w*|vidu\w*|ponga|poidunga|mudiyuma|sollunga))?(?![a-z])")
-_KUDU_TA = rf"(?:குடு(?!க்கா|க்க )|கொடு(?!க்கா|க்க )|வை(?!க்க)|வச்சு|வெச்சு|வைத்து|விட்டு|போட்டு|தந்து|தாங்க){_T}(?: (?:விடு|போங்க|போயிடுங்க|முடியுமா|சொல்லுங்க){_T})?"
+_KUDU_TA = rf"(?:குடு(?!க்கா|க்க )|கொடு(?!க்கா|க்க )|வை(?!க்க)|வ[ெ]?ச்ச[ுி]|வைத்து|விட்டு|போட்டு|தந்து|தாங்க){_T}(?: (?:விடு|போங்க|போயிடுங்க|முடியுமா|சொல்லுங்க){_T})?"
 
 
 def _patterns(*each: str) -> list[re.Pattern]:
@@ -120,14 +124,15 @@ _WISHES = _patterns(
     rf"(?<![a-z]){_GAVE}{_CASH}{_BESIDE}{_AT}{_THE} {_PERSON}(?![a-z])",
     rf"(?<![a-z])(?:give|hand|pass){_THE} {_PERSON}(?:{_IT}| (?:the )?{_THING})(?![a-z])",
     rf"(?<![a-z])(?:leave|drop|keep|put|place|deliver|give)(?:{_IT})?{_BESIDE} (?:next ?door|outside(?: (?:the |my |our )?(?:door|gate|flat|house|home|apartment|room))?)(?![a-z])",
-    rf"(?<![a-z])(?:the |my |our |a )?{_PERSON}(?:'ll| (?:will|can|could|would|shall|should|may|is (?:there|going|available) to|always|usually))(?: (?:also|always|surely|definitely|easily|be able to|be there to))*"
+    rf"(?<![a-z])(?:the |my |our |a )?{_PERSON}(?: (?:at|on|in|of|from)(?: the)? (?:{_A_FLAT}|(?:(?:main|front|back) )?gate(?: ?(?:(?:no\.?|number|#) ?)?\d{{1,2}})?))?"
+    rf"(?:'ll| (?:will|can|could|would|shall|should|may|is (?:there|going|available) to|always|usually))(?: (?:also|always|surely|definitely|easily|be able to|be there to))*"
     rf" (?:{_TAKE}|be (?:there|available|around|at home|home))(?![a-z])",
     rf"(?<![a-z])(?:can|could|will|would|may|shall){_THE} {_PERSON}(?: (?:please|also|just))* {_TAKE}(?![a-z])",
     rf"(?<![a-z])(?:let|ask|asked|tell|told|have|get|request|requested){_THE} {_PERSON}(?: (?:to|will|can|please))* {_TAKE}(?![a-z])",
     rf"(?<![a-z])(?:with|at|to){_THE} {_PERSON} (?:is|would be|will be|works|also)(?: (?:also|totally|absolutely))?(?: (?:fine|ok|okay|good|enough|possible))?(?![a-z])",
     rf"(?:'ll|(?<![a-z])(?:will|can|could|shall|going to|gonna|let me))(?: (?:just|then|come and|later|have to))* (?:collect|pick|take|get|receive|grab|fetch)(?: (?:it|up|this|that|later|then|(?:the|my) \w+))* from{_THE} {_PERSON}(?![a-z]){_FLAT}",
     rf"(?<![a-z]){_PERSON}([^.!?\n]{{0,60}}?)(?<![a-z])(?:give|leave|hand|drop)(?:{_IT})?(?: over| off)?(?: (?:to|with))? (?:him|her|them)(?![a-z])",
-    rf"(?<![a-z])(?:(?:neeche|niche|building|society) (?:ke |wale |ka |me |mein )?)?{_LATIN}{_HO}{_KEEPS} {_DENA}", rf"(?<![a-z]){_DENA}(?: (?:please|pls|bhai|bhaiya|ji|aap|parcel|usko|ise|isko|order|saamaa?n))* {_LATIN}{_HO}",
+    rf"(?<![a-z])(?:(?:neeche|niche|building|society|gate ?(?:(?:no\.?|number) ?)?\d{{1,2}}) (?:ke |wale |ka |me |mein |pe |par )?)?{_LATIN}{_HO}{_KEEPS} {_DENA}", rf"(?<![a-z]){_DENA}(?: (?:please|pls|bhai|bhaiya|ji|aap|parcel|usko|ise|isko|order|saamaa?n))* {_LATIN}{_HO}",
     rf"(?<![a-z]){_PERSON}((?: \w+){{0,4}}?) (?:(?:le|rakh|receive kar|collect kar|pick kar|sign kar|utha) ?(?:lega|lenge|legi|sakt[aei]|let[aei])|lega|lenge|legi|rakhega|rakhenge|rahega|rahenge|honge|hoga|hogi)(?![a-z])",
     rf"(?<![a-z]){_PERSON}(?: ke? paa?s)? se((?: \w+){{0,3}}?) (?:le|collect kar|utha|pick kar|receive kar) ?(?:lu?ngai?|lungi|lenge|loong[ai]|lu|loo|sakt[aei]|unga|ungi)(?![a-z])",
     rf"(?<![a-z]){_PERSON}([^.!?\n]{{0,60}}?)(?<![a-z])(?:us|un|is|in)(?:ko|he|hi ko| ?ke paa?s) {_DENA}",
@@ -144,6 +149,20 @@ _WISHES = _patterns(
     rf"{_PERSON_TA}(?: ?கிட்ட{_T})?((?: [^\s.,;:!?]+){{0,2}}?) (?:வாங்கி|எடுத்து)(?:க்கிறேன்|க்குறேன்|க்கறேன்|க்கிறோம்|ப்பேன்|க்குவேன்|க்கொள்கிறேன்)",
     rf"(?<![a-z]){_LATIN}{_KITTA}((?: \w+){{0,4}}?) {_KUDU}", rf"(?<![a-z]){_KUDU} {_LATIN}{_KITTA}(?![a-z])",
     rf"(?<![a-z]){_PERSON}(?:{_KITTA})?((?: \w+){{0,3}}?) (?:vaangi(?:pa+nga|kuva\w*|duva\w*|kiren|kuren|kiraen)|vaanguva\w*|eduthu(?:pa\w*|kuva\w*|kiren|kuren)|v[ae]chu(?:pa\w*|kuva\w*|irupa\w*)|irup+a+nga)(?![a-z])")
+# After "deliver it to flat 14" they stop, or go on about something else. "Deliver it to flat 14, Rose Villa, Baner Road" is an address.
+_NO_ADDRESS = (r"(?=\s*(?:$|[.;!?।\n)]|,?\s*(?:please|pls|plz|kindly|if|when|then|so|tomorrow|today|tonight|and|i|i'll|i'm|we|he|she|they|it|because|as|since|thanks?|on|at|by|after|before|around|between|sir|bhai|bhaiya|ji|yaar|ok|okay|kal|"
+               r"aaj|parso|main|mai|mujhe|agar|they'll|she'll|he'll|instead|not|for|\w+day|next|this|will|can|in the (?:morning|afternoon|evening))(?![a-z])))")
+_AT_A_FLAT = _patterns(
+    rf"(?<![a-z])(?:{_GIVE}|{_MAY} {_GAVE})(?:{_IT})?(?: (?:over|off|down))?{_BESIDE}{_AT}(?: (?!(?:and|or|but|if|when|then)(?![a-z]))\w+){{0,5}}? {_A_FLAT}{_NO_ADDRESS}",
+    rf"(?<![a-z])(?:(?:the |my |our |a )?\w+ (?:on|in|at|of|from)(?: the)? )?{_A_FLAT}(?:'ll| (?:will|can|could|would|should))(?: (?:also|always|surely|definitely|be able to))* {_TAKE}(?![a-z])",
+    rf"(?<![a-z]){_A_FLAT}(?: (?:wal[aeio]n?|ke?|ki|me|mein|mai|pe|par|ko|paa?s|aunty|uncle|bhaiya|bhabhi|didi|ji|padosi|neighbou?r|logon?|unko|unhe|usko|hai|rehte|rehta|rehti)(?![a-z]))+{_KEEPS} {_DENA}",
+    rf"(?<![a-z]){_DENA} {_A_FLAT} (?:me|mein|pe|par|ko|wal[ei])(?: ko)?(?![a-z])",
+    rf"{_A_FLAT_HI}(?: (?:वाल[ेाीों]+|के|की|में|पे|पर|को|पास|आंटी|अंकल|भैया|भाभी|जी|पड़ोसी|उनको|उन्हें|है|रहते|रहता|रहती){_H_END})+{_KEEPS_HI} {_DENA_HI}",
+    rf"(?<![a-z]){_A_FLAT}(?: ?(?:kit+a|la|ula|ukku|ku|il|aunty|uncle|anna|akka|kaara\w*|veet\w*)(?![a-z]))+((?: \w+){{0,3}}?) {_KUDU}",
+    rf"{_A_FLAT_TA}{_T}(?: ?(?:கிட்ட|ல|லே|க்கு|ஆண்டி|அங்கிள்|அண்ணா|அக்கா|காரங்க{_T}|வீட்ல|வீட்டுல){_T_END})*((?: [^\s.,;:!?]+){{0,3}}?) {_KUDU_TA}")
+_NUMBERED = re.compile(rf"(?<![a-z]){_A_FLAT}|{_A_FLAT_HI}|{_A_FLAT_TA}{_T}", re.I)
+_ITS_FLAT = re.compile(rf"(?<![a-z]){_A_FLAT}(?: (?:me|mein|pe|par|ka|ke|ki|hai|h|rehte|rehta|rehti)(?![a-z]))*", re.I)  # "padosi FLAT 12 ME HAI, unko de do"
+_GATE_NUMBER = re.compile(r"(?<![a-z])gate ?(?:(?:no\.?|number|#) ?)?(\d{1,2})(?!\w)|(?:गेट|கேட்) ?(?:(?:नंबर|नम्बर|நம்பர்) ?)?(\d{1,2})", re.I)
 _LEFT_ALONE = re.compile(r"leav|left|drop|ke?pt?|keep|put|plac|rakh|chh?o[dr]|v[ae]i?ch|vai|vit+u|pot+u|रख|छोड़|வ[ெ]?ச்சு|வ[ெ]?ச்சி|வை|விட்டு|போட்டு", re.I)
 _OUTSIDE = re.compile(r"(?<![a-z])(?:outside|baa?har|ve+li?y|pakkathula)|बाहर|வெளி|பக்கத்துல", re.I)
 
@@ -152,16 +171,25 @@ def _where(text: str) -> str:
     return next((name for name, words in _WHERE.items() if words.search(text.lower())), "")
 
 
-def leave_with(text: str) -> tuple[str, str]:
+def _where_exactly(said: str, where: str) -> str:
+    """ "At the gate" with its number, and the neighbour's flat, so that the courier finds it."""
+    if gate := _GATE_NUMBER.search(said):
+        gate = f"gate {gate[1] or gate[2]}"
+        return f"at {gate}" if where == "at the gate" else f"{where}, {gate}"
+    return f"{where}, {flat[0].strip()}" if (flat := _NUMBERED.search(said)) else where
+
+
+def leave_with(text: str, address_expected: bool = False) -> tuple[str, str]:
     """
     The message without that wish, and where the parcel should go: "with the guard", "at the gate" ... `NOBODY_ELSE` if they do
     not want that, or say that it is not possible. `IS_THERE`, and the message as it was, if they say that the parcel is there.
+    A flat is a place for a note too, but not where we are waiting for an address.
     """
     found = ""
     for pattern in _NOBODY_ELSE:
         text, n = pattern.subn(_beside, text)
         found = NOBODY_ELSE if n else found
-    if not (any(words.search(text.lower()) for words in _WHERE.values()) or _OUTSIDE.search(text)):
+    if not (any(words.search(text.lower()) for words in _WHERE.values()) or _OUTSIDE.search(text)) and (address_expected or not _NUMBERED.search(text)):
         return text, found
     for pattern in _NOT_THERE:
         for m in reversed([*pattern.finditer(text)]):
@@ -175,7 +203,12 @@ def leave_with(text: str) -> tuple[str, str]:
             where = _where(m.group()) or ("with a neighbour" if re.match("pak|பக்", m.group(), re.I) else DOOR)
             if where == DOOR and not _LEFT_ALONE.search(m.group()):
                 continue  # "deliver it to my door" is what every delivery does
-            found = where if found in ("", NOBODY_ELSE) else found
+            found = _where_exactly(m.group(), where) if found in ("", NOBODY_ELSE) else found
+            text = text[:m.start()] + _ITS_FLAT.sub(" ", _beside(m)) + text[m.end():]
+    for pattern in () if address_expected or found not in ("", NOBODY_ELSE) else _AT_A_FLAT:
+        for m in reversed([*pattern.finditer(text)]):
+            flat = _NUMBERED.search(m.group())[0].strip()
+            found = f"on the {flat}" if flat.lower().endswith("floor") else f"at {flat}"
             text = text[:m.start()] + _beside(m) + text[m.end():]
     return text, found
 

@@ -151,7 +151,8 @@ NOT_MEANT = rx(
     f"(?:தப்பா|தவறுதலா|தவறா|தெரியாம){_T}(?: (?:ஆர்டர்|பார்சல்|நான்|என்))* {_NO_TA}{_T} (?:பண்ணிட்டேன்|பண்ணிட்டோம்|பண்ணேன்|ஆயிடுச்சு|ஆகிடுச்சு|ஆச்சு)")
 
 # "Parcel chahiye mujhe": they want it, but do not say when.
-WANTS_IT = rx(r"(?:i|we) (?:still |do |really |just |also |would |will )*(?:want|need|take) (?:it|this|that|(?:the|my|this|that) (?:order|parcel|package|delivery|item|product))(?! (?:back|gone|to go|removed|cheaper))|"
+WANTS_IT = rx(r"(?<!not )(?<!n't )(?<!no )(?<!never )(?:(?:i|we)(?:'m|'re| am| are)|still|very|yes) (?:still |very |really |much )*interested(?! in (?:online|pay|upi|prepaid|a |an |any))|"
+              r"(?:i|we) (?:still |do |really |just |also |would |will )*(?:want|need|take) (?:it|this|that|(?:the|my|this|that) (?:order|parcel|package|delivery|item|product))(?! (?:back|gone|to go|removed|cheaper))|"
                r"(?:parcel|order|saa?maa?n|product) (?:to |toh |abhi |mujhe )?(?:chahiye|venum|vendum)|mujhe (?:to |toh |ye |yeh |wo )?chahiye|"
                r"(?:enak+u|ennaku) (?:kandippa |adhu |athu |parcel |order )?(?:venum|vendum)",
                r"(?:पार्सल|ऑर्डर|सामान) (?:तो |अभी |मुझे )?चाहिए|मुझे (?:तो |यह |ये )?चाहिए|(?:பார்சல்|ஆர்டர்|பொருள்|எனக்கு)\S* (?:கண்டிப்பா |இன்னும் |அது |பார்சல் |ஆர்டர் )?(?:வேணும்|வேண்டும்|வேணுங்க)")

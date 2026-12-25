@@ -17,7 +17,7 @@ from datetime import date
 from typing import Any
 
 from . import dates, knowledge, own_reader
-from .address import ADDRESS_WORD, ANOTHER_PLACE, MOVED, NEW_ADDRESS, UNIT, house_number, may_hold_address, names_a_house, tidy
+from .address import ADDRESS_WORD, ANOTHER_PLACE, MOVED, NEW_ADDRESS, NO_STREET, UNIT, house_number, may_hold_address, names_a_house, tidy
 from .agreed import (
     AT_THE_DOOR,
     BESIDE_A_YES,
@@ -514,8 +514,8 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         elif state["booked"] and not _pending(state) and u.asks_something and not (
                 u.no or u.is_request or u.wants_change or no_online or (awaiting == "change" and u.yes and not u.keeps_order)):
             return _off_topic(order, state, u, lang, rules)  # "will it be late?": the answer, and for when it is booked
-        elif not (u.yes or u.no or u.keeps_order or u.is_request or u.wants_change or no_online):
-            return _off_topic(order, state, u, lang, rules)
+        elif not (u.yes or u.no or u.keeps_order or u.is_request or u.wants_change or u.pays_cash or no_online):
+            return _off_topic(order, state, u, lang, rules)  # "I will pay cash": they take it, so we go on
 
     step = _next(order, state, lang, is_serviceable, rules)
     return _also(order, state, u, lang, step, allowed)
@@ -735,8 +735,10 @@ def _add_address(state: dict, new: dict[str, str]) -> None:
     old, new = state["address"], {part: " ".join(MARKUP.sub(" ", value).split()).strip(" ,") for part, value in new.items()}
     if state["awaiting"] == "other_address" and "line1" in new:
         old = {}  # another place, so not with the landmark of the first one
-    if UNIT.fullmatch(old.get("line1", "")) and "line1" in new and not names_a_house(new["line1"]):
-        new = {**new, "line1": f"{old['line1']}, {new['line1']}"}  # "Flat 302", and then "3rd Main, Tulsi Road"
+    had, street = old.get("line1", ""), new.get("line1", "")
+    only_a_floor = not names_a_house(had) and had.lower() not in street.lower()
+    if street and NO_STREET.fullmatch(had) and (only_a_floor or not names_a_house(street)):
+        new = {**new, "line1": f"{had}, {street}"}  # "Flat 302", and then "3rd Main, Tulsi Road"
     state["address"] = {**old, **new}
 
 
@@ -813,7 +815,7 @@ def _address_question(order: Order, state: dict, lang: str, is_serviceable: Call
             return f"{say('pincode_unserviceable', lang, pincode=pincode)} {say('other_address', lang)}"
     if not address.get("line1") and (saved := state.get("saved_address")):
         address.update({**saved, **address})  # "sorry, the pincode is 411021", after we saved the rest
-    if not address.get("line1") or UNIT.fullmatch(address["line1"]):
+    if not address.get("line1") or NO_STREET.fullmatch(address["line1"]):
         state["awaiting"] = "line1"  # never the street on file without asking: that may be what is wrong
         return say("need_street" if address.get("line1") else "need_line1", lang)
     for part in ("landmark", "pincode"):

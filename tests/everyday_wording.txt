@@ -438,3 +438,13 @@ no day                     | I'll let you know tomorrow, ok?
 no day                     | kal batau kya?
 nothing                    | aaj kaunsa tyohar hai?
 nothing                    | कल दुकानें खुली रहेंगी क्या?
+day? | I will pay cash
+day? | cash dunga
+day? | cash ready hai
+day? | नकद दूँगा
+day? | கேஷ் கொடுக்கிறேன்
+day? | cash: I will pay cash
+day? | not interested in online payment, I will pay cash
+day? | online payment la viruppam illa
+day? | I am interested, deliver it
+confirm 22 evening | I'll pay cash tomorrow evening

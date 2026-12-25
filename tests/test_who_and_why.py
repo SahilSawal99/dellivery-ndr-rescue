@@ -51,6 +51,17 @@ def test_a_wish_nobody_else_and_already_there(where, text):
     assert (leave_with(normalise(text))[1] or "-") == where
 
 
+@pytest.mark.parametrize("where, text", LISTS["a flat, a floor or a gate with its number"], ids=ids("a flat, a floor or a gate with its number"))
+def test_the_courier_reads_which_flat_floor_or_gate(where, text):
+    assert (leave_with(normalise(text))[1] or "-") == where
+
+
+def test_where_we_wait_for_an_address_a_flat_is_part_of_it_and_no_wish():
+    for text in ("deliver it to flat 14", "flat 14 me de dena", "फ्लैट 302 वाले को दे दो", "ஃப்ளாட் 14 கிட்ட குடுங்க"):
+        assert leave_with(normalise(text), address_expected=True)[1] == "", text
+    assert leave_with(normalise("leave it with the guard at gate 2"), address_expected=True)[1] == "with the guard, gate 2"
+
+
 def test_we_do_not_ask_for_a_day_if_it_is_there_already():
     for text in ("the parcel is with the guard", "guard ko de diya hai", "गार्ड को दे दिया है"):
         step, _, _ = says(text)
@@ -123,6 +134,15 @@ def events(chat: Chat, name: str) -> list[str]:
 
 def story(chat: Chat) -> str:
     return Desk(chat.service).conversation(chat.id)["story"]["text"]
+
+
+@pytest.mark.parametrize("wish, note", [
+    ("give it to flat 14, tomorrow evening", "Asks to leave it at flat 14"), ("kal shaam ko gate no 3 pe chhod dena", "Asks to leave it at gate 3")])
+def test_the_number_of_the_flat_or_gate_reaches_the_courier(chat, wish, note):
+    c = chat()
+    c.says(wish)
+    c.says("yes")
+    assert c.booked == (TUE, "evening") and notes(c) == [f"Confirmed by customer on chat. {note}"]
 
 
 def test_the_wish_is_read_out_and_goes_to_the_courier_as_a_note(chat):

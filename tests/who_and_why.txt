@@ -130,7 +130,7 @@ at the door      | leave it at the doorstep
 -                | security deposit
 -                | what is the security code?
 -                | my card is ready
-at the gate      | deliver at gate number 3
+at gate 3        | deliver at gate number 3
 -                | I will come down to the gate and take it
 -                | the delivery boy was rude to the guard
 -                | I leave for office at 8, my wife is home till 12
@@ -179,6 +179,54 @@ with the guard   | கார்டு கிட்ட குடுங்க
 -                | கார்டு பேமெண்ட் பண்ணலாமா
 at the door      | வெளிய வெச்சுட்டு போங்க
 -                | நான் வெளியூர்ல இருக்கேன்
+
+[a flat, a floor or a gate with its number: what the courier reads]
+# Latin letters
+at flat 14 | give it to flat 14
+at flat 302 | leave it with flat 302
+at flat 5B | hand it over to flat 5B
+at flat 14 | drop it at flat 14
+at flat 203 | please give the parcel to the people in flat 203
+with a neighbour, 3rd floor | my neighbour on the 3rd floor will take it
+with a neighbour, flat 12 | give it to my neighbour in flat 12
+with the guard, gate 2 | leave it with the guard at gate 2
+with the guard, gate 2 | the guard at gate 2 will take it
+at gate 2 | leave it at gate 2
+at gate 3 | drop it at gate number 3
+at gate 1 | you can keep it at gate no 1
+at flat 9 | give it to my sister in flat 9
+on the ground floor | give it to the lady on the ground floor
+at flat 302 | flat 302 wale ko de do
+at flat 14 | flat 14 me de dena
+on the 3rd floor | 3rd floor wale ko de do
+on the 5th floor | 5th floor pe chhod dena
+at gate 2 | gate 2 pe chhod do
+at gate 3 | gate no 3 pe de dena
+with the guard, gate 1 | gate number 1 ke guard ko de dena
+with a neighbour, flat 12 | padosi flat 12 me hai, unko de do
+at flat 203 | bagal wale flat 203 me de do
+on the ground floor | ground floor wale uncle ko de dena
+at flat 14 | flat 14 kitta kudunga
+at gate 2 | gate 2 la vechidunga
+at moonavadhu maadi | moonavadhu maadi la kudunga
+- | call me when you reach gate 2
+- | gate 2 pe aake call karna
+- | come to gate 2
+- | my flat is 302
+- | flat 302
+- | I live in flat 14
+- | flat number is 14B
+- | the correct flat is 302, not 203
+- | gate 2 se aana
+- | use gate 2 to enter
+- | enter from gate no 3
+# Hindi
+at फ्लैट 302 | फ्लैट 302 वाले को दे दो
+at gate 2 | गेट 2 पर छोड़ दो
+at तीसरी मंज़िल | तीसरी मंज़िल वाले को दे देना
+# Tamil
+at ஃப்ளாட் 14 | ஃப்ளாட் 14 கிட்ட குடுங்க
+at gate 2 | கேட் 2 ல வெச்சிடுங்க
 
 [call me before you come: the plan, the wish, and what only sounds like one]
 day | first | Please call me before coming

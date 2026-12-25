@@ -122,3 +122,17 @@ it's not 12, it's 22, Sai Darshan, Paud Road, near Vanaz metro, 411038 | Pune | 
 12 nahi 22, Sai Darshan, Paud Road, Vanaz metro ke paas, 411038 | Pune | 22, Sai Darshan, Paud Road | Vanaz metro | 411038 |
 He came to 12, Sai Darshan. It should be 22, Sai Darshan, Paud Road, near Vanaz metro, 411038 | Pune | 22, Sai Darshan, Paud Road | Vanaz metro | 411038 |
 My number is wrong on the box, it says 12. Full address 22, Sai Darshan, Paud Road, near Vanaz metro, 411038 | Pune | 22, Sai Darshan, Paud Road | Vanaz metro | 411038 |
+second floor, Shalimar Tower, Hazratganj, near GPO, 226001 | Lucknow | second floor, Shalimar Tower, Hazratganj | GPO | 226001 |
+Shalimar Tower, second floor, Hazratganj, near GPO, 226001 | Lucknow | Shalimar Tower, second floor, Hazratganj | GPO | 226001 |
+मेरे ऑफिस पर भेज दीजिए: दूसरी मंज़िल, शालीमार टावर, हज़रतगंज, जीपीओ के पास, 226001। कल दोपहर मैं वहीं रहूँगा। | Lucknow | दूसरी मंज़िल, शालीमार टावर, हज़रतगंज | जीपीओ | 226001 | 22 afternoon
+दूसरी मंज़िल, शालीमार टावर, हज़रतगंज, जीपीओ के पास, 226001 | Lucknow | दूसरी मंज़िल, शालीमार टावर, हज़रतगंज | जीपीओ | 226001 |
+doosri manzil, Shalimar Tower, Hazratganj, GPO ke paas, 226001 | Lucknow | doosri manzil, Shalimar Tower, Hazratganj | GPO | 226001 |
+ground floor, Green Apartments, MG Road, near City Mall, 411001 | Pune | ground floor, Green Apartments, MG Road | City Mall | 411001 |
+rendavadhu maadi, Rose Villa, Anna Nagar, bus stand kitta, 600040 | Chennai | rendavadhu maadi, Rose Villa, Anna Nagar | bus stand | 600040 |
+he did not come up to the third floor | Pune |  |  |  |
+the courier refused to climb to the fourth floor | Pune |  |  |  |
+Send it to my office: second floor, Shalimar Tower, Hazratganj, near GPO, 226001. Tomorrow afternoon | Lucknow | second floor, Shalimar Tower, Hazratganj | GPO | 226001 | 22 afternoon
+office me bhej do: doosri manzil, Shalimar Tower, Hazratganj, GPO ke paas, 226001, kal dopahar | Lucknow | doosri manzil, Shalimar Tower, Hazratganj | GPO | 226001 | 22 afternoon
+என் ஆஃபீஸுக்கு அனுப்புங்க: இரண்டாவது மாடி, ரோஸ் டவர், அண்ணா நகர், பஸ் ஸ்டாண்ட் அருகில், 600040. நாளைக்கு மதியம் | Chennai | இரண்டாவது மாடி, ரோஸ் டவர், அண்ணா நகர் | பஸ் ஸ்டாண்ட் | 600040 | 22 afternoon
+my neighbour on the second floor will take it, 411001 | Pune |  |  | 411001 |
+he did not come up to the third floor, pincode is 411001 | Pune |  |  | 411001 |

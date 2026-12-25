@@ -29,10 +29,10 @@ STOP_PHRASE = rx(
     r"(?:messages?|msgs?|texts?|sms|contact|whatsapp|sampark) (?:mat|na|band|bandh|nahi) (?:kiya karo|karo|kar do|kro|karna|karein|karen|kariye|kijiye|bhejo|bhejna|bhejein|bhejiye)|(?:messages?|msgs?) nah?i?n? chahiye|(?:mat|na) bhej\w* (?:messages?|msgs?)|"
     r"(?:bhejna|karna) (?:band|bandh) (?:kar(?:o|ein|iye)|kar (?:do|de|dein|dijiye)|kijiye)|(?:band|bandh) (?:karo|kar do|kijiye|kro) (?:ye |yeh |ab |apne )?(?:messages?|msgs?|sms)|"
     r"(?:mera|mere|hamara|humara|ye|yeh|is) (?:\w+ )?number (?:ko )?(?:(?:\w+ ){1,3}se )?(?:hata|nikal|delete|remove|mita)\w*(?: (?:do|dijiye|dena|karo|kar do|kar dijiye|kijiye|de))*|"
-    r"(?:messages?|msgs?|sms) (?:\w+ )?(?:(?:anup+|pan+)a+dh?(?:ee?|i)ng\w*|(?:anup+a |pan+a )?(?:vendam|venam|venda)|(?:anup+u\w* )?niru?th?u\w*)|(?:en|enga|indha) number(?: ?ah?)? (?:eduth\w*|neek\w*|(?:delete|remove) pan+\w*)",
+    r"(?:messages?|msgs?|sms) (?:\w+ )?(?:(?:anup+|pan+)a+dh?(?:ee?|i)ng\w*|(?:anup+a |pan+a )?(?:vendam|venam|venda)|(?:(?:anup+|pan+|pod)\w* )?(?:niru?th?u\w*|stop pan+\w*))|(?:en|enga|indha) number(?: ?ah?)? (?:eduth\w*|neek\w*|(?:delete|remove) pan+\w*)",
     r"(?:मैसेज|संदेश|सन्देश|मेसेज)\S*\s*(?:(?:मत|न|ना)\s*(?:भेज|कर)\S*|(?:बंद|बन्द)(?:\s*(?:कर|कीजिए)\S*)?|(?:की ज़?ज?रूरत )?नहीं(?: चाहिए| है)?)|(?:भेजना|करना)\s*(?:बंद|बन्द)\s*(?:कर|कीजिए)\S*|"
     r"(?:संपर्क|सम्पर्क|कॉन्टैक्ट)\s*(?:मत|न|ना|नहीं)\s*कर\S*|(?:मेरा|मेरे|हमारा|यह|ये) (?:\S+ )?नंबर (?:को )?(?:(?:\S+ ){1,3}से )?(?:हटा|निकाल|डिलीट|मिटा)\S*(?: (?:दो|दें|दीजिए|दीजिये|देना|करो|करें|कीजिए|कर))*|"
-    r"(?:செய்தி|மெசேஜ்)\S*\s*(?:எல்லாம் |எல்லாத்தையும் )?(?:அனுப்பாதீர்கள்|அனுப்ப வேண்டாம்|அனுப்பாதே|அனுப்பாதீங்க|பண்ணாதீங்க|பண்ண வேண்டாம்|வேண்டாம்|வேணாம்|நிறுத்து\S*)|அனுப்புவதை நிறுத்து\S*|"
+    r"(?:செய்தி|மெசேஜ்)\S*\s*(?:எல்லாம் |எல்லாத்தையும் )?(?:அனுப்பாதீர்கள்|அனுப்ப வேண்டாம்|அனுப்பாதே|அனுப்பாதீங்க|பண்ணாதீங்க|பண்ண வேண்டாம்|வேண்டாம்|வேணாம்|நிறுத்து\S*)|(?:அனுப்பு(?:வத|றத|ற|கிறத)|அனுப்பறத|பண்(?:ற|ணுற|ணுவ)த|போட(?:ற|ுற)த)(?:ை|ையே)? ?(?:நிறுத்து|ஸ்டாப் பண்ணு)\S*|"
     r"தொடர்பு ?கொள்ள(?:ாதீ\S*| வேண்டாம்)|(?:நம்பர|எண்ண)\S* (?:\S+ ){0,3}(?:எடுத்து|நீக்கு|நீக்கி|அழி|டெலிட்|ரிமூவ்)\S*(?: பண்\S*)?")
 AROUND_STOP = set("""
     me us my number this that these those any more again anymore ever now on from off here list whatsapp chat message messages msg msgs text texts sending
