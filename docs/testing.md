@@ -37,7 +37,7 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 9,626 passed on SQLite (one more needs PostgreSQL), 9,627 on PostgreSQL |
+| Unit and integration tests | 9,627 passed on SQLite (one more needs PostgreSQL), 9,628 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
 | **Every message we have, at 25 points of a chat,** and 6,000 random chats (`evals.robust`) | 229,908 answers and 2,533 writes: no crash, no silence, nothing written without a yes |
 | **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |

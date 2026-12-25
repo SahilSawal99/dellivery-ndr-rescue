@@ -12,6 +12,7 @@ from app import agent
 from app.agent import Order
 from app.brands import STANDARD
 from app.understand import find_address, understand
+from app.words import normalise
 from evals.fresh import AROUND, _plain
 from tests.test_conversations import TUE, WED, Chat
 
@@ -89,6 +90,12 @@ def test_no_long_message_keeps_the_server_busy(words):
     started = time.perf_counter()
     understand(text, expects_address=True)
     assert time.perf_counter() - started < 0.5  # one early version needed minutes for "12 12 12 ..."
+
+
+def test_a_thousand_digits_in_a_row_are_cut_short_and_real_numbers_are_not():
+    assert normalise("1" * 999 + "~") == "1" * 20 + "~" and normalise("flat " + "५" * 999 + ", 411045") == f"flat {'5' * 20}, 411045"
+    for number in ("411045", "9876543210", "+91 98765 43210", "1797841775583", "4111 1111 1111 1111", "12345678901234567890", "12-" * 300 + "12"):
+        assert normalise(number) == number
 
 
 @pytest.mark.parametrize("words", [

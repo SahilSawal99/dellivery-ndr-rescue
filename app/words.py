@@ -97,6 +97,8 @@ def normalise(text: str) -> str:
     text = unicodedata.normalize("NFC", text).replace("’", "'").replace("\u200b", "").replace("\ufeff", "")
     # Some rules look back over spaces, so a thousand of them in a row would keep the server busy for seconds.
     text = re.sub(r"\s*\n\s*", "\n", re.sub(r"[^\S\n]+", " ", text))
+    # And nearly every rule begins again at each digit. No house, phone or order number has more than 20 of them.
+    text = re.sub(r"(\d{20})\d+", r"\1", text)
     # Hindi and Tamil digits to 0-9.
     return "".join(str(unicodedata.digit(c)) if c.isdigit() and not c.isascii() and unicodedata.digit(c, -1) >= 0 else c
                    for c in text).strip()
