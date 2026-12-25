@@ -6,6 +6,7 @@ Each figure comes from the command beside it, run on 25 December 2026. Who wrote
 
 ```bash
 pytest                                                       # unit and integration tests, no network
+bash tests/by_file.sh                                        # the same tests, four files at a time, as on every push
 pytest browser_tests                                         # in a real browser. First: pip install -r requirements-browser.txt && playwright install chromium
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples of the brief
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
