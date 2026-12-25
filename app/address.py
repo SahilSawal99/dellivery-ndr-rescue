@@ -7,6 +7,7 @@ what of the message is something else: "Flat 8, Rose Villa, Baner Road, near SBI
 import re
 
 from .agreed import PLAIN_DELIVERY, besides_yes
+from .landmark import LANDMARK_WORD, NONE, TALKING, place_in
 from .numerals import dates_in, plain_numbers
 from .when import COUNTED, DAY_IN_A_NAME, RELATIVE, SLOT_WORDS, WEEKDAYS, find_day, find_slot
 from .words import ASKING, HELLO, PLAIN, QUESTION, WORDS, fix_typos, normalise, rx
@@ -93,11 +94,8 @@ NUMBER_THEN_IS = re.compile(rf"({_LABEL}) (?:{_NUMBER} )?({_UNIT_NO}) (?:hai|he|
 # "The boy could not find it because the lane has two names" is a story about the address.
 STORY = rx(r"because|as the|since the|looking for|dhoo?nd\w*|theditt?\w*|thedin\w*|couldn'?t|could not|didn'?t|did not|doesn'?t|does not|wasn'?t|isn'?t|has|have|had|was|were|find|found|confus\w*|kyu?n?ki|isliye|gaya|gaye|gayi|tha|thi|raha|rahe",
             "क्योंकि|इसलिए|गया|गए|गये|था|थी|थे|रहा|रहे|ढू[ँं]ढ|தேடி|ஏன்னா|ஏனென்றால்|கண்டுபிடிக்க|தெரியல|போனா")
-# Whoever says "I", "please" or "call" in a part without a number is talking, and not writing an address.
-TALKING = rx(r"i|you|me|he|she|they|we|will|please|pls|plz|call|ring|come|send|deliver|bring|can|could|thanks?|mujhe|aap|bhej\w*|dena|aana|aao|kar(?:o|na|iye)|yahan|yahin|here",
-              "मुझे|मैं|आप|भेज|दीजिए|यहाँ|यहां|यहीं|நான்|என்ன|அனுப்ப|வாங்க|இங்க")
 # "This is the 2nd time", "he had to climb 3 floors", "she is 70 years old": none of these numbers is a house.
-HOW_OFTEN = re.compile(rf"(?<![\w/.-])\d{{1,3}} ?(?:st|nd|rd|th)? ?(?:{COUNTED}|floors|flights|stairs|storeys|rooms|members|kids|children|minutes?|mins?|kms?|met(?:er|re)s?)(?![a-z])")
+HOW_OFTEN = re.compile(rf"(?<![\w/.-])\d{{1,3}} ?(?:st|nd|rd|th|a?vadh?u|vathu)? ?(?:{COUNTED}|thada?va\w*|murai|floors|flights|stairs|storeys|rooms|members|kids|children|minutes?|mins?|kms?|met(?:er|re)s?)(?![a-z])")
 CAME = rx(r"when|while|until|came|went|rang|stops?|takes?|took", "आया|आए|आये|வந்தா|வந்தப்ப|போனப்ப")
 HERE = set("""
     here there over itself place now nowadays currently these days abhi ab aajkal yahan yahin yaha yahi idhar isi wahan wahin waha wahi vahan vahin udhar usi us jagah pe par ko hi soon fast jaldi asap kripya
@@ -117,7 +115,7 @@ _NEARBY = (
 )
 HOME_IS_NEAR = re.compile(r"(?:^|(?<=[,.;।\n])) *(?:(?:mera|hamara|humara|apna) )?ghar ([^,.;।\n\x01]+?) ke (?:paas|pass|pas|nazdeek|nazdik|kareeb|bagal|saa?mne|pee?che)(?: (?:hi|mein|me))? (?:hai|he|h)(?![a-z])", re.I)
 LANDMARK = [
-    re.compile(r"(?:(?<![a-z])(?:(?:and|the|my|our|a) )*(?:(?:nearest|near ?by|closest|main|famous) )?landmark|लैंडमार्क|லேண்ட்மார்க்)(?: near ?by)?\s*(?:(?:is|hai)(?![a-z])|है|:|-)*\s*(?:near\s+)?([^,.;।\n\x01]+)", re.I),
+    re.compile(r"(?:(?<![a-z])(?:(?:and|the|my|our|a) )*(?:(?:nearest|near ?by|closest|main|famous) )?landmarks?(?![a-z])(?! (?:heights|residency|towers?|apartments?|enclave|society|homes|greens|villas?|lane|road|street|colony|nagar)(?![a-z]))|लैंडमार्क|லேண்ட்மார்க்)(?: near ?by)?\s*(?:(?:is|hai)(?![a-z])|है|:|-)*\s*(?:near\s+)?([^,.;।\n\x01]+)", re.I),
     *(re.compile(rf"(?:^|(?<=[,.;।\n])) *(?:{also} )*{near}{' ' if near else ''}{thing}{there_is}", re.I) for also, near, thing, there_is in _NEARBY),
     re.compile(r"(?<![a-z])(?:near(?: to| by)?|close to|adjacent to|adjoining|facing|across from)\s+([^,.;।\n\x01]+)", re.I),
     re.compile(r"(?<![a-z])((?:opposite|opp\.?|behind|beside|next to|in front of|(?:right |just )?(?:above|on top of)(?! (?:the )?(?:address|mentioned|given|said|details?|number|all|one)))\s+[^,.;।\n\x01]+)", re.I),
@@ -166,10 +164,14 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
     for pattern in LANDMARK:
         if m := pattern.search(text):
             landmark, talk = part_talk(m[1])
-            if (landmark := tidy(landmark)) and not (ONLY_A_HOME.fullmatch(landmark) or A_KIND.fullmatch(landmark)):  # "there is a shop below the building"
+            if (landmark := tidy(landmark)) and not (ONLY_A_HOME.fullmatch(landmark) or A_KIND.fullmatch(landmark)) and place_in(landmark) not in ("", NONE):  # "there is a shop below the building"
                 found["landmark"] = landmark
                 text = f"{text[:m.start()]}, {talk}{text[m.end():]}" if talk else text[:m.start()] + text[m.end():]
                 break
+    parts = re.split(r"([,.;।\n\x01])", text) if LANDMARK_WORD.search(text) else []
+    says_none = [bool(LANDMARK_WORD.search(part)) and place_in(part) == NONE for part in parts]  # "koi landmark nahi hai"
+    has_none = any(says_none) and "landmark" not in found
+    text = "".join(part for part, none in zip(parts, says_none, strict=True) if not (none or LANDMARK_WORD.fullmatch(part.strip()))) or text
 
     text = NUMBER_IS.sub(r"\1 ", text)
     text = NUMBER_THEN_IS.sub(lambda m: m[2] if m[1].lower() in ("ghar", "makan", "house", "घर", "मकान") else f"{m[1]} {m[2]}", text)
@@ -237,6 +239,8 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
         line1 = tidy(re.sub(rf"(?:,\s*|(?<=[\w)])(?<! old)(?<! new)(?<! near)(?<! greater)\s+){re.escape(city)}\s*$", "", line1, flags=re.I))
     if (re.search(r"\d", line1) or chosen) and re.search(r"[^\W\d_]", line1):
         found["line1"] = line1
+    if has_none and found:
+        found["landmark"] = NONE
     return found, ", ".join(piece.strip() for piece in other if piece.strip())
 
 
@@ -413,8 +417,8 @@ def part_talk(piece: str) -> tuple[str, str]:
         piece, talk = piece[end:], piece[:end]
         if not (re.search(r"\d", piece) or ADDRESS_WORD.search(piece.lower())):  # "kal shaam tak bhijwa do"
             piece, talk = "", f"{talk}{piece}"
-    while (shorter := TAIL.sub("", piece)) != piece:
-        piece, talk = shorter, f"{talk} {piece[len(shorter):]}"
+    while m := TAIL.search(piece, max(0, len(piece) - 120)):  # word by word from the end: a long row of "hi hi hi" must not take seconds
+        piece, talk = piece[:m.start()], f"{talk} {piece[m.start():]}"
     if not re.search(r"\d", piece) and is_talk(piece.lower()):
         piece, talk = "", f"{talk} {piece}"
     return piece, talk.strip()

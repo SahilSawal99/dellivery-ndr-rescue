@@ -78,7 +78,8 @@ def test_an_excuse_is_no_wish_so_we_go_on_and_ask_for_a_day(text):
 @pytest.mark.parametrize("text", [row[0] for row in LISTS["nobody called or came"]])
 def test_we_are_sorry_that_nobody_came_and_ask_for_a_day(text):
     step, state, language = says(text)
-    assert step.replies[0].startswith(TEXT["about_why"][language].split("{")[0].strip()[:20])
+    said = step.replies[1:] if step.replies[0] == TEXT["sorry_for_the_wait"][language] else step.replies  # "I was at home the whole day"
+    assert said[0].startswith(TEXT["about_why"][language].split("{")[0].strip()[:20])
     assert (step.status, state["day"], state["awaiting"]) == ("waiting", None, "day")
 
 

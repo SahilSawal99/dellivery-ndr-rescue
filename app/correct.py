@@ -8,6 +8,7 @@ import re
 
 from .address import A_KIND, CALLED, HOME_IS_NEAR, KINDS, LANDMARK, ONLY_THIS, best_pincode, has_time, is_talk, says_a_name, tidy
 from .floors import DETAIL, NOT_WRITTEN, ONE_DETAIL, details_in, forgets_one, is_an_address, one_value, only_the_right_one, with_detail
+from .landmark import LANDMARK_WORD, NONE, place_in
 from .numerals import dates_in
 
 _NAME = "flat|house|door|plot|shop|room|makan|ghar|apartment|apt|unit|फ्लैट|मकान|घर|दुकान|வீட்டு|வீடு|கதவு|பிளாட்|ப்ளாட்"
@@ -156,9 +157,11 @@ def _named(part: str) -> tuple[str, str] | None:
 def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
     """What `part` changes, if all of it is one detail: a house number, a floor, a wing or a landmark."""
     line1, value = address["line1"], _value(part)
+    if LANDMARK_WORD.search(part) and place_in(part) == NONE:
+        return {"landmark": NONE}  # "there is no landmark"
     if IS_LANDMARK.fullmatch(label) or (m := IS_LANDMARK.match(value)):
         place = named_place(part)
-        said_nothing = not place or SAYS_RIGHT.match(place) or IS_LANDMARK.fullmatch(place)
+        said_nothing = not place or SAYS_RIGHT.match(place) or IS_LANDMARK.fullmatch(place) or not place_in(place)
         return {} if said_nothing else {"landmark": place}
     if m := HOME_IS_NEAR.fullmatch(part.strip()):
         return {"landmark": tidy(m[1])}
@@ -166,7 +169,7 @@ def _detail(address: dict[str, str], label: str, part: str) -> dict[str, str]:
         return {"line1": _with_details(line1, inside)}
     if (named := _named(part)) and named[1]:
         return {"line1": _with_name(line1, *named)}
-    if any(m := pattern.fullmatch(value) for pattern in LANDMARK):
+    if any(m := pattern.fullmatch(value) for pattern in LANDMARK) and place_in(m[1]) not in ("", NONE):
         return {"landmark": tidy(m[1])}
     if m := UNIT.match(value):
         # "It is 18" alone may be a day of the month

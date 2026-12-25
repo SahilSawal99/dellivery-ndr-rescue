@@ -19,6 +19,7 @@ BUTTON = {
     "time": {"en": "Time", "hinglish": "Samay", "hi": "समय", "ta": "நேரம்"},
     "unit": {"en": "House number", "hinglish": "Ghar ka number", "hi": "मकान नंबर", "ta": "வீட்டு எண்"},
     "landmark": {"en": "Landmark", "hinglish": "Landmark", "hi": "लैंडमार्क", "ta": "அடையாளம்"},
+    "no_landmark": {"en": "No landmark", "hinglish": "Koi landmark nahi", "hi": "कोई लैंडमार्क नहीं", "ta": "அடையாளம் இல்லை"},
     "pincode": {"en": "Pincode", "hinglish": "Pincode", "hi": "पिनकोड", "ta": "பின்கோடு"},
     "return": {"en": "Return the order", "hinglish": "Order nahi chahiye", "hi": "ऑर्डर नहीं चाहिए", "ta": "ஆர்டர் வேண்டாம்"},
 }
@@ -150,6 +151,11 @@ TEXT = {
         "hinglish": "Please ghar ke paas ka ek landmark bhejiye, jaise dukaan, school ya mandir.",
         "hi": "कृपया घर के पास का एक लैंडमार्क भेजिए, जैसे दुकान, स्कूल या मंदिर।",
         "ta": "வீட்டின் அருகிலுள்ள ஒரு அடையாளத்தை அனுப்புங்கள், உதாரணமாக கடை, பள்ளி அல்லது கோவில்."},
+    "need_landmark_or_no": {
+        "en": "A landmark is a place near your home that is easy to find, such as a shop, school or temple. If there is none, reply NO.",
+        "hinglish": "Landmark matlab ghar ke paas ki koi jagah jo aasani se mil jaye, jaise dukaan, school ya mandir. Agar koi nahi hai to NO likhein.",
+        "hi": "लैंडमार्क यानी घर के पास की कोई जगह जो आसानी से मिल जाए, जैसे दुकान, स्कूल या मंदिर। अगर कोई नहीं है तो नहीं लिखें।",
+        "ta": "அடையாளம் என்பது வீட்டின் அருகில் எளிதில் கண்டுபிடிக்கக்கூடிய ஓர் இடம், உதாரணமாக கடை, பள்ளி அல்லது கோவில். எதுவும் இல்லை என்றால் இல்லை என அனுப்புங்கள்."},
     "need_pincode": {
         "en": "Please send the 6-digit pincode.",
         "hinglish": "Please 6 digit ka pincode bhejiye.",
@@ -188,6 +194,11 @@ TEXT = {
         "hinglish": "naya address: {line1}, landmark {landmark}, pincode {pincode}",
         "hi": "नया पता: {line1}, लैंडमार्क {landmark}, पिनकोड {pincode}",
         "ta": "புதிய முகவரி: {line1}, அடையாளம் {landmark}, பின்கோடு {pincode}"},
+    "part_address_only": {
+        "en": "new address: {line1}, no landmark, pincode {pincode}",
+        "hinglish": "naya address: {line1}, koi landmark nahi, pincode {pincode}",
+        "hi": "नया पता: {line1}, कोई लैंडमार्क नहीं, पिनकोड {pincode}",
+        "ta": "புதிய முகவரி: {line1}, அடையாளம் இல்லை, பின்கோடு {pincode}"},
     "part_prepaid": {
         "en": "pay Rs {amount} online instead of cash", "hinglish": "Rs {amount} cash ki jagah online payment",
         "hi": "Rs {amount} नकद की जगह ऑनलाइन भुगतान", "ta": "Rs {amount} பணத்திற்கு பதிலாக ஆன்லைன் கட்டணம்"},
@@ -253,6 +264,9 @@ TEXT = {
     "order_info_prepaid": {
         "en": "This is about your {brand} order: {item}, Rs {amount}, to be paid online.", "hinglish": "Yeh aapke {brand} order ke baare mein hai: {item}, Rs {amount}, online payment.",
         "hi": "यह आपके {brand} ऑर्डर के बारे में है: {item}, Rs {amount}, ऑनलाइन भुगतान।", "ta": "இது உங்கள் {brand} ஆர்டர் பற்றியது: {item}, Rs {amount}, ஆன்லைன் கட்டணம்."},
+    "sorry_for_the_wait": {
+        "en": "I am sorry that you had to wait.", "hinglish": "Aapko intezar karna pada, iske liye maaf kijiye.",
+        "hi": "आपको इंतज़ार करना पड़ा, इसके लिए माफ़ कीजिए।", "ta": "உங்களைக் காத்திருக்க வைத்ததற்கு மன்னிக்கவும்."},
     "about_robot": {
         "en": "I'm an automated assistant, not a person. To reach a person, reply HELP.",
         "hinglish": "Main ek automated assistant hoon, insaan nahi. Kisi insaan se baat karne ke liye HELP likhein.",

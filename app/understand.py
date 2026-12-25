@@ -16,6 +16,7 @@ from .explains import AND_SO, COMPLAINS, DAMAGED, DENIES, OTHERS_NO, TURNED_AWAY
 from .leave_with import IS_THERE, NOBODY_ELSE, about_a_call, leave_with
 from .numerals import plain_numbers
 from .optout import STOP_PHRASE, opts_out
+from .waited import AGAIN, NOTHING_MORE, SOME_TIME, TIMES, WAITED, WHAT_HAPPENED, WHY, how_often, without_the_wait
 from .when import (
     ANY_TIME,
     GREETING,
@@ -89,6 +90,7 @@ class Understanding:
     about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why"
     leave_with: str = ""                 # "with the guard", "at the gate": who should take the parcel, or NOBODY_ELSE
     about_call: str = ""                 # CALL_FIRST or NO_CALL: "call me before you come"
+    waited: bool = False                 # "I've been waiting for 4 days", "nobody came again"
 
     @property
     def is_request(self) -> bool:
@@ -122,12 +124,16 @@ HINGLISH = rx("hai|hain|nahi|nahin|nhi|kal|parso|parson|subah|shaam|sham|dopahar
                "paas|toh|raha|rahe|mera|mujhe|tum|aap|kaun|ek|accha|acha|sahi|lunga|lungi|baje|tha|thi|"
                "wala|karna|aana|aao|jao|dena|nahi tha|ji|hoon|hu|aur|lekin|somvar|shaniwar|ravivar|"
                "kab|kahan|kidhar|kis|kisi|koi|kyu|kyun|kaise|kitna|kitne|meri|aapka|aapko|pata|badal|badlo|batao|"
-               "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye")
+               "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye|"
+               "bahut|bohot|ga?ya|ga?yi|ga?ye|hua|hui|mila|mili|aaya|aayi|aaye|itn[aei]|maine|humne|hamara|hamare|hamari|kuch|phir|dobara|tak|liye|rahi|karke|dein|"
+               "maaf|zaroor|bol|bola|bolo|batana|pehle|baad")
 TAMIL_ROMAN = rx(r"naalai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|apo|pan+uren|panren|panlaam?a?|anup+u\w*|vaangi\w*|konjam|kammi|ennaku|thappu|maathanum|maathunga|"
                   r"pakkathula|pesanum|nandri|romba|podhum|kidaikka\w*|kodunga|sonna\w*|idhu|adhu|venumnga|pannalaam|anna(?:i)?ku|vendam|venum|vendum|seri|aama|aamam|illai|"
                   "innaiku|indru|vaanga|anuppunga|enaku|enakku|mathiyam|marunaal|"
                   "epo|eppo|eppodhu|varum|varuma|varuvinga|varuveenga|enga|neenga|yaaru|venda|irukku|iruku|"
-                  "kudunga|pannunga|mudiyathu|mudiyadhu|sollunga")
+                  "kudunga|pannunga|mudiyathu|mudiyadhu|sollunga|"
+                  r"in+um|nethu|nethikku|vara(?:la|lai|vill?ai|ve ?ill?a\w*)|kidaik+ala\w*|kidaikavill?ai|aa?chu|aa?yidu?chu|aa?yiru?chu|aa?gala|aa?gudhu|enna|yaarum|yarum|marupadi\w*|thada?va\w*|rendu|moonu|"
+                  r"mani ?neram\w*|pan+(?:en|om|inen|inom)|naan(?!s)|naanga|nanga|veet(?:la|ula|uku|ukku)|theriya(?:la|dhu|thu)|mudiyala|irundh\w*|iruk+(?:en|ein|om|anga|eenga)|pan+a(?:la|num)|sol+(?:u|i)\w*|vand(?:hu|a|haanga)\w*|poidu\w*|epd[ie]|ep+adi|yen (?:in+um|vara\w*|late|ivlo)")
 ENGLISH = rx("the|is|are|i|you|my|it|please|can|will|not|this|tomorrow|today|want|come|deliver|yes|"
               "address|what|send|give|and|near|landmark|cancel|order|never|return|online")
 
@@ -239,7 +245,7 @@ NOT_NEEDED = re.compile(
 # These also appear next to a day: "nahi chahiye kal", "kal wapas bhejo" (= send it again).
 RTO_WEAK = rx(
     r"(?:do not|don'?t|no longer|not) (?:want|need)(?! to)(?: it| this| the| them| anymore)*|(?:not|no longer) interested|(?:will not|won'?t|not going to) (?:accept|take|receive) (?:it|this|(?:the|your) (?:parcel|order))(?! (?:if|unless|until|till|without|before))|"
-    r"nah?i?n? (?:chahiye|chaiye|chahie|lena|lunga|lungi|leni)|mat bhej\w*|wapas (?:le|lo|kar|bhej)\w*",
+    r"nah?i?n? (?:chahiye|chaiye|chahie|lena|lunga|lungi|leni)|mat bhej\w*|wapas (?:le|lo|kar|bhej|man+g(?:w|v)?a|bula)\w*",
     r"नहीं चाहिए|नहीं लेना|नहीं लूँग|नहीं लूंग|मत भेज|वापस|வேண்டாம்")
 # "Don't send it back", but not "don't come back".
 _BACK = r"(?:cancel\w*|return\w*|refus\w*|(?:send|sending|take|taking|give|giving|go|going)(?: (?:it|this|that|them|(?:the|my)(?: \w+)?))? back)"
@@ -508,7 +514,10 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.any_time = (bool(ANY_TIME.search(low)) or wants_it_now(low)) and not (no_hurry or u.none_of_them)
     u.same_time = bool(SAME_TIME.search(low))
 
-    rest = low
+    rest, waited = without_the_wait(low)  # "3 din se wait kar raha hu" is no wish for a day in three days
+    u.waited, since_then = waited == WAITED, rest
+    if waited:
+        text = without_the_wait(text)[0]
     if (not u.address_is_right or re.search(r"(?<!\d)\d{6}(?!\d)", low)) and (expects_address or ADDRESS_WORD.search(low) or re.search(r"(?<!\d)\d{6}(?!\d)", low)):
         u.address, rest = find_address(text, city, expects_address)
         rest = _clean(rest)
@@ -519,7 +528,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.several_times = sum(bool(pattern.search(rest)) for pattern in (*WEEKDAYS, *(p for _, p in RELATIVE), *SLOT_WORDS.values())) > 1
     u.hour = named_hour(rest)
     everything = without_what_happened(said := plainly(rest))
-    happened = everything != said  # "nobody came today" is no wish for today
+    happened = bool(waited) or everything != said  # "nobody came today" is no wish for today
     not_now = (later := LATER_THAN_NOW.sub(" ", everything)) != everything
     if not_now and (find_day(later) or find_slot(later)):
         everything, u.several_times = later, True
@@ -578,7 +587,14 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.yes_first = u.yes and bool(YES.match(answer.strip(" ,.!-"))) and not (SAYS_NO.search(answer) or QUESTION.search(low))
     besides_no = besides_yes(re.sub(rf"(?:{NO.pattern})[\u0B80-\u0BFF]*", " ", LATER_THAN_NOW.sub(" ", answer)))
     u.unknown = set() if asks_for_time or asks_if_it_came else {word for word in besides_no - HELLO if re.search(r"[^\W\d_]", word)}
-    if (u.puzzling or (happened and not u.rto)) and (left := without_explanation(low)) != low and not besides_yes(left) - HELLO - AND_SO - PLAIN_DELIVERY:
+    if (u.puzzling or (happened and not u.rto)) and (left := without_explanation(low)) != low and not (
+            besides_yes(left) - HELLO - AND_SO - PLAIN_DELIVERY - (NOTHING_MORE if waited or TIMES.search(low) else set())):
         u.no, u.keeps_order, u.unknown = False, True, set()  # "nobody was home", and nothing else: we ask for a day
-        u.about = "why" if u.denies and not u.is_request else ""  # "nobody called me": we only know what the courier reported
+        only_time = waited == SOME_TIME and not besides_yes(how_often(since_then)) - HELLO - NOTHING_MORE  # "ordered it 10 days ago"
+        for_nothing = u.denies and not u.is_request and bool(waited or AGAIN.search(low))  # "I was home all day, nobody came", "nobody came again"
+        u.waited = u.waited or only_time or for_nothing or bool(TIMES.search(low))
+        asks_why = u.denies or (bool(waited) and bool(WHY.search(low)))
+        u.about = "why" if asks_why and not u.is_request else ""  # "nobody called me": we only know what the courier reported
+    if WHAT_HAPPENED.fullmatch(low):
+        u.about, u.off_topic, u.unknown = "why", False, set()
     return u

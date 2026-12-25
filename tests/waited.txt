@@ -1,0 +1,285 @@
+# What customers write who have waited: for days, for a parcel that has not come, or that is so late. They still want it, and
+# "3 days" in it is no wish for a day. "Now" is Monday 21 December 2026, 10:00. tests/test_waited.py says what has to happen.
+
+[how long they have waited: the plan, whether we say sorry, the message]
+day          | sorry | I have been waiting for 4 days
+day          | sorry | I've been waiting since 3 days
+day          | sorry | waiting for 2 days now
+day          | sorry | I am waiting since morning
+day          | sorry | waiting since yesterday
+day          | sorry | it's been 5 days
+day          | sorry | it has been 3 days since you last tried
+day          | sorry | 3 days and still no delivery
+day          | sorry | 4 days over and nothing
+day          | sorry | already 2 days late
+day          | sorry | I was home the whole day yesterday
+day          | sorry | I waited the whole day yesterday
+day          | sorry | I waited till evening, nobody came
+day          | sorry | waited all morning
+day          | sorry | since last 3 days you are saying the same thing
+day          | sorry | from last 2 days I'm calling your number
+day          | sorry | ordered it 10 days ago
+day          | sorry | it was supposed to come 2 days back
+day          | sorry | the parcel is 3 days late
+day          | sorry | this is the third time nobody came
+day          | sorry | this is the 3rd time nobody came
+day          | sorry | nobody came again
+day          | sorry | again no one came
+day          | sorry | 3 times nobody came
+day          | sorry | second time you did not come
+day          | sorry | 2nd time you did not come
+day          | sorry | you have failed 3 times
+day          | sorry | this has happened twice already
+day          | sorry | I have been home since 9 am
+day          | sorry | sitting at home from morning for your parcel
+22           | sorry | I have been waiting for 4 days, please come tomorrow
+22 evening   | sorry | 3 days I'm waiting. Come tomorrow evening at least
+24 morning   | sorry | waiting since last week, Thursday morning is fine
+22           | -     | nobody came again, send it tomorrow
+23           | -     | after 2 days please
+24           | -     | come after 3 days
+23           | -     | in 2 days
+24           | -     | 3 din baad aana
+23           | -     | 2 din baad
+day          | sorry | 3 din se wait kar raha hu
+day          | sorry | do din se intezar kar rahe hain
+day          | sorry | 4 din ho gaye abhi tak nahi aaya
+day          | sorry | 4 din ho gaye
+day          | sorry | teen din se ghar pe baitha hu
+day          | sorry | subah se wait kar raha hu
+day          | sorry | subah se intezaar kar rahi hu
+day          | sorry | kal se wait kar raha hu
+day          | sorry | kab se wait kar raha hu
+day          | sorry | kal pura din wait kiya
+day          | sorry | kal poora din ghar pe tha koi nahi aaya
+day          | sorry | aaj subah se ghar pe hu koi nahi aaya
+day          | sorry | 2 din pehle bola tha aayenge
+day          | sorry | ek hafte se wait kar raha hu
+day          | sorry | 5 din late hai
+day          | sorry | 3 baar ho gaya koi nahi aaya
+day          | sorry | teesri baar koi nahi aaya
+day          | sorry | yeh teesri baar hai
+day          | sorry | har baar yahi hota hai
+day          | sorry | phir se koi nahi aaya
+day          | sorry | itne din se wait kar rahe hai
+22           | sorry | 3 din se wait kar raha hu, kal bhej do
+22 evening   | sorry | 4 din ho gaye, kal shaam tak bhej do
+22 morning   | -     | kal subah se ghar pe rahunga
+24           | sorry | subah se wait kar raha hu, ab Thursday ko bhejo
+day          | sorry | 3 दिन से इंतज़ार कर रहा हूँ
+day          | sorry | तीन दिन से वेट कर रहा हूँ
+day          | sorry | 4 दिन हो गए अभी तक नहीं आया
+day          | sorry | सुबह से इंतज़ार कर रही हूँ
+day          | sorry | कल से इंतज़ार कर रहा हूँ
+day          | sorry | तीसरी बार कोई नहीं आया
+day          | sorry | यह तीसरी बार है
+day          | sorry | 3 बार हो गया, कोई नहीं आया
+day          | sorry | कल पूरा दिन इंतज़ार किया
+day          | sorry | एक हफ्ते से इंतज़ार कर रहे हैं
+22           | sorry | 3 दिन से इंतज़ार कर रहा हूँ, कल भेज दीजिए
+22 evening   | sorry | दो दिन हो गए, कल शाम को भेज दो
+24           | -     | 3 दिन बाद आना
+day          | sorry | 3 நாளா வெயிட் பண்றேன்
+day          | sorry | மூணு நாளா காத்துட்டு இருக்கேன்
+day          | sorry | காலைல இருந்து வெயிட் பண்றேன்
+day          | sorry | நேத்து முழுசும் வெயிட் பண்ணேன்
+day          | sorry | 4 நாள் ஆச்சு இன்னும் வரல
+day          | sorry | ஒரு வாரமா காத்திருக்கேன்
+day          | sorry | மூணாவது தடவ யாரும் வரல
+day          | sorry | இது மூணாவது தடவ
+day          | sorry | மூணு தடவ வரல
+22           | sorry | 3 நாளா வெயிட் பண்றேன், நாளைக்கு அனுப்புங்க
+22 evening   | sorry | 4 நாள் ஆச்சு, நாளைக்கு சாயங்காலம் வாங்க
+24           | -     | 3 நாள் கழிச்சு வாங்க
+day          | sorry | 3 naala wait panren
+day          | sorry | moonu naala kaathutu iruken
+day          | sorry | kaalaila irundhu wait panren
+day          | sorry | nethu muzhusum wait pannen
+day          | sorry | 4 naal aachu innum varala
+day          | sorry | oru vaarama wait panren
+day          | sorry | moonavadhu thadava yaarum varala
+day          | sorry | idhu 3vadhu thadava
+22           | sorry | 3 naala wait panren, naalaikku anuppunga
+24           | -     | 3 naal kalichu vaanga
+
+[nothing has come yet]
+day          | sorry | still no delivery
+day          | sorry | still nothing
+day          | sorry | no delivery yet
+day          | sorry | not delivered yet
+day          | sorry | still not delivered
+day          | sorry | still not received
+day          | sorry | not received yet
+day          | sorry | I have not received my parcel yet
+day          | sorry | my order has not come yet
+day          | sorry | it has not arrived
+day          | sorry | parcel still not arrived
+day          | sorry | abhi tak nahi aaya
+day          | sorry | abhi tak parcel nahi mila
+day          | sorry | parcel nahi aaya abhi tak
+day          | sorry | ab tak delivery nahi hui
+day          | sorry | mera order nahi aaya
+day          | sorry | अभी तक नहीं आया
+day          | sorry | पार्सल अभी तक नहीं मिला
+day          | sorry | अभी तक डिलीवरी नहीं हुई
+day          | sorry | இன்னும் வரல
+day          | sorry | இன்னும் பார்சல் வரல
+day          | sorry | innum varala
+day          | sorry | parcel innum varala
+day          | sorry | innum delivery aagala
+day          | sorry | இன்னும் டெலிவரி ஆகல
+day          | sorry | I still haven't got my order
+day          | sorry | didn't get my parcel
+day          | sorry | I did not get the parcel
+day          | sorry | haven't received anything yet
+day          | sorry | nothing received till now
+day          | sorry | no parcel yet
+day          | sorry | my package never arrived
+day          | sorry | the parcel never came
+day          | sorry | it never reached me
+day          | sorry | order not delivered
+day          | sorry | delivery not done yet
+day          | sorry | still waiting
+day          | sorry | I am still waiting for my order
+day          | -     | I'm waiting for my parcel
+day          | -     | waiting for the delivery
+day          | sorry | still pending
+day          | sorry | no sign of my parcel
+day          | sorry | my order is not delivered till now
+day          | sorry | but I have not received it
+day          | sorry | I haven't received the kurta yet
+day          | sorry | mujhe parcel nahi mila
+day          | sorry | mujhe abhi tak order nahi mila hai
+day          | sorry | order abhi tak nahi pahucha
+day          | sorry | saman nahi mila abhi tak
+day          | sorry | kuch nahi aaya
+day          | sorry | kuch bhi nahi aaya abhi tak
+day          | sorry | mera parcel kab se nahi aaya
+day          | -     | main wait kar raha hu
+day          | sorry | main abhi bhi intezar kar rahi hu
+day          | sorry | mera order abhi tak deliver nahi hua
+day          | sorry | delivery nahi hui
+day          | sorry | parcel aaya hi nahi
+day          | sorry | parcel to aaya hi nahi mere paas
+day          | sorry | मेरा ऑर्डर नहीं आया
+day          | sorry | मुझे पार्सल नहीं मिला
+day          | sorry | मेरा पार्सल अभी तक नहीं पहुँचा
+day          | sorry | ऑर्डर अब तक डिलीवर नहीं हुआ
+day          | sorry | मैं अभी भी इंतज़ार कर रहा हूँ
+day          | sorry | कुछ नहीं आया
+day          | sorry | என் பார்சல் இன்னும் வரல
+day          | sorry | பார்சல் கிடைக்கல
+day          | sorry | ஆர்டர் இன்னும் வரவில்லை
+day          | sorry | எனக்கு பார்சல் வரவே இல்ல
+day          | sorry | இன்னும் காத்திருக்கேன்
+day          | sorry | en parcel innum varala
+day          | sorry | parcel kidaikala
+day          | sorry | order varave illa
+day          | sorry | naan innum wait panren
+22 evening   | sorry | still not received, please deliver tomorrow evening
+22 evening   | sorry | abhi tak nahi aaya, kal shaam ko bhej do
+22 evening   | sorry | अभी तक नहीं आया, कल शाम को भेज दो
+22 evening   | sorry | இன்னும் வரல, நாளைக்கு சாயங்காலம் அனுப்புங்க
+22 evening   | sorry | innum varala, naalaikku evening anuppunga
+24           | sorry | not received yet, come on Thursday
+day          | sorry | not received yet, please send it
+21 morning   | sorry | abhi tak nahi mila, jaldi bhejo
+
+[so late]
+day          | sorry | my order is delayed
+day          | sorry | the parcel is very late
+day          | sorry | you are so late
+day          | sorry | you guys are always late
+day          | sorry | delivery is getting delayed again and again
+day          | sorry | so much delay
+day          | sorry | too much delay in delivery
+day          | sorry | why so much delay
+day          | sorry | why is my order so late
+day          | sorry | why are you people so late
+day          | sorry | why has my order not come yet?
+day          | sorry | why is it delayed
+day          | sorry | what is taking so long
+day          | sorry | it is taking too long
+day          | sorry | taking so much time
+day          | sorry | how much more time will you take
+day          | sorry | very slow delivery
+day          | sorry | order late kyu hai
+day          | sorry | delivery itni late kyu
+day          | sorry | bahut late ho gaya
+day          | sorry | parcel bahut late ho raha hai
+day          | sorry | itni der kyu ho rahi hai
+day          | sorry | itna delay kyu kar rahe ho
+day          | sorry | aap log bahut late karte ho
+day          | sorry | kitna time lagta hai ek delivery me
+day          | sorry | bohot der ho gayi
+day          | sorry | अभी तक क्यों नहीं आया
+day          | sorry | पार्सल इतना लेट क्यों है
+day          | sorry | बहुत देर हो गई
+day          | sorry | डिलीवरी में बहुत देर हो रही है
+day          | sorry | इतनी देर क्यों हो रही है
+day          | sorry | ரொம்ப லேட் ஆகுது
+day          | sorry | ஏன் இவ்வளவு லேட்
+day          | sorry | டெலிவரி ரொம்ப லேட்
+day          | sorry | ஏன் இன்னும் டெலிவரி ஆகல
+day          | sorry | romba late aagudhu
+day          | sorry | yen ivlo late
+day          | sorry | delivery romba late
+day          | sorry | yen innum delivery aagala
+22 morning   | sorry | already so late, bring it tomorrow morning
+22 morning   | sorry | itna late ho gaya, kal subah bhejo
+22 evening   | sorry | बहुत देर हो गई, कल शाम को भेजो
+22 evening   | sorry | romba late aayiduchu, naalaikku evening anuppunga
+day          | sorry | why have you not delivered it yet
+
+[something else has not come, or is late: what we do then]
+asks         | -     | My salary has not come yet
+asks         | -     | I have not received my salary yet
+day          | -     | salary nahi aayi abhi tak
+day          | -     | paise nahi aaye abhi
+day          | -     | OTP nahi aaya
+day          | -     | I did not receive any call
+day          | -     | mujhe koi call nahi aaya
+day          | -     | call nahi aaya
+day          | -     | koi nahi aaya
+day          | -     | nobody has come yet
+day          | -     | no one came
+day          | -     | I did not get the link
+day          | -     | link nahi mila
+day          | -     | payment link nahi aaya
+asks         | -     | my refund has not come yet
+asks         | -     | refund nahi mila
+day          | -     | I have not received any message
+asks         | -     | why is it not delivered?
+day          | sorry | parcel kyu nahi aaya
+day          | sorry | abhi tak kyu nahi aaya
+asks         | -     | when will it come? it has not come yet
+day          | sorry | kab aayega? abhi tak nahi aaya
+asks         | -     | has my order come?
+asks         | -     | have you delivered it?
+return       | sorry | my order has not come yet, cancel it
+return       | sorry | abhi tak nahi aaya, ab nahi chahiye
+return       | sorry | not received yet, I don't want it now
+desk         | -     | it has not come yet and I already paid
+desk         | -     | I have not received it but it shows delivered
+desk         | -     | delivered dikha raha hai par mila nahi
+return       | -     | I did not order this
+return       | -     | maine order nahi kiya
+return       | -     | parcel not needed
+return       | -     | order nahi chahiye
+return       | -     | I will not get it
+day          | -     | I will be late today
+evening      | -     | I'm late, come at 7
+22           | -     | I am running late, come tomorrow
+day          | -     | don't be late
+day          | -     | please don't delay
+22           | sorry | aaj bahut late ho gaya hai, kal aana
+day          | -     | it's late now, don't come today
+day          | -     | main late ho gaya tha
+day          | -     | mujhe aaj late hoga
+evening      | -     | late evening is fine
+return       | -     | too late now
+return       | -     | it is too late now, cancel
+return       | sorry | it's very late, I don't need it now
+return       | -     | late ho gaya, ab nahi chahiye
+day          | -     | don't make it late
+day          | -     | jaldi bhejo late mat karo

@@ -239,7 +239,7 @@ address? then 22           | kal office ke address pe, hum office me rahenge
 
 [A "no", and still they want that day, or refuse nothing: Hindi]
 slot? 22                   | कल कोई दिक्कत नहीं है
-nothing                    | कल पार्सल नहीं मिला
+day?                       | कल पार्सल नहीं मिला
 day?                       | कल कोई नहीं आया
 slot? 22                   | कल मैं व्यस्त नहीं हूँ
 slot? 22                   | कल नहीं आ सकते क्या?

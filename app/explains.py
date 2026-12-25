@@ -7,6 +7,7 @@ what they do want can be read. `DENIES` is "nobody called me": they say that wha
 """
 import re
 
+from .waited import THAT_DAY, how_often, without_the_wait
 from .when import plainly
 from .words import normalise, rx
 
@@ -168,10 +169,7 @@ AND_SO = set("sorry actually oh but because since so as hey that thats why is wa
 
 _MISSED = rx(r"(?:i|we) (?:(?:just|had|have|also) )*(?:missed|(?:did ?n'?t|did not|could ?n'?t|could not) (?:see|hear|pick(?: up)?|attend|answer|notice|take)) (?:your|the|his|that|ur) (?:calls?|phone(?: calls?)?|messages?|bell)"
              rf"(?: (?:because|cause|coz|cuz|bcoz|bcz|since|as|due to) {_UNTIL_A_WISH})?")
-# "Nobody came today": the day is part of what happened, and no wish.
-_THAT_DAY = (r"(?:(?<![a-z])(?:today|yesterday|this (?:morning|afternoon|evening)|last night|aaj(?: subah| shaam)?|kal(?: subah| shaam)?|parso|subah|shaam ko|innaikku|innaiku|innikku|nethu|nethikku)(?![a-z])|"
-             r"(?<![\u0900-\u0963])(?:आज|कल|परसों|सुबह)(?![\u0900-\u0963])|இன்னைக்கு|இன்னிக்கு|இன்று|நேத்து|நேத்திக்கு|நேற்று)")
-_HAPPENED = [re.compile(rf"(?:{_THAT_DAY},? )?(?:{pattern.pattern})(?:,? {_THAT_DAY}(?=\s*(?:[.,;:!?।\n]|$)))?") for pattern in (OTHERS_NO, TOOK_BACK, DENIES, _MISSED)]
+_HAPPENED = [re.compile(rf"(?:{THAT_DAY},? )?(?:{pattern.pattern})(?:,? {THAT_DAY}(?=\s*(?:[.,;:!?।\n]|$)))?") for pattern in (OTHERS_NO, TOOK_BACK, DENIES, _MISSED)]
 
 
 def without_what_happened(text: str) -> str:
@@ -182,6 +180,6 @@ def without_what_happened(text: str) -> str:
 
 
 def without_explanation(text: str) -> str:
-    """The message without why nobody opened."""
-    text = without_what_happened(plainly(normalise(text).lower()))
-    return THINGS.sub(" ", text if NOT_ABOUT_THEM.search(text) else EXPLAINS.sub(" ", text))
+    """The message without why nobody opened, and without how long and how often they waited for nothing."""
+    text = without_what_happened(plainly(without_the_wait(normalise(text).lower())[0]))
+    return how_often(THINGS.sub(" ", text if NOT_ABOUT_THEM.search(text) else EXPLAINS.sub(" ", text)))

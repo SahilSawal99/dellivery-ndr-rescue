@@ -53,7 +53,7 @@ COUNTED = (r"times?|tym|baar|bar|dafa|attempts?|try|tries|visits?|trip|round|cha
            r"बार|ऑर्डर|आर्डर|पार्सल|தடவ|முறை|ஆர்டர்|பார்சல்")
 _THINGS = rf"{COUNTED}|house|flat|door|shop|building|bldg|gate|room|lift|left|stop|pole|place|position"
 DAY_IN_A_NAME = re.compile(
-    r"(?<![a-z])(?:\w+(?:vaa?r|waa?r)|\w+day|morning|evening|noon|shyam) (?=(?:peth|pet|bazaa?r|market|road|marg|chowk|street|nagar|star|heights|towers?|apartments?|society|villa|vihar|colony|bha[vw]an|ni[vw]as|kunj|sundar|complex|plaza|residency|enclave|lane|gali)(?![a-z]))|"
+    r"(?<![a-z])kal(?= bh?air)|(?<![a-z])(?:\w+(?:vaa?r|waa?r)|\w+day|morning|evening|noon|shyam) (?=(?:mosque|masjid|mandir|temple|church|peth|pet|bazaa?r|market|road|marg|chowk|street|nagar|star|heights|towers?|apartments?|society|villa|vihar|colony|bha[vw]an|ni[vw]as|kunj|sundar|complex|plaza|residency|enclave|lane|gali)(?![a-z]))|"
     rf"(?<![\d/.:-])(?:\d{{1,2}} ?(?:st|nd|rd|th)(?=[ -]?(?:{_PLACES})(?![a-z]))|\d ?(?:st|nd|rd|th)(?=[ -]?(?:{_THINGS})(?![a-z]))|1 ?st(?= (?:of all|you|u|tell|check|let|ask|show|refund)(?![a-z])))", re.I)
 NEGATION = rx(r"not|can'?t|cannot|won'?t|will not|unavailable|nah?i?n?|mat|vendam", "नहीं|मत|வேண்டாம்|முடியாது|இல்லை|மாட்டேன்")
 OR = rx("or|ya", r"(?<![\u0900-\u0963])या(?![\u0900-\u0963])|அல்லது")
@@ -137,9 +137,9 @@ def find_day(text: str, refused: set[str] | None = None) -> date | None:
     take(re.compile(rf"(?<![a-z])({MONTH})\s+(\d{{1,2}})(?!\d)"), lambda m: on(int(m[2]), month(m[1])))
     take(re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?:/\d{2,4})?(?![\d/])"), lambda m: on(int(m[1]), int(m[2])))
     take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:tarikh|tareekh|तारीख|तारीख़|ஆம் தேதி|தேதி|(?:st|nd|rd|th)(?![a-z]))"), day_of_month)
-    take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:days?|din|दिन|நாள்|நாட்கள்)"), lambda m: today + timedelta(days=int(m[1])))
-    for number, words in ((2, r"(?<![a-z])(?:two|do)|दो|ரெண்டு|இரண்டு"), (3, r"(?<![a-z])(?:three|teen)|तीन|மூணு|மூன்று")):
-        take(re.compile(rf"(?:{words})\s+(?:days?(?![a-z])|din(?![a-z])|दिन|நாள்|நாட்கள்)"), today + timedelta(days=number))
+    take(re.compile(r"(?<!\d)(\d{1,2})\s*(?:days?|din|naal(?![a-z])|दिन|நாள்|நாட்கள்)"), lambda m: today + timedelta(days=int(m[1])))
+    for number, words in ((2, r"(?<![a-z])(?:two|do|rendu)|दो|ரெண்டு|இரண்டு"), (3, r"(?<![a-z])(?:three|teen|moonu)|तीन|மூணு|மூன்று")):
+        take(re.compile(rf"(?:{words})\s+(?:days?(?![a-z])|din(?![a-z])|naal(?![a-z])|दिन|நாள்|நாட்கள்)"), today + timedelta(days=number))
     dated = bool(found)
     take(LATER, today + timedelta(days=7))
     for offset, pattern in RELATIVE:

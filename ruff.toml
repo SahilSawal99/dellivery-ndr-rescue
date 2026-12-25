@@ -12,7 +12,7 @@ ignore = [
 
 [lint.per-file-ignores]
 "app/replies.py" = ["E501"]  # sentences
-"app/{address,agreed,correct,explains,floors,leave_with,numerals,optout,short_answers,understand,when,words}.py" = ["E501"]  # word lists
+"app/{address,agreed,correct,explains,floors,landmark,leave_with,numerals,optout,short_answers,understand,waited,when,words}.py" = ["E501"]  # word lists
 "tests/test_wording.py" = ["E501"]
 "{tests,browser_tests}/*" = ["S", "B018"]
 "evals/make_sample.py" = ["E501"]  # what customers write

@@ -1,0 +1,275 @@
+# Answers to "please send a landmark near your home", in four languages. tests/test_landmark.py says what has to happen.
+
+[they have none: we go on without one]
+there is no landmark
+no landmark here
+there isn't any landmark
+no landmark nearby
+I don't have a landmark
+don't know any landmark
+nothing nearby
+nothing famous around here
+none
+NA
+n/a
+nil
+not available
+no such place
+no need of landmark
+landmark not needed
+not required, he knows the place
+just the address is enough
+address is enough
+address is complete
+koi landmark nahi hai
+landmark nahi hai
+koi landmark nahi
+aisa koi landmark nahi hai
+aas paas kuch nahi hai
+kuch khas nahi hai
+pata nahi
+mujhe nahi pata
+landmark ki zarurat nahi
+कोई लैंडमार्क नहीं है
+लैंडमार्क नहीं है
+पास में कुछ नहीं है
+मुझे नहीं पता
+landmark edhuvum illa
+landmark illa
+pakkathula edhuvum illa
+theriyala
+லேண்ட்மார்க் எதுவும் இல்ல
+பக்கத்துல ஒண்ணும் இல்ல
+தெரியல
+sorry, there's no landmark around
+can't think of any
+no landmarks in our area
+nothing in particular
+we don't have one
+its a residential area, nothing nearby
+there's nothing close by
+not really
+no landmark sir
+i don't know what to say, nothing is there
+landmark to kuch nahi hai bhaiya
+yahan paas me koi landmark nahi milega
+koi bhi nahi
+aisi koi jagah nahi hai
+landmark nhi pta
+itna hi address hai
+bas yahi hai address
+sirf address se aa jayega
+courier wale ko pata hai
+आस पास कोई खास जगह नहीं है
+लैंडमार्क पता नहीं
+बस इतना ही पता है
+landmark nu edhuvum illa
+inga landmark onnum illa
+enakku theriyadhu
+இங்க பக்கத்துல எதுவும் இல்லை
+லேண்ட்மார்க் தெரியாது
+
+[no answer to that: we ask once more, and save nothing]
+ok
+okay
+yes
+haan
+ஆம்
+हाँ
+thanks
+hello
+hi
+what?
+which landmark?
+what do you mean by landmark
+landmark matlab?
+landmark kya hota hai
+I don't understand
+samajh nahi aaya
+समझ नहीं आया
+புரியல
+I already told you
+I already gave you the address
+pehle hi bata diya
+you already have my address
+same as before
+same address
+please deliver soon
+please hurry
+I need it urgently
+urgent hai
+I'm waiting for my parcel
+I have been waiting for 4 days
+abhi tak nahi aaya
+bahut der ho gayi
+why so late
+I was at home the whole day
+how many times should I tell you
+kitni baar bataun
+कितनी बार बताऊँ
+ethana thadava solrathu
+do you know who I am
+wait
+one minute
+ek minute
+wait, I'll send it
+sending
+I will tell you later
+baad me batata hu
+let me check
+ruko
+seri
+சரி
+நன்றி
+இன்னும் வரல
+sure
+done
+ok sir
+ok thank you
+haan ji
+theek hai bhai
+what landmark
+what is that?
+kaunsa landmark
+samjha nahi
+what should I write
+kya likhu
+why do you need it
+is it necessary?
+zaroori hai kya
+didn't get you
+I have already shared everything
+sab kuch bata diya hai
+address to de diya na
+send it fast please
+jaldi kijiye please
+mujhe aaj hi chahiye
+give me 5 minutes
+2 min
+thoda ruko
+hold on
+just a second
+मैंने बता दिया है
+पहले ही बता चुका हूँ
+क्यों चाहिए
+enna landmark
+yen venum
+konjam wait pannunga
+already sonnen
+எதுக்கு வேணும்
+ஒரு நிமிஷம்
+hmm
+k
+👍
+?
+still waiting
+kitna time lagega
+
+[a landmark]
+opposite the waiting shed
+bus waiting shed ke paas
+waiting shed
+near the old waiting hall
+behind Late Night Pharmacy
+Late Shri Ramdas Chowk
+near Kal Bhairav temple
+opp Three Days Cafe
+Der Se Aaye restaurant
+SBI ATM
+police station
+blue gate
+Hanuman mandir ke samne
+post office
+petrol pump
+behind big bazaar
+temple
+mandir
+school ke peeche
+it's next to the big water tank
+it is near Apollo pharmacy
+there is a park opposite my house
+ghar ke saamne ek mandir hai
+hamare ghar ke paas SBI bank hai
+my father's shop, Verma Traders
+you will see a red gate
+landmark is City Mall
+landmark: Axis bank
+City Mall
+Ok Pharmacy
+Yes Bank
+near Yes Bank ATM
+Hello Kids school
+What's Up cafe
+Good Morning Bakery
+Thank You Jewellers
+Perfect Tailors
+OK, near the post office
+yes, next to the temple
+haan, mandir ke paas
+main road pe bada sa neem ka ped hai
+गणेश मंदिर के पास
+स्टेट बैंक के सामने
+बस स्टैंड
+सरकारी स्कूल
+murugan kovil pakkathula
+bus stand edhirla
+முருகன் கோவில் பக்கத்துல
+பேருந்து நிலையம்
+அரசு பள்ளி
+2nd cross corner
+gate no 3
+metro pillar 45
+Pillar number 120
+Ration shop
+kirana store
+medical store ke upar
+Time Square
+Home Centre
+Wait N Watch hotel
+Sai Baba temple
+ganpati mandir
+near water tank
+Nehru Park
+the old post office
+Durga pandal
+Maruti showroom
+Reliance Fresh
+Domino's
+KFC
+D Mart
+Lakshmi Nivas
+behind the police chowki
+Shivaji statue
+next to HP petrol pump
+ekdum mandir ke bagal me
+choti si chai ki dukaan hai niche
+bade ped ke paas
+our building is right behind the mosque
+I stay above the State Bank
+come to the blue water tank
+look for the green gate
+it's a yellow building next to a salon
+there's a medical shop downstairs
+railway crossing ke paas
+पुराने डाकघर के पास
+हनुमान मंदिर
+रिलायंस फ्रेश
+नीम के पेड़ के सामने
+pillaiyar kovil
+Saravana Stores pakkathula
+tea kadai opposite
+பிள்ளையார் கோவில்
+சரவணா ஸ்டோர்ஸ்
+தண்ணி டேங்க் பக்கத்துல
+100 feet road signal
+bus stop no 12
+4th pillar of the flyover
+Gate 2 of Phoenix mall
+City Centre
+Yes Bank ke upar
+Hotel Good Luck
+Wadeshwar
+Kal Bhairav mandir
+Sunday Market
+Evening Bazaar
+Friday mosque
