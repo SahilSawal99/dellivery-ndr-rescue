@@ -43,12 +43,12 @@ Only when `EVAL_HOOKS_ENABLED=true`, as on the live site:
 
 ## Does it work?
 
-| | Result, 24 December 2026 |
+| | Result, 25 December 2026 |
 |---|---|
-| Tests, on SQLite, PostgreSQL and in a real browser | More than 4,000, all passed. Every push runs them |
+| Tests, on SQLite, PostgreSQL and in a real browser | More than 8,800, all passed. Every push runs them |
 | The brief's 300 sample conversations | 300 right, also with a third of the TMS's answers failing |
-| **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code; **70 of 82** in our own review, and **36 of 48** about days and hours that do not suit |
-| **320 single messages at first sight**, in four sets | **89.8%, 80.0%, 40.6%, 85.0%** right. After the fixes: 94.1% |
+| **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code. In our own reviews **70 of 82**, then **160 of 187** and **147 of 160** |
+| **320 single messages at first sight**, in four sets | **89.8%, 80.0%, 40.6%, 85.0%** right. After the fixes: 94.4% |
 | Changes in the TMS without the customer's yes | None, in all of these |
 | The real TMS sandbox | Behaves as we assume in 17 of 17 checks; 8 of 8 conversations right on the live site |
 | Three servers, lost answers, one server killed while booking | Every parcel booked exactly once |
@@ -95,7 +95,7 @@ python -m evals.live_check http://localhost:8000                         # a run
 
 ## Where AI is used, and why there
 
-1. **Rules read every message first** ([understand.py](app/understand.py), and [when.py](app/when.py) for days and times). A day, a time, an address, a yes or a no: rules answer at once, for free, and the same way every time. They also know when they do not understand.
+1. **Rules read every message first** ([understand.py](app/understand.py), with [a file for each subject](ARCHITECTURE.md#where-to-find-what), such as [when.py](app/when.py) for days and times). A day, a time, an address, a yes or a no: rules answer at once, for free, and the same way every time. They also know when they do not understand.
 2. **Then the brand's own answers** ([knowledge.py](app/knowledge.py)), for questions the brand has answered on the Brands page.
 3. **Then a reader.** Our own small model ([own_reader.py](app/own_reader.py)), trained for this project, runs inside the server and is what the live site uses. With a key that has credit, Claude Haiku 5.5 is asked first ([reader.py](app/reader.py)). It sees no name, phone or address. A reader picks a meaning from a fixed list and says how sure it is.
 4. **No AI writes a reply, says yes, or stops messages.** Replies are fixed sentences, so none can promise a refund. A reading never counts as a yes, so it cannot change anything in the TMS. A test tries every answer a reader can give at every stage.
@@ -119,6 +119,7 @@ The tool is always Claude Code (Claude Opus). [The long version](docs/ai-usage-l
 | 24 Dec 2026 | Front page with a 3D scene ([three.js](https://threejs.org), not our work, [MIT licence](app/static/three-license.txt)), colours, charts, case summaries |
 | 24 Dec 2026 | Two audits ([24 findings](docs/audit.md), then what works only with a pretend service) and their fixes |
 | 24 Dec 2026 | A review with 82 new conversations: polite questions, days and hours that do not suit, parcels already received, shorter waits at the TMS's limit, and this shorter README |
+| 25 Dec 2026 | Three more rounds of new conversations, 471 in all, and lists of new messages: addresses in pieces, corrections, wings and floors, "leave it with the guard", waiting and complaints, opt-outs, "Hindi please". A pattern that one long message could keep busy for minutes. This page and its figures |
 
 ## All documents
 

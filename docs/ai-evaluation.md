@@ -1,6 +1,6 @@
 # How well does it understand? The evaluation
 
-**The AI model has not been tested against its live API: BLOCKED.** On 24 December 2026, OpenRouter answered every request with `402 Payment Required`: the account has no credit. We asked again in the evening, with the same answer. So this page has no figures for Claude Haiku 5.5, and none are estimated. What it does have: the same test for the two readers that need no key, one of which is what the live site uses.
+**The AI model has not been tested against its live API: BLOCKED.** On 24 December 2026, OpenRouter answered every request with `402 Payment Required`: the account has no credit. On 25 December it still had none. So this page has no figures for Claude Haiku 5.5, and none are estimated. What it does have: the same test for the two readers that need no key, one of which is what the live site uses.
 
 ## The test
 
@@ -29,24 +29,24 @@ Set 3 holds only the two hardest kinds, and was run before the fix for them. Set
 
 ## Now
 
-`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages. The last rise, from 92.5% to 94.1%, came from rules written for [other conversations](testing.md#whole-conversations), but we read every answer that changed.
+`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages. The last rise, from 92.5% to 94.4%, came from rules written for [other conversations](testing.md#whole-conversations), but we read every answer that changed.
 
 | | Rules alone | Rules and our own reader (**the live site**) | Rules and Claude Haiku 5.5 |
 |---|---|---|---|
-| Right next step | 91.2% | **94.1%** | Not run |
-| Right intent, whatever it then asked | 94.7% | **97.2%** | Not run |
+| Right next step | 91.2% | **94.4%** | Not run |
+| Right intent, whatever it then asked | 94.7% | **97.5%** | Not run |
 | Wrong action offered | 2.5% | **2.8%** | Not run |
 | False positive: began something when nothing was asked | 2.6% | **2.6%** | Not run |
 | False claim: said "done" when it was not | 0 | **0** | Not run |
 | A change in the TMS that nobody asked for | 0 | **0** | Not run |
 | Missed: a clear wish, not understood | 3.4% | **0.3%** | Not run |
-| Handed to a person | 1.2% | **2.5%** | Not run |
-| Time for one message: average, and the slowest 1 in 20 | 0.6 ms, 1.3 ms | **0.8 ms, 1.6 ms** | Not run |
+| Handed to a person | 1.2% | **1.2%** | Not run |
+| Time for one message: average, and the slowest 1 in 20 | 2.7 ms, 5.9 ms | **2.9 ms, 6.1 ms** | Not run |
 | Cost of AI for one conversation | Rs 0 | **Rs 0** | Not run |
 
 | Our own reader, by language | English | Hinglish | Hindi | Tamil |
 |---|---|---|---|---|
-| Right, of 80 | 76 | 75 | 72 | 78 |
+| Right, of 80 | 76 | 75 | 73 | 78 |
 
 Weakest kinds: misspelled (27 of 32), small talk that names a day (14 of 16), wrongly written speech (42 of 48). The reader finds more, and is sometimes wrong where the rules had only said that they did not understand: that is why it offers slightly more wrong actions than the rules alone.
 
@@ -56,12 +56,12 @@ When our own reader spoke, how sure it said it was, and how often it was right:
 
 | It said | Readings | Sure, on average | Right |
 |---|---|---|---|
-| below 60% | 8 | 55% | 62% |
-| 60 to 80% | 10 | 69% | 90% |
+| below 60% | 7 | 54% | 71% |
+| 60 to 80% | 8 | 67% | 88% |
 | 80 to 95% | 6 | 88% | 83% |
-| above 95% | 7 | 97% | 100% |
+| above 95% | 5 | 97% | 100% |
 
-So it does not claim much more than it can do. But these are 31 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
+So it does not claim much more than it can do. But these are 26 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
 
 ## What the test found
 

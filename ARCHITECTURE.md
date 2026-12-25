@@ -42,7 +42,7 @@ The front page (`app/static/home.*`) is there only outside production. Its 3D sc
 |---|---|
 | Puts the parts together, starts and stops | `main.py`, `background.py` (what runs by itself), `config.py` (settings, and what production refuses) |
 | Every address, who may use it, and limits | `api/`: one file for each group of addresses, `site.py` for "who is asking", `guard.py` around every request. [All addresses](docs/api.md) |
-| Understands and decides. No network, no database | `understand.py` with `when.py` (days and times) and `words.py`, `agent.py`, `replies.py`, `dates.py`, `knowledge.py`, `nearby.py`, `own_reader.py`, `reader.py`, `guard.py` |
+| Understands and decides. No network, no database | `understand.py`, with a file for each subject: `when.py` and `numerals.py` (days, times, numbers), `address.py`, `landmark.py`, `floors.py` and `correct.py` (an address and its corrections), `agreed.py` and `short_answers.py` (what is a yes, and what "24" answers), `bring_it.py`, `dont_bring.py` and `refused.py` (do they want it?), `leave_with.py`, `waited.py`, `explains.py` (notes for the courier, waiting, complaints), `optout.py`, `languages.py`, `words.py`. Then `agent.py`, `replies.py`, `dates.py`, `knowledge.py`, `nearby.py`, `own_reader.py`, `reader.py`, `guard.py` |
 | Conversations | `service.py` is built from four parts: `core.py` (locks, writing things down), `bookings.py` (changes in the TMS), `outcomes.py` (what became of the parcel), `retention.py` (forgetting) |
 | The desk | `desk.py` is built from `desk_core.py`, `figures.py` and `charts.py` ([what each means](docs/metrics.md)) and `brand_desk.py`. `summary.py` tells a case in a few sentences, from stored facts and without AI. Beside it: `pilot.py`, `escalation.py`, `consent.py`, `daily.py`, `auth.py`, `sessions.py` |
 | Outside services | `tms.py`, `webhooks.py`, `whatsapp.py`, `channel.py` |
@@ -152,7 +152,7 @@ Only when the rules find nothing to act on, and there are words they do not know
 
 Our own reader is also asked when the rules did find something but other words are left over. "Tomorrow is my cousin's wedding" has a day in it and is no wish for that day. Only when the reader is at least 60% sure of something else does its reading count. STOP, addresses, payments already made and wrong numbers are never put in doubt.
 
-While the customer is giving an address, neither reader is asked. Business rules are skipped only while we wait for the street or the landmark, where any words may be the answer. After a booking, our own reader may not suggest a return or online payment: a guess must not put a booked delivery in doubt. How well each one does: [every check](docs/testing.md#single-messages).
+While the customer is giving an address, the AI model is not asked, because the message may hold one. Our own reader is: it runs inside the server. Business rules are skipped only while we wait for the street or the landmark, where any words may be the answer. After a booking, our own reader may not suggest a return or online payment: a guess must not put a booked delivery in doubt. How well each one does: [every check](docs/testing.md#single-messages).
 
 ## The AI that reads unclear messages
 
@@ -192,10 +192,10 @@ Each brand can choose a tone, the languages the agent answers in, and whether th
 | Choice | Why | The price |
 |---|---|---|
 | Rules first. A reader only gets what they cannot understand, and never decides | Most messages get the same answer every time, at once, free, and never leave the server | More than one way to understand a message, so more to test. With an AI model, an unclear one takes a second or more longer |
-| Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 87 of 120 hard messages, against 106 with one. Real customers' words will differ from the examples |
+| Our own small reader, trained on made-up messages | It works without a key, for free, and nothing leaves the server | Weaker than a language model: 95 of 120 hard messages, against 111 with one. Real customers' words will differ from the examples |
 | Locks and limits in PostgreSQL, no Redis | One service less to run, secure and pay for | A few more small queries for each message: several milliseconds |
 | Webhooks are only a hint | A forged or repeated one can do no harm | One more request to the TMS for each |
-| Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 143 of 351 in our test |
+| Business rules are found by words, not by an AI's search index | No extra service, and the desk can see why a rule was used | It misses a question asked in quite different words: 142 of 347 in our test |
 | Fixed reply texts | It cannot promise a refund, because no such sentence exists | Less natural than generated text |
 | Confirm before every write | A misread costs one message, not a courier's trip | One extra message for everyone |
 | Save the write before sending it | A crash or lost response can be finished later, once | An extra table and a background job |

@@ -35,7 +35,7 @@ The key from the customer's link goes in the header `X-Chat-Key`. It opens this 
 |---|---|---|
 | GET | `/api/chat` | The messages, the quick answers, what the TMS has booked, and whether a person was asked for (`asked_for_person`) or is writing (`with_person`). Never the phone number, the address or the parcel's number |
 | POST | `/api/chat/messages` | `{"text"}`. The customer's message. Answers with the whole chat |
-| POST | `/api/try` | `{"texts": [...]}`. The front page's try-out: nothing is stored and no parcel is touched. Not in production |
+| POST | `/api/try` | `{"texts": [...]}`. The front page's try-out, with up to 6 messages of 300 characters: nothing is stored and no parcel is touched. Not in production |
 
 ## The console
 

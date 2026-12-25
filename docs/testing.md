@@ -1,6 +1,6 @@
 # Every check, and its result
 
-Each figure comes from the command beside it, run on 24 December 2026. Who wrote the messages matters as much as the result, so that is said too.
+Each figure comes from the command beside it, run on 25 December 2026. Who wrote the messages matters as much as the result, so that is said too.
 
 ## The commands
 
@@ -10,10 +10,11 @@ pytest browser_tests                                         # in a real browser
 python -m evals.run_samples path/to/sample_conversations.jsonl           # the 300 samples of the brief
 python -m evals.run_samples path/to/sample_conversations.jsonl --faults  # with the TMS failing
 python -m evals.fresh                                        # 240 conversations by independent testers. --faults here too
-python -m evals.review                                       # 202 conversations of our own reviews. --faults here too
+python -m evals.review                                       # 673 conversations of our own reviews. --faults here too
 python -m evals.ai_eval                                      # 320 held-out messages, without and with our own reader; --live adds the AI model
 python -m evals.unclear                                      # 120 unclear messages, with every reader we have
-python -m evals.unseen                                       # 400 more, and 351 questions about a brand's rules
+python -m evals.unseen                                       # 400 more, and 347 questions about a brand's rules
+python -m evals.robust                                       # every message we have at 24 points of a chat, and 6,000 random chats
 python -m evals.by_language                                  # each language by itself; fails below its floor
 python -m evals.cost path/to/sample_conversations.jsonl      # cost per rescued shipment
 python -m evals.pilot                                        # from the failed delivery to the delivered parcel, and 11 things that go wrong
@@ -35,8 +36,10 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 4,046 passed on SQLite (one more needs PostgreSQL), 4,047 on PostgreSQL |
+| Unit and integration tests | 8,818 passed on SQLite (one more needs PostgreSQL), 8,819 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
+| **Every message we have, at 24 points of a chat,** and 6,000 random chats (`evals.robust`) | 207,387 answers and 2,446 writes: no crash, no silence, nothing written without a yes |
+| **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
 | **The real TMS sandbox against what our pretend one assumes** | 17 of 17 |
@@ -45,7 +48,7 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 | A real webhook from the TMS, on the live site | Arrived within 20 seconds of a new failed delivery, and was accepted |
 | Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
 | Database restored from an encrypted backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
-| 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 6.6 s, for a look at the parcel and the booking; health check in under 0.1 s |
+| 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 6.5 s, for a look at the parcel and the booking; health check in under 0.1 s |
 
 The last row leaves out the TMS's limit of 30 requests a minute. With `--limit`, 100 customers on one key are a queue: 37 were booked in their first answer, the others first heard "not confirmed yet", and all were booked, once, after 3.6 minutes. Before the changes for a [busy key](../ARCHITECTURE.md#finding-new-failures-within-the-limit) it was 28, and 6.2 minutes.
 
@@ -59,15 +62,41 @@ A conversation counts as right only if the TMS's own record is right at the end.
 | Testers that had not seen our code | 80 | **69** | 239 of the 240, also with a failing TMS |
 | The same, stricter | 80 | **59** | |
 | The same, after more training | 80 | **74** | |
-| The AI agent that wrote the code, reviewing it | 82 | **70** | 81 |
-| The same agent: 72 on the faults of that review, sealed until the fixes were done | 72 | **68**. The code before the fixes: 32 | 72 |
-| The same agent: 48 on [days and hours that do not suit](#days-and-hours-that-do-not-suit), sealed in the same way | 48 | **36**. The code before: 28 | 46 |
+| The AI agent that wrote the code, reviewing it: every kind | 82 | **70** | 671 of the 673, also with a failing TMS |
+| The same agent, only what that review showed to be weak; sealed until the fixes were done | 72 | **68**. The code before the fixes: 32 | |
+| Only [days and hours that do not suit](#days-and-hours-that-do-not-suit), sealed in the same way | 48 | **36**. The code before: 28 | |
+| Every kind again, a day later | 187 | **160** | |
+| Only what those 187 showed to be weak, sealed | 124 | **114**. The code before the fixes: 75 | |
+| Every kind once more, after all these fixes | 160 | **147** | |
 
-**So expect something like three in four real conversations to end right without help, not all of them.** Every miss was then fixed and kept as a test, so the last column says only that nothing got worse.
+**So expect something like three in four real conversations to end right without help, not all of them.** The last round of every kind got 92%, but its author knew the rules, and real customers do not. Every miss was then fixed and kept as a test, so the last column says only that nothing got worse.
 
 A miss usually costs one more question or a hand-over, because nothing is written without a yes. But 7 of the first 160 did worse: the customer said yes to a summary that was wrong, and it was saved, mostly extra words in the address. That is why addresses had a review of their own.
 
-Three of our own 202 still end wrong. One is a miss on purpose: "leave it with the security guard" goes to a person, because the brief says nothing about guards. The two others say "before 1": the agent offers the afternoon, and this customer says yes to it.
+Two of our own 673 still end wrong. Both say "before 1": the agent offers the afternoon, and this customer says yes to it.
+
+## What the review of 25 December found
+
+Kinds of messages that the version of the day before often got wrong. Each list was written before the new rules met it:
+
+| Messages | How many | The version before | The new rules, at first sight |
+|---|---|---|---|
+| A day named last: "not today, not tomorrow, Wednesday" | 72 | 41 | **66** |
+| Numbers as people type them: "24", "5 baje", "பத்து மணி" | 129 | 17 | **127** |
+| Why nobody opened: "my phone was off", "bell kharab thi" | 74 | 24 | **67** |
+| "Leave it with the guard" | 25 | 4 | **22** |
+| An address in several messages | 26 | 5 | **26** |
+| An address and a day in one message | 66 | 35 | **51** |
+
+These were found last, so there is only a "before" and a "now", and the second is no first sight:
+
+| Messages | How many | Before | Now |
+|---|---|---|---|
+| "Deliver it", "send my parcel", without a day | 100 | 40 | 100 |
+| "Tomorrow, or cancel it" | 68 | 37 | 68 |
+| "Not tomorrow, the day after that" | 57 | 16 | 57 |
+| An opt-out in new words | 71 | 40 | 68. The other three hear "Reply STOP" |
+| "Don't message, just bring it": an opt-out would lose the parcel | 30 | 9 | 30 |
 
 ## Days and hours that do not suit
 
@@ -87,13 +116,13 @@ The second row shows the price: the new rules first took some wishes for a refus
 | Messages | Rules alone | With our own reader, **as on the live site** |
 |---|---|---|
 | 320 held-out ones **at first sight**, in four sets | | **89.8%, 80.0%, 40.6%, 85.0%** right. Nothing written unasked. [The whole report](ai-evaluation.md) |
-| The same 320 now | 91.2% | **94.1%**; wrong action offered 2.8% |
-| 120 unclear ones, worded to be hard | 31 right | **87 right** |
-| 400 more of that kind | 153 right | **349 right** |
+| The same 320 now | 91.2% | **94.4%**; wrong action offered 2.8% |
+| 120 unclear ones, worded to be hard | 50 right | **95 right** |
+| 400 more of that kind | 192 right | **351 right** |
 | 200 of those at first sight | | **151**, and **158** after more training. The rest came from fixes made after reading the misses |
-| 351 questions about ten made-up brand rules | The right rule for 200, a wrong one for 8, none for 143 | |
+| 347 questions about ten made-up brand rules | The right rule for 198, a wrong one for 7, none for 142 | |
 
-Read by a Claude agent in place of the AI model, 106 of the 120 came out right. **The AI model the app is set to use (Claude Haiku 5.5) is not measured yet:** the API answers "402 Payment Required", because the account has no credit.
+Read by a Claude agent in place of the AI model, 111 of the 120 came out right. **The AI model the app is set to use (Claude Haiku 5.5) is not measured yet:** the API answers "402 Payment Required", because the account has no credit.
 
 ## Each language by itself
 
@@ -102,9 +131,9 @@ The floors in CI stop a change that helps one and hurts another:
 | | English | Hinglish | Hindi | Tamil |
 |---|---|---|---|---|
 | The testers' 240 conversations, after the fixes | 60 of 60 | 60 of 60 | 60 of 60 | 59 of 60 |
-| 400 hard messages, meaning understood | 84 of 100 | 91 of 100 | 86 of 100 | 88 of 100 |
-| 120 unclear messages, right next step | 18 of 30 | 24 of 30 | 23 of 30 | 22 of 30 |
-| Our reader spoke, and was wrong | 4 of 59 | 7 of 77 | 7 of 74 | 1 of 74 |
+| 400 hard messages, meaning understood | 87 of 100 | 90 of 100 | 86 of 100 | 88 of 100 |
+| 120 unclear messages, right next step | 19 of 30 | 25 of 30 | 25 of 30 | 26 of 30 |
+| Our reader spoke, and was wrong | 4 of 48 | 6 of 63 | 7 of 63 | 1 of 59 |
 | A second booking, or a change after one unclear message | 0 | 0 | 0 | 0 |
 
 ## How far to trust this
