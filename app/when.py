@@ -295,8 +295,8 @@ REFUSES = re.compile(
     rf"{_TIMES}(?: (?:is|are|will be|would be|looks|seems))+(?: (?:a|a bit|a little|really|very|quite|too|so|just|completely|totally|both|all))* (?:out(?= (?:for|of the)(?! delivery)|\W*$|[,.])|no(?: go)?(?= for (?:me|us)|\W*$)|bad|terrible|awful|difficult|tough|hard|tricky|impossible|problem|hectic|packed|no good|inconvenient|out of the question)(?![a-z])"
     rf"(?: (?:for|with) (?:me|us))?(?:,? (?:and )?(?:so (?:is|are)|same (?:for|with)) {_TIMES})?|"
     rf"{_TIMES}\? ?(?:no way|no chance|never|impossible|nope|no|nah?i?n?|नहीं|முடியாது|வேண்டாம்)(?![a-z])|"
-    rf"{_TIMES}(?: (?:ka din|ka|ko|ke liye|to|toh|thoda|thodi|bahut|me|mein|dono|din|wala))* (?:re?hne d\w+|(?<=din )ch+od d\w+|(?:mushkil|dikkat|problem|impossible)(?: (?:hai|h|hoga|hogi|rahega|rahegi))*)(?![a-z])|"
-    rf"{_TIMES}(?: (?:को|का|का दिन|तो|थोड़ा|बहुत|में|दोनों|दिन))* (?:रहने (?:दो|दीजिए|दें)|(?:मुश्किल|दिक्कत|परेशानी|असंभव)(?: (?:है|होगा|होगी|रहेगा|रहेगी))*)(?![\u0900-\u0963])|"
+    rf"{_TIMES}(?> (?:ka din|ka|ko|ke liye|toh|to|thoda|thodi|bahut|me|mein|dono|din|wala)(?![a-z]))* (?:re?hne d\w+|(?<=din )ch+od d\w+|(?:mushkil|dikkat|problem|impossible)(?: (?:hai|h|hoga|hogi|rahega|rahegi))*)(?![a-z])|"
+    rf"{_TIMES}(?> (?:को|का दिन|का|तो|थोड़ा|बहुत|में|दोनों|दिन)(?![\u0900-\u0963]))* (?:रहने (?:दो|दीजिए|दें)|(?:मुश्किल|दिक्कत|परेशानी|असंभव)(?: (?:है|होगा|होगी|रहेगा|रहेगी))*)(?![\u0900-\u0963])|"
     # "kal mat aana", "shaam ko nahi", but not "kal nahi aaye the" (they did not come yesterday)
     rf"{_TIMES}(?: (?:ko|me|mein|mai|tak|bhi|to|toh|hi|main|hum|mujhe|dono|din|bilkul|ghar (?:pe|par|me|mein)))* (?:mat|nah?i?n?|nhi)(?![a-z])(?! (?:\w+ )?(?:aaya|aaye|aayi|mila|mili|tha|thi|the|hua|hui|kiya|gaya|diya|bola|kaha)(?![a-z]))"
     r"(?: (?:aana|aao|aaiye|aaiyega|bhej\w*|lana|laana|lao|chahiye|ho ?pa\w+|ho ?sak\w+|hoga|ho|chaleg\w*|milung\w|milenge|rahung\w|rahenge|paung\w|payenge|theek|thik|sahi|possible|karna|karo|hai|h|hu|hoon)(?![a-z]))*|"

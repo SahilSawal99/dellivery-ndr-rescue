@@ -83,7 +83,7 @@ def test_a_day_inside_another_word_is_no_day_and_a_range_counts_from_its_start(t
     "ye mera ", "me rehta ", "मैं घर पर ", "நான் வீட்ல ", "tomorrow ", "tomorrow morning ", "not tomorrow ", "don't come tomorrow ", "can't make it ",
     "tomorrow i have my ", "kal meri ", "कल मेरी ", "நாளைக்கு எனக்கு ", "busy tomorrow ", "will let you know ", "aana na ", "tomorrow or ",
     "it is ", "it is not ", "no need ", "ab iski ", "अब इसकी ", "இனி எனக்கு ", "please call me ", "and the courier can ", "aane se pehle ",
-    "call me before ", "jaldi ki "])
+    "call me before ", "jaldi ki ", "hi ", "its ", "are ", "mai ", "देना ", "from my had "])
 def test_no_long_message_keeps_the_server_busy(words):
     text = (words * 1000)[:999] + "~"
     started = time.perf_counter()

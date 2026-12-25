@@ -271,7 +271,7 @@ NEVER_REFUSED = rx(
     rf"{_MANA}(?: (?:karne|karna|bhejne|karwane))?(?: (?:ko|ka|ke liye|to|toh|bhi|hi))?(?: (?:kiya|kia|kara|ki))?(?: (?:to|toh|hi|bhi))* (?:nah?i?n?|nhi) (?:kiya|kia|kari|kara|karaya|karwaya|bola|kaha|ki|tha|hai|hua)(?: (?:tha|thi|hai|maine|humne))*|{_MANA} (?:kiya|kia|kara) (?:to |toh |hi )*(?:nah?i?n?|nhi)(?: (?:tha|hai))?|"
     rf"(?:maine|mene|main ne|humne|hum ne)(?: (?:kabhi|to|toh|aisa|kisi ko|usko|unko))* nah?i?n? (?:bola|kaha)(?: (?:tha|ki|ke|kabhi))* (?:mujhe |parcel |order )?(?:nah?i?n? (?:chahiye|chaiye|lena|lunga|lungi)|mat (?:bhej|la)\w*|{_MANA}\w*)|{_MANA} kis ?ne (?:kiya|kia)|"
     rf"(?:nah?i?n?|nhi) (?:kiya|kia) (?:tha |hai )?{_MANA}|(?:kab|kisne kaha|kis ?ne bola|kaun bola|kisne bola)(?: (?:ki|ke|maine|mene|main ne|humne|hum ne|mai ne))* {_MANA}(?: (?:kiya|kia|kar diya|bola|kaha))*|"
-    r"(?:cancel|reject|refuse|return)(?: ?ah?)? (?:pan+a|seiya|sei[yj]a)(?:la|lai|ve ?illa\w*|villai\w*)|v[ae]n(?:da+|na+|a+)(?:m|nu|mnu|m nu|nnu|m n?nu)+(?: \w+)? (?:sol+a(?:la|lai|ve ?illa\w*|villai\w*))|yaa?ru? son+a\w*(?: \w+){0,2} v[ae]n(?:da+|na+|a+)m?n*u?(?: son+[ea]\w*)?",
+    r"(?:cancel|reject|refuse|return)(?: ?ah?)? (?:pan+a|seiya|sei[yj]a)(?:la|lai|ve ?illa\w*|villai\w*)|v[ae]n(?:da+|na+|a+)(?>m n?nu|mnu|nnu|nu|m)+(?: \w+)? (?:sol+a(?:la|lai|ve ?illa\w*|villai\w*))|yaa?ru? son+a\w*(?: \w+){0,2} v[ae]n(?:da+|na+|a+)m?n*u?(?: son+[ea]\w*)?",
     rf"{_MANA_HI}(?: (?:करने|भेजने|को|का|के लिए|तो|ही|भी|किया|की|कराया))* नहीं (?:किया|की|कराया|करवाया|बोला|कहा|था|हुआ)(?: (?:था|थी|है|मैंने|हमने))*|{_MANA_HI} (?:किया|की) (?:तो |ही )*नहीं(?: (?:था|है))?|नहीं (?:किया|की) (?:था |है )?{_MANA_HI}|"
     rf"(?:मैंने|मैने|हमने)(?: (?:कभी|तो|ऐसा|किसी को|उसको|उनको))* नहीं (?:कहा|बोला)(?: (?:था|कि|की|कभी))* (?:मुझे |पार्सल |ऑर्डर )?(?:नहीं (?:चाहिए|लेना|लूँगा|लूंगा|लूँगी|लूंगी)|मत (?:भेज|ला)\S*|{_MANA_HI}\S*)|{_MANA_HI} किसने (?:किया|की)|"
     rf"(?:कब|किसने (?:कहा|बोला|बताया|लिखा))(?: (?:कि|मैंने|मैने|हमने))* {_MANA_HI}(?: (?:किया|की|कर दिया|कहा|बोला))*|"
@@ -345,20 +345,20 @@ LEAVES_IT = rx(
     r"वैसा ही (?:रख|रहने)|(?:அப்படியே|பழையபடி\S*|முன்ன மாதிரி\S*) (?:இருக்கட்டும்|விடு|விட்டு|வை|வச்சு|வெச்சு)|(?:பழைய|முன்னாடி|முன்ன|முதல்ல|ஏற்கனவே)(?: \S+){0,2} (?:போதும்|ஓகே|சரி|இருக்கட்டும்|நல்லது)|(?:முன்ன|முன்னாடி|முதல்ல) (?:சொன்ன|புக் பண்ண) (?:நேர|டைம்)[\u0B80-\u0BFF]*")
 # "Chhodo", "no need", "my mistake" mean that only if it is all they say.
 LEAVES_IT_ALONE = re.compile(
-    r"^\W*(?:(?:no|nah?i?n?|ok|okay|oh|acch?h?a|arr?e|chalo|seri|sari|sorry|venam|vendam|yaar|bhai|please|pls|its|it is|there is|koi|kuch|mujhe|illa|paravayilla)[ ,.]*)*(?:"
+    r"^\W*(?>(?:nah?i?n?|no|okay|ok|oh|acch{0,2}a|arr?e|chalo|seri|sari|sorry|venam|vendam|yaar|bhai|please|pls|its|it is|there is|koi|kuch|mujhe|illa|paravayilla)[ ,.]*)*(?:"
     r"chh?o[dr]h?(?:o|iye|e)?(?: (?:do|dijiye))?|jaa?ne ?(?:do|dijiye)|vidunga|vidu|vit+[ui]dunga|vit+runga|(?:no|not) need(?:ed)?(?: (?:to|of|for) (?:it|that|do \w+))?|not (?:required|necessary)|"
     r"(?:do not|don'?t) (?:bother|do (?:anything|it|that))|ignore|skip|(?:zar|jar)[ou]+rat nah?i?n?(?: hai)?|th?ev[ae]i ?illa\w*|"
     r"(?:it was )?(?:my|a|by) (?:mistake|bad)|wrong chat|th?ap+a (?:anup+i\w*|sollit+\w*)|galti (?:se|ho ga?[iy]i?|thi)(?: (?:\w+ )?(?:bola|bol diya|likha|likh diya|bheja|bhej diya|msg|message|ho gaya))?)"
     rf"{_ALONE_END}|"
     r"^\W*(?:(?:नहीं|अच्छा|अरे|चलो|कोई|इसकी)[ ,]*)*(?:छोड\u093c?(?:ो|िए|िये| दो| दीजिए)|जाने (?:दो|दीजिए)|ज\u093c?रूरत नहीं(?: है)?|गलती (?:से|हो गई)(?: (?:बोल|लिख|भेज)\S*(?: दिया)?)?)\W*$|"
-    r"^\W*(?:(?:இல்ல|இல்லை|சரி|பரவாயில்ல|பரவாயில்லை|வேண்டாம்|வேணாம்|(?:தப்பா|தவறா)\S* (?:அனுப்பி|சொல்லி|போட்டு)\S*)[ ,.]*)*(?:விடுங்க|விடுங்கள்|விட்டுடுங்க|விட்ருங்க|விடு|தேவை ?யில்ல\S*|தேவை இல்ல\S*)\W*(?:பரவாயில்ல\S*\W*)?$")
+    r"^\W*(?>(?:இல்லை|இல்ல|சரி|பரவாயில்லை|பரவாயில்ல|வேண்டாம்|வேணாம்|(?:தப்பா|தவறா)\S* (?:அனுப்பி|சொல்லி|போட்டு)\S*)[ ,.]*)*(?:விடுங்க|விடுங்கள்|விட்டுடுங்க|விட்ருங்க|விடு|தேவை ?யில்ல\S*|தேவை இல்ல\S*)\W*(?:பரவாயில்ல\S*\W*)?$")
 NO_COMMA = re.compile(r"^\s*(?:no|nope|nah?i?n?|नहीं|இல்லை)\s*,")  # "नहीं, बदलना है" is "no, change it"; without the comma, "do not change it"
 CHANGE_IT = re.compile(r"(?:(?:please|pls|i|want|need|to|can|you|we|mujhe|kuch|something|मुझे|कुछ) )*"
                        r"(?:change|badal(?:na|o|do|ni)?|badlo|बदलना|बदलनी|बदलो|बदल दो|चेंज|மா(?:ற்ற|த்த)(?:ணும்|னும்|வும்| வேண்டும்))"
                        r"(?: (?:it|this|something|kuch|karna|karo|kar|do|hai|please|pls|है|करना|करो))*")
 
 NO_CHANGES = rx(
-    r"(?:there (?:is|are) )?(?:no|without)(?: (?:other|more|further|any|need (?:for|of)(?: any)?))* (?:changes?|corrections?|modifications?)(?: (?:needed|required|necessary|at all|from my side))*|"
+    r"(?:there (?:is|are) )?(?:no|without)(?> (?:other|more|further|any|need (?:for|of)(?: any)?))* (?:changes?|corrections?|modifications?)(?: (?:needed|required|necessary|at all|from my side))*|"
     r"nothing (?:else |more )?(?:to|needs to|has to) (?:be )?(?:changed?|corrected|add)|(?:do not|don'?t|no need to) change anything|(?:kuch (?:bhi )?(?:change |badlaa?v )?|koi (?:bhi )?(?:change|badlaa?v) )nah?i?n? (?:badalna|change|karna|chahiye|hai)(?: (?:karna|hai))*|"
     r"(?:edh?uvum|onnum) maa?tha ?vendam", r"कुछ (?:भी )?नहीं बदलना(?: है)?|कोई (?:बदलाव|चेंज) नहीं(?: (?:चाहिए|करना|है))*|(?:எதுவும்|எதையும்|ஒண்ணும்) மா(?:ற்ற|த்த) ?வேண்டா[\u0B80-\u0BFF]*|மாற்றம் (?:எதுவும் )?(?:இல்லை|இல்ல|வேண்டாம்)")
 NOTHING = re.compile(r"(?:no |nah?i?n? )?(?:nothing(?: else)?|none|kuch (?:bhi )?nah?i?n?|(?:edh?uvum|onnum|onnume) (?:illai?|vendam))|(?:नहीं )?कुछ (?:भी )?नहीं|(?:எதுவும்|ஒண்ணும்|ஒன்றும்|ஒன்னும்) (?:இல்லை|இல்ல|வேண்டாம்)")
@@ -389,7 +389,7 @@ ASKS_FIRST = re.compile(r"\s*(?:(?:hi|hello|hey|so|ok|okay|and|please|sorry|then
 # -- a change of mind, and words that were split -------------------------------
 
 # "Cancel it. Oh wait, my wife wants it": a part that starts like this takes back what came before it.
-TURNS = re.compile(r"\s*(?:(?:oh|hmm+|um+|are+y?|arr?e|ayyo|aiyo|ok|but|lekin|अरे|ओह|लेकिन|ஐயோ|ஆனா)[\s,]+)*"
+TURNS = re.compile(r"\s*(?:(?:oh|hmm+|um+|arr?e+y?|ayyo|aiyo|ok|but|lekin|अरे|ओह|लेकिन|ஐயோ|ஆனா)[\s,]+)*"
                    r"(?:(?:no|nah?i?n?|wait|actually|sorry|ruko|rukiye|on second thoughts?|i mean|ach+h?a|illa|irunga)(?![a-z])|"
                    r"नहीं|रुको|रुकिए|सॉरी|अच्छा|असल में|இல்ல|இருங்க|சாரி)")
 PART = re.compile(r"[,.;!?।\n]+")

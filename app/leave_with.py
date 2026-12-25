@@ -61,7 +61,7 @@ _HO_HI = r" ?(?:को(?: ही| भी)?|के (?:पास|घर|यहा�
 _NAHI_HI = "(?:मत|नहीं|न|ना)"
 _KEEPS_HI = rf"((?: (?!(?:{_NAHI_HI}|बोल|बता|कह|फोन|फ़ोन|कॉल|बुला|पूछ|और|या|लेकिन|मगर|क्योंकि|गाली|गालियाँ|गालियां|धमकी|धक्का){_H_END})[^\s.,;:!?।]+){{0,5}}?)"
 _DENA_HI = ("(?:दे|रख|रखवा|छोड़|थमा|पकड़ा|सौंप|जमा|डिलीवर|ड्रॉप|दो|दें|दीजिए|दीजिये|देना|रखना|रखो|रखें|रखिए|छोड़ना|छोड़ो|छोड़ें|छोड़िए)"
-            "(?: ?(?:कर|करके|के|दो|दे|दें|देना|दीजिए|दीजिये|दीजिएगा|दीजियेगा|जाना|जाओ|जाएँ|जाएं|जाइए|सकते|सकता|देंगे|दूँगा|दूंगा|दूँगी|दूंगी|करो|करना|है|हैं|हो|क्या|ना))*" + _H_END + "(?! रह[ाेी])")
+            "(?> ?(?:दीजियेगा|दीजिएगा|दीजिये|दीजिए|देंगे|दूँगा|दूंगा|दूँगी|दूंगी|करके|देना|जाना|जाएँ|जाएं|जाइए|सकते|सकता|करना|क्या|दें|जाओ|करो|हैं|कर|के|दो|दे|है|हो|ना))*" + _H_END + "(?! रह[ाेी])")
 _KITTA = r"(?: ?(?:kit+a\w*|kit+e|kita|ta|la|ku|kku|idam))"
 _KUDU = (r"(?:k[ou]du(?!k+a)\w*|vai+\w*|vechu\w*|vachu\w*|vachi\w*|vittu\w*|vidu\w*|pottu\w*|thandhu\w*|thaa?nga|(?:drop|hand ?over|deliver) pan+\w*)"
          r"(?: (?:pan+[ui]\w*|vidu\w*|ponga|poidunga|mudiyuma|sollunga))?(?![a-z])")
@@ -171,7 +171,7 @@ _FON_HI, _FON_TA = r"(?:फ़ोन|फोन|कॉल|मैसेज|सू�
 _KARNA = r"(?: (?:kar|karke|kr|krke|do|dena|lena|lijiye|lijiyega|dijiye|dijiyega|karna|karo|kijiye|kijiyega|kariye|kariyega|de|bata|ek baar|mujhe|hame|please|pls|zaroor|bas))*(?: na)?"
 _KARNA_HI = "(?: (?:करके|करना|करें|करो|कर|कीजिएगा|कीजिए|लेना|लीजिएगा|लीजिए|देना|दें|दीजिएगा|दीजिए|दो|ज़रूर|जरूर|एक बार|मुझे|हमें))*"
 _PANNU = r"(?: ?(?:pan+u?[dn]?(?:un|i)?(?:dun)?ga|sollunga|adinga|pan+avum))"
-_COMES = r"(?:com(?:e|es|ing)|reach\w*|arriv\w*|near(?:by)?|close|here|there|at the gate|on (?:the|your|his) way|leav\w*|start\w*|deliver\w*|get(?:s|ting)?)(?: (?:by|here|there|home|close|near|near ?by|out|to deliver))*"
+_COMES = r"(?:com(?:e|es|ing)|reach\w*|arriv\w*|near(?:by)?|close|here|there|at the gate|on (?:the|your|his) way|leav\w*|start\w*|deliver\w*|get(?:s|ting)?)(?> (?:by|here|there|home|close|near ?by|near|out|to deliver)(?![a-z]))*"
 _AANE = "(?:aane|ane|pahu?n?chne|nikalne|delivery)(?: (?:se|ke|k))? (?:\\d+ min(?:ute)? )?(?:pehle|pehele|phle|pahle|time|waqt|samay)"
 _JAB_AAO = r"jab (?:bhi )?(?:aap |tum )?(?:aa?o|aaye|aaye[ni]|aayein|aaoge|aaye?nge|niklo|nikle|nikloge|pahu?n?cho|pahu?n?che|paas ho|aa jao|aa rahe ho?)(?: (?:to|toh|tab))?"
 _AAKE = r"(?:(?:gate|neeche|niche|ghar|building|society|darwaz\w*) (?:(?:pe|par|ke paa?s|ke neeche) )?)?(?:aake|aakar|aa ke|aa kar|pahu?n?ch ?(?:ke|kar))"

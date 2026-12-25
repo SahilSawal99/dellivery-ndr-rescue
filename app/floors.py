@@ -59,7 +59,7 @@ IT_IS_NOT = re.compile(
     rf"(?:[\s,.]+|^)(?:{_NOT_IT}|(?:{_WORD}) {_VALUE}) (?:nahi+n?|nahin|nhi|illai?|नहीं|இல்லை|இல்ல|(?:ki|ke) (?:jagah|badle)|की जगह|के बदले|k?ku badh?ila|க்கு பதிலா)(?: (?:hai|h|है))?(?![a-z\u0900-\u0963])[\s,.]*", re.I)
 # "You forgot the wing, it's B", "the tower is 3", "wing: B"
 NAMED_FIRST = re.compile(
-    rf"(?<![a-z\d])(?P<word>{_WORD}){_END}(?: {_NO})?(?P<gap>[^\d,.:=]{{0,40}}[,.]?) ?(?P<says>(?:(?:it'?s|it is|its|is|should be|must be|hai|ye|yeh|है|यह|அது)(?![a-z])|:|=) ?)+(?:the )?(?P<value>{_VALUE})(?!\w)", re.I)
+    rf"(?<![a-z\d])(?P<word>{_WORD}){_END}(?: {_NO})?(?P<gap>[^\d,.:=]{{0,40}}[,.]?) ?(?P<says>(?:(?:it'?s|it is|is|should be|must be|hai|ye|yeh|है|यह|அது)(?![a-z])|:|=) ?)+(?:the )?(?P<value>{_VALUE})(?!\w)", re.I)
 NOT_WRITTEN = rx(r"(?:did ?n'?t|did not|have ?n'?t|have not|has ?n'?t|has not|is ?n'?t|is not|not) (?:been )?(?:write|written|mention\w*|put|add\w*|include\w*|noted?|there)|"
                  r"(?:nah?i?n?|nhi) (?:likh\w*|daa?la|diya|bataya|mention\w*|hai usme)|(?:reh|rah|chh?oo?t) ga?y\w*|(?:ezhudh?a|podu?a|sol)la\w*",
                  "नहीं (?:लिख|डाल|बता)[\u0900-\u0963]*|(?:रह|छूट) गय[ाीे]|எழுதல\\S*|சொல்லல\\S*|விட்டுட்ட\\S*")

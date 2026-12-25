@@ -69,7 +69,7 @@ HOW_IT_IS = rx(r"(?:is|are|was|were) (?:not|no|very|so|too|always|still)|has (?:
                r"band (?:hai|h|re?ht[aei]|raht[aei]|ho\w*|kar\w*)|khul[aei] (?:hai|h|re?ht[aei]|raht[aei])|patl[aei]|sankr[aei]|toot[aei]|khud[aei]|kharab|moodi\w*",
                "बंद (?:है|रहत|हो|कर)|खुल[ाीे] (?:है|रहत)|पतली|संकरी|टूटी|खराब|ख़राब|மூடி|குறுகலா|சின்ன சந்து")
 LEAD_IN = re.compile(
-    r"^\s*(?:(?:(?:my|the|new|old|main|our)(?! (?:road|rd|street|colony|nagar|residency|enclave|apartments?|society|towers?|heights|villa|market|bazaa?r|chowk|layout|lane|cross|park|town|city|plaza|complex|gardens?|estate|area)(?![a-z]))|"
+    r"^\s*(?>(?:(?:my|the|new|old|main|our)(?! (?:road|rd|street|colony|nagar|residency|enclave|apartments?|society|towers?|heights|villa|market|bazaa?r|chowk|layout|lane|cross|park|town|city|plaza|complex|gardens?|estate|area)(?![a-z]))|"
     r"yes|ok|sorry|no(?!\.? ?\d)|haan|nahi|please|pls|plz|kindly|note|sir|and|mera|hamara|full|correct|complete|sahi|naya|poora|pura|(?:address|pata|ye|yeh|naya) h(?= ?[-:,])|likho|likhiye|likhna|note kar\w*|"
     r"address|pata|it|is|its|hai|ye|yeh|should be|wrong|galat|update|change|karn[ai](?: (?:h|hai|tha))?\.?|to|deliver|send|at|i|live|stay|we|am|hum|hi|hello|use|this|bhai|bhaiya|गलत|தவறு|मेरा|नया|सही|पूरा|पता|है|लिखिए|लिखिये|लिखो|लिखें|लिख लीजिए|नोट|यह|என்|புதிய|சரியான|முகவரி|"
     r"one(?='s| is| hai| ?[:,-])|that|there|here|you|go|are|have|has|been|just|recently|actually|now|shifted|moved|relocated|living|lives|staying|stays|residing|reside|located|so|then|in|for|as|right|current|currently|present|permanent|updated|corrected|parcel|order|bring|drop|come|make|"
@@ -366,7 +366,7 @@ STREET_NUMBER = re.compile(
     r"\.?(?: ?(?:number|num|no|नंबर|नं|எண்|நம்பர்)\.?)? ?-? ?\d+[a-z]?(?![a-z\d])", re.I)
 # "It's 45/2", "ghar ka number 45 hai", "45": a house number, and nothing else.
 _ONLY_A_NUMBER = re.compile(
-    rf"\W*(?:(?:it'?s|it is|its|is|my|mera|mere|hamara|the|so|ok|sorry|actually|that'?s|this is|ghar|makan|house|en|enga|veetu|veettu|मेरा|हमारा|मेरे|घर|मकान|यह|என்|எங்க|வீட்டு) )*"
+    rf"\W*(?:(?:it'?s|it is|is|my|mera|mere|hamara|the|so|ok|sorry|actually|that'?s|this is|ghar|makan|house|en|enga|veetu|veettu|मेरा|हमारा|मेरे|घर|मकान|यह|என்|எங்க|வீட்டு) )*"
     rf"(?:{_NUMBER} ?)?(?:(?:is|hai|है) )?[:=-]? ?(?P<number>{_UNIT_NO})(?: {_NUMBER})?(?: (?:hai|h|है|only|hi|please|pls|plz|sir|ji|bhai|dhaan|than|தான்))*\W*", re.I)
 
 

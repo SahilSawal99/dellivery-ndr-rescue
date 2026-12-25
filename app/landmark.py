@@ -59,7 +59,7 @@ _SPOT = rx(
     "கோவில்|கோயில்|மசூதி|சர்ச்|பள்ளி|ஸ்கூல்|கல்லூரி|காலேஜ்|ஆஸ்பத்திரி|மருத்துவமனை|பேங்க்|வங்கி|ஏடிஎம்|மால்|மார்க்கெட்|கடை|ஹோட்டல்|பூங்கா|பார்க்|நிலையம்|ஸ்டாண்ட்|ஸ்டாப்|சிக்னல்|சந்திப்பு|முனை|கேட்|டேங்க்|பாலம்|பங்க்|தியேட்டர்|ஏரி|குளம்|மரம்|கம்பம்")
 _STREET = rx("road|street|lane|gali|building|tower|apartments?|society|complex|colony|nagar|house|wall|deewar", "रोड|सड़क|गली|टावर|ரோடு|சாலை|தெரு|டவர்")
 _HOUSE = rx("flat|house|door|plot|room|makan|ghar|wing|floor|block|sector|shop no|shop number", "फ्लैट|मकान|घर|मंज़?िल|फ्लोर|பிளாட்|வீட்டு|மாடி")
-_A_NAME = re.compile(r"(?:[A-Z][\w&.'-]*\s*){2,6}")  # "Thank You Jewellers"
+_A_NAME = re.compile(r"(?:[A-Z][\w&.'-]*(?:\s+|$)){2,6}")  # "Thank You Jewellers"
 
 
 def place_in(answer: str, says_no: bool = False) -> str:

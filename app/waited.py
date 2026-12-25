@@ -33,7 +33,7 @@ _WHOLE = r"(?:the |my |a )?(?:whole|entire|full|all)(?: of)?(?: the)? (?:day|mor
 # How they say "I am waiting" in the other languages.
 _KAR_RAHA = r"(?:(?:kar|kr|karta|karti|karte) (?:raha|rahi|rahe|rha|rhi|rhe)|kiya|kia|kari|karte karte)(?: (?:hu|hoon|hun|hoo|hai|hain|h|tha|thi|the))*"
 _INTEZAR = r"(?:wait|weight|int[ez]+j?a+r|intz?a+r|intj?a+r|intezz?a+r|intajar|intzar)"
-_MAIN = r"(?:(?:main?|mai|hum|hum log|parcel|order|delivery|aapka|apka|iska|uska|ka|ke liye|abhi tak|ab tak|ghar|pe|par|me|mein|baith ke|baithe|khali|sirf|to|toh|bas) )*"
+_MAIN = r"(?:(?:main?|hum(?: log)?|parcel|order|delivery|aapka|apka|iska|uska|ka|ke liye|abhi tak|ab tak|ghar|pe|par|me|mein|baith ke|baithe|khali|sirf|to|toh|bas) )*"
 _WAITS_HINGLISH = rf"{_MAIN}(?:{_INTEZAR}(?: (?:hi|to|bhi|me|mein))? {_KAR_RAHA}|baith[aei]+ (?:hu|hoon|hun|hain|hai|h|tha|thi|the|rah[aei])(?: (?:tha|thi|the|hu|hain|hai))?)"
 _WAITS_HINDI = ("(?:(?:मैं|हम|हम लोग|पार्सल|ऑर्डर|डिलीवरी|आपका|इसका|का|के लिए|अभी तक|अब तक|घर|पर|पे|में|सिर्फ|बस|तो) )*(?:(?:इंतज़ार|इंतजार|इन्तज़ार|इन्तजार|वेट)(?: (?:ही|तो|भी|में))? (?:(?:कर|करता|करती|करते) (?:रहा|रही|रहे)|किया)|बैठ[ाेी])"
                 "(?: (?:हूँ|हूं|हु|हैं|है|था|थी|थे))*")
@@ -88,7 +88,7 @@ TIMES = re.compile(
     rf"(?:(?:this|it|the same(?: thing)?|same(?: thing)?) )?(?:(?:has|have|is) )*(?:(?:keeps|{_AGAIN}) happen(?:s|ed|ing)?|happen(?:s|ed|ing)? (?:{_AGAIN}|before))(?: (?:{_AGAIN}|to me|with me))*|(?:the )?same (?:story|thing|excuse|problem|drama)(?: {_AGAIN})*|"
     r"again and again|every ?time|each time|repeatedly|twice|thrice|"
     r"(?:(?:the |your |this )?(?:delivery|attempt|courier|you(?: guys| people)?|they|he)(?: (?:have|has|had|also|just))* failed(?: (?:to (?:deliver|come|attempt)(?: it)?))?|also failed)|"
-    rf"(?:(?:yeh?|yah|ab|abhi) )?(?:to |toh )?{_ONCE}(?:{NTH} {_TIMES_HI}(?: (?:hai|h|ho|ga?ya|gya|ga?yi|hua|hui|chuka|chuki|already|bhi))*|{_NUMBER} {_TIMES_HI}(?: (?:already|ho|hai|ga?ya|gya|ga?yi|hua|hui|chuka|chuki))+)|har ba+r|ba+r ba+r|"
+    rf"(?:(?:yeh?|yah|ab|abhi) )?(?:to |toh )?{_ONCE}(?:{NTH} {_TIMES_HI}(?: (?:hai|h|ho|ga?ya|ga?yi|hua|hui|chuka|chuki|already|bhi))*|{_NUMBER} {_TIMES_HI}(?: (?:already|ho|hai|ga?ya|ga?yi|hua|hui|chuka|chuki))+)|har ba+r|ba+r ba+r|"
     r"(?:(?:yahi|wahi|same|aisa)(?: hi)? )(?:(?:hota|hoti|hua|hui|ho|karte|baat|cheez|problem|story|kahani|drama|bahana)(?: (?:hai|h|raha|rahi|ho|jata|jaata))*)|"
     rf"(?:idhu |ithu |innum )?{_ONCE}(?:{NTH} ?{_TIMES_TL}(?: (?:aa?chu|aa?yiduchu|aa?gudhu))?|{_NUMBER_TL} ?{_TIMES_TL} (?:aa?chu|aa?yiduchu|aa?gudhu))|ov+oru (?:thada?va\w*|murai\w*)){_END}|"
     f"(?:(?:यह|ये|अब) )?(?:तो )?{_ONCE}(?:{NTH} (?:बार|दफ़ा|दफा)(?: (?:है|हो|गया|गई|हुआ|हुई|चुका|चुकी|भी))*|{_NUMBER_HI} (?:बार|दफ़ा|दफा)(?: (?:है|हो|गया|गई|हुआ|हुई|चुका|चुकी))+)|(?:हर बार|बार[- ]बार){_H_END}|(?:यही|वही|ऐसा)(?: ही)? (?:होता|हुआ|हो|बात)(?: (?:है|रहा|जाता))*|"
@@ -126,7 +126,7 @@ _CAME_H = r"(?:(?:deliver|receive|dispatch|delivery|ship) )?(?:a+y[aei]+|mil[aei
 _TILL_HI, _TO_ME_HI = "(?:(?:अभी|अब|आज) (?:तक|भी)|अभी)", "(?:मुझे|हमें|मुझको|हमको|(?:मेरे|हमारे) पास|(?:मेरे )?घर(?: (?:पर|पे|तक|में))?)"
 _THING_HI = "(?:(?:मेर[ाीे]|हमार[ाीे]|अपना|यह|ये|वो|वह|कोई|कुछ) ){0,4}(?:पार्सल|ऑर्डर|आर्डर|डिल[ीि]वरी|सामान|कूरियर|कोरियर|प्रोडक्ट|पैकेज|पैकेट)(?: (?:तो|ही|भी)){0,6}"
 _CAME_HI = "(?:(?:डिल[ीि]वर|रिसीव) )?(?:आया|आई|आयी|आए|आये|मिला|मिली|मिले|पह(?:ुँ|ुं|ु)च[ाीे]|हुआ|हुई|हुए)(?: (?:है|था|थी))?"
-_TILL_TA, _TO_ME_TA = "(?:இன்னும்|இன்னமும்|இது ?வரை(?:க்கும்|யும்)?|இப்(?:ப|போ) ?வரை(?:க்கும்|யும்)?)", "(?:எனக்கு|எங்களுக்கு|எங்களுக்கும்|எதுவும்|எதுவுமே|ஒண்ணும்|ஒன்னும்|எதும்|ஆனா|ஆனால்)"
+_TILL_TA, _TO_ME_TA = "(?:இன்னும்|இன்னமும்|இது ?வரை(?:க்கும்|யும்)?|இப்(?:ப|போ) ?வரை(?:க்கும்|யும்)?)", "(?:எனக்கு|எங்களுக்கும்|எங்களுக்கு|எதுவுமே|எதுவும்|ஒண்ணும்|ஒன்னும்|எதும்|ஆனால்|ஆனா)"
 _THING_TA = rf"(?:(?:என்|என்னோட|என்னுடைய|எங்க|எங்கள்|எங்களோட|அந்த|இந்த|எனக்கு|எங்களுக்கு) ){{0,4}}(?:பார்சல|ஆர்டர|டெலிவரி|பொருள|கூரியர|கொரியர|பாக்கெட்|பேக்கேஜ){_T}"
 _CAME_TA = r"(?:(?:வந்து ?சேர|கொண்டு ?வர|கைக்கு ?வர|வர|கிடைக்க|(?:டெலிவரி )?ஆக)(?:ல|லை|வில்லை|வில்ல|வே ?(?:இல்ல|யில்ல|இல்லை|யில்லை))(?:ங்க|யே|ப்பா)?)(?![\u0B80-\u0BFF])"
 _TILL_TL, _TO_ME_TL = r"(?:in+um|in+amum|i(?:dh|th|d|t)u ?varai\w*|ip+o ?varai\w*)", r"(?:enak+u|yenak+u|engaluk+u|edh?uvum|ethuvum|on+um|aana|aanaa|aanal)"
@@ -150,27 +150,27 @@ NOT_COME = [re.compile(pattern, re.I) for pattern in (
     # "still waiting", "I'm waiting for my parcel", "still pending", "it was supposed to come on Monday"
     rf"(?<![a-z])(?:(?:i|we)(?:'m| am|'re| are)?(?: (?:still|just|already|only|also|here|eagerly)){{0,6}} |still |^\s*)(?:waiting|awaiting)(?:{_FOR_IT}| for (?:(?:the|my|a) )?{_THING})?(?: (?:now|here|at home|patiently|eagerly|still|only)){{0,6}}{_ENDS}",
     rf"(?<![a-z])(?:(?:{_MY_THING}|it)(?:'s| is| was| has been)? (?:still )?|still )(?:pending|undelivered){_ENDS}",
-    rf"(?<![a-z])(?:{_MY_THING}|it|they|he|you)?(?: ?(?:was|were|is|are))? ?(?:supposed|promised|scheduled|expected|due) (?:to (?:come|arrive|reach|deliver|be (?:here|delivered))|for)?(?: (?:on |by |for |the ){{0,4}}(?:{_POINT}|today|tomorrow)(?! (?:is|works|suits|please)(?![a-z]))){{0,6}}{_ENDS}",
-    rf"(?<![a-z])(?:{_MY_THING}|it|you|they|he) should have (?:come|arrived|reached|delivered|been (?:here|delivered))(?: it)?(?: (?:on |by |the ){{0,4}}(?:{_POINT}|today|now|already)){{0,6}}{_ENDS}",
+    rf"(?<![a-z])(?:{_MY_THING}|it|they|he|you)?(?: ?(?:was|were|is|are))? ?(?:supposed|promised|scheduled|expected|due) (?:to (?:come|arrive|reach|deliver|be (?:here|delivered))|for)?(?> (?:on |by |for |the ){{0,4}}(?:{_POINT}|today|tomorrow)(?! (?:is|works|suits|please)(?![a-z]))){{0,6}}{_ENDS}",
+    rf"(?<![a-z])(?:{_MY_THING}|it|you|they|he) should have (?:come|arrived|reached|delivered|been (?:here|delivered))(?: it)?(?> (?:on |by |the ){{0,4}}(?:{_POINT}|today|now|already)){{0,6}}{_ENDS}",
     # Hinglish: "abhi tak nahi aaya", "mera order nahi mila", "parcel aaya hi nahi"
-    rf"(?<![a-z])(?:(?:{_THING_H}|{_TILL_H}|{_TO_ME_H}|{_AGAIN_H}|kuch+(?: bhi)?|to|toh|kyu+n?|kyo+n?|(?:meri|mera|mere) (?!(?:{_OTHER}|{_THING})(?![a-z]))\w+(?= {_TILL_H})) ){{1,8}}(?:(?:deliver|receive) )?{_NO_H} {_CAME_H}(?: (?:{_TILL_H}|{_TO_ME_H})){{0,6}}(?![a-z])|^\s*{_NO_H} {_CAME_H}(?: (?:{_TILL_H}|{_TO_ME_H})){{0,6}}(?![a-z])",
+    rf"(?<![a-z])(?>(?:{_THING_H}|{_TILL_H}|{_TO_ME_H}|{_AGAIN_H}|kuch+(?: bhi)?|to|toh|kyu+n?|kyo+n?|(?:meri|mera|mere) (?!(?:{_OTHER}|{_THING})(?![a-z]))\w+(?= {_TILL_H})) ){{1,8}}(?:(?:deliver|receive) )?{_NO_H} {_CAME_H}(?: (?:{_TILL_H}|{_TO_ME_H})){{0,6}}(?![a-z])|^\s*{_NO_H} {_CAME_H}(?: (?:{_TILL_H}|{_TO_ME_H})){{0,6}}(?![a-z])",
     rf"(?<![a-z])(?:(?:{_TILL_H}|{_TO_ME_H}) ){{0,4}}{_THING_H}(?: (?:{_TILL_H}|{_TO_ME_H})){{0,6}} {_CAME_H}(?: (?:hi|to|bhi)){{0,6}} {_NO_H}(?: (?:hai|h))?(?: (?:{_TILL_H}|{_TO_ME_H})){{0,6}}(?![a-z])",
     rf"(?<![a-z])(?:(?:main?|hum|{_TILL_H}) ){{0,4}}{_WAITS_HINGLISH}(?![a-z])",
     # Hindi
-    rf"(?:(?:{_THING_HI}|{_TILL_HI}|{_TO_ME_HI}|{_AGAIN_HI}|कुछ(?: भी)?|तो|क्यों|क्यूँ|क्यूं) ){{1,8}}(?:डिल[ीि]वर )?नहीं?(?: (?:ही|भी|तो))? {_CAME_HI}(?: (?:{_TILL_HI}|{_TO_ME_HI})){{0,6}}{_H_END}|^\s*नहीं? {_CAME_HI}(?: (?:{_TILL_HI}|{_TO_ME_HI})){{0,6}}{_H_END}",
+    rf"(?>(?:{_THING_HI}|{_TILL_HI}|{_TO_ME_HI}|{_AGAIN_HI}|कुछ(?: भी)?|तो|क्यों|क्यूँ|क्यूं) ){{1,8}}(?:डिल[ीि]वर )?नहीं?(?: (?:ही|भी|तो))? {_CAME_HI}(?: (?:{_TILL_HI}|{_TO_ME_HI})){{0,6}}{_H_END}|^\s*नहीं? {_CAME_HI}(?: (?:{_TILL_HI}|{_TO_ME_HI})){{0,6}}{_H_END}",
     f"(?:(?:{_TILL_HI}|{_TO_ME_HI}) ){{0,4}}{_THING_HI}(?: (?:{_TILL_HI}|{_TO_ME_HI})){{0,6}} {_CAME_HI}(?: (?:ही|तो|भी)){{0,6}} नहीं?(?: है)?(?: (?:{_TILL_HI}|{_TO_ME_HI})){{0,6}}{_H_END}",
     f"(?:(?:मैं|हम|{_TILL_HI}) ){{0,4}}{_WAITS_HINDI}{_H_END}",
     # Tamil, in both scripts: "இன்னும் வரல", "parcel innum varala"
-    rf"(?:(?:{_THING_TA}|{_TILL_TA}|{_TO_ME_TA}|{_AGAIN_TA}) ?){{1,8}}{_CAME_TA}(?: {_TILL_TA})?",
+    rf"(?>(?:{_THING_TA}|{_TILL_TA}|{_TO_ME_TA}|{_AGAIN_TA}) ?){{1,8}}{_CAME_TA}(?: {_TILL_TA})?",
     rf"(?:(?:நான்|நாங்க|நாங்கள்|{_TILL_TA}) ){{0,4}}(?:(?:வெயிட்|வெய்ட்) (?:பண்ற(?:ேன்|ோம்)|பண்ணிட்டு ?(?:இருக்|இருந்){_T}|பண்ணிகிட்டு ?(?:இருக்|இருந்){_T})|காத்து ?(?:ட்டு|கிட்டு|கொண்டு)? ?(?:இருக்|இருந்){_T}|காத்திரு(?:க்|ந்){_T}|காத்துட்டு ?(?:இருக்|இருந்){_T})",
-    rf"(?<![a-z])(?:(?:{_THING_TL}|{_TILL_TL}|{_TO_ME_TL}|{_AGAIN_TL}) ){{1,8}}{_CAME_TL}(?: {_TILL_TL})?",
+    rf"(?<![a-z])(?>(?:{_THING_TL}|{_TILL_TL}|{_TO_ME_TL}|{_AGAIN_TL}) ){{1,8}}{_CAME_TL}(?: {_TILL_TL})?",
     rf"(?<![a-z])(?:(?:naa?n|naanga|nanga|{_TILL_TL}) ){{0,4}}(?:wait pan+(?:r[ea]+n|rom|(?:itu|ittu|ikitu|ikittu) ?iru(?:k|n)\w*)|kaa?th(?:u|utu|uttu|ukitu|ukittu|i) ?iru(?:k|n)\w*)(?![a-z])")]
 
 # "Why is my order so late", "it is taking too long", "itni der kyu ho rahi hai". "Too late now" is something else: they may not need it any more.
 _YOU = r"(?:you(?: guys| people| all| folks)?|they|your (?:service|team|delivery)|service)"
 _SO_LATE = r"(?:so|very|too|really|already|always|still|getting|being|just|much|again|extremely|super|quite|badly|been|not|never|yet|this|that)"
 _LATE = r"(?:late|delayed|delaying|slow)"
-_WORDS_H = r"(?:kyu+n?|kyo+n?|ho|hua|hui|hai|h|hain|raha|rahi|rahe|rha|rhi|rhe|ga?ya|ga?yi|ga?ye|gya|gyi|gye|kar|kr|karte|karti|krte|diya|di|laga|lagi|lagate|lag|lagta|lagti|lagte|lagega|lagenge|le|lete|loge|liya|se|aap|tum|log|ek|is|delivery|order|parcel|me|mein|ke|liye|aane|karne)"
+_WORDS_H = r"(?:kyu+n?|kyo+n?|ho|hua|hui|hai|h|hain|raha|rahi|rahe|rha|rhi|rhe|ga?ya|ga?yi|ga?ye|kar|kr|karte|karti|krte|diya|di|laga|lagi|lagate|lag|lagta|lagti|lagte|lagega|lagenge|le|lete|loge|liya|se|aap|tum|log|ek|is|delivery|order|parcel|me|mein|ke|liye|aane|karne)"
 _WORDS_HI = "(?:क्यों|क्यूँ|क्यूं|हो|हुआ|हुई|है|हैं|रहा|रही|रहे|गया|गई|गयी|गए|गये|कर|करते|दिया|दी|लगा|लगी|लगाते|लग|लगता|लगती|लगते|लगेगा|लगेंगे|ले|लेते|लोगे|से|आप|तुम|लोग|एक|इस|डिलीवरी|ऑर्डर|पार्सल|में|के|लिए|आने|करने)"
 _NEXT_H = r"(?=\s*(?:$|[.,;:!?।\n]|(?:kal|aaj|parso|jaldi|please|pls|plz|ab|abhi|lekin|par|aur|mujhe|muje|cancel|bhej\w*|aa+o|aa jao|main|mai|to|toh|isliye|kyu?n?ki|\w+day|bhai|yaar|sir|i|and|so|come|send)(?![a-z])))"
 _VERY_H = r"(?:itn[aei]|kitn[aei]|bah?u?t|bohot|boht|kaa?fi|zyada|jyada|aur)"
@@ -181,12 +181,12 @@ SO_LATE = [re.compile(pattern, re.I) for pattern in (
     rf"(?<![a-z])why (?:(?:is|are|was|were|has|have|had|did|does|do)(?:n'?t| not)?) (?:{_MY_THING}|it|this|{_YOU})(?: {_SO_LATE}| taking){{0,4}} (?:(?:{_LATE}|long)|(?:come|came|coming|arrived?|reach(?:ed)?|deliver(?:ed|ing)?)(?: (?:it|me|my \w+|the \w+)){{0,2}} {_YET})(?: (?:to (?:come|deliver|arrive|reach)|{_YET})){{0,3}}{_ENDS}",
     rf"(?<![a-z])(?:what(?:'s| is)|why (?:is|are)|{_MY_THING}|it(?:'s| is| has been)?|this(?: is)?|{_YOU})?(?:'re| is| are)?(?: (?:it|this|you|they))? ?(?<![a-z])taking (?:so |too |very |this |that |such a |more ){{0,4}}(?:long(?: time)?|much time|time|forever|ages|a lot of time|many days)(?: (?:to (?:come|arrive|deliver|reach)|(?:for|in) (?:this|the|a|my) (?:delivery|order|parcel))){{0,6}}{_ENDS}",
     r"(?<![a-z])how (?:much(?: more)? time|long|many(?: more)? days)(?: (?!(?:ago|since|open|can|is it)(?![a-z]))\w+){0,4}? (?:take|taking|wait|waiting|need)(?: (?:to (?:come|arrive|deliver|reach)|for (?:this|the|a|my|it) ?\w*)){0,6}" + _ENDS,
-    rf"(?<![a-z])(?:(?:{_THING_H}|aap(?: log\w*)?|tum(?: log\w*)?|yeh?|{_VERY_H}|kyu+n?|kyo+n?|har ba+r|hamesha|hi|bhi|to|toh|delivery (?:me|mein|m)|phir|fir) ){{1,8}}(?:late|let|der|deri|delay|slow)(?: {_WORDS_H})*{_NEXT_H}",
+    rf"(?<![a-z])(?>(?:delivery (?:me|mein|m)|{_THING_H}|aap(?: log\w*)?|tum(?: log\w*)?|yeh?|{_VERY_H}|kyu+n?|kyo+n?|har ba+r|hamesha|hi|bhi|to|toh|phir|fir) ){{1,8}}(?:late|let|der|deri|delay|slow)(?: {_WORDS_H})*{_NEXT_H}",
     rf"(?<![a-z]){_VERY_H}(?: (?:zyada|jyada|hi|aur))? (?:time|samay|waqt|din)(?: {_WORDS_H})+{_NEXT_H}",
-    f"(?:(?:{_THING_HI}|आप(?: लोग)?|तुम(?: लोग)?|यह|ये|इतन[ाीे]|कितन[ाीे]|बहुत|काफ़?ी|ज़्यादा|ज्यादा|क्यों|हर बार|हमेशा|ही|भी|तो|डिल[ीि]वरी में|और|फिर) ){{1,8}}(?:लेट|देरी|देर|डिले)(?: {_WORDS_HI})*{_H_END}(?! (?:मत|न|ना|नहीं){_H_END})",
+    f"(?>(?:डिल[ीि]वरी में|{_THING_HI}|आप(?: लोग)?|तुम(?: लोग)?|यह|ये|इतन[ाीे]|कितन[ाीे]|बहुत|काफ़?ी|ज़्यादा|ज्यादा|क्यों|हर बार|हमेशा|ही|भी|तो|और|फिर) ){{1,8}}(?:लेट|देरी|देर|डिले)(?: {_WORDS_HI})*{_H_END}(?! (?:मत|न|ना|नहीं){_H_END})",
     f"(?:इतन[ाीे]|कितन[ाीे]|बहुत|काफ़?ी|और)(?: (?:ज़्यादा|ज्यादा|और|ही))? (?:टाइम|समय|वक़्त|वक्त|दिन)(?: {_WORDS_HI})+{_H_END}",
-    rf"(?:(?:{_THING_TA}|ரொம்ப|இவ்வளவு|இவ்ளோ|எவ்வளவு|எப்பவும்|ஏன்|எதுக்கு|நீங்க|மறுபடியும்|ஆனா) ?){{1,8}}(?:லேட்|தாமதம்|டிலே){_T}(?: ?(?:ஆகு|ஆச்சு|ஆயி|ஆகி|ஆக்கு|பண்ற|பண்ணு|இருக்கு){_T})*(?! ?(?:வேண்டா|வேணா|பண்ணா|ஆகா|ஆகக் ?கூடா|ஆக்கா))",
-    rf"(?<![a-z])(?:(?:{_THING_TL}|rom?bh?a|ivlo|ivvalavu|evlo|eppavum|yea?n|edh?ukku|neenga|marupadi\w*|aana) ){{1,8}}(?:late\w?|delay|tha+madh?am|slow)(?: (?:aa?g[iu]\w*|aa?chu|aa?yi\w*|pan(?!na+(?:dh|th|m))\w*|iru\w*)){{0,6}}(?![a-z])(?! ?(?:v[ae]n(?:d|n)?a|panna+(?:dh|th|m)|aa?gaa?|koo?da))")]
+    rf"(?>(?:{_THING_TA}|ரொம்ப|இவ்வளவு|இவ்ளோ|எவ்வளவு|எப்பவும்|ஏன்|எதுக்கு|நீங்க|மறுபடியும்|ஆனா) ?){{1,8}}(?:லேட்|தாமதம்|டிலே){_T}(?> ?(?:ஆகு|ஆச்சு|ஆயி|ஆகி|ஆக்கு|பண்ற|பண்ணு|இருக்கு){_T})*(?! ?(?:வேண்டா|வேணா|பண்ணா|ஆகா|ஆகக் ?கூடா|ஆக்கா))",
+    rf"(?<![a-z])(?>(?:{_THING_TL}|rom?bh?a|ivlo|ivvalavu|evlo|eppavum|yea?n|edh?ukku|neenga|marupadi\w*|aana) ){{1,8}}(?:late\w?|delay|tha+madh?am|slow)(?: (?:aa?g[iu]\w*|aa?chu|aa?yi\w*|pan(?!na+(?:dh|th|m))\w*|iru\w*)){{0,6}}(?![a-z])(?! ?(?:v[ae]n(?:d|n)?a|panna+(?:dh|th|m)|aa?gaa?|koo?da))")]
 NOT_COME = [re.compile(rf"(?:{THAT_DAY},? )?(?:{pattern.pattern})(?:,? {THAT_DAY}(?=\s*(?:[.,;:!?।\n]|$)))?", re.I) for pattern in (*SO_LATE, *NOT_COME)]  # "kal parcel nahi mila"
 
 # What may stand before it. After anything else it is about something else: "my mother has not come yet".

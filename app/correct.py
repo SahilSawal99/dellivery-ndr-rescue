@@ -24,7 +24,7 @@ _NAHI = (r"(?:(?:nahi+n?|nahin|nhi|illai?|नहीं|இல்லை|இல்
          r"(?![a-z\u0900-\u0963])")  # "8 nahi, 18", "8 ki jagah 18": the wrong one comes first
 
 LEAD = re.compile(
-    r"^(?:(?:aama|aamam|seri|aana|ஆம்|ஆமா|ஆமாம்|சரி|no|nope|nahi+n?|nahin|nhi|sorry|actually|oh|wait|ok|okay|yes(?! bank)|haan|ji|please|pls|plz|kindly|but|lekin|and|aur|bas|sirf|just|only|small|one|correction|mistake|typo|"
+    r"^(?>(?:aamam|aama|seri|aana|ஆம்|ஆமாம்|ஆமா|சரி|no|nope|nahi+n?|nhi|sorry|actually|oh|wait|ok|okay|yes(?! bank)|haan|ji|please|pls|plz|kindly|but|lekin|and|aur|bas|sirf|just|only|small|one|correction|mistake|typo|"
     r"it'?s|it is|this is|that is|that'?s|its|is|the|my|our|ye|yeh|to|change|correct|update|edit|make|make it|(?:it )?should (?:be|say|read)|it|here|add|include|mention|write|put|"
     r"(?:building|society|apartments?|complex|tower|road|street|area|colony|locality)(?: (?:ka )?(?:name|naam))?(?= (?:is|hai|should be|:))|(?:building|society|road|street) (?:ka )?(?:name|naam)(?=[\s:,-]+\S)|"
     r"नहीं|सॉरी|जी|हाँ|हां|बस|सिर्फ|लेकिन|और|यह|ये|मेरा|इल्लै|இல்லை|இல்ல|சாரி|ஆனா|அது|இது|மற்றும்|என்)(?:[\s:,-]+|$))+", re.I)
@@ -37,7 +37,7 @@ REST_IS_RIGHT = re.compile(
     r"(?:[ ,]*(?:except|except for|but|only|just|bas|sirf|lekin|par|बस|सिर्फ|लेकिन|पर|ஆனா))?(?:\s+|$)", re.I)
 # A new part begins at a comma or full stop, and at "and" only before a detail: "Bread and Butter Cafe" is one landmark.
 PARTS = re.compile(rf"\s*[,.;!।\n]+\s*|\s+(?:and|aur|और|மற்றும்|but|lekin|par|magar|aana|aanal|लेकिन|पर|मगर|ஆனா|ஆனால்)\s+(?=(?:the |my )?(?:(?:{_LABEL}|{_LANDMARK}|pin|पिन|பின்|near|floor)(?![a-z])|(?:{'|'.join(KINDS.values())}) (?:name|naam|ka naam|is|hai|should|का नाम|है|பெயர்|பேர்)|(?:(?:we|i|it)(?:'re|'m|'s| are| am| is) (?:on |in |at )?(?:the )?)?{ONE_DETAIL}))", re.I)
-UNIT = re.compile(rf"^(?:(?P<label>{_LABEL})(?:\s*{_IS})*\s*)?(?P<number>{_NUMBER})$", re.I)
+UNIT = re.compile(rf"^(?:(?P<label>{_LABEL})(?>\s*{_IS})*\s*)?(?P<number>{_NUMBER})$", re.I)
 BEFORE_PIN = re.compile(r"(?:\s*(?<![a-z])(?:and|aur|the|my|new|correct|right|और|மற்றும்|नया|सही))*\s*$", re.I)  # "Flat 18 and the" pincode is 411007
 IS_LABEL, IS_LANDMARK = re.compile(rf"{_LABEL}", re.I), re.compile(_LANDMARK, re.I)
 IS_WRONG = re.compile(rf"^(?P<what>.+?)\s+(?:{_WRONG}|{_CHANGE})$", re.I)
@@ -62,7 +62,7 @@ def named_place(part: str) -> str:
     """The landmark in "the landmark should be SBI ATM", "near SBI ATM" or "SBI ATM ke paas"."""
     if m := HOME_IS_NEAR.search(part):
         return tidy(m[1])
-    part = re.sub(rf"^{_LANDMARK}(?:\s*{_IS})*\s*", "", _value(part), flags=re.I)
+    part = re.sub(rf"^{_LANDMARK}(?>\s*{_IS})*\s*", "", _value(part), flags=re.I)
     for pattern in LANDMARK:
         if m := pattern.search(part):
             return tidy(m[1])
