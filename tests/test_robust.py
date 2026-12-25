@@ -31,3 +31,7 @@ def test_the_check_finds_what_it_looks_for():
     assert robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, evening")
     assert not robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, morning")
     assert robust.can_come(tuesday) and not robust.can_come({"date": "2026-12-27", "slot": "evening"})
+    booked = agent.new_state() | {"awaiting": None, "booked": tuesday, "leave_with": "with the guard"}
+    assert robust.never_told(booked, "Confirmed by customer on chat") == ["Asks to leave it with the guard"]
+    assert robust.never_told(booked, "Confirmed by customer on chat. Asks to leave it with the guard") == []
+    assert robust.never_told(booked | {"with_desk": True}, "") == robust.never_told(booked | {"awaiting": "confirm", "prepaid": True}, "") == []

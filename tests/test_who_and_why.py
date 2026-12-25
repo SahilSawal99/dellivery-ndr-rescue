@@ -5,6 +5,8 @@ came", "he asked for 100 rupees more". who_and_why.txt holds the messages, in fo
 They were written while the rules were being improved, so they show that something stays right and say little about new
 wording (for that: docs/testing.md). Below them, whole conversations: what the courier, the desk and the brand get to see.
 """
+from datetime import date
+
 import pytest
 
 from app import agent
@@ -227,6 +229,109 @@ def test_a_wish_that_comes_after_the_booking_makes_no_second_one(chat):
     assert events(c, "WISH_FOR_THE_COURIER") == ["with a neighbour"]
 
 
+# The note goes to the TMS with the booking. A wish that comes later is in no note, so a person has to tell the courier.
+AFTERWARDS = [("en", "tomorrow evening", "yes", "leave it with the guard"), ("hinglish", "kal shaam", "haan", "guard ko de dena"),
+              ("hi", "कल शाम", "हाँ", "गार्ड को दे देना"), ("ta", "நாளை மாலை", "ஆமா", "செக்யூரிட்டி கிட்ட குடுத்துடுங்க")]
+
+
+@pytest.mark.parametrize("language, day, yes, wish", AFTERWARDS)
+def test_who_should_take_it_after_the_booking_goes_to_a_person(chat, language, day, yes, wish):
+    c = chat()
+    c.says(day, yes)
+    said = c.says(wish)
+    assert said == f"{TEXT['to_desk'][language]} {TEXT['with_somebody_later'][language].format(amount=399)}"  # and not "I have noted that"
+    assert c.status == "needs_desk" and events(c, "WISH_FOR_THE_COURIER") == ["with the guard"]
+    with c.service.db.session() as s:
+        assert s.get(Conversation, c.id).desk_reason == "after_booking"
+    c.says(yes)
+    assert c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1 and notes(c) == ["Confirmed by customer on chat"]
+
+
+def test_no_text_for_a_later_wish_says_that_it_is_noted():
+    for noted, later in (("with_somebody", "with_somebody_later"), ("with_somebody_prepaid", "with_somebody_later_prepaid")):
+        for language, text in TEXT[later].items():
+            assert len(text) < len(TEXT[noted][language]) and "note" not in text
+
+
+def test_what_the_courier_can_read_already_needs_no_person(chat):
+    c = chat()
+    c.says("leave it with the guard tomorrow evening", "yes", "please leave it with the guard")
+    assert c.status == "resolved" and notes(c) == ["Confirmed by customer on chat. Asks to leave it with the guard"]
+    c.says("no, give it to my neighbour")  # that is somebody else
+    assert c.status == "needs_desk" and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_a_new_day_with_the_wish_is_a_new_booking_and_needs_no_person(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "Wednesday evening, and leave it with the guard", "yes")
+    assert c.status == "resolved" and c.booked == (WED, "evening")
+    assert notes(c) == ["Confirmed by customer on chat", "Confirmed by customer on chat. Asks to leave it with the guard"]
+
+
+@pytest.mark.parametrize("wish", ["leave it with the guard", "call me before you come", "don't give it to anyone else", "bring change for 500"])
+def test_who_drops_the_other_day_again_does_not_lose_the_wish(chat, wish):
+    c = chat()
+    c.says("tomorrow evening", "yes", "Wednesday please", wish)
+    assert c.status == "waiting" and c.booked == (TUE, "evening")
+    assert "Until then, your delivery stays booked for Tuesday 22 Dec, evening." in c.says("no, keep Tuesday")
+    assert c.status == "needs_desk" and c.booked == (TUE, "evening") and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_who_also_pays_online_does_not_lose_it_either(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "can I pay online? and leave it with the guard")
+    assert c.shipment["payment_mode"] == "COD"
+    assert "A person will look at it." in c.says("yes")
+    assert c.shipment["payment_mode"] == "PREPAID_PENDING" and c.status == "needs_desk" and c.count("REATTEMPT_SCHEDULED") == 1
+
+
+def test_who_has_paid_reads_nothing_about_cash(chat):
+    c = chat("COD_NOT_READY")
+    c.says("pay online", "yes", "tomorrow evening", "yes")
+    said = c.says("leave it with the guard")
+    assert "I cannot promise it" in said and "Rs 399" not in said and c.status == "needs_desk"
+
+
+def test_a_return_needs_nobody_at_the_door(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "cancel it, and leave it with the guard", "yes")
+    assert c.status == "resolved" and c.count("RTO_CONFIRMED") == 1
+
+
+def test_what_a_person_has_seen_is_not_brought_up_again(chat):
+    c = chat()
+    c.says("tomorrow evening", "yes", "leave it with the guard")
+    Desk(c.service).take_over(c.id, by="Meera")
+    Desk(c.service).hand_back(c.id, by="Meera")
+    said = c.says("ok thanks")
+    assert "A person will look at it." not in said and c.status == "resolved"
+
+
+def test_the_desk_reads_that_the_courier_does_not_know_it_yet(chat):
+    c = chat()
+    desk, missing = Desk(c.service), "The courier's note does not say that yet."
+    c.says("tomorrow evening", "yes", "leave it with the guard")
+    assert f"They asked the courier to leave it with the guard. {missing}" in story(c)
+    desk.take_over(c.id, by="Meera")
+    assert missing in story(c)  # still, because Meera has to tell the courier
+    desk.act(c.id, "reattempt", date.fromisoformat(WED), "evening", by="Meera")
+    assert missing not in story(c) and notes(c)[-1] == "Booked by the NDR desk. Asks to leave it with the guard"
+
+
+def test_a_wish_that_is_in_the_note_is_not_called_missing(chat):
+    c = chat()
+    c.says("tomorrow evening, leave it with the guard, no need to call", "yes", "I want to talk to a person")
+    assert c.status == "needs_desk" and "does not say that yet" not in story(c)
+
+
+def test_who_books_by_hand_passes_on_what_they_wished_for_in_the_chat(chat):
+    c = chat()
+    c.says("bring change for 500, and call me before you come", "I want to talk to a person")
+    Desk(c.service).take_over(c.id, by="Meera")
+    Desk(c.service).act(c.id, "reattempt", date.fromisoformat(TUE), "evening", by="Meera")
+    assert notes(c) == ["Booked by the NDR desk. Asks for a call before coming. Asks to bring change for Rs 500"]
+
+
 def test_a_new_day_after_the_wish_keeps_it(chat):
     c = chat()
     c.says("guard ko de dena kal shaam", "haan", "parso kar do", "haan")
@@ -252,6 +357,13 @@ def test_the_brands_own_rule_about_guards_comes_first(chat):
     assert "We hand parcels only to the buyer." in asked and "promise" not in asked
     c.says("yes")
     assert c.booked == (TUE, "evening")
+
+
+def test_the_brands_own_rule_comes_first_after_the_booking_too(chat):
+    c = chat()
+    save(c, GUARDS | {"person": False})
+    c.says("tomorrow evening", "yes")
+    assert c.says("leave it with the guard") == f"We hand parcels only to the buyer. {TEXT['to_desk']['en']}" and c.status == "needs_desk"
 
 
 def test_and_it_may_ask_for_a_person(chat):

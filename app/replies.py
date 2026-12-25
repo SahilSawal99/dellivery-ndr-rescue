@@ -334,6 +334,16 @@ TEXT = {
         "hinglish": "Maine yeh note kar liya hai, par iska vaada nahi kar sakta. Wahan parcel lene ke liye koi hona chahiye.",
         "hi": "मैंने यह नोट कर लिया है, पर इसका वादा नहीं कर सकता। वहाँ पार्सल लेने के लिए कोई होना चाहिए।",
         "ta": "இதைக் குறித்துக்கொண்டேன், ஆனால் உறுதி சொல்ல முடியாது. பார்சலை வாங்க அங்கே ஒருவர் இருக்க வேண்டும்."},
+    "with_somebody_later": {  # after the booking: a person has to tell the courier
+        "en": "I cannot promise it. Somebody has to be there to take the parcel and pay the Rs {amount}.",
+        "hinglish": "Main iska vaada nahi kar sakta. Wahan parcel lene aur Rs {amount} dene ke liye koi hona chahiye.",
+        "hi": "मैं इसका वादा नहीं कर सकता। वहाँ पार्सल लेने और Rs {amount} देने के लिए कोई होना चाहिए।",
+        "ta": "உறுதி சொல்ல முடியாது. பார்சலை வாங்கி Rs {amount} கொடுக்க அங்கே ஒருவர் இருக்க வேண்டும்."},
+    "with_somebody_later_prepaid": {
+        "en": "I cannot promise it. Somebody has to be there to take the parcel.",
+        "hinglish": "Main iska vaada nahi kar sakta. Wahan parcel lene ke liye koi hona chahiye.",
+        "hi": "मैं इसका वादा नहीं कर सकता। वहाँ पार्सल लेने के लिए कोई होना चाहिए।",
+        "ta": "உறுதி சொல்ல முடியாது. பார்சலை வாங்க அங்கே ஒருவர் இருக்க வேண்டும்."},
     "about_change_later": {
         "en": "Yes, you can still change it later. Just write here before the delivery.",
         "hinglish": "Haan, baad mein bhi badal sakte hain. Delivery se pehle yahan likh dein.",

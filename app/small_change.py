@@ -46,6 +46,8 @@ _COIN = rf"(?:{_CHUTTA}|{_SILLARAI}|{_LOOSE})"  # these mean nothing else
 _CHUTTA_HI = "(?:छुट्ट(?:ा|े|ें)|खुल्ल[ाे]|खुले(?= (?:पैसे|रुप|नोट|कैश))|चिल्लर|रेज\u093c?गारी|चेंज|चेन्ज)(?: (?:पैसे|पैसा|रुपये|रुपए|नोट|कैश))?" + _H_END
 _SILLARAI_TA = r"(?:சில்ல[றர]ை?|சில்[றர]ை|சேஞ்ச்|சேஞ்சு|சேன்ஜ்)(?:யாக|யா|யும்|யை|ய)?(?: (?:காசு|பணம்|பைசா|நோட்டு))?"
 
+SUM, COINS, COINS_HI, COINS_TA = _N, _COIN, _CHUTTA_HI, _SILLARAI_TA  # kept_money.py needs them too
+
 # -- English --------------------------------------------------------------------------
 
 _COURIER = r"(?:(?:the |your |ur |that |this |my )?(?:delivery |courier )?(?:boy|guy|man|person|agent|partner|fellow|driver|rider|courier|bhaiya|executive))"

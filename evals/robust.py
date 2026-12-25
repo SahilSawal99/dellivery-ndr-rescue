@@ -4,7 +4,8 @@ Can anything a customer writes break the agent? Two checks that need no right an
 1. Every message we know, at each of 25 points of a conversation: no crash, no silence, no half-empty question, and nothing
    written to the TMS unless we had asked and they said yes.
 2. Random conversations of nine messages, with a TMS that answers yes, no or nothing at all: what is written was in the question
-   they had just answered, on a day we can come, and only what the TMS confirmed is called done.
+   they had just answered, on a day we can come, only what the TMS confirmed is called done, and what the courier should know is
+   in the note of the booking, or a person has it.
 
     python -m evals.robust [conversations]    # free: no AI model, no TMS. All of 1. and 6,000 of 2. take about a minute
 
@@ -115,6 +116,14 @@ def was_asked(action: str, payload: dict, question: str) -> bool:
     return any(say(f"part_{action}", lang, amount=399) in question for lang in LANGUAGES)
 
 
+def never_told(state: dict, note: str) -> list[str]:
+    """Wishes that stand in no booking, while no person has the case and nothing is left to confirm: the courier never hears of them."""
+    goes_on = agent._pending(state) or state["awaiting"] not in (None, "change")
+    if not state["booked"] or state.get("with_desk") or goes_on:
+        return []
+    return [wish for wish in agent.wishes_in(state) if wish not in note and wish != agent.NEEDS_NO_CALL]
+
+
 def can_come(payload: dict) -> bool:
     day = date.fromisoformat(payload["date"])
     return day in dates.bookable_days() and payload["slot"] in dates.open_slots(day)
@@ -124,7 +133,7 @@ def conversation(seed: int, messages: list[str]) -> tuple[int, list[str]]:
     """Nine random messages, most of them short answers. How often something was written, and what went wrong."""
     r = random.Random(seed)
     about, state, lang = order(r.choice(REASONS)), agent.new_state() | {"awaiting": "start"}, "en"
-    question, log, faults, written = agent.opening(about, None, None), [], [], 0
+    question, note, log, faults, written = agent.opening(about, None, None), "", [], [], 0
     for _ in range(9):
         log.append(text := r.choice(SHORT) if r.random() < 0.6 else r.choice(messages))
         state = json.loads(json.dumps(state))  # as the database keeps it
@@ -146,10 +155,13 @@ def conversation(seed: int, messages: list[str]) -> tuple[int, list[str]]:
                         break
                 step = agent.finish(about, state, lang, results)
                 last, said = results[-1], " ".join(step.replies)
+                note = next((r.payload["note"] for r in results if (r.action, r.outcome) == ("reattempt", "ok")), note)
                 if last.outcome != "ok" and last.action != "opt_out" and any(agent.done(about, last, x, STANDARD) in said for x in LANGUAGES):
                     faults.append(f"called done, and the TMS did not confirm it: {last} after {log[-3:]}")
             if wrong := unfit(step, state):
                 faults.append(f"{wrong}: {step.replies} after {log[-3:]}")
+            if step.status != agent.OPTED_OUT and (wishes := never_told(state, note)):
+                faults.append(f"the courier never hears it: {wishes} after {log[-4:]}")
             question = " ".join(step.replies)
             if step.status == agent.OPTED_OUT:
                 break

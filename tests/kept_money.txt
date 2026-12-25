@@ -1,0 +1,304 @@
+# What customers write when the courier has money that is theirs, and what only sounds like it.
+# Rs 399 are to be paid, so 101 is the change for a 500 note. tests/test_kept_money.py says what has to happen.
+
+[he has money of theirs]
+# English
+he took my 500 and never returned the change
+he didn't give me my change back
+your courier kept the change
+I gave 500 and he did not return the balance
+he still owes me 101 rupees
+I paid 500, he said he will bring the balance later and never came
+the delivery boy ran away with my 500 rupees
+where is my change? he took 500 from me
+I have not got my 101 rupees back
+balance amount not returned by your delivery boy
+he refused to give the change back
+my 101 rupees are still with the courier
+he took the 500 note and left without giving the change
+please return my balance 101 rupees
+when will I get my change back?
+he gave back only 50 rupees, 51 is missing
+your man took the money but did not give the parcel
+he pocketed my change
+I want my 101 rupees back
+courier guy took cash and didn't give me the parcel
+he kept 100 rupees saying he has no change
+he didnt return my remaining money
+I handed him a 500 rupee note and he just drove off
+your delivery guy has not returned my change till now
+He said no change and kept the full 500
+tell your boy to give back my 101 rs
+I'm still waiting for my balance amount from the courier
+the guy who came yesterday still has 101 rupees of mine
+he promised to come back with my change but he hasn't
+I was supposed to get 101 back, got nothing
+he took more money than the bill and didn't give the rest
+change of 101 rupees never came back to me
+took cash from my mother and no parcel was given
+He owes us a hundred rupees from the last visit
+who will give me my remaining 101 rupees?
+courier person took 500, said he will get change, and disappeared
+my money is with your delivery boy
+He had taken five hundred from me, where is the rest?
+your courier boy is not giving me my balance
+please ask the delivery man to give me my money back, he has 500 of mine
+nobody has returned my 101 yet
+he pocketed the extra hundred
+I am yet to receive the balance from your guy
+He went to get change with my 500 and never showed up again
+the boy gave me back 50 instead of 101
+no change was returned to me
+how do I get my 101 rupees from him?
+the courier cheated me and kept the change
+# Hinglish
+usne chutta wapas nahi diya, 101 rupay baki hai
+500 diya tha maine, 101 wapas nahi mile
+baki paise nahi diye usne
+mere 101 rupaye wapas nahi kiye
+delivery wala 500 lekar chala gaya
+paise lekar bhag gaya
+paise le liye par parcel nahi diya
+mera chutta kab milega?
+baki ke 101 rupaye kab doge
+usne bola baki paise baad me dega, aaya hi nahi
+500 ka note le gaya aur chutta nahi lautaya
+balance nahi lautaya courier wale ne
+mere 101 rupay uske paas hai
+bache hue paise wapas nahi diye
+courier wale ne mere paise rakh liye
+mere baki paise wapas karo
+usne 500 rakh liye, khulla nahi diya
+101 rupaye kam diye usne
+chhutta vapas karo mera
+mera 101 rupya abhi tak nahi mila
+usne mujhe sirf 50 wapas kiye
+paisa le gaya, saman nahi diya
+usne 500 ka note liya aur bina chutta diye nikal gaya
+bhai mera 100 rupya wapas dilwa do
+delivery boy ne baki ke paise nahi lautaye
+paise bhi le gaya aur parcel bhi nahi diya
+chutta lane ka bol ke gaya 500 leke, wapas aaya hi nahi
+mujhe mere 101 rupaye chahiye jo usne nahi diye
+aapke ladke ne mere 100 rupay maar liye
+wo mera balance dene wala tha, abhi tak nahi diya
+399 ka parcel tha usne 500 le liye
+101 rs return nahi hue abhi tak
+usko maine 500 diye the, baki ka paisa kaun dega
+cash le liya usne lekin order nahi diya
+mere paise doob gaye kya, delivery wala bhag gaya
+maine 500 ka note diya, usne ek rupya bhi wapas nahi kiya
+jo bande ko maine 500 diye the wo wapas nahi aaya
+chutte paise abhi tak nahi mile mujhe
+bole the baki paisa shaam ko de jayenge, koi nahi aaya
+mera paisa wapas nahi mila delivery wale se
+kya mujhe mera 101 rupaye wapas milega?
+uske paas mera 500 ka note hai
+delivery wale bhaiya ne chutta dena tha, diya nahi
+100 rupaye zyada le gaya
+paise lene ke baad parcel nahi diya
+# Hindi
+उसने बाकी पैसे वापस नहीं दिए
+उसने छुट्टा वापस नहीं किया
+मैंने 500 दिए थे, 101 रुपये वापस नहीं मिले
+मेरे 101 रुपये बाकी हैं
+डिलीवरी वाला 500 का नोट लेकर चला गया
+पैसे लेकर भाग गया
+पैसे ले लिए पर पार्सल नहीं दिया
+मेरे बाकी पैसे कब मिलेंगे?
+बचे हुए पैसे नहीं लौटाए
+कूरियर वाले ने मेरे पैसे रख लिए
+उसने बोला बाकी पैसे बाद में देगा, फिर आया ही नहीं
+मेरे 101 रुपये वापस करो
+मेरा छुट्टा उसके पास है
+500 ले गया और खुल्ले नहीं लौटाए
+बाकी के 101 रुपये नहीं दिए
+मेरे पैसे उसी के पास रह गए
+उसने 500 का नोट लिया और बचे पैसे नहीं दिए
+मेरे 101 रुपये अभी तक नहीं मिले
+डिलीवरी बॉय मेरे पैसे लेकर भाग गया
+बाकी पैसे कब वापस मिलेंगे
+उस आदमी ने खुल्ले पैसे वापस नहीं दिए
+मेरे सौ रुपये रख लिए उसने
+पैसे तो ले गया, सामान नहीं मिला
+मुझे मेरा बाकी पैसा चाहिए
+उसने कहा था बाकी पैसे कल लाऊँगा, नहीं लाया
+101 रुपये लौटाने को बोलो उसे
+मैंने पूरे 500 दिए, बाकी नहीं लौटाए
+वो मेरे पैसे लेकर गायब हो गया
+मेरे 101 रुपये कौन देगा
+उसने ज़्यादा पैसे ले लिए
+मुझे सिर्फ 50 रुपये वापस मिले
+# Tamil
+மீதி காசு தரல
+மீதி பணம் திருப்பி தரல
+500 வாங்கிட்டு மீதி தரவே இல்ல
+சில்லறை திருப்பி தரல
+என் 101 ரூபாய் திருப்பி தரல
+பாக்கி 101 ரூபாய் எப்போ தருவீங்க?
+காசு வாங்கிட்டு போயிட்டார்
+காசு வாங்கிட்டு பார்சல் தரல
+500 ரூபாய் எடுத்துட்டு போயிட்டார்
+பாக்கி அவர்கிட்ட இருக்கு
+மீதி சில்லறை அப்புறம் தரேன்னு சொன்னார், வரவே இல்ல
+என்னோட மீதி பணம் எங்க?
+எனக்கு 101 ரூபாய் பாக்கி வரணும்
+மீதி 101 ரூபாய் இன்னும் வரல
+அந்த பையன் என் காசை எடுத்துட்டு ஓடிட்டான்
+500 ரூபாய் கொடுத்தேன், மீதி கொடுக்கவே இல்ல
+பாக்கி பணம் கேட்டா நாளைக்கு தரேன்னு சொல்றார்
+என் பணத்தை திருப்பி கொடுக்க சொல்லுங்க, டெலிவரி பாய் வச்சிருக்கார்
+சில்லறை எடுத்துட்டு வரேன்னு போனவர் வரவே இல்ல
+அவர் மீதியை கொடுக்காம போயிட்டார்
+என் 500 ரூபாய் நோட்டை வாங்கிட்டு போனவர் திரும்பி வரல
+மீதி பணத்தை யார் தருவாங்க?
+# Tamil in Latin letters
+meethi kaasu tharala
+balance thirupi tharala
+500 vaangitu chillarai tharala
+kaasu vaangitu poitaan
+en 101 rubai thirupi kudukala
+baaki 101 eppo tharuveenga
+meethi panam eppo varum
+kaasu vaangitu parcel kudukala
+balance amount avar kitta iruku
+avan en 500 eduthutu poitan
+en balance kaasu innum varala
+500 kuduthen, meethi kudukave illa
+antha paiyan en kaasa eduthutu odi poitan
+baaki kaasu enga nga
+chillarai thara maranthutaru, 101 rubai
+delivery boy kitta en 101 rubai iruku
+avar meethi kudukama poitar
+en kaasu thirumba venum, avar eduthutu poitar
+meethi 101 rubai tharavillai
+
+[it only sounds like that]
+# English
+he had no change
+he did not have change for 500
+hope he can return the balance
+will he give the change back?
+keep the change
+he can keep the change, come tomorrow
+I kept the change ready
+I will keep the change ready for him
+make sure he returns the change
+I want my money back
+return it and give my money back
+please send it back
+he took the parcel back
+he took it and left
+he took the parcel and never came back
+I have not paid anything
+my balance is low, come on Wednesday
+I don't have balance in my account, will pay cash
+the payment is pending
+I still have to pay 399
+2 days left for my trip, come on Thursday
+the rest is fine
+no change in the address
+change the address back to the old one
+he didn't give it back to me
+he never gave me the parcel
+I never got a call back
+he said he would come back and never did
+he took 10 minutes and left
+he took a photo and left
+he kept me waiting
+I owe him nothing
+he asked for exact change
+he did not give change so I could not pay
+he returned my change, all fine
+he gave me the balance, thank you
+he had to go get change and then came back
+I will pay the balance to the courier
+is there any balance to pay?
+what is the balance amount I have to pay?
+I have not received my parcel yet
+he didn't return my call
+my money is ready, please come tomorrow
+I gave the money to my neighbour, he will pay
+my husband took the cash with him, come in the evening
+he took the parcel away because I had no cash
+don't take the money from my mother
+I don't want to pay extra money
+why should I pay 399?
+will I get change if I give 500?
+when can I pay the remaining amount?
+he gave the parcel to my neighbour and took the money from him
+I have the money, but he went away
+he called me twice and left, I have cash ready
+I returned the last order and got my money back
+the amount is 399, right?
+change my delivery day please
+I had to go to the bank for money, sorry
+he left because I didn't have change
+is 500 enough?
+# Hinglish
+parcel lekar chala gaya
+wapas le gaya
+wapas nahi aaya
+paise nahi hai abhi, kal aana
+payment baki hai
+399 dena baki hai
+paise dene baki hai, kal aana
+chutta nahi tha uske paas
+chutta rakhna
+paise taiyar rakhunga
+2 din baki hai
+mere paas 500 ka note hai
+parcel wapas nahi chahiye
+call wapas nahi kiya
+wapas kar do
+paise wapas chahiye
+baki sab theek hai, kal aana
+note kar lo, kal shaam ko aana
+baki paise main kal de dunga
+papa paise lekar nikal gaye, shaam ko aana
+maine paise nahi diye the isliye wapas le gaya
+chutta mil gaya tha, sab theek
+usne chutta wapas kar diya tha
+500 dunga, 101 wapas kar dena
+paise mummy ke paas hai
+paise de dunga kal, aap aa jao
+mere paas sirf 200 the
+bhai ne paise rakhe hai, kal aa jana
+# Hindi
+पार्सल लेकर चला गया
+वो वापस नहीं आया
+मेरे पास पैसे नहीं हैं, कल आना
+पेमेंट बाकी है
+399 देना बाकी है
+पैसे तैयार रखूँगा
+उसके पास छुट्टा नहीं था
+पैसे वापस चाहिए
+बाकी सब ठीक है, कल आना
+बाकी पैसे मैं कल दूँगा
+पैसे मेरे पास नहीं थे, इसलिए वापस ले गया
+मेरे पैसे पापा के पास हैं, शाम को आना
+500 दूँगा, बाकी वापस कर देना
+मेरे पास 500 का नोट था, उसके पास छुट्टा नहीं था
+कैश नहीं था इसलिए मना किया
+# Tamil
+சில்லறை இல்ல
+சில்லறை கொண்டு வாங்க
+பார்சல் எடுத்துட்டு போயிட்டார்
+திரும்பி வரல
+காசு ரெடியா இருக்கு
+பார்சல் தரல
+மீதி நாள் வேண்டாம், புதன் வாங்க
+மீதி காசு குடுத்துட்டார், நன்றி
+காசு அம்மா கிட்ட இருக்கு, நாளைக்கு வாங்க
+500 தரேன், மீதி தாங்க
+பணம் ரெடியா இருக்கு, சாயங்காலம் வாங்க
+பணம் எடுக்க போயிருந்தேன்
+அவர்கிட்ட சில்லறை இல்லைன்னு போயிட்டார்
+# Tamil in Latin letters
+parcel eduthutu poitar
+thirumbi varala
+kaasu ready ah iruku
+kaasu amma kitta iruku, naalaiku vaanga
+500 tharen, meethi kudunga
+kaasu illa, naalaiku vaanga
+change illanu sollitu poitar

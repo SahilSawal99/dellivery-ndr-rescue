@@ -37,9 +37,9 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | 9,627 passed on SQLite (one more needs PostgreSQL), 9,628 on PostgreSQL |
+| Unit and integration tests | 9,969 passed on SQLite (one more needs PostgreSQL), 9,970 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 54 passed |
-| **Every message we have, at 25 points of a chat,** and 6,000 random chats (`evals.robust`) | 229,908 answers and 2,533 writes: no crash, no silence, nothing written without a yes |
+| **Every message we have, at 25 points of a chat,** and 6,000 random chats (`evals.robust`) | 237,888 answers and 2,508 writes: no crash, no silence, nothing written without a yes, and no wish for the courier that nobody hears of |
 | **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |
 | **The pilot run:** failed delivery, WhatsApp, answer, yes, one booking, delivery, dashboard, in four languages (pretend TMS and WhatsApp, the delivery is a fixture) | 4 of 4, and 11 of 11 things that go wrong |
 | The same with the **real TMS sandbox**, as far as the booking | 4 of 4 |
@@ -98,6 +98,8 @@ These were found last, so there is only a "before" and a "now", and the second i
 | "Don't message, just bring it": an opt-out would lose the parcel | 30 | 9 | 30 |
 | "Tomorrow before 1 in the afternoon", "tomorrow morning, I leave for work after lunch" | 179 | 80 | 179 |
 | "Bring change for 500", "mere paas sirf 500 ka note hai" (I only have a 500 note) | 224 | 0 | 224. Of 95 written after the rules, 67 at first sight |
+| "He took my 500 and never gave the change back": a person has to get it | 169 | 11 | 165. Of 86 written after the rules, 59 at first sight |
+| "Leave it with the guard", when it is booked already and the courier's note is written | 216 | 39 | 216: a person gets it, or a new booking has it in its note |
 
 ## Days and hours that do not suit
 

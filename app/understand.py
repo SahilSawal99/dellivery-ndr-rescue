@@ -15,6 +15,7 @@ from .agreed import ADDRESS_RIGHT, PLAIN_DELIVERY, SAYS_NO, besides_yes, more_th
 from .bring_it import SOON, asks_to_bring, only_names_it, without_or_else
 from .dont_bring import DONT_BRING, NOT_NOW, RETURN, dont_bring
 from .explains import AND_SO, COMPLAINS, DAMAGED, DENIES, OTHERS_NO, TURNED_AWAY, without_explanation, without_what_happened
+from .kept_money import without_the_money
 from .leave_with import IS_THERE, NOBODY_ELSE, about_a_call, leave_with
 from .numerals import plain_numbers
 from .optout import FOR_GOOD, STOP_PHRASE, opts_out, without_the_messages
@@ -60,6 +61,7 @@ class Understanding:
     denies: bool = False                 # "nobody called me": they say that what the courier reported is not right
     wrong_number: bool = False
     already_paid: bool = False
+    kept_money: bool = False             # "he never gave the change back". agent.py looks for it, before all else
     already_has: bool = False            # "I already got this parcel"
     asks_which_order: bool = False       # what it is, who we are, how much, when it comes
     asks_discount: bool = False
@@ -116,7 +118,7 @@ class Understanding:
     def puzzling(self) -> bool:
         """There are words we do not know, and at most a yes or a no besides them."""
         understood = (self.is_request or self.keeps_order or self.wants_change or self.leaves_it or self.stop or self.asks_to_stop or self.abuse
-                      or self.wants_human or self.complains or self.damaged or self.wrong_number or self.already_paid or self.already_has or self.asks_which_order or self.asks_discount
+                      or self.wants_human or self.complains or self.damaged or self.wrong_number or self.already_paid or self.kept_money or self.already_has or self.asks_which_order or self.asks_discount
                       or self.none_of_them)
         return bool(self.unknown) and not understood
 
@@ -501,7 +503,8 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     bare = NOT_WORDS.sub("", low).strip()
 
     told = opts_out(text, low, INSULTS)
-    if told == "word" and (NOT_RTO.search(low) or WANTS_IT.search(low) or has_time(low)):
+    beside = without_the_money(low) if told == "word" else ""
+    if NOT_RTO.search(beside) or WANTS_IT.search(beside) or has_time(beside):
         told = "maybe"  # "STOP! Don't send it back": we ask what they mean
     elif told in ("plain", "maybe") and (left := without_the_messages(text)) != text:
         u.bring_instead = _wants_the_parcel(left)

@@ -168,7 +168,7 @@ class Desk(Charts, BrandDesk):
         if action == "reattempt":
             if day not in dates.bookable_days() or slot not in dates.open_slots(day):
                 raise NotAllowed("That day or time cannot be booked.")
-            payload = {"date": day.isoformat(), "slot": slot, "note": "Booked by the NDR desk"}
+            payload = {"date": day.isoformat(), "slot": slot}
         elif action == "rto":
             payload = {"reason": "Confirmed by the NDR desk"}
         elif action == "prepaid":
@@ -187,6 +187,8 @@ class Desk(Charts, BrandDesk):
                     raise NotAllowed("This order is already going back to the brand.")
                 if action == "reattempt" and c.state["booked"] == {"date": payload["date"], "slot": slot}:
                     raise NotAllowed("That slot is already booked.")
+                if action == "reattempt":
+                    payload["note"] = agent.note_for_the_courier(c.state, "Booked by the NDR desk")
                 rules = self.service.rules(s, Order(**c.order))
                 if action == "prepaid" and ("prepaid" in c.state["done"] or "prepaid" not in rules.actions):
                     raise NotAllowed("They already pay online." if "prepaid" in c.state["done"] else
@@ -241,6 +243,7 @@ class Desk(Charts, BrandDesk):
                 c.assigned_to, c.priority = "", NORMAL
             c.state = {**c.state}
             hand_over(c.state, to_desk=False)
+            c.state.pop("untold", None)  # a person knows now what they wish for
             if status == RESOLVED:
                 c.resolved_at = c.resolved_at or c.updated_at
                 c.resolution = resolution or ("returned" if "rto" in c.state["done"] else "booked" if c.state["booked"] else "other")

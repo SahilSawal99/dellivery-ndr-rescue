@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from datetime import date, datetime, timedelta
 
 from . import dates
-from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, RUDE, WAITING
+from .agent import CLOSED, HUMAN, KEPT, NEEDS_DESK, NEEDS_NO_CALL, OPTED_OUT, RESOLVED, RUDE, WAITING, wishes_in
 from .core import BOOKED, DELIVERED, FAILED_AGAIN, ON_ITS_WAY, RETURNED
 from .db import Conversation, TmsWrite, utc
 from .leave_with import CALL_FIRST, NOBODY_ELSE
@@ -100,11 +100,17 @@ def _story(c: Conversation, writes: Sequence[TmsWrite], first_told: datetime | N
     if (change := c.state.get("about_change")) and "prepaid" not in c.state["done"]:
         said.append(f"They need {change} at the door.")
 
-    if about := c.state.get("about_courier"):
-        said.append(f"They say that {'the courier was rude or asked for more money' if about == RUDE else 'nobody came or called'}.")
-
     ok = [w for w in writes if w.status == "ok"]
     did = {w.action for w in ok}
+    if c.status in (NEEDS_DESK, HUMAN) and c.state["booked"] and "reattempt" in did and "rto" not in did:
+        note = [w.payload.get("note", "") for w in ok if w.action == "reattempt"][-1]
+        if any(wish not in note for wish in wishes_in(c.state) if wish != NEEDS_NO_CALL):  # they had it after the booking
+            said.append("The courier's note does not say that yet.")
+
+    if about := c.state.get("about_courier"):
+        what = {KEPT: "the courier kept money that is theirs", RUDE: "the courier was rude or asked for more money"}
+        said.append(f"They say that {what.get(about, 'nobody came or called')}.")
+
     confirmed = [words for action, words in CONFIRMED.items() if action in did]
     if "rto" in did:
         confirmed = ["the return"]
