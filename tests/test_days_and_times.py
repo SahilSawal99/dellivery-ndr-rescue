@@ -2,7 +2,7 @@
 Days and times that do not suit. What the customer refuses is not offered again, in our text or on the buttons, until
 they name it themselves. And "before 12" is the morning, "5 baje ke baad mat aana" the afternoon.
 
-days_and_times.txt holds 728 first messages. Most were used to write the rules, so they show that something stays
+days_and_times.txt holds the first messages. Most were used to write the rules, so they show that something stays
 right and say little about new wording. For that, see "Days and hours that do not suit" in docs/testing.md.
 """
 import time
@@ -53,6 +53,24 @@ def offers(text: str) -> str:
 @pytest.mark.parametrize("expected, message", MESSAGES, ids=[message for _, message in MESSAGES])
 def test_a_first_message(expected, message):
     assert offers(message) == expected
+
+
+@pytest.mark.parametrize("text, day", [
+    ("next day morning", WED), ("agle din", WED), ("make it the day after", WED), ("a day later please", WED), ("the following day", WED),
+    ("उसके अगले दिन", WED), ("அதுக்கு அடுத்த நாள்", WED), ("not tomorrow, the day after that", WED), ("Tuesday I'm out, next day is ok", WED),
+    ("budhwar ko nahi, uske agle din subah", THU), ("the day after Wednesday", THU), ("day after tomorrow", WED), ("parso nahi, kal", TUE)])
+def test_the_next_day_counts_from_the_day_that_we_had_read_out(text, day):
+    state = {**agent.new_state(), "awaiting": "confirm", "day": TUE, "slot": "evening"}
+    step, _ = agent.handle(ORDER, state, text, "en", lambda pincode: True, STANDARD)
+    assert not step.writes and state["day"] == day
+
+
+def test_and_from_the_day_that_is_booked(tmp_path):
+    chat = Chat(tmp_path)
+    chat.says("tomorrow evening", "yes")
+    assert "Wednesday 23 Dec" in chat.says("make it the next day")
+    chat.says("yes")
+    assert chat.booked == (WED, "evening")
 
 
 def buttons(chat):

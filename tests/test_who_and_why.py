@@ -62,6 +62,12 @@ def test_where_we_wait_for_an_address_a_flat_is_part_of_it_and_no_wish():
     assert leave_with(normalise("leave it with the guard at gate 2"), address_expected=True)[1] == "with the guard, gate 2"
 
 
+@pytest.mark.parametrize("text", ["don't come tomorrow, leave it with the guard", "kal mat aana, guard ko de dena", "कल मत आना, गार्ड को दे देना"])
+def test_a_wish_for_the_guard_does_not_bring_back_the_day_they_refused(text):
+    step, state, _ = says(text)
+    assert (state["day"], state["awaiting"], state["refused"]) == (None, "day", [TUE]) and "22" not in step.replies[-1]
+
+
 def test_we_do_not_ask_for_a_day_if_it_is_there_already():
     for text in ("the parcel is with the guard", "guard ko de diya hai", "गार्ड को दे दिया है"):
         step, _, _ = says(text)

@@ -785,3 +785,91 @@ slot? 22                   | இனிமே லேட் பண்ணாம ந
 slot? 22                   | naalaiku anuppunga, inime late pannadheenga
 confirm 23 evening         | புதன்கிழமை மாலை வாங்க, தாமதம் வேண்டாம்
 confirm 22 evening         | nalaiku evening vaanga aana romba late-ah vara vendam
+
+[The day after that day]
+slot? 24                   | Can't do Tuesday or Wednesday. The day after that is fine
+slot? 23                   | not tomorrow, the day after that
+slot? 23                   | not tomorrow, the next day
+slot? 24                   | not Wednesday. The following day works
+slot? 23                   | Tuesday I'm out, next day is ok
+confirm 23 evening         | tomorrow is bad, come a day later in the evening
+slot? 24                   | the day after Wednesday
+slot? 23                   | come one day after Tuesday
+confirm 23 morning         | the day before Thursday, morning
+slot? 23                   | not Thursday, the day before that
+confirm 23 evening         | kal to nahi ho payega, uske agle din kar do, shaam
+slot? 23                   | kal nahi, uske agle din
+confirm 24 morning         | budhwar ko nahi, uske agle din subah
+slot? 23                   | kal nahi agle din aana
+slot? 23                   | mangalwar ke agle din bhej dena
+slot? 23                   | kal busy hu, uske baad wale din aa jao
+slot? 22                   | aaj nahi, agle din
+slot? 23                   | guruwar se ek din pehle
+confirm 23 afternoon       | kal nahi us se agle din dopahar me
+confirm 23 evening         | नहीं, कल नहीं। उसके अगले दिन शाम को
+slot? 24                   | बुधवार को नहीं, उसके अगले दिन
+confirm 23 morning         | कल नहीं, उसके बाद वाले दिन सुबह
+slot? 23                   | मंगलवार के अगले दिन आइए
+confirm 23 afternoon       | நாளைக்கு முடியாது, அதுக்கு அடுத்த நாள் மதியம் வாங்க
+confirm 24 morning         | புதன்கிழமை வேண்டாம், அடுத்த நாள் காலைல
+slot? 23                   | செவ்வாய்க்கிழமைக்கு அடுத்த நாள்
+confirm 23 evening         | naalaiku mudiyadhu, adhukku adutha naal evening vaanga
+slot? 24                   | budhan kizhamai vendam, adutha naal
+confirm 22 morning         | next day morning
+slot? 22                   | agle din
+slot? 22                   | அடுத்த நாள்
+slot? 22                   | the next day please
+slot? 23                   | make it the day after
+slot? 23                   | day after
+nothing                    | the following day
+slot? 22                   | uske agle din kar do
+nothing                    | a day later please
+slot? 22                   | उसके अगले दिन
+slot? 22                   | அதுக்கு அடுத்த நாள்
+slot? 23                   | day after tomorrow
+slot? 22                   | tomorrow or day after
+slot? 21                   | today or day after
+slot? 23                   | not tomorrow, day after tomorrow
+confirm 22 evening         | Tuesday or the next day, evening
+slot? 22                   | I was away the day after you came. Come tomorrow
+day? 24                    | come after Wednesday
+confirm 23 morning         | Wednesday morning
+slot? 22                   | parso nahi, kal
+slot? 23                   | 22 ko nahi, uske agle din
+slot? 23                   | not on the 22nd, the day after that
+confirm 24 evening         | 23 December nahi, uske agle din shaam
+confirm 23 evening         | I can't on 22 Dec, next day evening please
+slot? 22                   | not on Monday, the day after
+slot? 22                   | aaj nahi kal
+slot? 23                   | day after tomorrow or the day after that
+slot? 24                   | on Friday no, day before that
+day?                       | Saturday ko nahi, agle din
+
+[By noon is the morning, and by 5 pm the afternoon]
+confirm 22 morning         | by tomorrow noon
+confirm 22 morning         | by noon tomorrow
+confirm 22 morning         | get it here by noon tomorrow
+confirm 22 morning         | deliver by noon tomorrow
+confirm 22 morning         | before noon tomorrow
+confirm 22 morning         | tomorrow before noon
+confirm 22 morning         | tomorrow by noon
+confirm 22 afternoon       | tomorrow at noon
+confirm 22 afternoon       | tomorrow noon
+confirm 22 afternoon       | tomorrow around noon
+confirm 22 afternoon       | by tomorrow afternoon
+confirm 22 evening         | by tomorrow evening
+confirm 22 afternoon       | till tomorrow noon
+confirm 22 morning         | latest by tomorrow noon
+confirm 22 afternoon       | by tomorrow 5 pm
+confirm 22 morning         | by tomorrow 1 pm
+confirm 22 morning         | before tomorrow 12
+confirm 22 afternoon       | bring it here by 5 tomorrow
+confirm 22 morning         | get my parcel here by 1 pm tomorrow
+confirm 22 evening         | I'll be here by 5 tomorrow
+confirm 22 evening         | I will be home by 6 tomorrow
+confirm 22 evening         | be there by 5 tomorrow
+confirm 22 evening         | I can be there by 5 tomorrow
+confirm 22 afternoon       | back by 2 tomorrow
+confirm 22 evening         | after tomorrow 4 pm
+day? 23 24                 | after tomorrow
+confirm 22 afternoon       | it will be done by 5 tomorrow

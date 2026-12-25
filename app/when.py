@@ -31,7 +31,7 @@ MONTHS_INDIC = {
 RELATIVE = [  # longest first: "day after tomorrow" contains "tomorrow"
     (2, rx(r"day after (?:tomorrow|tmrw|tmr)|day after|overmorrow|parso+n?|na+lai ?marunaal|na+lan?n[ai]+k*[ui]", "परसों|परसो|நாளை\\s*மறுநாள்|நாளை\\s*மறுதினம்|மறுநாள்|நாளன்ன?[ிை]க்கு|நாளான்னைக்கு")),
     (1, rx("next day|agle din|tomm?orr?ow|tmrw|tmr|tom|2moro|(?<!aaj )(?<!aaj-)(?<!aj )kal|na+la[iy]?k*[uei]|naalaikke|na+lai", hindi("अगले दिन|(?<!आज)(?<!आज[ -])कल") + "|அடுத்த நாள்|நாளைக்கு|நாளை")),
-    (0, rx("today|tonight|aaj(?![ -]?kal)|aj(?= (?:hi|shaam|sham|subah|dopahar|raat|ke|ko|mat|nahi|nhi))|inn[ai]+k*[ui]|indru", hindi("आज(?![ -]?कल)") + "|இன்று|இன்னைக்கு|இன்றைக்கு")),
+    (0, rx("today|tonight|aaj(?![ -]?kal)|aj(?= (?:hi|shaam|sham|subah|dopahar|raat|ke|ko|mat|nahi|nhi))|inn[ai]+k*[uie]+|indr[ue]", hindi("आज(?![ -]?कल)") + "|இன்று|இன்றே|இன்றை(?:க்க[ுே]|ய)|இன்னை(?:க்க[ுேி]|ல)|இன்னி(?:க்க[ுேி])")),
 ]
 LATER = rx(r"next (?:week|month)|after (?:a|one|1) week|agle (?:hafte|mahine)|(?:ek|1) hafte.*",
             "अगले (?:हफ्ते|हफ़्ते|सप्ताह|महीने)|அடுத்த (?:வாரம்|மாதம்)")
@@ -582,6 +582,80 @@ def without_refused(text: str) -> tuple[str, str, set[str]]:
     return text, "day" if ask == "day" or any("@" in m.group() for m in refused) else "slot", unsuitable
 
 
+# -- "not tomorrow, the day after that" ------------------------------------------
+
+# "The day after Wednesday": _mark() has written the day as "@~~~", but not "day after" (it is short for "day after tomorrow").
+_DAY_AFTER = re.compile(r"(?<![a-z])(?:on )?(?:the |a |one |1 )?day_(?:(?P<back>before)|after) (?=@~*)")
+_A_DATE = re.compile(rf"\d{{1,2}} ?(?:(?:st|nd|rd|th|of|tarikh|tareekh|{MONTH})(?![a-z])|/ ?\d|तारीख|ஆம் தேதி|தேதி)")
+# One day after the day they have just named, or before it.
+_THAT = r"(?: (?:that|it|this)(?![a-z]))"
+_NEXT_DAY = re.compile(
+    rf"(?<![a-z])(?:on )?(?:(?:the )?(?:very )?(?:next|following) day(?: after)?{_THAT}?|the day after{_THAT}?(?! (?:i|we|he|she|they|you|my|our|your|his|her|the)(?![a-z]))|day after{_THAT}|(?:a|one|1) day (?:later|after){_THAT}?)(?![a-z])|"
+    r"(?<![a-z])(?:(?:us|uss|is|iss|usk|isk)[ei]?(?: ?(?:ke|se|k))? )?(?:(?:agl[aei]|next)(?: (?:hi|wal[aei]))? (?:din|day|dn)|(?:baa?d (?:wal[aei]|k[aei])) (?:din|day))(?![a-z])|"
+    r"(?:(?:उस|इस) ?(?:के|से) )?(?:अगले (?:ही )?दिन|बाद (?:वाले|के) दिन)(?![\u0900-\u0963])|"
+    r"(?:அதுக்கு |அதற்கு |அதுக்கும் |இதுக்கு )?(?:அடுத்த (?:நாள|தின)|மறு ?(?:நாள|தின))[\u0B80-\u0BFF]*|(?<![a-z])(?:adh?u?k+u |athuk+u |atharku )?(?:adu?t+h?h?a|maru) ?na+l[a-z]*|"
+    rf"(?P<earlier>(?<![a-z])(?:on )?(?:the )?(?:previous day|day before{_THAT}?)(?! (?:i|we|he|she|they|you|my|our|your|the|yesterday)(?![a-z]))(?![a-z])|(?<![a-z])(?:(?:us|is)[ei]?(?: ?(?:ke|se|k))? )?ek din p[aeh]+le(?![a-z])|"
+    r"(?:(?:उस|इस) ?(?:के|से) )?एक दिन पहले|(?:அதுக்கு |அதற்கு )?(?:முந்தின|முந்தைய|முதல்) நாள[\u0B80-\u0BFF]*|(?:அதுக்கு |அதற்கு )?ஒரு நாள் முன்[\u0B80-\u0BFF]*)")
+
+
+def _last_named(text: str, marked: str) -> date | None:
+    """The day they named last, if it is not one in the past ("kal nahi aaye the")."""
+    for m in reversed([*re.finditer("@~*", marked)]):
+        word = text[m.start():m.end()]
+        if (day := find_day(word)) and not (KAL.fullmatch(word) and THEN_IT_WAS.match(text, m.end())):
+            return dates.today() if day == dates.today() + timedelta(days=7) else day  # "not on Monday", said on a Monday
+    return None
+
+
+def the_day_after(text: str, known: date | None = None) -> str:
+    """
+    The message with the date for "the day after that" and "uske agle din". `known` is the day that we have proposed or
+    booked: "make it the next day" means the one after it. If no day is known, "the next day" is tomorrow, as find_day() has it.
+    """
+    low = text.lower()
+    if len(low) != len(text):
+        return text
+    while m := _DAY_AFTER.search(marked := _mark(re.sub(r"(?<![a-z])day (?=(?:after|before) )", "day_", low))):
+        end = re.compile("@~*").match(marked, m.end()).end()
+        day = _last_named(low[m.end():end], marked[m.end():end])
+        if not day:
+            break
+        text = text[:m.start()] + _by_name(day + timedelta(days=-1 if m["back"] else 1), low) + text[end:]
+        low = text.lower()
+    if _NEXT_DAY.search(low):  # "22 ko nahi, uske agle din"
+        soon = {str((dates.today() + timedelta(days=n)).day) for n in range(8)}
+        text = re.sub(r"(?<![\w/.,-])(\d{1,2})(?= (?:ko|को) )", lambda m: f"{m[1]}th" if m[1] in soon else m[1], text)
+        low = text.lower()
+    start = 0
+    while m := _NEXT_DAY.search(low, start):
+        start = m.end()
+        if day := _last_named(low[:m.start()], _mark(low[:m.start()])) or known:
+            name = _by_name(day + timedelta(days=-1 if m["earlier"] else 1), low)
+            text = text[:m.start()] + name + text[m.end():]
+            low, start = text.lower(), m.start() + len(name)
+    return text
+
+
+def _by_name(day: date, beside: str) -> str:
+    """"wednesday", or "23 dec" if they name another date too: beside a date, a weekday only says which one it is."""
+    ahead = (day - dates.today()).days
+    if 0 < ahead < 8 and not _A_DATE.search(beside):
+        return "monday tuesday wednesday thursday friday saturday sunday".split()[day.weekday()]
+    return "today" if ahead == 0 else f"{day.day} {MONTHS.split('|')[day.month - 1]}"
+
+
+_OUR_VISIT = re.compile(
+    r"(?<![a-z])(?:(?:do not|don'?t)(?: \w+){0,2}? (?:come|deliver|send|bring|visit|attempt|try|want|need)|no (?:deliver|attempt|visit)\w*|skip|avoid|forget|leave out|rule out|"
+    r"mat|ve+n(?:da|a)m|va?ra+dh?ee?nga|anuppa+dh?ee?nga)(?![a-z])|"
+    rf"^not {_TIMES}$|{_TIMES}(?: (?:ko|को))? (?:nah?i?n?|nhi|नहीं)$|मत(?![\u0900-\u0963])|வேண்டாம்|வேணாம்|தீங்க|தீர்கள்")
+
+
+def forbids_the_visit(text: str) -> bool:
+    """"Don't come tomorrow", and not "I won't be home tomorrow": who says that may still have a guard who takes the parcel then."""
+    marked = _mark(text)
+    return bool(_beside(DONT_COME, marked, [])) or any(_OUR_VISIT.search(m.group()) for m in REFUSES.finditer(marked))
+
+
 def _away_that_day(marked: str) -> list[re.Match]:
     """
     "Tomorrow is Christmas, we'll be at church": the day in one part of the message, and that they are away in the next.
@@ -627,6 +701,11 @@ THEN_NOT = re.compile(
 THEN_AT_WORK = re.compile(rf" ?(?:[^\s@#%.,;:!?।]+ ){{0,3}}?(?:{_SOMEWHERE}|{_AT_WORK}(?![a-z])|(?:{_AT_WORK_INDIC}){_TAMIL})(?: (?:me|mein|mai|pe|par|में|पर|ला)(?![a-z]))?")
 
 
+_DAY_BETWEEN = re.compile(r"(?<![a-z])(?P<edge>by|before|after|till?|until) (?P<day>@~*) (?:at )?(?=%)")  # "by tomorrow noon"
+_IS_THERE_BY = re.compile(r"(?<![a-z])(?:home|back|free|available|there|here|done|over|(?:reach|return|finish)\w*) (?:@~* )?$")  # "home by 6"
+_GET_IT_BY = re.compile(r"(?<![a-z])(?:(?:get|bring|deliver|send|drop|want|need|have) (?:it|this|that|(?:the|my) \w+)(?: \w+)? (?:home|back|there|here|done|over|delivered)|(?:it'?s|it is|be) (?:done|over|delivered)) (?:@~* )?$")
+
+
 def _plain_hours(text: str) -> str:
     """The message with "before 5", "5 baje ke baad mat aana" and "at work till 5" written as the part of the day that suits them."""
     if not _EDGE_WORD.search(text):
@@ -637,6 +716,8 @@ def _plain_hours(text: str) -> str:
         whole = next((m for m in EDGE_OF_DAY.finditer(marked) if marks in m.group()), hours[-1])
         text = f"{text[:whole.start()]} {text[whole.end():that.start()]} {slot} {text[that.end():]}"
     marked = _mark(HOUR.sub(lambda m: "%" * len(m.group()), text))
+    if m := _DAY_BETWEEN.search(marked):
+        text, marked = (f"{t[:m.start()]}{t[m.start('day'):m.end('day')]} {m['edge']} {t[m.end():]}" for t in (text, marked))
     for m in reversed([*EDGE_OF_DAY.finditer(marked)][:4]):
         (start, end), edge, near = m.span(), m.lastgroup, (max(0, m.start() - 80), m.start())
         lead, then = NOT_AT_THAT_HOUR.search(marked, *near), THEN_NOT.match(marked, end, end + 80)
@@ -648,7 +729,7 @@ def _plain_hours(text: str) -> str:
             edge = "after" if lead or then or _FROM_THEN.search(marked, end, end + 40) else "before"
         elif lead or then:
             edge = "after" if edge == "before" else "before"
-        elif marked.startswith("by", start) and re.search(r"(?<![a-z])(?:home|back|free|available|there|here|(?<!it's )(?<!it is )(?<!be )(?<!get it )done|over|(?:reach|return|finish)\w*) (?:@~* )?$", marked[near[0]:start]):
+        elif marked.startswith("by", start) and _IS_THERE_BY.search(marked[near[0]:start]) and not _GET_IT_BY.search(marked[near[0]:start]):
             edge = "after"  # "home by 6"
         at = re.search(_AT, m.group())
         hour = HOUR.fullmatch(text[start + at.start():start + at.end()])

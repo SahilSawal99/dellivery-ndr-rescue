@@ -1,0 +1,297 @@
+# First messages that ask for the parcel, and say no day. The courier found nobody at home; "today" is Monday 21 December.
+
+[deliver it]
+deliver it
+deliver
+please deliver
+please deliver it
+just deliver
+just deliver it
+deliver my order
+deliver my parcel please
+please deliver my order asap
+deliver it fast
+deliver it quickly
+deliver it soon
+send it
+send it please
+send it again
+please send it again
+send my parcel
+send the parcel again
+bring it
+bring it please
+just bring it
+bring it soon
+bring my parcel
+come again
+come soon
+please come again
+come and deliver it
+try again
+please try again
+try delivering again
+redeliver
+redeliver it please
+please redeliver
+reattempt please
+do reattempt
+I want it
+I want my parcel
+I want it delivered
+I need it
+I need it urgently
+I need my parcel
+I am waiting for it
+get it here
+get it to me
+get my parcel here
+give me my parcel
+give it to me
+hand it to me
+bhej do
+bhejo
+le aao
+lao
+la do
+mera parcel bhejo
+mera parcel la do
+parcel bhej do please
+order bhej do
+dobara bhejo
+phir se bhejo
+wapas aao
+ek baar aur aao
+aa jao
+deliver kar do
+deliver karo
+delivery karwa do
+delivery kar dijiye
+mujhe chahiye
+mujhe parcel chahiye
+de do
+de jao
+parcel de jao
+mera order de do
+भेज दो
+ले आओ
+पार्सल भेज दो
+मेरा पार्सल दे दो
+दोबारा भेजो
+फिर से आओ
+डिलीवर कर दो
+डिलीवरी कर दीजिए
+मुझे चाहिए
+पार्सल दे जाओ
+கொண்டு வாங்க
+அனுப்புங்க
+பார்சல் அனுப்புங்க
+குடுங்க
+டெலிவரி பண்ணுங்க
+மறுபடியும் வாங்க
+திரும்ப வாங்க
+எனக்கு வேணும்
+பார்சல் வேணும்
+kondu vaanga
+anuppunga
+parcel anuppunga
+kudunga
+delivery pannunga
+marubadiyum vaanga
+thirumba vaanga
+enakku venum
+parcel venum
+wapas le aao
+wapas lao
+wapas aa jao
+पार्सल वापस ले आओ
+वापस आ जाओ
+
+[can you send it again?]
+can you deliver it?
+can you send it again?
+can you send it again
+could you please bring it?
+will you deliver it again?
+will you come again?
+is it possible to deliver it?
+is it possible to send it again?
+can it be delivered again?
+can he come again?
+can someone bring my parcel
+would you try again please?
+kya aap bhej sakte ho?
+bhej sakte ho kya
+phir se bhej sakte ho kya
+kya dobara delivery ho sakti hai
+delivery kar sakte ho?
+kya aap dobara aaoge?
+phir aaoge?
+la doge kya
+क्या आप भेज सकते हैं?
+मुझे भेज सकते हो क्या
+दोबारा डिलीवरी हो सकती है क्या?
+क्या आप फिर से आएंगे?
+அனுப்ப முடியுமா?
+மறுபடியும் டெலிவரி பண்ண முடியுமா?
+மறுபடியும் வருவீங்களா?
+கொண்டு வர முடியுமா?
+anuppa mudiyuma
+marubadiyum delivery panna mudiyuma
+thirumba varuveengala
+
+[my order]
+my order
+my parcel
+parcel
+order
+order?
+mera order
+mera parcel
+hi my order
+मेरा पार्सल
+என் ஆர்டர்
+en parcel
+
+[it sounds like a wish: what it is]
+return     | send it back
+return     | please send it back to the seller
+return     | bring it back to the shop
+return     | don't bring it
+return     | do not send
+online     | send me the link
+not a wish | send me the invoice
+not a wish | send me the tracking number
+not a wish | send details
+person     | give me a call
+discount   | give me a discount
+discount   | give me my money back
+discount   | give me the refund
+person     | give me your number
+online     | bring the card machine
+not a wish | let me try
+not a wish | I will send it
+person     | I can come and get it
+person     | I will come and get it
+person     | can I come and get it?
+person     | can I come and collect it
+person     | we will come to the hub
+about      | delivery
+not a wish | delivery boy
+about      | my delivery
+address    | come to my office
+address    | bring it to my office
+closed     | get lost
+not a wish | paise de do
+discount   | discount de do
+discount   | paise wapas de do
+online     | link bhej do
+not a wish | invoice bhejo
+not a wish | number bhejo
+return     | wapas bhej do
+return     | wapas le jao
+not a wish | bill bhej do
+return     | mat bhejo
+return     | nahi bhejna
+not a wish | main aa jata hu lene
+not a wish | बुलाओ
+return     | वापस भेज दो
+online     | लिंक भेज दो
+return     | मत भेजो
+person     | பார்சல் வாங்கிட்டேன்
+not a wish | இதுதாங்க
+return     | திருப்பி அனுப்புங்க
+online     | லிங்க் அனுப்புங்க
+not a wish | அவங்க வருவாங்க
+return     | அனுப்ப வேண்டாம்
+online     | link anuppunga
+return     | thiruppi anuppunga
+not a wish | number kudunga
+person     | parcel vaangitten
+day        | please can you try again
+address    | can you deliver it to my office?
+discount   | can you deliver it for free?
+online     | can you send the link?
+online     | can you send me the bill?
+return     | can you cancel it?
+person     | can you call me?
+about      | how will you deliver it?
+day        | why will you not deliver it?
+about      | who will bring it?
+about      | when will you come?
+21         | will you come today?
+22 evening | can you come tomorrow evening?
+person     | can i come and collect it
+person     | my parcel is damaged
+person     | my order number is 4455
+online     | can you deliver it without cash?
+
+[tomorrow, or cancel it: the day they name, "day" if they name none, or a real return]
+22 morning   | Get it here by tomorrow noon or cancel it
+22           | bring it tomorrow or cancel it
+22           | Deliver tomorrow or else cancel
+22 evening   | deliver it tomorrow evening or just cancel the order
+22 morning   | Come tomorrow morning, otherwise cancel it
+22           | Come tomorrow, otherwise take it back
+22           | Come tomorrow, otherwise I will cancel the order
+22           | Tomorrow or send it back
+22           | Either deliver it tomorrow or cancel the order
+23           | Either come on Wednesday or send it back
+22           | If you can't come tomorrow, cancel it
+23           | If you can not deliver by Wednesday then cancel the order
+22           | If it doesn't come tomorrow, cancel it
+22           | if not tomorrow then cancel it
+22           | deliver tomorrow, if not cancel
+22           | deliver it tomorrow. If not, cancel the order.
+22           | I want it tomorrow or I don't want it at all
+22           | Bring it tomorrow or don't bring it at all
+21           | Come today or forget it
+22           | kal lao warna cancel karo
+22           | kal le aao warna cancel kar do
+22 evening   | kal shaam tak bhejo nahi to cancel kar dena
+22 morning   | kal subah lao nahi toh wapas le jao
+22           | kal bhejo varna rehne do
+22           | kal aana hai to aao warna cancel
+22           | agar kal nahi aa sakte to cancel kar do
+22           | agar kal tak nahi aaya to cancel kar dena
+22           | ya to kal lao ya cancel karo
+22           | ya to kal do ya wapas le jao
+23           | parso tak de do nahi to mujhe nahi chahiye
+22           | kal de do nahi to order cancel
+22           | कल लाओ वरना कैंसिल कर दो
+22 evening   | कल शाम तक भेजो नहीं तो कैंसिल कर देना
+22 morning   | कल सुबह ले आओ नहीं तो वापस ले जाओ
+22           | अगर कल नहीं आ सकते तो कैंसिल कर दो
+22           | या तो कल दो या कैंसिल करो
+22           | कल दे दो वरना मुझे नहीं चाहिए
+23           | परसों तक नहीं आया तो कैंसिल कर देना
+22           | நாளைக்கு கொண்டு வாங்க இல்லன்னா கேன்சல் பண்ணுங்க
+22           | நாளைக்கு வரலன்னா கேன்சல் பண்ணிடுங்க
+22 evening   | நாளைக்கு சாயங்காலம் கொண்டு வாங்க, இல்லேன்னா திருப்பி அனுப்புங்க
+22           | நாளைக்குள்ள குடுங்க இல்லைன்னா வேண்டாம்
+22           | நாளைக்கு வர முடியலன்னா கேன்சல் பண்ணுங்க
+22           | naalaikku kondu vaanga illana cancel pannunga
+22           | naalaikku varalana cancel pannidunga
+22 evening   | naalaikku evening kudunga illati cancel
+22           | nalaiku kudunga illana vendam
+day          | just deliver it or cancel
+21 morning   | bring it soon or cancel it
+21 morning   | jaldi lao warna cancel karo
+21 morning   | jaldi bhejo nahi to cancel kar do
+21 morning   | जल्दी भेजो वरना कैंसिल कर दो
+21 morning   | சீக்கிரம் கொண்டு வாங்க இல்லன்னா கேன்சல் பண்ணுங்க
+21 morning   | seekiram kudunga illana cancel pannunga
+return       | Cancel it or send it back, I don't want it
+return       | cancel kar do nahi to police mein jaunga
+return       | कैंसिल करो वरना शिकायत करूँगा
+return       | கேன்சல் பண்ணுங்க இல்லன்னா கம்ப்ளெயிண்ட் பண்ணுவேன்
+return       | take it back or throw it away
+return       | I don't want it, cancel it or return it
+return       | wapas le jao warna phenk dunga
+return       | I will not take it tomorrow or any day, cancel it
+return       | no need, cancel or return whatever
+return       | mujhe nahi chahiye cancel ya return kar do
+return       | I ordered it by mistake, return or cancel please
+return       | it came late, cancel it
+return       | Tomorrow is too late, cancel it
+return       | You did not come yesterday so cancel it

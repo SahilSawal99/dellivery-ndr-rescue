@@ -55,6 +55,26 @@ day          | yes | सिक्योरिटी को दे दीजि�
 day          | yes | பக்கத்து வீட்டுல குடுங்க
 22           | yes | நாளைக்கு செக்யூரிட்டிகிட்ட குடுங்க
 day          | yes | நான் வீட்ல இருக்க மாட்டேன், பக்கத்து வீட்ல குடுத்துடுங்க
+# Not then, or nobody at home then: only the first is about our visit
+day | yes | don't come tomorrow, and leave it with the guard at gate 2
+day | yes | don't come tomorrow, leave it with the guard
+23 | yes | not tomorrow. leave it with my neighbour on Wednesday
+23 | yes | no delivery tomorrow please, the guard will take it on Wednesday
+22 | yes | don't come in the morning, leave it with the guard tomorrow
+day | yes | kal mat aana, guard ko de dena
+23 | yes | kal mat aana, parso guard ko de dena
+day | yes | kal nahi, guard ko de dena
+22 | yes | kal shaam ko mat aana, guard ko de dena
+day | yes | कल मत आना, गार्ड को दे देना
+day | yes | கார்டு கிட்ட குடுங்க, நாளைக்கு வராதீங்க
+day | yes | naalaiku varadheenga, watchman kitta kudunga
+22 | yes | I'm not available tomorrow, leave it with the guard
+22 | yes | I can't take it tomorrow, give it to my neighbour
+22 | yes | kal main ghar pe nahi hu, guard ko de dena
+22 | yes | kal ghar pe koi nahi hoga, padosi ko de dena
+22 | yes | कल मैं घर पर नहीं हूँ, गार्ड को दे देना
+22 | yes | நாளைக்கு வீட்ல இருக்க மாட்டேன், செக்யூரிட்டி கிட்ட குடுங்க
+22 | yes | naalaiku veetla iruka maaten, watchman kitta kudunga
 
 [the same words, and three meanings: a wish, "nobody else", or "already there"]
 # Latin letters
@@ -468,6 +488,25 @@ enakku call edhuvum varala
 யாரும் வரல
 டெலிவரி பாய் வரவே இல்ல
 எனக்கு எந்த கால்லும் வரல
+# He came, and told nobody before
+you did not call me before coming
+nobody called before coming
+no one called me before the delivery
+no message came to me before the delivery
+aane se pehle call nahi kiya
+call nahi kiya aane se pehle
+delivery se pehle kisi ne call nahi kiya
+आने से पहले कॉल नहीं किया
+डिलीवरी से पहले किसी ने फोन नहीं किया
+வர்றதுக்கு முன்னாடி கால் பண்ணல
+வருவதற்கு முன் யாரும் கூப்பிடல
+he came without calling
+bina bataye aa gaya
+बिना फोन किए आ गए थे
+sollama vandhutanga
+கால் பண்ணாம வந்துட்டாங்க
+சொல்லாம வந்தாங்க
+I was not called before delivery
 
 [about the courier: does a person have to look at it?]
 # Latin letters

@@ -36,8 +36,11 @@ MOVED = re.compile(
     rf"(?:(?:நான்|நாங்க|நாங்கள்|இப்போ|இப்போது) )+(?:[^\s.,]+ ){{0,3}}?(?:மாறிட்|மாறிவிட்|இருக்கே|இருக்கோ|வசிக்){_ON}", re.I)
 
 # "Send it to the office", "mummy ke ghar pe": somewhere else, so nothing of the address we had belongs to it.
-ANOTHER_PLACE = rx(rf"office|shop|store|dukaa?n|work ?place|factory|clinic|hostel|college|{_FAMILY}(?:'?s)?|mummy|papa|didi|bhaiya ke|dost|padosi|neighbou?rs?|instead(?! of)|somewhere else|kahin aur|akka|anna|appa|amma",
-                   "ऑफिस|ऑफ़िस|दफ़्तर|दफ्तर|दुकान|मम्मी|पापा|दीदी|दोस्त|पड़ोसी|ஆபீஸ்|ஆஃபீஸ்|அலுவலக|கடைக்கு|அக்கா|அம்மா|அப்பா|நண்பர்")
+# At the office, at their sister's. "College Road" and "Anna Nagar" are streets.
+_IN_A_NAME = (r"(?! (?:[a-z]+ )?(?:road|rd|street|st|lane|salai|theru|nagar|colony|marg|gali|galli|chowk|circle|cross|layout|puram|pet|peth|bazaa?r|market|garden|illam|apartments?|residency|towers?)(?![a-z])|"
+              r"(?: \S+)? (?:रोड|मार्ग|गली|नगर|कॉलोनी|சாலை|தெரு|நகர்|ரோடு|காலனி))")
+ANOTHER_PLACE = rx(rf"(?:office|shop|store|dukaa?n|work ?place|factory|clinic|hostel|college|{_FAMILY}(?:'?s)?|mummy|papa|didi|bhaiya ke|dost|padosi|neighbou?rs?|akka|anna|appa|amma){_IN_A_NAME}|instead(?! of)|somewhere else|kahin aur",
+                   f"(?:ऑफिस|ऑफ़िस|दफ़्तर|दफ्तर|दुकान|मम्मी|पापा|दीदी|दोस्त|पड़ोसी|ஆபீஸ்|ஆஃபீஸ்|அலுவலக|கடைக்கு|அக்கா|அம்மா|அப்பா|நண்பர்){_IN_A_NAME}")
 NO_OTHER_ADDRESS = rx(r"only (?:\w+ )?(?:address|one|place)|no (?:other|another|different) (?:address|place)|(?:do not|don'?t|dont) have (?:any |an )?(?:other|another)|"
                        r"(?:aur|dusra|doosra|dusri) (?:\w+ )?(?:\w+ )?nah?i?n?|yahi (?:ek |ek hi )?(?:address|pata)|vera (?:address )?illa",
                        r"(?:दूसरा|और|अन्य) (?:\S+ ){0,2}नहीं|यही (?:एक )?पता|வே(?:று|ற) (?:\S+ )?இல்ல|இது(?: மட்டும்|தான்| ஒண்ணு)")
@@ -71,7 +74,7 @@ HOW_IT_IS = rx(r"(?:is|are|was|were) (?:not|no|very|so|too|always|still)|has (?:
 LEAD_IN = re.compile(
     r"^\s*(?>(?:(?:my|the|new|old|main|our)(?! (?:road|rd|street|colony|nagar|residency|enclave|apartments?|society|towers?|heights|villa|market|bazaa?r|chowk|layout|lane|cross|park|town|city|plaza|complex|gardens?|estate|area)(?![a-z]))|"
     r"yes|ok|sorry|no(?!\.? ?\d)|haan|nahi|please|pls|plz|kindly|note|sir|and|mera|hamara|full|correct|complete|sahi|naya|poora|pura|(?:address|pata|ye|yeh|naya) h(?= ?[-:,])|likho|likhiye|likhna|note kar\w*|"
-    r"address|pata|it|is|its|hai|ye|yeh|should be|wrong|galat|update|change|karn[ai](?: (?:h|hai|tha))?\.?|to|deliver|send|at|i|live|stay|we|am|hum|hi|hello|use|this|bhai|bhaiya|गलत|தவறு|मेरा|नया|सही|पूरा|पता|है|लिखिए|लिखिये|लिखो|लिखें|लिख लीजिए|नोट|यह|என்|புதிய|சரியான|முகவரி|"
+    r"address|pata|it|is|its|hai|ye|yeh|should be|wrong|galat|update|change|karn[ai](?: (?:h|hai|tha))?\.?|to|deliver|send|at|on|i|live|stay|we|am|hum|hi|hello|use|this|bhai|bhaiya|गलत|தவறு|मेरा|नया|सही|पूरा|पता|है|लिखिए|लिखिये|लिखो|लिखें|लिख लीजिए|नोट|यह|என்|புதிய|சரியான|முகவரி|"
     r"one(?='s| is| hai| ?[:,-])|that|there|here|you|go|are|have|has|been|just|recently|actually|now|shifted|moved|relocated|living|lives|staying|stays|residing|reside|located|so|then|in|for|as|right|current|currently|present|permanent|updated|corrected|parcel|order|bring|drop|come|make|"
     r"redirect|re-?route|divert|forward|ship|should|must|needs|go|goes|new one|correct one|"
     r"wal[ai]|ghar(?= (?:hai|h|ka (?:address|pata))(?![a-z]))|ka|ko|ab|abhi|mai|reht[aie]|hu|hoon|hain|kal|en|enga|enoda|naan|naanga|idhu|idhuth?aan|idhudhaan|ithu|pudhu|मैं|हम|हमारा|मेरे|मेरी|घर(?= (?:है|का पता))|का|को|अब|ये|हैं|वाला|रहता|रहती|रहते|हूँ|हूं|எங்க|எங்கள்|நான்|நாங்க|வீடு|இது|இதுதான்|இதுதாங்க|புது|அட்ரஸ்)"
@@ -91,6 +94,11 @@ TWICE = re.compile(rf"^((?:{_LABEL} )?(?:{_NUMBER}[ ,]+)?({_UNIT_NO})(?: (?:hai|
 NUMBER_IS = re.compile(rf"({_LABEL}) ?{_NUMBER} ?(?:is(?![a-z])|hai(?![a-z])|h(?= )|है|=|:)\s*", re.I)
 # "Ghar ka number 88 hai, gali number 2": the house is 88.
 NUMBER_THEN_IS = re.compile(rf"({_LABEL}) (?:{_NUMBER} )?({_UNIT_NO}) (?:hai|he|h|है)(?=\s*(?:[,.;।\n]|$))", re.I)
+# "B-12 hai ghar ka number", "14B is our door number", "45/2 தான் வீட்டு நம்பர்": the number first.
+_OURS = r"(?:(?:my|our|the|mera|mere|hamara|hamare|enga|en|मेरा|मेरे|हमारा|हमारे|எங்க|என்|எங்கள்) )*"
+_A_HOME = rf"{_LABEL}|{_STARTS}(?:vee?t+u|veedu)"
+NUMBER_FIRST = re.compile(
+    rf"(?<![\w/-])(?P<number>{_UNIT_NO}) (?:(?:hai|is|h|dhaan|dhan|than|thaan|है|தான்) {_OURS}(?P<label>{_A_HOME})(?: ?{_NUMBER})?|{_OURS}(?P<label2>{_A_HOME}) ?{_NUMBER})(?: (?:hai|h|he|है))?(?=\s*(?:[,.;।\n]|$))", re.I)
 # "The boy could not find it because the lane has two names" is a story about the address.
 STORY = rx(r"because|as the|since the|looking for|dhoo?nd\w*|theditt?\w*|thedin\w*|couldn'?t|could not|didn'?t|did not|doesn'?t|does not|wasn'?t|isn'?t|has|have|had|was|were|find|found|confus\w*|kyu?n?ki|isliye|gaya|gaye|gayi|tha|thi|raha|rahe",
             "क्योंकि|इसलिए|गया|गए|गये|था|थी|थे|रहा|रहे|ढू[ँं]ढ|தேடி|ஏன்னா|ஏனென்றால்|கண்டுபிடிக்க|தெரியல|போனா")
@@ -158,6 +166,10 @@ NO_STREET = re.compile(rf"(?:{UNIT.pattern})(?:,? {_FLOOR})?|{_FLOOR}", re.I)  #
 _NUMBER_OR_FLOOR = re.compile(rf"\d|^\W*{_FLOOR}|^\W*(?:(?!(?:the|to|on|at|up|till|did|not|he|she|they|courier|pe|par|tak|nahi|for|my|a)(?![a-z]))[^\s,]+ ){{1,3}}{_FLOOR}\W*$", re.I)
 
 
+def _label_first(text: str) -> str:
+    return NUMBER_FIRST.sub(lambda m: f"flat {m['number']}" if re.search("flat|फ्लैट|பிளாட்|ஃப்ளாட்|ஃபிளாட்", (m["label"] or m["label2"]).lower()) else m["number"], text)
+
+
 def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dict[str, str], str]:
     """Return (what was found of line1 / landmark / pincode, the text that was not address)."""
     found: dict[str, str] = {}
@@ -180,7 +192,7 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
     has_none = any(says_none) and "landmark" not in found
     text = "".join(part for part, none in zip(parts, says_none, strict=True) if not (none or LANDMARK_WORD.fullmatch(part.strip()))) or text
 
-    text = NUMBER_IS.sub(r"\1 ", text)
+    text = NUMBER_IS.sub(r"\1 ", _label_first(text))
     text = NUMBER_THEN_IS.sub(lambda m: m[2] if m[1].lower() in ("ghar", "makan", "house", "घर", "मकान") else f"{m[1]} {m[2]}", text)
     # "I'm at 22, Palm Grove Road" is no time, and "come at 5, please" is one
     text = AT_NUMBER.sub(lambda m: m.group() if m[1] and (has_time(m[1].lower()) or is_talk(m[1].lower())) else "", text)
@@ -312,8 +324,8 @@ A_NAME = re.compile(
 A_KIND = re.compile(rf"{_STARTS}(?:{'|'.join(KINDS.values())}){_ENDS}", re.I)
 CALLED = {  # what their names end in
     "street": rx(r"road|rd|street|st|lane|marg|galli|gali|cross|main|salai|theru", "रोड|मार्ग|गली|தெரு|சாலை|ரோடு"),
-    "building": rx(r"villa|apartments?|apts?|residency|towers?|heights|society|enclave|complex|house|ni[vw]as|bha[vw]an|kunj|plaza|chawl|gardens?|sadan|mansion|palace|arcade|homes|greens|estate|building",
-                   "विला|अपार्टमेंट|टावर|हाइट्स|सोसा[इय]टी|निवास|भवन|कुंज|सदन|बिल्डिंग|வில்லா|அபார்ட்மெண்ட்|டவர்|இல்லம்|பில்டிங்"),
+    "building": rx(r"villa|apartments?|apts?|residency|towers?|heights|society|enclave|complex|house|ni[vw]as|bha[vw]an|kunj|plaza|chawl|gardens?|sadan|mansion|palace|arcade|homes|greens|estate|building|court|manor|terraces?|chambers|castle|nest|haven|abode|mahal|ku[tn]ir|nilayam|illam|bungalow|height|meadows|pride|elite",
+                   "विला|अपार्टमेंट|टावर|हाइट्स|सोसा[इय]टी|निवास|भवन|कुंज|सदन|बिल्डिंग|कोर्ट|महल|कुटीर|வில்லா|அபார்ட்மெண்ட்|டவர்|இல்லம்|பில்டிங்|நிலையம்|கோர்ட்"),
     "area": rx(r"nagar|colony|layout|vihar|sector|phase|park|puram?|pet|mohalla", "नगर|कॉलोनी|विहार|सेक्टर|मोहल्ला|நகர்|காலனி|புரம்|பேட்டை")}
 NAMED = re.compile(r"(?:^|\s)(?:in|at|to|is|called|named)\s+((?:The )?[A-Z][\w'.]*(?:\s(?:of |and )?[A-Z][\w'.]*){0,3})$")
 SMALL = {"of", "the", "and", "by", "at", "on", "n"}  # in a name with capitals: "House of Lords"
@@ -379,7 +391,7 @@ _ONLY_A_NUMBER = re.compile(
 
 def house_number(text: str) -> str:
     """Their house number, if they sent that alone."""
-    m = None if dates_in(text.lower()) else _ONLY_A_NUMBER.fullmatch(" ".join(normalise(text).split()))
+    m = None if dates_in(text.lower()) else _ONLY_A_NUMBER.fullmatch(_label_first(" ".join(normalise(text).split())))
     return m["number"] if m and len(re.sub(r"\D", "", m["number"])) < 6 else ""
 
 

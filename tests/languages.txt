@@ -1,0 +1,76 @@
+# Which language they ask us to write in: "hi", "hinglish", "ta", "en", "other" for one that we do not write (or "which do you
+# know?"), and "-" if the message only holds the name of a language. The customer writes from Pune.
+
+[they ask for a language]
+hi       | Hindi please
+hi       | please write in Hindi
+hi       | Can you talk in Hindi?
+hi       | hindi
+hi       | I don't understand English
+hi       | I cannot read English, please write in Hindi
+hi       | can't you write in Hindi?
+hi       | why don't you speak Hindi?
+hi       | reply in hindi pls
+hi       | हिंदी में बात कीजिए
+hi       | मुझे अंग्रेज़ी नहीं आती
+hi       | अंग्रेजी समझ नहीं आती, हिंदी में लिखिए
+hi       | हिंदी
+hi       | हिंदी में मैसेज कीजिए
+hi       | क्या आप हिंदी में बात कर सकते हैं?
+hi       | आप हिंदी में क्यों नहीं लिखते?
+hinglish | Hindi me baat karo
+hinglish | mujhe English nahi aati
+hinglish | english samajh nahi aata
+hinglish | message Hindi me bhejo
+hinglish | hindi mein likho
+hinglish | aap Hindi me kyu nahi likhte
+hinglish | hinglish please
+hinglish | write Hindi in English letters
+hinglish | mujhe Hindi padhna nahi aata
+ta       | Tamil please
+ta       | can you write in Tamil?
+ta       | do you know tamil
+ta       | தமிழ்ல பேசுங்க
+ta       | தமிழ்
+ta       | தமிழில் எழுதுங்கள்
+ta       | எனக்கு இங்கிலீஷ் தெரியாது
+ta       | எனக்கு ஹிந்தி தெரியாது, தமிழ்ல சொல்லுங்க
+ta       | enakku english theriyadhu
+ta       | tamil la pesunga
+ta       | மன்னிக்கவும் இந்தி தெரியாது
+ta       | இந்தி வேண்டாம், தமிழ்ல அனுப்புங்க
+ta       | Hindi theriyathu, tamil la sollunga
+en       | English please
+en       | in English please
+en       | I can't read Hindi
+en       | why are you writing in Hindi? write in English
+en       | not in Hindi, English
+en       | English, not Hindi
+en       | don't write in Hindi please, English only
+en       | stop messaging me in Hindi
+en       | English
+en       | can we talk in English
+en       | I don't know Hindi
+en       | sorry I don't understand Hindi
+other    | do you speak Marathi?
+other    | kannada gotta?
+other    | Telugu lo matladandi
+other    | which languages do you know?
+other    | in my language please
+other    | मराठी में बोलिए
+other    | ಕನ್ನಡ
+
+[only the name of a language]
+-        | English medium school ke paas
+-        | near Tamil Sangam hall
+-        | kal shaam ko aa jao
+-        | I want to talk to someone in Tamil
+-        | the address is written in English on the box
+-        | Tamil Nadu
+-        | I live near Hindi Bhavan
+-        | tomorrow evening
+-        | my order is an English book
+-        | इंडिया
+-        | இந்தியா
+-        | what is the language school next to you
+-        | flat 5, Kannada Sangha Road

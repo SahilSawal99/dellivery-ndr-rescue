@@ -415,3 +415,42 @@ Flat 8, 2nd floor, Rose Villa, Baner Road | landmark | 2nd floor >> Flat 8, 2nd 
 second floor, Rose Villa, Baner Road | confirm | second floor, near Orchid Hotel, 411001 >> Rose Villa, Baner Road
 दूसरी मंज़िल, रोज़ विला, बानेर रोड | landmark | दूसरी मंज़िल, 411001 >> रोज़ विला, बानेर रोड
 rendavadhu maadi, Rose Villa, Anna Nagar | landmark | rendavadhu maadi, 600040 >> Rose Villa, Anna Nagar
+B-12/3 | line1 | B-12/3 hai ghar ka number
+45 | line1 | 45 hai mera ghar ka number
+flat 302 | line1 | 302 hai flat number
+flat 302 | line1 | 302 mera flat number hai
+14B | line1 | 14B is my house number
+flat 14B | line1 | flat no is 14B
+flat 14B | line1 | 14B is the flat number
+house number 14B | line1 | house number 14B
+45/2 | line1 | 45/2 is our door number
+12 | line1 | 12 hai makan number
+45 | line1 | हमारा मकान नंबर 45 है
+45 | line1 | 45 है मकान नंबर
+45 | line1 | 45 है हमारे घर का नंबर
+B-12 | line1 | B-12 घर का नंबर है
+45/2 | line1 | 45/2 தான் வீட்டு நம்பர்
+14B | line1 | 14B எங்க வீட்டு நம்பர்
+14B | line1 | 14B dhaan veetu number
+45 | line1 | 45 than enga veetu number
+number 45 | line1 | number 45 is the house
+house 45 | line1 | it is house 45
+flat C-501 | line1 | C-501 is the flat
+flat C-501 | line1 | C-501 hai flat
+42, Anna Salai, Gandhi Nagar | landmark | 42, Gandhi Nagar >> Anna Salai
+42, College Road, Gandhi Nagar | landmark | 42, Gandhi Nagar >> College Road
+Flat 5A, Regent Court, Linking Road, Bandra West | landmark | Flat 5A, Regent Court >> Linking Road, Bandra West
+Flat 5A, Regent Court, Anna Nagar West | landmark | Flat 5A, Regent Court >> Anna Nagar West
+12, Anna Nagar | landmark | 12 >> Anna Nagar
+12, Anna Salai | landmark | 12 >> Anna Salai
+12, College Road | landmark | 12 >> College Road
+Flat 12, Green Court, College Road | landmark | Flat 12, Green Court >> it is on College Road
+Flat 12, Green Manor, MG Road | landmark | Flat 12, Green Manor >> MG Road
+Flat 302, Sai Residency, MG Road | landmark | Flat 302, Sai Residency >> MG Road
+flat 12, Sai Residency, MG Road, Kothrud | landmark | flat 12 >> Sai Residency >> MG Road, Kothrud
+flat 302 sai residency, baner road | landmark | flat 302 sai residency >> it is on baner road
+Flat 8, Rose Villa, Hill Road | landmark | Flat 8, Rose Villa, Baner Road >> no it's Hill Road
+14B, Palm Grove Road | landmark | 14B, Lake Road >> Palm Grove Road
+14B, Sunrise Apartments, Lake Road | landmark | 14B, Lake Road >> Sunrise Apartments
+42, 2nd Main Road, Gandhi Nagar | landmark | 42, Gandhi Nagar >> 2nd Main Road
+Flat 5A, Regent Court, Linking Road | landmark | Flat 5A, Regent Court >> Regent Court, Linking Road

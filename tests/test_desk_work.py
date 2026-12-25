@@ -67,7 +67,7 @@ def test_a_case_that_solves_itself_is_not_late(chat, desk, monkeypatch):
 
 @pytest.mark.parametrize("note, code", [
     ("not understood three times", "not_understood"), ("Return: this brand wants a person to do it", "brand_setting"),
-    ("asked: exchange", "question"),
+    ("asked: exchange", "question"), ("asks for a language that we do not write", "language"),
     ("the TMS refused it: BAD_SLOT", "tms_refused"), ("the TMS did not answer, trying again", "tms_down"),
     ("the TMS gave no payment link", "no_link"),
     ("no reply after one reminder", "no_reply"),

@@ -136,3 +136,32 @@ office me bhej do: doosri manzil, Shalimar Tower, Hazratganj, GPO ke paas, 22600
 என் ஆஃபீஸுக்கு அனுப்புங்க: இரண்டாவது மாடி, ரோஸ் டவர், அண்ணா நகர், பஸ் ஸ்டாண்ட் அருகில், 600040. நாளைக்கு மதியம் | Chennai | இரண்டாவது மாடி, ரோஸ் டவர், அண்ணா நகர் | பஸ் ஸ்டாண்ட் | 600040 | 22 afternoon
 my neighbour on the second floor will take it, 411001 | Pune |  |  | 411001 |
 he did not come up to the third floor, pincode is 411001 | Pune |  |  | 411001 |
+12, Anna Nagar | Pune | 12, Anna Nagar |  |  |
+12, Anna Nagar West, near Tower Park, 600040 | Pune | 12, Anna Nagar West | Tower Park | 600040 |
+Flat 5, Rose Apartments, Anna Nagar | Pune | Flat 5, Rose Apartments, Anna Nagar |  |  |
+45/2 Anna Salai, near LIC building, 600002 | Pune | 45/2 Anna Salai | LIC building | 600002 |
+45 Anna Salai | Pune | 45 Anna Salai |  |  |
+Anna Nagar 4th Avenue, plot 22 | Pune | Anna Nagar 4th Avenue, plot 22 |  |  |
+no 8, 2nd street, anna nagar east | Pune | no 8, 2nd street, anna nagar east |  |  |
+flat 8 anna salai | Pune | flat 8 anna salai |  |  |
+Flat 3B, Amma Illam, Anna Street | Pune | Flat 3B, Amma Illam, Anna Street |  |  |
+12, College Road | Pune | 12, College Road |  |  |
+12 college road, near bus stop, 411005 | Pune | 12 college road | bus stop | 411005 |
+Flat 9, Shanti Niwas, College Road | Pune | Flat 9, Shanti Niwas, College Road |  |  |
+22, Factory Road | Pune | 22, Factory Road |  |  |
+14, Hostel Road, near water tank | Pune | 14, Hostel Road | water tank |  |
+8/3, Office Colony | Pune | 8/3, Office Colony |  |  |
+Flat 2, Sister Nivedita Road | Pune | Flat 2, Sister Nivedita Road |  |  |
+7, Mother Teresa Street | Pune | 7, Mother Teresa Street |  |  |
+31, Appa Rao Street | Pune | 31, Appa Rao Street |  |  |
+5, Akka Mahadevi Road | Pune | 5, Akka Mahadevi Road |  |  |
+Flat 11, Bhai Vir Singh Marg | Pune | Flat 11, Bhai Vir Singh Marg |  |  |
+Flat 11, Baba Kharak Singh Marg | Pune | Flat 11, Baba Kharak Singh Marg |  |  |
+3, Papa Naidu Street | Pune | 3, Papa Naidu Street |  |  |
+House 4, Didi Colony | Pune | House 4, Didi Colony |  |  |
+22, Dost Mohammad Road | Pune | 22, Dost Mohammad Road |  |  |
+16, Store Street | Pune | 16, Store Street |  |  |
+plot 7, Mummy Daddy Nagar | Pune | plot 7, Mummy Daddy Nagar |  |  |
+12, அண்ணா நகர் | Pune | 12, அண்ணா நகர் |  |  |
+45, அண்ணா சாலை | Pune | 45, அண்ணா சாலை |  |  |
+12, कॉलेज रोड | Pune | 12, कॉलेज रोड |  |  |

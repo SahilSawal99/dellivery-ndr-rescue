@@ -448,3 +448,5 @@ day? | not interested in online payment, I will pay cash
 day? | online payment la viruppam illa
 day? | I am interested, deliver it
 confirm 22 evening | I'll pay cash tomorrow evening
+no claim | courier wala aa gaya tha jab main ghar pe nahi tha
+no claim | कूरियर वाला आ गया था

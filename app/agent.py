@@ -34,18 +34,20 @@ from .agreed import (
     fits,
 )
 from .brands import ACTIONS, STANDARD, Answer, Rules
+from .bring_it import without_or_else
 from .correct import corrected, in_this_address, named_details, named_place, says_again
 from .guard import is_trick
 from .landmark import LANDMARK_WORD, NONE, is_a_spot, names_a_place, place_in
+from .languages import asked_language
 from .leave_with import CALL_FIRST, IS_THERE, NOBODY_ELSE, SOMEBODY
 from .masking import is_private, mask, mask_names
 from .optout import PLAIN_STOP, SAYS_STOP
 from .reader import Reading
-from .replies import BUTTON, SLOT, day_name, say, when
+from .replies import BUTTON, SLOT, day_name, language_names, say, when
 from .short_answers import a_day_that_suits, in_full
 from .understand import Understanding, detect_language, only_a_time, understand, without_explanation
 from .waited import how_often, without_the_wait
-from .when import NO_HURRY
+from .when import NO_HURRY, the_day_after
 
 WAITING, RESOLVED, CLOSED = "waiting", "resolved", "closed"
 NEEDS_DESK, HUMAN, OPTED_OUT = "needs_desk", "human", "opted_out"
@@ -127,7 +129,16 @@ def first_question(order: Order, language: str | None, booked: dict | None, rule
 
 def handle(order: Order, state: dict, text: str, language: str, is_serviceable: Callable[[str], bool],
            rules: Rules = STANDARD, ask_ai: Callable[[str, str], Reading | None] | None = None) -> tuple[Step, str]:
+    asked, rest = asked_language(text, detect_language(text), order.city)
+    if rules.writes(asked):
+        state["language"] = asked
+    if asked and not state.get("with_desk"):
+        text = rest
+        if not re.search(r"\w", rest):
+            lang = rules.language(_speaks(state, text, None) or language)
+            return _in_their_language(order, state, asked, lang, rules), lang
     awaiting, wrote, explains = state["awaiting"], text, False
+    text = without_or_else(text)  # "tomorrow, or cancel it"
     if awaiting == "confirm" and state["address"] and not re.search(r"\d", text):
         text, explains = MOVED.subn(" ", text)  # "yes, we have shifted to Noida" says why the address is right, and asks for no other
     asks_address = awaiting in ("address", "line1", "landmark") or (awaiting == "start" and order.reason == "ADDRESS_ISSUE")
@@ -135,6 +146,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         text = a_day_that_suits(text, _days_left(state) or dates.bookable_days())
     if not asks_address:
         text = _in_full(state, text)
+    if known := state["day"] or (state["booked"] or {}).get("date"):
+        text = the_day_after(text, date.fromisoformat(known))  # "make it the next day"
     expects_address = (order.reason == "ADDRESS_ISSUE" or bool(state["address"])) and awaiting not in ("day", "slot")  # there "31 Dec" is no house
     u = understand(text, brand=order.brand, city=order.city, expects_address=expects_address)
     if text != wrote:
@@ -169,7 +182,7 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     keep_it = no_changes and not state["booked"]
     if keep_it:
         u.yes, u.no = True, False  # "no changes needed"
-    lang = rules.language(u.language or language)
+    lang = rules.language(_speaks(state, text, u.language) or language)
     if state["awaiting"] == "stop" and u.besides_yes & SAYS_STOP and u.besides_yes <= PLAIN_STOP:
         u.stop = True  # "band karo", in answer to "Reply STOP to stop these messages"
     clear = state["awaiting"] == "confirm" and u.yes and _clear_yes(state, u)
@@ -208,6 +221,8 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         step.replies.insert(0, _about_the_call(state, lang))
     if only_to_them and step.replies and step.status == WAITING and not state["rto"]:
         step.replies.insert(0, say("nobody_else", lang))
+    if u.asks_to_stop and step.replies and step.status == WAITING and state["awaiting"] != "stop":
+        step.replies[-1] += " " + say("opt_out_hint", lang)  # "don't message, just come tomorrow": our question, and how to stop it
     if wishes_call and step.writes:
         state["tell_call"] = True  # we say it with the booking
     if step.status == NEEDS_DESK:
@@ -216,6 +231,26 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
         state["with_desk"] = False
     step.reading = reading
     return step, lang
+
+
+def _speaks(state: dict, text: str, written: str | None) -> str | None:
+    """The language they asked for, or else the one they write in. Hindi or Tamil letters tell more than what they asked for before."""
+    asked = state.get("language")
+    return written if not asked or re.search(r"[\u0900-\u097F\u0B80-\u0BFF]", text) else asked
+
+
+def _in_their_language(order: Order, state: dict, asked: str, lang: str, rules: Rules) -> Step:
+    """"Hindi please": our open question once more. If we do not write that language, they hear which ones we do."""
+    if not rules.writes(asked):
+        state["unclear"] += 1
+        if state["unclear"] >= MAX_UNCLEAR:
+            return _to_desk(lang, "asks for a language that we do not write")
+        return _tell(order, state, say("our_languages", lang, languages=language_names(rules.languages, lang)), lang, rules)
+    if "rto" in state["done"]:
+        return Step([say("done_rto", lang, rules.tone)], status=RESOLVED)
+    if state["awaiting"] == "start":
+        return Step([opening(order, lang, state["booked"], rules)])  # they could not read the first one
+    return Step([_tell(order, state, "", lang, rules).replies[0].strip()])
 
 
 def _in_full(state: dict, text: str) -> str:
@@ -393,8 +428,9 @@ def _from_reading(reading: Reading, by_rules: Understanding) -> Understanding:
 def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             is_serviceable: Callable[[str], bool], rules: Rules, no_online: bool) -> Step:
     if u.stop:
-        return Step(writes=[("opt_out", {})], status=OPTED_OUT)
-    if u.asks_to_stop and not u.is_request:
+        wish = " ".join(filter(None, [u.day and u.day.isoformat(), u.slot]))  # they never hear from us again, so the desk has to know
+        return Step(writes=[("opt_out", {})], status=OPTED_OUT, note=f"but wants the parcel {wish}".strip() if u.keeps_order else "")
+    if u.asks_to_stop and not (u.is_request or u.bring_instead):
         if state["awaiting"] == "stop":
             return _to_desk(lang, "wants fewer messages, but did not write STOP")
         state["awaiting"] = "stop"

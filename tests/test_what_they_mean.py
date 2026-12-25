@@ -43,6 +43,38 @@ def test_an_opt_out_cannot_be_taken_back_so_nothing_else_counts_as_one():
     assert stopped == []
 
 
+def test_who_wants_the_parcel_and_no_messages_keeps_the_parcel_and_hears_how_to_stop_us():
+    """After an opt-out the TMS books nothing more. So "don't message, just come tomorrow" must not be one."""
+    for text in messages("do not write, just bring it", 20):
+        asks = Asks()
+        step = asks.says(text)
+        assert not step.writes and asks.state["awaiting"] in ("day", "slot", "confirm") and "STOP" in step.replies[-1], text
+    for text in messages("do not write at that hour", 8):
+        asks = Asks()
+        step = asks.says(text)
+        assert not step.writes and asks.state["day"] is None and "STOP" in step.replies[-1], text
+
+
+def test_never_again_is_an_opt_out_whatever_else_they_want():
+    for text in messages("never write again, whatever else they want", 15):
+        step = Asks().says(text)
+        assert step.writes == [("opt_out", {})], text
+    assert Asks().says("never message me again, just deliver it tomorrow evening").note == "but wants the parcel 2026-12-22 evening"
+    assert Asks().says("stop messaging me, I don't want the parcel").note == ""
+
+
+def test_another_number_is_no_opt_out_and_a_person_changes_it():
+    step = Asks().says("don't contact me on this number, use 98765 43210")
+    assert not step.writes and step.status == "needs_desk"
+
+
+def test_a_person_instead_of_a_machine_and_a_machine_that_goes_back():
+    assert [text for text in messages("a person, not a machine", 19) if Asks().says(text).status != "needs_desk"] == []
+    for text in messages("I do not want the machine that I ordered", 6):
+        asks = Asks()
+        assert asks.says(text).status == "waiting" and asks.state["rto"], text
+
+
 @pytest.mark.parametrize("text", ["STOP! Don't send it back", "STOP, I want my parcel", "har ghante message mat bhejo, band karo ye"])
 def test_a_stop_that_may_mean_something_else_is_asked_about(text):
     asks = Asks("CUSTOMER_REFUSED")

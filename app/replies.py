@@ -4,6 +4,7 @@ Every sentence the agent can say, in four languages.
 Fixed wording, so the agent can never invent a promise. Refunds, discounts and
 free delivery appear only where the agent says it cannot offer them.
 """
+from collections.abc import Iterable
 from datetime import date
 
 LANGUAGES = ("en", "hinglish", "hi", "ta")
@@ -93,6 +94,11 @@ TEXT = {
         "hi": "मैसेज बंद करने के लिए STOP लिखें।",
         "ta": "செய்திகளை நிறுத்த STOP என அனுப்புங்கள்."},
     "any_language": {"en": "You can reply in English, Hindi or Tamil. हिंदी या தமிழ் में भी जवाब दे सकते हैं."},
+    "our_languages": {
+        "en": "I can write in {languages}.",
+        "hinglish": "Main {languages} mein likh sakta hoon.",
+        "hi": "मैं {languages} में लिख सकता हूँ।",
+        "ta": "என்னால் {languages} ஆகிய மொழிகளில் எழுத முடியும்."},
     "already_booked": {
         "en": "Your delivery is already booked for {when}. Would you like to change it?",
         "hinglish": "Aapki delivery {when} ke liye pehle se booked hai. Kya aap badalna chahte hain?",
@@ -374,6 +380,18 @@ FORMAL = {
 def say(key: str, language: str, tone: str = "friendly", **values: object) -> str:
     options = FORMAL.get(key, TEXT[key]) if tone == "formal" else TEXT[key]
     return options.get(language, options["en"]).format(**values)
+
+
+_LANGUAGE = {"en": "English", "hinglish": "Hindi", "hi": "Hindi", "ta": "Tamil"}
+_LANGUAGE_IN = {"hi": {"en": "अंग्रेज़ी", "hinglish": "हिंदी", "hi": "हिंदी", "ta": "तमिल"},
+                "ta": {"en": "ஆங்கிலம்", "hinglish": "ஹிந்தி", "hi": "ஹிந்தி", "ta": "தமிழ்"}}
+
+
+def language_names(ours: Iterable[str], language: str) -> str:
+    """"English, Hindi and Tamil", in the customer's language."""
+    names = list(dict.fromkeys(_LANGUAGE_IN.get(language, _LANGUAGE)[known] for known in ours))
+    last = {"en": " and ", "hinglish": " aur ", "hi": " और "}.get(language, ", ")
+    return last.join(filter(None, [", ".join(names[:-1]), names[-1]]))
 
 
 def day_name(day: date, language: str) -> str:

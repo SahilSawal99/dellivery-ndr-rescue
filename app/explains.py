@@ -79,25 +79,32 @@ _COURIER = (r"(?:(?:he|she|they|you(?: guys| people)?|nobody|no one|no body|noon
             r"(?:courier|delivery) (?:boy|guy|man|person|agent|partner|executive)|rider)(?: (?:from (?:your side|dellivery|there)|here|at all))?)")
 _NEVER = r"(?:never|did ?n'?t|did not|has ?n'?t|has not|have ?n'?t|have not|does ?n'?t|failed to|forgot to|without)(?: (?:even|ever|actually|really|bother(?:ed)? to|try to|have|get|got|once))*"
 _CAME = (r"(?:call(?:ed|ing)?|phoned?|r[iau]ng|knock(?:ed|ing)?|c[oa]m(?:e|ing)|show(?:ed|n)?(?: up)?|turn(?:ed)?(?: up)?|reach(?:ed)?|visit(?:ed)?|contact(?:ed)?|inform(?:ed)?|arrived?|wait(?:ed)?|messaged?|text(?:ed)?|tr(?:y|ied)|press(?:ed)?|buzz(?:ed)?|attempt(?:ed)?)")
-_AND_WHAT = r"(?> (?:me|us|up|here|over|to|at|on|in|my|our|the|a|any|once|even|house|home|place|door|bell|doorbell|gate|flat|address|phone|number|building|society|it|till now|yet|so far|yesterday|all day|before|that day|or \w+(?:ed|ang|ame)?|single time|time|for me|by)(?![a-z]))*"
+_AND_WHAT = r"(?> (?:me|us|up|here|over|to|at|on|in|my|our|the|a|any|once|even|house|home|place|door|bell|doorbell|gate|flat|address|phone|number|building|society|it|till now|yet|so far|yesterday|all day|before(?: (?:coming|delivering|reaching|attempting|(?:the |my )?delivery|(?:you|he|they) came))?|that day|or \w+(?:ed|ang|ame)?|single time|time|for me|by)(?![a-z]))*"
 _NOT_TO_THE_DOOR = (  # "he does not deliver to my door"
     rf"{_COURIER} (?:{_NEVER}|(?:does|do|will) not|(?:do|wo) ?n'?t|refuse[sd]? to) (?:com(?:e|ing)|deliver(?:ed|ing)?|climb|bring|reach)(?: {_PARCEL})?(?: up)? (?:to|at|till) (?:my|our|the) "
     r"(?:own )?(?:(?:front|main|second|third|fourth|fifth|top|\d+(?:st|nd|rd|th)) )?(?:door(?: ?step)?|house|flat|home|floor|apartment|place|building|gate)")
+_UNTOLD = (r"(?:(?:(?:he|she|they|you|somebody|someone|(?:the |your )?(?:courier|delivery|rider|boy|guy|man)(?: (?:boy|guy|man|person))?) (?:just |also |simply )?)?(?:came|come|comes|turned up|showed up|arrived)(?: (?!not|never)\w+){0,2}? without (?:even )?(?:calling|informing|telling|(?:any |a |prior )*(?:call|notice|message|information|intimation))(?: (?:me|us|first|before))*|"
+           r"(?:(?:i|we) )?(?:was ?n'?t|were ?n'?t|was not|were not|was never|were never)(?: (?:even|ever))* (?:called|informed|contacted|notified|intimated|phoned)(?: (?:about (?:it|this|the delivery)|by (?:anyone|anybody|the courier|you|him|them)|at all|yet))*|"
+           r"bina (?:bata\w*|call|phone|fone|inform|poo?chh?e|puchh?e|message)(?: (?:kiye|kare|kie|kiya|kar|ke))? (?:hi )?(?:(?:aa|chal[ae]) (?:ga?y[aei]|gy[ae]|jaat[ae])|(?:chal[ae] )?(?:aaya|aaye|aye|aya))(?: (?:tha|the|thi|hai))?|"
+           r"(?:sol+ama(?:l|le|laye)?|(?:call|phone) pan+ama(?:l|le)?) vandh?\w*)")  # "he came without calling"
+_UNTOLD_HI = ("बिना (?:बताए|बताये|फ\u093c?ोन|कॉल|काल|पूछे|सूचना|मैसेज)(?: (?:किए|किये|के))? (?:ही )?(?:आ ग\\S+|आया|आए|आये|चले (?:आए|आये|गए|गये)|चला (?:आया|गया))(?: (?:था|थे|थी|है))?|"
+              "(?:சொல்லாம|(?:கால்|போன்|ஃபோன்) பண்ணாம)(?:ல்|லே|லேயே)? வந்த[\u0B80-\u0BFF]*")
 DENIES = rx(
-    rf"{_NOT_TO_THE_DOOR}|"
+    rf"{_NOT_TO_THE_DOOR}|{_UNTOLD}|"
     rf"(?:(?:the |our |my )?{_FAMILY} (?:said|says|told me|tells me)(?: that)? )?(?:nobody|no one|no body|noone|none of you|(?:not (?:a single|one) (?:person|call)))(?: (?:from \w+(?: (?!(?:{_CAME}|has|had|have|did|even|ever|actually|really)(?![a-z]))\w+)?|has|had|have|did|even|ever|actually|really)(?![a-z]))* {_CAME}{_AND_WHAT}|{_COURIER}(?: (?:just|also|simply|has|had))* {_NEVER} {_CAME}{_AND_WHAT}|"
     rf"(?:(?:i|we) )?(?:did ?n'?t|did not|never|have ?n'?t|have not|had ?n'?t)(?: (?:even|ever|actually))* (?:(?:get|got|gotten|receive[d]?|have|had)(?: (?:a|any|your|the|even|one|single|missed))*|(?:see|seen)(?: (?:a|any|even|one|single|missed))+) (?:calls?|phone(?: calls?)?|messages?|msgs?|sms|ring|notifications?)(?: (?:from (?:him|her|them|you|anyone|anybody|your side|the \w+(?: (?:boy|guy|man))?)|at all|yet|till now|that day|yesterday|on my \w+))*|"
     rf"{_COURIER} (?:is |are |was |has |have )?(?:just |simply )?(?:lied|lying|lies|marked it(?: \w+){{0,2}} without (?:coming|calling|even \w+)|(?:is|are) (?:a )?liars?)(?: (?:to you|about it))?|(?:that'?s|this is|it'?s) (?:a )?(?:lie|false|fake|not true)|fake (?:attempt|delivery attempt|update|remark|status)s?|"
+    r"no (?:missed )?(?:calls?|phone calls?|messages?|msgs?|sms|notifications?)(?: \w+){0,2}? (?:came|received|reached me|at all|from \w+(?: \w+)?)(?: (?:yesterday|today|that day|to me|at all|yet|till now))*|"
     r"(?:(?:kisi|us|un|aap|aapke? \w+|(?:delivery|courier)(?: ?(?:boy|wa+le|wa+la|guy|man|bande|partner))?|ladke|bande|aadmi|rider) ?(?:ne|logo?n? ne|ho+n?e? ne))(?: (?!mana|wapas|galti)\w+){0,3}? (?:call|phone|fone|bell|ghanti|contact|knock|msg|message|sms|darwaa?za|ring|door ?bell)(?: \w+){0,2}? (?:nah?i?n?|nhi)(?: (?:kiya|kia|ki|baja\w*|khat\w*|tha|thi|diya|di|kari|mujhse|mujhe))*(?: (?:mujhse|mujhe|hamein|humein))?|"
     r"(?:koi|(?:delivery|courier)(?: ?(?:boy|wa+la|guy|man|partner))?|(?:aapka|apka|tumhara) (?:\w+)|wo|woh|vo|banda|ladka|aadmi|rider)(?: (?!agar|jab)\w+){0,2}? (?:(?:a+ya|a+ye|pah?u?n?cha)(?: (?:hi|to|toh|bhi|hii))* (?:nah?i?n?|nhi)|(?:nah?i?n?|nhi) (?:a+ya|a+ye|pah?u?n?cha))(?: (?:tha|the|hai|h|mere|ghar|yahan|pe|par))*|"
-    r"(?:(?:mujhe|mujhko|hame|hamein|humein|mere pa+s|mere ko)(?: \w+){0,2}? )?(?:koi |ek bhi |kabhi |kisi ka )+(?:missed )?(?:call|phone|fone|message|msg|sms)(?: (?:hi|to|bhi))? (?:nah?i?n?|nhi)(?: (?:a+ya|a+yi|mila|mili|kiya|tha|thi|hai))+|(?:(?:usne|unhone|(?:courier|delivery) (?:boy|wa+le) ne) )?(?:jh?oo?u?th?|jhut|jhutt?h?|jh+oot) (?:bol\w*|likh\w*|hai|keh\w*)(?: (?:raha|rahe|hai|diya))*|"
+    r"(?:(?:mujhe|mujhko|hame|hamein|humein|mere pa+s|mere ko)(?: \w+){0,2}? )?(?:koi |ek bhi |kabhi |kisi ka )*(?:missed )?(?:call|phone|fone|message|msg|sms)(?: (?:hi|to|bhi))? (?:nah?i?n?|nhi)(?: (?:a+ya|a+yi|mila|mili|kiya|tha|thi|hai))+(?: (?:kisi|courier|delivery|aap)(?: (?:boy|wa+le|wa+la))? k[aei])?|(?:(?:usne|unhone|(?:courier|delivery) (?:boy|wa+le) ne) )?(?:jh?oo?u?th?|jhut|jhutt?h?|jh+oot) (?:bol\w*|likh\w*|hai|keh\w*)(?: (?:raha|rahe|hai|diya))*|"
     r"(?:ya+rum(?:e)?|(?:delivery|courier) \w+|avaru?|unga \w+|aalu?)(?: \w+){0,3}? (?:vara(?:la|lai|vill?ai|ve+ ?illa)\w*|k[ou]+pp?ida(?:la|lai|vill?ai|ve+ ?illa)\w*|(?:call|phone) pan+a(?:la|lai|ve+ ?illa)\w*|bell adik+a(?:la|lai|ve+ ?illa)\w*)|"
     r"(?:enak+u )?(?:(?:endha|entha|oru) )?(?:call|phone|message|msg|missed call)\w*(?: \w+){0,2}? vara(?:la|lai|vill?ai|ve+ ?illa)\w*",
-    r"(?:किसी|उस|आप|(?:आपके|आपकी) \S+|(?:डिलीवरी|डिलिवरी|कूरियर)(?: (?:बॉय|वाले|वाला|मैन|पार्टनर))?|लड़के|बंदे|आदमी|राइडर) ?(?:ने|न)(?: [^\s.,;:!?।]+){0,3}? (?:कॉल|काल|फोन|फ़ोन|घंटी|बेल|संपर्क|मैसेज|दरवाज़ा|दरवाजा|कॉन्टैक्ट)(?: [^\s.,;:!?।]+){0,2}? नहीं(?: (?:किया|की|बजाई|बजायी|बजाया|खटखटाया|था|थी|दिया))*|"
+    rf"{_UNTOLD_HI}|" r"(?:किसी|उस|आप|(?:आपके|आपकी) \S+|(?:डिलीवरी|डिलिवरी|कूरियर)(?: (?:बॉय|वाले|वाला|मैन|पार्टनर))?|लड़के|बंदे|आदमी|राइडर) ?(?:ने|न)(?: [^\s.,;:!?।]+){0,3}? (?:कॉल|काल|फोन|फ़ोन|घंटी|बेल|संपर्क|मैसेज|दरवाज़ा|दरवाजा|कॉन्टैक्ट)(?: [^\s.,;:!?।]+){0,2}? नहीं(?: (?:किया|की|बजाई|बजायी|बजाया|खटखटाया|था|थी|दिया))*|"
     r"(?:कोई|(?:डिलीवरी|डिलिवरी|कूरियर)(?: (?:बॉय|वाला|मैन|पार्टनर))?|(?:आपका|तुम्हारा) \S+|वो|वह|बंदा|लड़का|राइडर)(?: [^\s.,;:!?।]+){0,2}? (?:(?:आया|आए|पहुँचा|पहुंचा)(?: (?:ही|तो|भी))* नहीं|नहीं (?:आया|आए|पहुँचा|पहुंचा))(?: (?:था|थे|है))*|"
-    r"(?:(?:मुझे|हमें|मेरे पास)(?: [^\s.,;:!?।]+){0,2}? )?(?:कोई |एक भी |किसी का )+(?:मिस्ड )?(?:कॉल|काल|फोन|फ़ोन|मैसेज)(?: (?:ही|तो|भी))? नहीं(?: (?:आया|आई|मिला|मिली|किया|था|थी|है))+|झूठ(?: (?:बोल|लिख|है|कह)\S*)?(?: (?:रहा|रहे|है|दिया))*|"
+    r"(?:(?:मुझे|हमें|मेरे पास)(?: [^\s.,;:!?।]+){0,2}? )?(?:कोई |एक भी |किसी का )*(?:मिस्ड )?(?:कॉल|काल|फोन|फ़ोन|मैसेज)(?: (?:ही|तो|भी))? नहीं(?: (?:आया|आई|मिला|मिली|किया|था|थी|है))+(?: (?:किसी|कूरियर|डिलीवरी|आप)(?: (?:बॉय|वाले|वाला))? क[ाेी])?|झूठ(?: (?:बोल|लिख|है|कह)\S*)?(?: (?:रहा|रहे|है|दिया))*|"
     rf"(?:யாரும்|யாருமே|டெலிவரி {_T}|கூரியர் {_T}|அவர்|அவரு|உங்க {_T}|ஆள்|ஆளு)(?: [^\s.,;:!?]+){{0,3}}? (?:வர(?:ல|லை|வில்லை|வே ?இல்ல)|கூப்பிட(?:ல|லை|வில்லை|வே ?இல்ல)|(?:போன்|கால்|ஃபோன்) பண்ண(?:ல|லை|வில்லை|வே ?இல்ல)|(?:பெல்|காலிங் பெல்) அடிக்க(?:ல|லை|வில்லை|வே ?இல்ல)){_T}|"
-    rf"(?:எனக்கு )?(?:(?:எந்த|ஒரு) )?(?:கால்|போன்|ஃபோன்|மெசேஜ்|மிஸ்டு கால்){_T}(?: [^\s.,;:!?]+){{0,2}}? வர(?:ல|லை|வில்லை|வே ?இல்ல){_T}")
+    rf"(?:எனக்கு )?(?:கால்|போன்|ஃபோன்) பண்ண(?:ல|லை|வில்லை|வே ?இல்ல){_T}|(?:எனக்கு )?(?:(?:எந்த|ஒரு) )?(?:கால்|காலும்|போன்|போனும்|ஃபோன்|ஃபோனும்|மெசேஜ்|மெசேஜும்|மிஸ்டு கால்){_T}(?: [^\s.,;:!?]+){{0,2}}? வர(?:ல|லை|வில்லை|வே ?இல்ல){_T}")
 
 # -- "the courier was rude" -----------------------------------------------------------------
 
@@ -173,7 +180,16 @@ AND_SO = set("sorry actually oh but because since so as hey that thats why is wa
 
 _MISSED = rx(r"(?:i|we) (?:(?:just|had|have|also) )*(?:missed|(?:did ?n'?t|did not|could ?n'?t|could not) (?:see|hear|pick(?: up)?|attend|answer|notice|take)) (?:your|the|his|that|ur) (?:calls?|phone(?: calls?)?|messages?|bell)"
              rf"(?: (?:because|cause|coz|cuz|bcoz|bcz|since|as|due to) {_UNTIL_A_WISH})?")
-_HAPPENED = [re.compile(rf"(?:{THAT_DAY},? )?(?:{pattern.pattern})(?:,? {THAT_DAY}(?=\s*(?:[.,;:!?।\n]|$)))?") for pattern in (OTHERS_NO, TOOK_BACK, DENIES, _MISSED)]
+# "I got your message", "message abhi dekha": it says nothing about the parcel.
+_SEEN = rx(
+    r"(?:(?:i|we) )?(?:(?:have|had|just|only|also|now) )*(?:got|get|saw|seen|read|received|noticed) (?:your|the|ur|this|these|all your|all the) (?:messages?|msgs?|texts?|sms|whatsapp)(?: (?:late|now|just now|only now|today|yesterday|very|too|a bit|bit))*|"
+    r"(?:(?:aap(?:ka|ke)|tumhara|ye|yeh) )?(?:messages?|msgs?|sms)(?: (?:maine|mene|abhi|ab|aaj|hi|toh?|bhi|der se|late|ko))*(?: (?:nah?i?n?|nhi))? (?:dekh[aei]|padh[aei]|pada tha)(?: (?:hai|tha|the|nah?i?n? tha))*|"
+    r"(?:(?:aap(?:ka|ke)|tumhara) )(?:messages?|msgs?|sms) (?:mil[ae]|aa+y[ae])(?: (?:hai|tha|the))*|(?:(?:unga|ungal) )?(?:messages?|msgs?|sms)(?: (?:ippo|ippa|dhaan|than|thaan|late|ah))* (?:pa+(?:r?th|t+h?)\w*|vandhuchu|vanthuchu|kidaichidhu|kidachuchu)",
+    r"(?:(?:आपका|आपके|ये|यह) )?(?:मैसेज|संदेश)(?: (?:मैंने|अभी|अब|आज|ही|तो|भी|देर से))*(?: नहीं)? (?:देखा|देखे|पढ़ा|पढ़े)(?: (?:है|था|थे|नहीं था))*|आप(?:का|के) (?:मैसेज|संदेश) (?:मिल|आ)(?:ा|े|या|ये|ए)(?: (?:है|था|थे))*|"
+    r"(?:(?:உங்க|உங்கள்) )?(?:மெசேஜ்|மெசேஜை|மெசேஜ|செய்தி|செய்தியை)(?: (?:இப்ப|இப்போ|இப்பதான்|இப்போதான்|இப்போதுதான்|லேட்டா|தான்))* (?:பார்த்தேன்|பாத்தேன்|படிச்சேன்|கிடைச்சுது|கிடைச்சுச்சு|கிடைத்தது|வந்துச்சு|வந்தது)")
+_FIRST = (r"(?:before (?:coming|delivering|reaching|(?:the |my )?delivery|(?:he|you|they|the \w+) (?:came|come|reached))|beforehand|in advance|(?:aane|(?:deliver|delivery)(?: karne)?|pah?u?n?chne) (?:se|ke|ki) (?:pehle|pahle)|"
+          r"var+a?(?:thuku|dhuku|thukku|dhukku) munn?(?:adi|adiye|a)|(?:आने|डिल[ीि]व(?:र|री)(?: करने)?|पहु(?:ँ|ं)?चने) (?:से|के) पहले|(?:வர்?ற|வரு?வ)(?:துக்கு|தற்கு) முன்(?:னாடி(?:யே)?|னாலயே|பு|னால்|(?![\u0B80-\u0BFF])))")  # "nobody called before coming"
+_HAPPENED = [re.compile(rf"(?:(?:{THAT_DAY}|{_FIRST}),? )?(?:{pattern.pattern})(?:,? (?:{THAT_DAY}|{_FIRST})(?=\s*(?:[.,;:!?।\n]|$)))?") for pattern in (OTHERS_NO, TOOK_BACK, DENIES, _MISSED, _SEEN)]
 
 
 def without_what_happened(text: str) -> str:

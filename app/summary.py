@@ -24,6 +24,7 @@ WHY = {
     "no_reply": ("nobody answered", "Take it over and decide: another day, or back to the brand."),
     "went_quiet": ("they stopped answering halfway", "Take it over and ask once more, or decide with the brand."),
     "wants_person": ("they asked for one", "Take it over and write to them."),
+    "language": ("they ask for a language that we do not write", "Phone them, or write to them in their language."),
     "not_understood": ("the agent did not understand them", "Read their messages and answer them."),
     "complaint": ("they complained about the courier", "Answer them, and tell whoever is responsible for the courier."),
     "damaged": ("they say that the parcel is damaged or was opened", "Ask the brand what should happen to it, then answer them."),

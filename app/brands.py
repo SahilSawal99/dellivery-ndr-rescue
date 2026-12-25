@@ -51,6 +51,9 @@ class Rules:
                 return language
         return self.languages[0]
 
+    def writes(self, language: str) -> bool:
+        return language in self.languages or NEXT_BEST.get(language) in self.languages
+
 
 STANDARD = Rules()
 
