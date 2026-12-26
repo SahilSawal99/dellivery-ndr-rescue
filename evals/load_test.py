@@ -24,7 +24,7 @@ from app.db import Database
 from app.main import create_app
 from app.service import Service
 from app.tms import SPREAD, RateLimiter, TmsClient
-from evals.fake_tms import FakeTms
+from evals.fake_tms import FakeTms, tomorrow_evening
 
 PORT = 8098
 FAST = 4  # so many times, with --limit
@@ -75,7 +75,7 @@ def main() -> int:
             post = lambda c: browsers[c].post("/api/chat/messages", json={"text": text}, headers={"X-Chat-Key": keys[c]})
             return list(pool.map(lambda c: timed(lambda: post(c)), chats))
 
-        asked = say("tomorrow evening")  # needs no TMS
+        asked = say(tomorrow_evening())  # needs no TMS
         done = threading.Event()
 
         def watch() -> list[tuple[float, int]]:

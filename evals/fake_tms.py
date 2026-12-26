@@ -15,6 +15,11 @@ import httpx
 from app import dates
 
 
+def tomorrow_evening() -> str:
+    """What a customer says today, by India's calendar. On a Saturday tomorrow is a Sunday, when nobody delivers, so they say Monday."""
+    return "Monday evening" if dates.today().weekday() == dates.SUNDAY - 1 else "tomorrow evening"
+
+
 class FakeTms:
     def __init__(self) -> None:
         self.ndrs: dict[str, dict] = {}

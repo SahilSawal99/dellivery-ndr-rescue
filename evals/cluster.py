@@ -22,7 +22,7 @@ import httpx
 from sqlalchemy import func, select
 
 from app.db import Claim, Conversation, Database, Message
-from evals.fake_tms import FakeTms
+from evals.fake_tms import FakeTms, tomorrow_evening
 
 TMS, FIRST = 8190, 8191
 LIMIT = 30
@@ -103,7 +103,7 @@ def check(tms: Tms, ports: list[int], processes: dict, customers: int, db: Datab
     started = everywhere((port, "/api/eval/conversations", {"awb": awb, "tms_api_key": key}) for awb, key in parcels.items() for port in ports)
     chats = {r.json()["conversation_id"] for r in started if r is not None and r.status_code == 200}
     say = lambda text: everywhere((port, f"/api/eval/conversations/{chat}/messages", {"text": text}) for chat in chats for port in ports)
-    say("tomorrow evening" if time.localtime().tm_wday != 5 else "Monday evening")
+    say(tomorrow_evening())
     threading.Timer(0.6, processes[ports[0]].kill).start()  # while it is booking
     said = Counter(r.status_code if r is not None else "killed" for r in say("yes"))
     bookings = lambda: [len(tms.fake.events(awb, "REATTEMPT_SCHEDULED")) for awb in parcels]

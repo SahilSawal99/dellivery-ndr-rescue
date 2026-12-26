@@ -4,7 +4,9 @@ and these are the mistakes that would have moved a parcel, or kept a customer wh
 """
 import pytest
 
+from app import dates
 from app.understand import understand
+from evals.fake_tms import tomorrow_evening
 from tests.test_conversations import TUE, WED, Chat, set_time
 
 
@@ -178,3 +180,10 @@ def test_hindi_without_its_dots(chat):
 def test_a_saturday_asked_for_on_a_saturday_is_today_while_it_can_be(monkeypatch, text, day):
     set_time(monkeypatch, 2026, 12, 26, 14, 0)
     assert str(understand(text).day) == day
+
+
+@pytest.mark.parametrize("day", range(20, 27))
+def test_the_scripts_that_use_the_real_clock_ask_for_a_day_we_can_come(monkeypatch, day):
+    """The load test, the three servers and the restore. The first of them failed on its first Saturday: "tomorrow" was a Sunday."""
+    set_time(monkeypatch, 2026, 12, day, 23, 0)
+    assert understand(tomorrow_evening()).day in dates.bookable_days()

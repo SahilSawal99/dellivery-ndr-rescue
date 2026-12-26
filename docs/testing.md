@@ -37,7 +37,7 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 
 | Check | Result |
 |---|---|
-| Unit and integration tests: 960 tests, most of the long lists being one customer message each | 10,492 passed on SQLite (one more needs PostgreSQL), 10,493 on PostgreSQL |
+| Unit and integration tests: 961 tests, most of the long lists being one customer message each | 10,499 passed on SQLite (one more needs PostgreSQL), 10,500 on PostgreSQL |
 | The desk and the customer's chat in a real browser (Chromium, pretend TMS) | 62 passed |
 | **Every message we have, at 25 points of a chat,** and 6,000 random chats (`evals.robust`) | 248,920 answers and 2,429 writes: no crash, no silence, nothing written without a yes, and no wish for the courier that nobody hears of |
 | **Can one message keep the server busy?** A test takes every repeated group out of every pattern and lets it read its own words again | None can. Before 25 December 42 of them could, one for minutes |
@@ -49,9 +49,9 @@ Every push runs the tests on both databases and in a browser, the pilot run, the
 | A real webhook from the TMS, on the live site | Arrived within 20 seconds of a new failed delivery, and was accepted |
 | Three servers, 24 customers, every message sent to all three at once, one in eight TMS answers lost, one server killed while booking | Every parcel booked exactly once, every customer greeted once, the TMS's limit kept |
 | Database restored from an encrypted backup | Every row the same. A booking and a STOP made after the backup were not forgotten |
-| 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 6.5 s, for a look at the parcel and the booking; health check in under 0.1 s |
+| 100 customers booking at once, TMS taking 3 s (pretend TMS, PostgreSQL, a laptop) | Each booked once; replies in 6.6 s, for a look at the parcel and the booking; health check in under 0.1 s |
 
-The last row leaves out the TMS's limit of 30 requests a minute. With `--limit`, 100 customers on one key are a queue: 37 were booked in their first answer, the others first heard "not confirmed yet", and all were booked, once, after 3.6 minutes. Before the changes for a [busy key](../ARCHITECTURE.md#finding-new-failures-within-the-limit) it was 28, and 6.2 minutes.
+The last row leaves out the TMS's limit of 30 requests a minute. With `--limit`, 100 customers on one key are a queue: 38 were booked in their first answer, the others first heard "not confirmed yet", and all were booked, once, after 5.7 minutes. It was 3.6 until 25 December. Since then a parcel that had to wait is looked at once more before its booking is sent, because it may have gone back meanwhile, and that look costs a request. Before the changes for a [busy key](../ARCHITECTURE.md#finding-new-failures-within-the-limit) it was 28, and 6.2 minutes.
 
 ## Whole conversations
 

@@ -23,7 +23,7 @@ from app.migrate import upgrade
 from app.service import Service
 from app.tms import RateLimiter, TmsClient
 from app.vault import Vault, VaultError
-from evals.fake_tms import FakeTms
+from evals.fake_tms import FakeTms, tomorrow_evening
 
 KEY, SECRET = "a-secret-tms-key", "restore-drill-only"
 LOCK = b"L" * 32
@@ -49,9 +49,8 @@ def main() -> int:
     upgrade(db)
     service = open_service(db)
     chats = {name: service.start(fake.add(name), KEY, source="test")[0] for name in ("DONE", "LOST", "LATER", "STOPS", "QUIET")}
-    when = "Monday evening" if time.localtime().tm_wday == 5 else "tomorrow evening"
     for name in ("DONE", "LOST", "LATER"):
-        service.receive(chats[name], when)
+        service.receive(chats[name], tomorrow_evening())
     service.receive(chats["DONE"], "yes")
     fake.faults = ["lost"] * 20  # the TMS books it, but we never hear so
     service.receive(chats["LOST"], "yes")
@@ -95,7 +94,7 @@ def main() -> int:
         for_desk = [name for name, chat in chats.items() if s.get(Conversation, chat).status == "needs_desk"]
     for name in ("LOST", "LATER", "DONE"):
         restored.receive(chats[name], "yes")  # the customer sees nothing happen, and says it again
-    silent = restored.receive(chats["STOPS"], when) == []
+    silent = restored.receive(chats["STOPS"], tomorrow_evening()) == []
     bookings = {name: len(fake.events(name, "REATTEMPT_SCHEDULED")) for name in chats}
     with new.session() as s:
         status = {name: s.get(Conversation, chat).status for name, chat in chats.items()}

@@ -109,10 +109,10 @@ NONE_OF_THEM = rx(
 
 # -- the day and the part of the day that they name ------------------------------
 
-def _still_today(text: str, weekday: re.Match) -> bool:
-    """"Saturday evening" on a Saturday morning is this evening. "Next Saturday", or one whose evening is over, is not."""
+def _still_today(text: str) -> bool:
+    """"Saturday evening" on a Saturday morning is this evening. If that evening is over, they mean the next one."""
     slot = find_slot(text)
-    return dates.today() in dates.bookable_days() and (not slot or slot in dates.open_slots(dates.today())) and not NEXT_ONE.search(text[:weekday.start()])
+    return dates.today() in dates.bookable_days() and (not slot or slot in dates.open_slots(dates.today()))
 
 
 def find_day(text: str, refused: set[str] | None = None) -> date | None:
@@ -156,8 +156,12 @@ def find_day(text: str, refused: set[str] | None = None) -> date | None:
         take(pattern, today + timedelta(days=offset))
     for weekday, pattern in enumerate(WEEKDAYS):
         if dated:
-            break  # "Monday 21 Dec" is that Monday; the weekday alone would mean the next one
-        take(pattern, lambda m, ahead=(weekday - today.weekday()) % 7: today + timedelta(days=ahead or (0 if _still_today(text, m) else 7)))
+            break  # "Monday 21 Dec" is that Monday; the weekday alone could mean another one
+        if weekday != today.weekday():
+            take(pattern, today + timedelta(days=(weekday - today.weekday()) % 7))
+        elif pattern.search(rest):
+            still = _still_today(text)  # asked once: a long message may name the day a hundred times
+            take(pattern, lambda m, still=still: today + timedelta(days=0 if still and not NEXT_ONE.search(text[max(0, m.start() - 14):m.start()]) else 7))
     # "kal ghar pe nahi tha" is about yesterday: Hindi uses one word for both.
     found = [f for f in found if not re.match(
         r"\s*(?:[^\s.,;!?।]+\s+){0,4}?(?:nah?i?n?|नहीं|busy|out|band|बाहर|बंद|bahar)\s*(?:tha|thi|the|था|थी|थे|aaya|आया)(?![a-z])", text[f[1]:])
