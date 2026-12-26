@@ -30,6 +30,11 @@ def test_the_check_finds_what_it_looks_for():
     tuesday = {"date": "2026-12-22", "slot": "evening"}
     assert robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, evening")
     assert not robust.was_asked("reattempt", tuesday, "delivery on Tuesday 22 Dec, morning")
+    ours = {"line1": robust.STREET, "landmark": "not given", "pincode": "600045"}
+    question = "Please confirm: your address as we have it, with pincode 600045. Is this correct?"
+    assert robust.was_asked("address", ours, question)
+    for other in ({"pincode": "600046"}, {"line1": "Flat 8"}, {"landmark": "SBI"}):
+        assert not robust.was_asked("address", {**ours, **other}, question)
     assert robust.can_come(tuesday) and not robust.can_come({"date": "2026-12-27", "slot": "evening"})
     booked = agent.new_state() | {"awaiting": None, "booked": tuesday, "leave_with": "with the guard"}
     assert robust.never_told(booked, "Confirmed by customer on chat") == ["Asks to leave it with the guard"]

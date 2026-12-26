@@ -205,6 +205,16 @@ TEXT = {
         "hinglish": "naya address: {line1}, koi landmark nahi, pincode {pincode}",
         "hi": "नया पता: {line1}, कोई लैंडमार्क नहीं, पिनकोड {pincode}",
         "ta": "புதிய முகவரி: {line1}, அடையாளம் இல்லை, பின்கோடு {pincode}"},
+    "part_same_street": {
+        "en": "your address as we have it, with landmark {landmark} and pincode {pincode}",
+        "hinglish": "aapka wahi address jo hamare paas hai, landmark {landmark}, pincode {pincode}",
+        "hi": "आपका वही पता जो हमारे पास है, लैंडमार्क {landmark}, पिनकोड {pincode}",
+        "ta": "எங்களிடம் உள்ள உங்கள் முகவரி, அடையாளம் {landmark}, பின்கோடு {pincode}"},
+    "part_same_street_only": {
+        "en": "your address as we have it, with pincode {pincode}",
+        "hinglish": "aapka wahi address jo hamare paas hai, pincode {pincode} ke saath",
+        "hi": "आपका वही पता जो हमारे पास है, पिनकोड {pincode} के साथ",
+        "ta": "எங்களிடம் உள்ள உங்கள் முகவரி, பின்கோடு {pincode}"},
     "part_prepaid": {
         "en": "pay Rs {amount} online instead of cash", "hinglish": "Rs {amount} cash ki jagah online payment",
         "hi": "Rs {amount} नकद की जगह ऑनलाइन भुगतान", "ta": "Rs {amount} பணத்திற்கு பதிலாக ஆன்லைன் கட்டணம்"},
@@ -354,6 +364,11 @@ TEXT = {
         "hinglish": "Aapki details aapke {brand} order se mili hain, aur sirf delivery ke liye istemal hoti hain.",
         "hi": "आपकी जानकारी आपके {brand} ऑर्डर से मिली है, और सिर्फ़ डिलीवरी के लिए इस्तेमाल होती है।",
         "ta": "உங்கள் விவரங்கள் உங்கள் {brand} ஆர்டரிலிருந்து கிடைத்தவை. டெலிவரிக்கு மட்டுமே பயன்படுத்துகிறோம்."},
+    "about_returns": {
+        "en": "{brand} decides about returns and exchanges after the delivery, so please ask them. I only look after this delivery.",
+        "hinglish": "Delivery ke baad return ya exchange ke niyam {brand} ke hain, unse poochh lijiye. Main sirf is delivery mein madad kar sakta hoon.",
+        "hi": "डिलीवरी के बाद वापसी या बदलने के नियम {brand} के हैं, कृपया उनसे पूछ लें। मैं सिर्फ़ इस डिलीवरी में मदद कर सकता हूँ।",
+        "ta": "டெலிவரிக்குப் பிறகு ரிட்டர்ன் அல்லது மாற்றுவதை {brand} முடிவு செய்யும், அவர்களிடம் கேளுங்கள். இந்த டெலிவரிக்கு மட்டும் நான் உதவ முடியும்."},
     "about_why": {
         "en": "I only know what the courier reported. If it is not right, reply HELP and a person will look at it.",
         "hinglish": "Mujhe sirf wahi pata hai jo courier ne bataya. Agar yeh sahi nahi hai to HELP likhein, ek insaan ise dekhega.",
@@ -368,8 +383,8 @@ TEXT = {
         "en": "You have been opted out. We will not message you again.", "hinglish": "Aapko opt out kar diya gaya hai. Hum dobara message nahi karenge.",
         "hi": "आपके लिए मैसेज बंद कर दिए गए हैं। हम दोबारा मैसेज नहीं करेंगे।", "ta": "உங்களுக்கான செய்திகள் நிறுத்தப்பட்டன. மீண்டும் செய்தி அனுப்ப மாட்டோம்."},
     "to_desk": {
-        "en": "I've passed this to our delivery desk. A person will look at it.", "hinglish": "Maine yeh hamari delivery team ko de diya hai. Ek insaan ise dekhega.",
-        "hi": "मैंने यह हमारी डिलीवरी टीम को दे दिया है। एक व्यक्ति इसे देखेगा।", "ta": "இதை எங்கள் டெலிவரி குழுவிடம் கொடுத்துள்ளேன். ஒருவர் பார்ப்பார்."},
+        "en": "I've passed this to our delivery desk. A person will look at it.", "hinglish": "Maine yeh apni delivery team ko de diya hai. Ek insaan ise dekhega.",
+        "hi": "मैंने यह अपनी डिलीवरी टीम को दे दिया है। एक व्यक्ति इसे देखेगा।", "ta": "இதை எங்கள் டெலிவரி குழுவிடம் கொடுத்துள்ளேன். ஒருவர் பார்ப்பார்."},
     "tms_down": {
         "en": "I've saved your request, but our system is slow right now so it is not confirmed yet. Our delivery desk will make sure it is completed.",
         "hinglish": "Aapki request save ho gayi hai, par abhi system slow hai isliye confirm nahi hui. Hamari delivery team ise poora karegi.",

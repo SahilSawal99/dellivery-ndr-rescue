@@ -119,6 +119,7 @@ def routes(site: Site) -> APIRouter:
             conversation_id, _ = service.start(ndr["awb"], config.tms_api_key, ndr=ndr, source="test")
         except TmsError as exc:
             log.warning("test shipment failed: %s", exc)
-            raise HTTPException(502, "The TMS did not answer. Please try again.") from None
+            raise HTTPException(502, ("The contest's test TMS makes no new deliveries at the moment, so this one could not be made. "
+                                      "The 300 sample conversations are here in the console, and the front page has a chat to try.")) from None
         return {"id": conversation_id, **desk.make_link(conversation_id, by)}
     return ops

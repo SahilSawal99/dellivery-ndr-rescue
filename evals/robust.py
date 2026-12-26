@@ -7,7 +7,7 @@ Can anything a customer writes break the agent? Two checks that need no right an
    they had just answered, on a day we can come, only what the TMS confirmed is called done, and what the courier should know is
    in the note of the booking, or a person has it.
 
-    python -m evals.robust [conversations]    # free: no AI model, no TMS. All of 1. and 6,000 of 2. take about a minute
+    python -m evals.robust [conversations]    # free: no AI model, no TMS. All of 1. and 6,000 of 2. take about three minutes
 
 This says nothing about whether the agent understood: for that, see docs/ai-evaluation.md.
 """
@@ -57,6 +57,7 @@ PLACES = {
     "with a person": {"awaiting": None, "with_desk": True},
     "on its way back": {"awaiting": None, "done": ["rto"]},
 }
+STREET = "B-12, Palm Grove"  # what the TMS has
 SHORT = ("yes|no|haan|nahi|ok|haan ji|yes please|ஆமா|हाँ|नहीं|இல்ல|YES|sahi hai|theek hai|tomorrow evening|kal shaam|Thursday|morning|"
          "Flat 8, Rose Villa, Baner Road, near Orchid Hotel, 411045|pay online|cancel it|24|5 baje|the last one|no, Thursday|change it|"
          "leave it|STOP please|kal|parso|evening|near SBI|411021|flat 18, not 8").split("|")
@@ -77,7 +78,7 @@ def known_messages() -> list[str]:
 
 
 def order(reason: str) -> agent.Order:
-    return agent.Order("Plum", "Kurta", 399, reason, "", "Pune", "B-12, Palm Grove", "Asha Rao")
+    return agent.Order("Plum", "Kurta", 399, reason, "", "Pune", STREET, "Asha Rao")
 
 
 def unfit(step: agent.Step, state: dict) -> str:
@@ -110,7 +111,9 @@ def at(place: str, text: str, reason: str = REASONS[0]) -> str:
 def was_asked(action: str, payload: dict, question: str) -> bool:
     """Is what we write now what our last message said?"""
     if action == "address":
-        return payload["line1"] in question and payload["pincode"] in question
+        key = "part_same_street_only" if payload["landmark"] == agent.NONE else "part_same_street"  # their street is not shown: who reads it?
+        ours = payload["line1"] == STREET and any(say(key, lang, **payload) in question for lang in LANGUAGES)
+        return payload["pincode"] in question and (payload["line1"] in question or ours)
     if action == "reattempt":
         return any(when(date.fromisoformat(payload["date"]), payload["slot"], lang) in question for lang in LANGUAGES)
     return any(say(f"part_{action}", lang, amount=399) in question for lang in LANGUAGES)

@@ -35,6 +35,7 @@ RELATIVE = [  # longest first: "day after tomorrow" contains "tomorrow"
 ]
 LATER = rx(r"next (?:week|month)|after (?:a|one|1) week|agle (?:hafte|mahine)|(?:ek|1) hafte.*",
             "अगले (?:हफ्ते|हफ़्ते|सप्ताह|महीने)|அடுத்த (?:வாரம்|மாதம்)")
+NEXT_ONE = re.compile(r"(?:(?<![a-z])(?:next|coming|agl[aei]|a+ne ?wal[aei]|adutha|vara+)|अगल[ेाी]|आने ?वाल[ेाी]|அடுத்த|வர்?ற) $")
 _NO_SHIFT = "(?![ -]?(?:ki )?(?:shift|duty))"  # "I'm on night shift" is no wish for the evening
 SLOT_WORDS = {
     "morning": rx(f"morning{_NO_SHIFT}|subah{_NO_SHIFT}|subha|savere|kaalai\\w*|kalai(?:la|yil)|before (?:noon|lunch)|(?:lunch|khaa?ne) se p[aeh]+le|first thing(?! (?:is|was|first|i|we|you|that))", hindi("सुबह|सवेरे|मॉर्निंग") + "|(?:लंच|खाने) से पहले|காலை|மார்னிங்"),
@@ -108,6 +109,12 @@ NONE_OF_THEM = rx(
 
 # -- the day and the part of the day that they name ------------------------------
 
+def _still_today(text: str, weekday: re.Match) -> bool:
+    """"Saturday evening" on a Saturday morning is this evening. "Next Saturday", or one whose evening is over, is not."""
+    slot = find_slot(text)
+    return dates.today() in dates.bookable_days() and (not slot or slot in dates.open_slots(dates.today())) and not NEXT_ONE.search(text[:weekday.start()])
+
+
 def find_day(text: str, refused: set[str] | None = None) -> date | None:
     text = DAY_IN_A_NAME.sub(lambda m: " " * len(m.group()), text)
     for name, words in MONTHS_INDIC.items():
@@ -150,7 +157,7 @@ def find_day(text: str, refused: set[str] | None = None) -> date | None:
     for weekday, pattern in enumerate(WEEKDAYS):
         if dated:
             break  # "Monday 21 Dec" is that Monday; the weekday alone would mean the next one
-        take(pattern, today + timedelta(days=(weekday - today.weekday() - 1) % 7 + 1))
+        take(pattern, lambda m, ahead=(weekday - today.weekday()) % 7: today + timedelta(days=ahead or (0 if _still_today(text, m) else 7)))
     # "kal ghar pe nahi tha" is about yesterday: Hindi uses one word for both.
     found = [f for f in found if not re.match(
         r"\s*(?:[^\s.,;!?।]+\s+){0,4}?(?:nah?i?n?|नहीं|busy|out|band|बाहर|बंद|bahar)\s*(?:tha|thi|the|था|थी|थे|aaya|आया)(?![a-z])", text[f[1]:])
@@ -533,6 +540,8 @@ _SO_FAR = r"[.,;:!?।\n]|(?<![a-z])(?:but|and|so|then|lekin|magar|aur)(?![a-z])
 _NOT_INSIDE = rx(rf"no|not|never|nothing|none|nobody|cannot|(?:do|does|is|are|ca|wo|could|would)n'?t|nah?i?n?|mat|vendam|venam|mudiya\w*|illa\w*|busy|away|out|unavailable|closed|leaving|travell?ing|bahar|baahar|{_BUSY_WITH}",
                   "नहीं|मत|बाहर|व्यस्त|बिज़ी|வேண்டாம்|வேணாம்|முடியாது|இல்ல|மாட்டே|வராதீ|வெளியூர்|பிஸி")
 _DID = re.compile(r"(?<![a-z])(?:did|has|have|had|was|were) $")
+# "Aaj nahi mangal chhod ke kabhi bhi": that no is about today, and not about "any day but Tuesday".
+_ANOTHER_DAYS_NO = re.compile(r"[@#]~*[^\s@#]*(?: (?:ko|to|toh|ku|को|तो|भी|also))? ?(?:(?:nah?i?n?|nhi|mat|vendam|venam|venda|mudiya\w*)(?![a-z])|नहीं|मत|வேண்டாம்|வேணாம்|முடியாது)")
 # What people write beside that without adding anything to it.
 _AND_SO = set("actually sorry but oh because as since so no hey lekin par magar kyunki cant cannot wont not able be possible will लेकिन क्योंकि सॉरी पर ஆனா சாரி".split())
 
@@ -570,7 +579,7 @@ def _without_edges(text: str, marked: str) -> tuple[str, str, set[str], str]:
                 text, marked = (t[:start] + " " * (end - start) + t[end:] for t in (text, marked))
                 continue
             inside = {day for day in week if (day not in named if edge == "except" else day > max(named) if edge == "after" else day < min(named))}
-            if _NOT_INSIDE.search(re.split(_SO_FAR, marked[:start])[-1] + " / " + re.split(_SO_FAR, marked[end:])[0]):
+            if _NOT_INSIDE.search(_ANOTHER_DAYS_NO.sub(" ", re.split(_SO_FAR, marked[:start])[-1]) + " / " + re.split(_SO_FAR, marked[end:])[0]):
                 unsuitable |= inside if named <= week else set()
                 continue  # and the day they name stays in the message: that one suits them
             unsuitable |= named if edge == "except" else week - inside

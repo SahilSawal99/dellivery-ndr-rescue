@@ -3,7 +3,7 @@ from datetime import date as Date
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
-from pydantic import StringConstraints
+from pydantic import Field, StringConstraints
 
 from .. import dates
 from ..charts import PICKS
@@ -12,6 +12,7 @@ from .site import Site
 
 Source = Literal["pilot", "test", "demo"]
 Brand = Annotated[str, Query(max_length=100, pattern=NO_NUL)]
+Day = Annotated[Date, Field(ge=Date(2020, 1, 1), le=Date(2100, 1, 1))]
 Picked = Annotated[str, StringConstraints(max_length=150, pattern=NO_NUL)]
 
 
@@ -19,16 +20,16 @@ def routes(site: Site) -> APIRouter:
     ops, desk, agent, admin = site.ops(), site.desk, site.may("agent"), site.may("admin")
 
     @ops.get("/metrics")
-    def metrics(source: Source = "pilot", brand: Brand = "", since: Date | None = None, until: Date | None = None) -> dict:
+    def metrics(source: Source = "pilot", brand: Brand = "", since: Day | None = None, until: Day | None = None) -> dict:
         return desk.metrics(source, brand, since, until)
 
     @ops.get("/dashboard")
-    def dashboard(source: Source = "pilot", brand: Brand = "", since: Date | None = None, until: Date | None = None) -> dict:
+    def dashboard(source: Source = "pilot", brand: Brand = "", since: Day | None = None, until: Day | None = None) -> dict:
         """The days are days in India, both included, and count when the parcel came to us."""
         return desk.dashboard(source, brand, since, until)
 
     @ops.get("/cases")
-    def cases(source: Source = "pilot", brand: Brand = "", since: Date | None = None, until: Date | None = None,
+    def cases(source: Source = "pilot", brand: Brand = "", since: Day | None = None, until: Day | None = None,
               pick: Annotated[list[Picked] | None, Query(max_length=len(PICKS))] = None,
               limit: Annotated[int, Query(ge=1, le=200)] = 20) -> dict:
         """The cases behind a part of a chart, each in a few sentences. `pick` is what was clicked, such as `stage:booked`; several must all fit."""
@@ -80,7 +81,7 @@ def routes(site: Site) -> APIRouter:
         return desk.system()
 
     @ops.get("/audit")
-    def audit_log(before: int = 0, _: str = Depends(admin)) -> dict:
+    def audit_log(before: Annotated[int, Query(ge=0, le=2**31 - 1)] = 0, _: str = Depends(admin)) -> dict:
         return {"entries": desk.audit_log(before)}
 
     @ops.get("/given-up")

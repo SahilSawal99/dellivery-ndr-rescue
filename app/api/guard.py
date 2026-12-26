@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.requests import ClientDisconnect
 
 from .. import logs
 from ..desk import NeedsConfirmation, NotAllowed, Taken
@@ -37,6 +38,8 @@ def protect(app: FastAPI, site: Site) -> None:
         logs.request_id.set(request_id)
         try:
             response = await limits_and_headers(request, call_next)
+        except ClientDisconnect:
+            response = JSONResponse({"detail": "The caller hung up"}, 499)  # nobody reads it, and it is no fault of ours
         except Exception:
             log.exception("request failed")
             service.monitor.count("server_error")

@@ -2,6 +2,7 @@
 import logging
 from collections.abc import Callable
 from datetime import date, timedelta
+from functools import partial
 
 from sqlalchemy import func, select, update
 
@@ -13,7 +14,7 @@ from .db import (
     TmsWrite,
     utc,
 )
-from .shared import Busy
+from .shared import Busy, LockLost
 from .tms import TmsClient, TmsRejected, TmsUnavailable
 
 log = logging.getLogger(__name__)
@@ -35,6 +36,16 @@ SEND_ORDER = ("opt_out", "address", "prepaid", "reattempt", "rto")  # a booking 
 def _decision(payload: dict) -> dict:
     """What was decided, without the remark about who decided it."""
     return {k: v for k, v in payload.items() if k not in ("note", "reason")}
+
+
+def _shows(row: TmsWrite, shipment: dict) -> bool:
+    """Is the parcel as this change wants it?"""
+    wanted, address = row.payload, shipment.get("address")
+    return {"reattempt": lambda: shipment.get("next_attempt") == {"date": wanted["date"], "slot": wanted["slot"]},
+            "rto": lambda: shipment.get("status") == "RTO_CONFIRMED",
+            "address": lambda: isinstance(address, dict) and all(address.get(key) == wanted[key] for key in ("line1", "pincode")),
+            "prepaid": lambda: str(shipment.get("payment_mode", "")).startswith("PREPAID"),
+            "opt_out": lambda: bool(shipment.get("opted_out"))}[row.action]()
 
 
 def state_of(row: TmsWrite) -> str:
@@ -71,6 +82,8 @@ class Bookings(Core):
             for action, payload in writes:
                 old = last.get(action)
                 if old and _decision(old.payload) == _decision(payload):
+                    if old.tried_at is None and not old.attempts:
+                        old.payload = payload  # never sent, so the note for the courier can still change
                     rows.append(old)
                     unfinished.pop(action, None)
                 else:
@@ -85,7 +98,6 @@ class Bookings(Core):
             for row in rows:
                 if row.status == "dead":
                     row.status, row.created_at = "pending", self._now()
-            rows.sort(key=lambda w: SEND_ORDER.index(w.action))
             s.add_all(rows)
         return self._send_all(c, rows)
 
@@ -109,14 +121,19 @@ class Bookings(Core):
         return found
 
     def _send_all(self, c: Conversation, rows: list[TmsWrite]) -> list[WriteResult]:
-        results = []
-        if over := self._over(c, rows):
-            return over
-        for row in rows:
-            self.locks.check(c.id)
+        rows, results, seen = sorted(rows, key=lambda w: SEND_ORDER.index(w.action)), [], None
+        for n, row in enumerate(rows):
+            if seen is None and row.action != "opt_out" and row.tried_at is None:  # those that may have arrived were settled first
+                over, seen = self._over(c, [r for r in rows[n:] if r.action != "opt_out" and r.tried_at is None])
+                if over:
+                    return results + over
+            self._still_wanted(c, row)
             with self.db.session() as s:  # before it is sent: after a crash we must know that it may have arrived
                 s.execute(update(TmsWrite).where(TmsWrite.id == row.id, TmsWrite.status == "pending").values(tried_at=self._now()))
-            result = self._send(c, row)
+            if row.action == "reattempt" and row.tried_at is None and _shows(row, seen):  # by phone, or by an earlier try of ours
+                result = self._store(c, row, WriteResult(row.action, "ok", row.payload, seen))
+            else:
+                result = self._send(c, row)
             results.append(result)
             if result.outcome == "rejected":
                 with self.db.session() as s:  # never book a slot for an address that was refused
@@ -126,42 +143,52 @@ class Bookings(Core):
                 break
         return results
 
-    def _over(self, c: Conversation, rows: list[TmsWrite]) -> list[WriteResult]:
+    def _still_wanted(self, c: Conversation, row: TmsWrite) -> None:
         """
-        Is there still a parcel to change? The TMS takes a booking for one that is already going back
-        (evals/tms_contract.py), and the customer would wait for nothing. So before a change is sent for
-        the first time, look. A TMS that cannot be read cannot be written to either: the change stays saved.
+        Asked before every single try. Between two of them another server may have taken this chat over and booked
+        something else, or the customer said STOP in another chat. Then ours must not arrive after that.
         """
-        new = [row for row in rows if row.action != "opt_out" and row.tried_at is None]
-        if not new or len(new) < len(rows):  # one that may have arrived is settled first, with its own key
-            return []
+        self.locks.check(c.id)
+        with self.db.session() as s:
+            if s.scalar(select(TmsWrite.status).where(TmsWrite.id == row.id)) == "replaced":
+                raise LockLost(c.id)
+
+    def _over(self, c: Conversation, new: list[TmsWrite]) -> tuple[list[WriteResult], dict]:
+        """
+        Is there still a parcel to change, and how does it look? The TMS takes a booking for one that is already
+        going back, and a second one for the same slot (evals/tms_contract.py). So before a change is sent for the
+        first time, look. A TMS that cannot be read cannot be written to either: the change stays saved.
+        """
         if self._open_a_moment_ago(c):
-            return []
+            return [], {}
         try:
             shipment = self._tms_of(c).get_shipment(c.awb)
         except TmsUnavailable as exc:
-            return [self._not_confirmed(new[0], str(exc), sent=False)]
+            return [self._not_confirmed(new[0], str(exc), sent=False)], {}
         except TmsRejected:
-            return []  # the change will hear the same, and says it better
+            return [], {}  # the change will hear the same, and says it better
         status = str(shipment.get("status") or "")
         now, wishes_return = TMS_STATUS.get(status), all(row.action == "rto" for row in new)
         if now != DELIVERED and (now != RETURNED or wishes_return):
-            return []
+            return [], shipment
         with self.db.session() as s:
             s.execute(update(TmsWrite).where(TmsWrite.id.in_([row.id for row in new])).values(status="rejected", problem="PARCEL_CLOSED"))
             said_at = _said_at(shipment, *SHOWN_AS[now])
             self._event(s, c, "TMS_CHANGE_NOT_SENT", now, BY_POLLING, said_at)
             self._set_outcome(s, s.get(Conversation, c.id), now, BY_POLLING, said_at)
-        return [WriteResult(new[-1].action, "rejected", new[-1].payload, {"parcel": now}, "PARCEL_CLOSED")]
+        return [WriteResult(new[-1].action, "rejected", new[-1].payload, {"parcel": now}, "PARCEL_CLOSED")], shipment
 
     def _open_a_moment_ago(self, c: Conversation) -> bool:
         """
         On a key that is near its limit one more look makes a customer wait, so there our look of the last two
-        minutes will do. On a quiet key, and for a parcel that we closed ourselves, it never does.
+        minutes will do. On a quiet key it never does, nor for a parcel that is booked or closed, nor after a
+        change of ours that nobody confirmed: it may have arrived since we looked.
         """
-        tms, closed = self._tms_of(c), (DELIVERED, RETURNED)
-        heard = tms.heard_lately(c.awb)
-        return heard != "" and TMS_STATUS.get(heard) not in closed and c.outcome not in closed and tms.busy()
+        tms = self._tms_of(c)
+        if tms.heard_lately(c.awb) != "NDR" or c.outcome in (DELIVERED, RETURNED) or not tms.busy():
+            return False
+        with self.db.session() as s:
+            return not any(row.tried_at for row in self._writes_of(s, c.id, "pending", "dead", "replaced"))
 
     @staticmethod
     def _writes_of(s, conversation_id: str, *status: str) -> list[TmsWrite]:
@@ -179,8 +206,12 @@ class Bookings(Core):
                     row.action, "rejected", row.payload, code="BAD_DATE")
                 status = "" if shipment else "expired"
             else:
-                response = self._tms_of(c).write(row.awb, row.action, row.payload, row.idempotency_key)
+                response = self._tms_of(c).write(row.awb, row.action, row.payload, row.idempotency_key, partial(self._still_wanted, c, row))
                 result = WriteResult(row.action, "ok", row.payload, response)
+                if row.action in ("reattempt", "rto") and not self._is_there(c, row, response):
+                    if not _shows(row, response):
+                        return self._not_confirmed(row, "the answer does not show it")
+                    result, status = WriteResult(row.action, "rejected", row.payload, code="UNDONE_SINCE"), "cancelled"
         except TmsRejected as exc:
             if exc.status in (401, 403):  # that is about our key, and no answer to what the customer wants
                 return self._not_confirmed(row, f"the TMS refused our key: {exc.status}")
@@ -189,6 +220,17 @@ class Bookings(Core):
                 result = WriteResult(row.action, "ok", row.payload, shipment)
         except TmsUnavailable as exc:
             return self._not_confirmed(row, str(exc))
+        return self._store(c, row, result, status)
+
+    def _is_there(self, c: Conversation, row: TmsWrite, answer: dict) -> bool:
+        """
+        Nobody hears "booked" for a booking that is not there. A first answer shows it. For a key that was used before
+        the TMS repeats its old answer, also if somebody has cancelled or moved the booking since: then we look.
+        """
+        used_before = row.status == "pending" and (row.tried_at is not None or row.attempts)
+        return _shows(row, answer) if _shows(row, answer) and not used_before else self._already_done(c, row) is not None
+
+    def _store(self, c: Conversation, row: TmsWrite, result: WriteResult, status: str = "") -> WriteResult:
         with self.db.session() as s:
             stored = s.get(TmsWrite, row.id)
             stored.status, stored.attempts, stored.problem = status or result.outcome, stored.attempts + 1, result.code[:60]
@@ -212,7 +254,7 @@ class Bookings(Core):
     @staticmethod
     def _too_late(row: TmsWrite) -> bool:
         """A booking that waited so long for the TMS that its time is over."""
-        if row.action != "reattempt" or not row.attempts:
+        if row.action != "reattempt":
             return False
         day = date.fromisoformat(row.payload["date"])
         return day < dates.today() or row.payload["slot"] not in dates.open_slots(day)
@@ -225,13 +267,7 @@ class Bookings(Core):
             if quietly:
                 return None
             raise
-        wanted = row.payload
-        done = {"reattempt": lambda: shipment.get("next_attempt") == {"date": wanted["date"], "slot": wanted["slot"]},
-                "rto": lambda: shipment.get("status") == "RTO_CONFIRMED",
-                "address": lambda: all((shipment.get("address") or {}).get(key) == wanted[key] for key in ("line1", "pincode")),
-                "prepaid": lambda: str(shipment.get("payment_mode", "")).startswith("PREPAID"),
-                "opt_out": lambda: bool(shipment.get("opted_out"))}[row.action]()
-        return shipment if done else None
+        return shipment if _shows(row, shipment) else None
 
     # -- changes that were not confirmed ----------------------------------------------------
 

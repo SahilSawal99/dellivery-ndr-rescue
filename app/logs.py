@@ -13,8 +13,6 @@ import uuid
 from contextvars import ContextVar
 from datetime import UTC, datetime
 
-from sqlalchemy.exc import SQLAlchemyError
-
 from .masking import mask
 
 request_id: ContextVar[str] = ContextVar("request_id", default="-")
@@ -34,15 +32,18 @@ class JsonFormatter(logging.Formatter):
             line["error"] = mask(self._explain(record.exc_info[1]))
         return json.dumps(line, ensure_ascii=False, default=str)
 
-    @staticmethod
-    def _explain(error: BaseException) -> str:
-        if not isinstance(error, SQLAlchemyError):
-            return "".join(traceback.format_exception(error))
-        # PostgreSQL repeats the whole row in its message ("Failing row contains ..."),
-        # and that can be what a customer wrote. Keep where it broke and what kind it was.
+    @classmethod
+    def _explain(cls, error: BaseException, depth: int = 0) -> str:
+        """
+        Where it broke and what kind it was. The message is left out unless it is one of our own: PostgreSQL repeats
+        the whole row in it ("Failing row contains ..."), and Python the text it could not read. Both can be what a customer wrote.
+        """
+        before = error.__cause__ or (None if error.__suppress_context__ else error.__context__)
         original = getattr(error, "orig", None)
-        kind = f"{type(error).__name__} {type(original).__name__} {getattr(original, 'sqlstate', None) or ''}"
-        return "".join(traceback.format_tb(error.__traceback__)) + f"{kind.strip()} (message left out: it can hold personal data)"
+        kind = f"{type(error).__name__} {type(original).__name__ if original else ''} {getattr(original, 'sqlstate', None) or ''}".strip()
+        said = f": {error}" if type(error).__module__.startswith("app.") else " (message left out: it can hold personal data)"
+        first = f"{cls._explain(before, depth + 1)}\nand then\n" if before and depth < 5 else ""
+        return first + "".join(traceback.format_tb(error.__traceback__)) + kind + said
 
 
 def set_up() -> None:

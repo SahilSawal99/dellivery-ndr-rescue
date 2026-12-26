@@ -136,14 +136,19 @@ class TmsClient:
     # -- one request, with retries ------------------------------------------
 
     def _request(self, method: str, path: str, *, params: dict | None = None,
-                 body: dict | None = None, idempotency_key: str | None = None) -> dict[str, Any]:
+                 body: dict | None = None, idempotency_key: str | None = None,
+                 still_wanted: Callable[[], None] = lambda: None) -> dict[str, Any]:
         headers = {"Idempotency-Key": idempotency_key} if idempotency_key else {}
         deadline = self._clock() + self._deadline_seconds
         problem = "no attempt was made"
 
         for attempt in range(1, self._max_attempts + 1):
+            waited = attempt > 1
             while (wait := self._limiter.wait_time(self._clock())) > 0:
                 self._sleep_before(deadline, wait, problem)
+                waited = True
+            if waited:
+                still_wanted()
             started = self._clock()
             try:
                 response = self._http.request(method, path, params=params, json=body, headers=headers)
@@ -157,10 +162,9 @@ class TmsClient:
                     self._limiter.pause(self._clock(), _retry_after(response))
                     continue  # the limiter now does the waiting
                 if response.status_code < 400:
-                    try:
-                        return response.json()
-                    except ValueError:
-                        problem = "unreadable response"
+                    if isinstance(answer := _read(response), dict):
+                        return answer
+                    problem = "unreadable response"
                 elif response.status_code < 500:
                     raise _rejection(response)
                 else:
@@ -239,11 +243,13 @@ class TmsClient:
     PATHS = {"address": "address", "prepaid": "payment-mode",
              "reattempt": "reattempt", "rto": "rto", "opt_out": "opt-out"}
 
-    def write(self, awb: str, action: str, payload: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
+    def write(self, awb: str, action: str, payload: dict[str, Any], idempotency_key: str,
+              still_wanted: Callable[[], None] = lambda: None) -> dict[str, Any]:
+        """`still_wanted` is called before every further try, and stops us by raising: a minute may have passed since the first one."""
         if not idempotency_key:
             raise ValueError("a TMS write needs an idempotency key")
         return self._request("POST", f"/v1/shipments/{awb}/{self.PATHS[action]}",
-                             body=payload, idempotency_key=idempotency_key)
+                             body=payload, idempotency_key=idempotency_key, still_wanted=still_wanted)
 
 
 def _retry_after(response: httpx.Response) -> float:
@@ -253,9 +259,16 @@ def _retry_after(response: httpx.Response) -> float:
         return 5.0
 
 
-def _rejection(response: httpx.Response) -> TmsRejected:
+def _read(response: httpx.Response) -> Any:
     try:
-        error = response.json().get("error") or {}
+        return response.json()
     except ValueError:
-        error = {}
-    return TmsRejected(response.status_code, error.get("code", "UNKNOWN"), error.get("message", ""))
+        return None
+
+
+def _rejection(response: httpx.Response) -> TmsRejected:
+    """Its reason, in whatever shape it comes: a customer must not go without an answer because of {"error": "text"}."""
+    answer = _read(response)
+    error = answer.get("error") if isinstance(answer, dict) else None
+    error = error if isinstance(error, dict) else {"message": error or ""}
+    return TmsRejected(response.status_code, str(error.get("code") or "UNKNOWN"), str(error.get("message") or "")[:200])

@@ -16,6 +16,7 @@ from .bring_it import SOON, asks_to_bring, only_names_it, without_or_else
 from .dont_bring import DONT_BRING, NOT_NOW, RETURN, dont_bring
 from .explains import AND_SO, COMPLAINS, DAMAGED, DENIES, OTHERS_NO, TURNED_AWAY, without_explanation, without_what_happened
 from .kept_money import without_the_money
+from .landmark import NONE
 from .leave_with import IS_THERE, NOBODY_ELSE, about_a_call, leave_with
 from .numerals import plain_numbers
 from .optout import FOR_GOOD, STOP_PHRASE, opts_out, without_the_messages
@@ -46,6 +47,8 @@ from .when import (
     without_refused,
 )
 from .words import ABOUT_DELIVERY, ASKING, FINE, HELLO, NOT_WORDS, QUESTION, SAYS_LATER, WORDS, fix_typos, normalise, rx
+
+RETURNS = "returns"
 
 
 @dataclass
@@ -97,7 +100,7 @@ class Understanding:
     any_time: bool = False               # "any time", "as soon as possible"
     address: dict[str, str] = field(default_factory=dict)  # line1, landmark, pincode
     unknown: set[str] = field(default_factory=set)         # words that mean nothing to these rules
-    about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why" and "exact_time"
+    about: str = ""                      # a question on the side, one of knowledge.ABOUT. The rules only find "why" and "exact_time", and RETURNS, which only they find
     leave_with: str = ""                 # "with the guard", "at the gate": who should take the parcel, or NOBODY_ELSE
     about_call: str = ""                 # CALL_FIRST or NO_CALL: "call me before you come"
     about_change: str = ""               # "change for Rs 500", if the courier should bring that. agent.py looks for it, before all else
@@ -124,8 +127,8 @@ class Understanding:
 
     @property
     def for_the_brand(self) -> bool:
-        """The brand may have its own rule for this: nobody else knows an answer, or it is about who may take the parcel."""
-        return self.puzzling or bool(self.leave_with)
+        """The brand may have its own rule for this: nobody else knows an answer, or it is about who may take the parcel, or about returns."""
+        return self.puzzling or bool(self.leave_with) or self.about == RETURNS
 
 
 # -- language -----------------------------------------------------------------
@@ -135,7 +138,7 @@ HINGLISH = rx("chh?utt[ae]|khull[ae]|hai|hain|nahi|nahin|nhi|kal|parso|parson|su
                "paas|toh|raha|rahe|mera|mujhe|tum|aap|kaun|ek|accha|acha|sahi|lunga|lungi|baje|tha|thi|"
                "wala|karna|aana|aao|jao|dena|nahi tha|ji|hoon|hu|aur|lekin|somvar|shaniwar|ravivar|"
                "kab|kahan|kidhar|kis|kisi|koi|kyu|kyun|kaise|kitna|kitne|meri|aapka|aapko|pata|badal|badlo|batao|"
-               "aayega|ayega|aayegi|ayegi|aaoge|aayenge|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye|"
+               "aayega|ayega|aayegi|ayegi|aaoge|aayenge|agar|jaa?y?eg[aie]|milega|milegi|hoga|hogi|rakho|chalega|dijiye|kijiye|"
                "bahut|bohot|ga?ya|ga?yi|ga?ye|hua|hui|mila|mili|aaya|aayi|aaye|itn[aei]|maine|humne|hamara|hamare|hamari|kuch|phir|dobara|tak|liye|rahi|karke|dein|"
                "maaf|zaroor|bol|bola|bolo|batana|pehle|baad|ko|wal[ei]|walon|unko|usko|isko|chh?od(?:na|o)?|hamesha|har ba+r|aa?t[aei] (?:ho|hai|hain)|kart[aei] (?:ho|hai|hain)")
 TAMIL_ROMAN = rx(r"naalai\w*|(?:s|ch)ill?arai\w*|nalai\w*|kaalai\w*|maalai\w*|kaasu|illa|ippo|appo|apo|pan+uren|panren|panlaam?a?|anup+u\w*|vaangi\w*|konjam|kammi|ennaku|thappu|maathanum|maathunga|"
@@ -178,9 +181,9 @@ ABUSE = rx(
     r"बेकार|पागल|बकवास|परेशान मत|हरामी|कुत्त|कमीन|घटिया|शर्म|चोर|चूतिय|निकम्म|भाड़ में|दिमाग मत|லூசு|அறிவு? ?(?:கெட்ட|இல்ல)|அறிவே இல்ல|மடைய|பயனற்ற|தொல்லை|முட்டாள்|நாயே|திருடர்|திருட்டு|கேவல|எரிச்சல்")
 # "bewakoof" is an insult, and also the name of a brand (Bewakoof) in this pilot.
 BEWAKOOF = rx("bewakoof|bevkoof|bewkoof", "बेवकूफ|बेवक़ूफ़")
-INSULTS = re.compile(f"{ABUSE.pattern}|{BEWAKOOF.pattern}")
+INSULTS = re.compile(rf"(?:{ABUSE.pattern}|{BEWAKOOF.pattern})[\u0900-\u0963\u0B80-\u0BFF]*")  # with the end of a Hindi or Tamil word
 
-HUMAN = rx(r"(?:human|real person|customer care|help|supervisor|manager)|(?:connect|transfer) me|call me|call kar(?:o|na|iye|ein)|(?:talk|speak) (?:to|with) (?:an? )?(?:agent|someone|person|human)|"
+HUMAN = rx(r"(?:human|real person|customer care|help|supervisor|manager)|(?:connect|transfer) me|(?<!boy )(?<!guy )(?<!man )(?<!person )(?<!he )(?<!they )(?<!courier )(?<!don't )(?<!dont )(?<!not )(?<!never )(?<!stop )call me|call kar(?:o|na|iye|ein)|(?:talk|speak) (?:to|with) (?:an? )?(?:agent|someone|person|human)|"
             r"(?:kisi|insaan|aadmi|banda|bande) se baat.*|kisi \w+ se baat.*|(?:kisi|insaan|aadmi|banda|bande) (?:\w+ )?se (?:phone|call) \w+|(?:phone|call) kar(?:wa|a)\w*|baat kar(?:ni|na|wa|ao)(?: .*)?|(?:actual|live) (?:person|agent)|representative|"
             r"(?:manushan|aal|officer|yaaravadhu|yaravathu)\w* (?:\w+ )?(?:kitta )?pesa\w*",
             r"किसी (?:\S+ )?से बात|आदमी से बात|इंसान|मैनेजर|अधिकारी|कस्टमर केयर|मदद चाहिए|மனிதரிடம்|மனுஷ|மேனேஜர்|ஆபீஸர்|ஆபிசர்|கஸ்டமர் கேர்|யாரிடமாவது பேச|யார்கிட்டயாவது பேச|உதவி வேண்டும்|உதவி வேணும்")
@@ -229,8 +232,8 @@ ASKS_IF_IT_CAME = rx(r"(?:has|have|is|was|did) (?:(?:my|the|this) )?(?:it|parcel
                       r"(?:parcel|order|delivery|saa?ma+n)(?: \w+)? (?:aaya|aayi|hui|hua|mila) (?:kya|ya nah?i?n?)")
 WHICH_ORDER = rx(r"who (?:is|are) (?:this|you)|(?:do not|don'?t|can'?t) (?:remember|recall) (?:ordering|placing|buying)|(?:which|what) (?:order|parcel|product|item)|what (?:did|have) i order(?:ed)?|what(?:'?s| is) (?:this|it|(?:in|inside) (?:it|this|that|(?:the|my|this) (?:parcel|order|package|packet|box)))|"
                   r"(?:is|us|iss|parcel|packet|order) ?(?:me|mein|main) kya (?:hai|h)|kaun ho.*|"
-                  r"kaun ?sa (?:order|parcel)|konsa (?:order|parcel)|kis cheez ka|how much (?:is it|do i|to pay|should).*|kitne paise|kitna",
-                  "कौन ?सा (?:ऑर्डर|पार्सल|सामान)|क्या सामान|என்ன (?:ஆர்டர்|பார்சல்|பொருள்)|आप कौन|कितने पैसे|कितना देना|எந்த ஆர்டர்|நீங்கள் யார்|எவ்வளவு")
+                  r"kaun ?sa (?:order|parcel)|konsa (?:order|parcel)|kis cheez ka|ev+a?l+a?v?[uo] (?:\w+ )?(?:ka+su|panam|rup\w+|amount|ku?du?k+anum|tharanum|kat+anum)|how much (?:is it|do i|to pay|should).*|kitne paise|kitna",
+                  "कौन ?सा (?:ऑर्डर|पार्सल|सामान)|क्या सामान|என்ன (?:ஆர்டர்|பார்சல்|பொருள்)|आप कौन|कितने पैसे|कितना देना|எந்த ஆர்டர்|நீங்கள் யார்|எவ்வளவு|எவ்வளோ|எவ்ளோ|எவ்ளவு")
 WHEN_WHERE = rx(
     r"when (?:will|is|are|can|does|do) (?:\w+ ){1,4}?(?:come|coming|arriv\w*|deliver\w*|reach\w*|get|here)|when (?:is|will) (?:the |my )?(?:delivery|parcel|order)|"
     r"where(?:'?s| is| are) (?:it|you|my|the)(?: \w+)?|(?:is|are) (?:it|you|he|they) (?:coming|arriving|delivering)|(?:which|what|kaun ?si|konsi|kis) company|"
@@ -286,6 +289,27 @@ WHY_NOT_BRING = rx(
 # "Why was my order cancelled?" asks about a return; it does not ask for one.
 ASKS_ABOUT_RTO = re.compile(r"(?<![a-z])(?:why|did|was|were|has|have|is|agar|if)(?![a-z])[^.!]*(?:cancel|return|refus)[^.!]*\?|agar (?:return|cancel)|"
                             r"(?:boy|courier|driver|rider|guy|agent|man|person|partner|executive|fellow) (?:has |have |had |just )?refused|अगर (?:वापस|रद्द)")
+
+# "Can I return it if the size is wrong?" asks for the rules, and sends nothing back now. They are the brand's, so that is what we say.
+_BACK = r"return\w*|exchang\w*|replace\w*|w?v?aa?pa+s\w*|(?:send|give|take|taken|taking|collect|pick) (?:(?:it|this|that|them) )?(?:up )?back|thiru?p+i\w*"
+_BACK_INDIC = "वापस|वापिस|वापसी|रिटर्न|एक्सचेंज|लौटा|ரிட்டர்ன்|எக்ஸ்சேஞ்ச்|எக்ஸேஞ்ச்|திருப்பி"
+GOES_BACK, IS_SWAPPED = rx(_BACK, _BACK_INDIC), rx(f"{_BACK}|badal\\w*", f"{_BACK_INDIC}|बदल|மாத்த|மாற்ற")
+IF_IT_IS_NOT_RIGHT = rx(
+    r"(?:if|in ?case|suppose|when|once)(?: [\w']+){0,5}? (?:wrong|small\w*|big\w*|large\w*|tight|loose|fit\w*|like\w*|suit\w*|match\w*|damaged?|defective|faulty|broken|torn|different|bad|good|right|correct|issues?|problems?)|"
+    r"(?:pasand|size|fit|fitting|colou?r|quality|kharab|galat|damage\w*)(?: \w+){0,4}? toh?|agar(?: \w+){0,3}? (?:pasand|size|fit|fitting|colou?r|quality|kharab|galat|damage\w*)|"
+    r"p[iu]d[iy]k+a\w*na+|size(?: \w+){0,2}? (?:il+a\w*na+|ser\w*na+|pat+h?a\w*na+)",
+    r"(?:पसंद|साइज|साइज़|साईज|फिट|रंग|क्वालिटी|खराब|ख़राब|गलत|ग़लत|छोट|बड़)\S*(?: \S+){0,4}? तो(?![\u0900-\u0963])|(?:अगर|यदि)(?: \S+){0,3}? (?:पसंद|साइज|साईज|फिट|रंग|खराब|ख़राब|गलत|ग़लत)|"
+    r"பிடிக்க(?:லை?(?:ன்)?னா|ாட்டி|வில்லை என்றால்)|(?:சைஸ்|சரியில்ல|டேமேஜ்)\S*(?: \S+){0,2}?(?:ன்)?னா(?![\u0B80-\u0BFF])")
+ONCE_THEY_HAVE_IT = rx(
+    r"(?:return|exchange|replacement) (?:policy|period|window|option|rules?|facility|available|allowed)|within \d+ days|(?:after|once|when) (?:(?:i|we) )?(?:(?:get|receiv|open|try|check|see|wear)\w*|(?:the )?delivery)|"
+    r"(?:return|exchange|replace)(?: (?:it|this|the \w+))? (?:later|afterwards)|(?:delivery|lene|milne|dekhne|kholne|pehenne|try karne|check karne) ke ba+d|ba+d (?:me|mein|main) (?:return|exchange|w?v?aa?pa+s)|"
+    r"(?:delivery ?k?ku|vaangina|patha) ?(?:apr[ao]m|ap+uram|piragu)|(?:apr[ao]m|ap+uram) (?:return|exchange|thiru?p+i)",
+    r"(?:डिलीवरी|लेने|मिलने|देखने|खोलने|पहनने) के बाद|बाद में (?:वापस|रिटर्न|एक्सचेंज)|(?:रिटर्न|एक्सचेंज|वापसी) (?:पॉलिसी|का नियम|के नियम)|"
+    r"(?:டெலிவரிக்கு|வாங்கின|பாத்த|பார்த்த) (?:அப்புறம்|பிறகு)|(?:அப்புறம்|பிறகு) (?:ரிட்டர்ன்|எக்ஸ்சேஞ்ச்|திருப்பி)|ரிட்டர்ன் பாலிசி")
+IS_IT_POSSIBLE = rx(
+    r"can (?:i|we|it|this|u|you)|could (?:i|we|it)|may (?:i|we)|will (?:i|we|you|u|it|they)|(?:i|we)(?:'ll| will| would| can)|is (?:it|this|there|return|exchange|that)|are (?:returns?|exchanges?|there)|do (?:you|u|they)|how (?:do|can|to|will)|what (?:if|is|about|happens)|"
+    r"possible|allowed|available|eligible|policy|option|sakt?[aei]\w*|skt[aei]|ho ?(?:g[ai]|jaa?y?e?g[ai]|paa?y?e?g[ai])|mileg[ai]|karoge|loge|lenge|(?:kar|de|bhej) ?(?:dunga|dungi|denge|doonga|doongi)|kya|mudiyum\w*|\w+la+ma+|\w+uma+|\w+ngala+|\w+duven",
+    r"\?|सकत|सकूँ|सकूं|होग[ाी]|हो ?जा[एय]|मिलेग|क्या|लोगे|लेंगे|(?:कर|दे) ?(?:दूँग|दूंग|देंग)|पॉलिसी|முடியும|முடியுங்க|லாமா|ுமா|ீங்களா|டுவேன்|பண்ணுவேன்")
 
 PREPAID = rx(r"upi|u p i|you (?:pee|pi) (?:eye|aa?i)|scan|qr|pay kar (?:du|dunga|dungi|deta|deti|sak\w*)|g ?pay|google pay|phonepe|paytm|bhim|(?:pay(?:ment)?|upi) link|send (?:me )?(?:the |a )?link|link (?:bhej\w*|send)|bhej\w* (?:do |dijiye )?link|(?:credit|debit) card|net ?banking|prepaid|"
               r"online (?:hi |la |le |mein |me |se )*(?:pay\w*|paise|kar\w*|de\w*|le (?:lo|lena|lijiye)|lelo)|(?:mobile|phone) (?:se|la) (?:pay\w*|paise)|link (?:de\w*|do|anup\w*)|pay\w* (?:\w+ )?online|(?:by|with|se) card|card se",
@@ -370,7 +394,8 @@ YES = rx(r"y|yes+|yeah|yep|yup|ya|ok|okay|okey|k|correct|right|sure|confirm(?:ed
           r"done|fine|absolutely|definitely|of course|great|go ahead|go for it|spot on|lock it in|100 ?percent|perfect|a+ma+(?:m|nga|mnga|pa|ma)?|seri(?:nga|pa|ma)?|sari(?:nga|pa|ma)?|kandip+a+(?:ga)?|nicha?yama+|please do",
           r"(?<![\u0900-\u097F])(?:हाँ|हां|जी(?![\u0900-\u097F]))|सही|ठीक|ओके|बिल्कुल|बेशक|இதுதான்|(?:இது|அதே) தான்|அதேதான்|பண்ணிடுங்க|ஆம்|ஆமா|சரி|கரெக்ட்|ஓகே|கண்டிப்பா|நிச்சயமா|👍|👌|✅")  # "कहाँ" (where) is not a yes
 
-ALSO_YES = re.compile(r"(?:(?:that ?i?s |sounds |looks |all )?(?:good|alright|cool|nice)|bilkul|pakka|ya+|yahi|यही|chaleg[ai]|got it|fine with me|चलेगा)(?: (?:hai|h|है|sir|bro|bhai|thanks|thank you|ji))*")
+ALSO_YES = re.compile(r"(?:(?:that ?i?s |sounds |looks |all )?(?:good|alright|cool|nice)|bilkul|pakka|ya+|yahi|यही|chaleg[ai]|got it|fine with me|चलेगा|"
+                      r"(?:book |confirm |bas |haan? )*(?:kar|kr) (?:do|dijiye|dena|dein)|(?:book|confirm) (?:it|karo|kardo)|(?:बुक |कन्फर्म |बस )*कर (?:दो|दीजिए|दीजिये|देना|दें))(?: (?:hai|h|है|sir|bro|bhai|thanks|thank you|ji|na|please|pls|भाई|जी))*")
 
 # -- questions, and why nobody opened --------------------------------------------
 
@@ -484,10 +509,25 @@ def _already_has(low: str) -> bool | None:
     return has
 
 
-def _wants_the_parcel(text: str) -> bool:
-    """"Just come tomorrow", "send my parcel": what they say beside "stop messaging me"."""
+def _wants_the_parcel(text: str, for_sure: bool) -> bool:
+    """"Just come tomorrow", "send my parcel": what they say beside "stop messaging me". There, "I am busy" only says why."""
     u = understand(text)
-    return (u.is_request or u.keeps_order) and not (u.rto or u.no or u.refused or QUESTION.search(text.lower()))
+    wish = u.is_request or u.keeps_order
+    if for_sure:
+        wish = u.day or u.slot or u.any_time or u.address or u.prepaid or (wish and ABOUT_DELIVERY.search(text.lower()))
+    return bool(wish) and not (u.rto or u.no or u.refused or QUESTION.search(text.lower()))
+
+
+# Beside an insult, a wish all the same: "stop wasting my time and bring my parcel".
+BRING_IT = rx(r"(?<!not )(?<!n't )(?<!dont )(?<!never )(?:bring|send|deliver|give) (?:me |us )?(?:it|(?:my|the|our) (?:parcel|order|package|delivery|product|item|stuff|things?))(?! back)|"
+              r"(?:parcel|order|saa?maa?n|maal) (?:jaldi |abhi |to |toh )?(?:lao|la ?do|le ?(?:kar |ke )?aa?o|bhejo|bhej ?do|de ?do)|(?:parcel|order) ?a?i? (?:anup+u\w*|kondu ?va\w*|k[ou]d+u\w*|tha+nga)",
+              r"(?:पार्सल|ऑर्डर|सामान) (?:जल्दी |अभी |तो )?(?:लाओ|ला दो|ले आओ|लेकर आओ|भेजो|भेज दो|दे दो)|(?:பார்சல|ஆர்டர|பொருள)\S* (?:சீக்கிரம் )?(?:அனுப்பு|கொண்டு வா|குடு|கொடு|தாங்க)")
+
+
+def _asks_about_returns(low: str) -> bool:
+    """Could it go back later, if it does not fit? "It does not fit, take it back" is no question, and nor is "return it"."""
+    later = IF_IT_IS_NOT_RIGHT.search(low)
+    return bool(((later and IS_SWAPPED.search(low)) or (GOES_BACK.search(low) and ONCE_THEY_HAVE_IT.search(low))) and IS_IT_POSSIBLE.search(low))
 
 
 def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bool = False) -> Understanding:
@@ -507,7 +547,7 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     if NOT_RTO.search(beside) or WANTS_IT.search(beside) or has_time(beside):
         told = "maybe"  # "STOP! Don't send it back": we ask what they mean
     elif told in ("plain", "maybe") and (left := without_the_messages(text)) != text:
-        u.bring_instead = _wants_the_parcel(left)
+        u.bring_instead = _wants_the_parcel(left, for_sure=told == "plain")
         if u.bring_instead and not FOR_GOOD.search(low):
             told = "maybe"  # "don't message, just come tomorrow": after an opt-out, nobody could book that
         if told == "maybe":
@@ -543,6 +583,8 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     if (not u.address_is_right or re.search(r"(?<!\d)\d{6}(?!\d)", low)) and (expects_address or ADDRESS_WORD.search(low) or re.search(r"(?<!\d)\d{6}(?!\d)", low)):
         u.address, rest = find_address(text, city, expects_address)
         rest = _clean(rest)
+    elif u.address_is_right and set(found := find_address(text, city, expects_address)[0]) == {"landmark"} and found["landmark"] != NONE:
+        u.address = found  # "the address is correct, it's opposite the temple"
     u.no_other_address = bool(NO_OTHER_ADDRESS.search(low))
     u.new_address = bool(NEW_ADDRESS.search(low)) and not (u.address or u.address_is_right or u.no_other_address)
 
@@ -606,6 +648,8 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
     u.yes = (bool(YES.search(answer)) or (u.keeps_order and not not_theirs)) and not u.no  # "I never refused it" is no yes to a day
     u.yes = u.yes or bool(ALSO_YES.fullmatch(bare))
     u.keeps_order = u.keeps_order or u.wants_it or u.bring_instead or u.leave_with not in ("", IS_THERE) or bool(u.about_call)
+    if u.abuse and not (u.no or u.rto or u.refused) and BRING_IT.search(low):
+        u.keeps_order = True
     u.besides_yes = more_than_yes(without_changes) if u.yes or without_changes != answer else besides_yes(answer)
     if COME_LATE.search(low) and u.slot == "evening":
         u.besides_yes = u.besides_yes | {"late"}  # "yes, come late": they hear once more that this is the evening
@@ -634,4 +678,8 @@ def understand(raw: str, *, brand: str = "", city: str = "", expects_address: bo
         u.about, u.keeps_order, u.off_topic = "exact_time", True, False  # "will it be late again?"
     if WHAT_HAPPENED.fullmatch(low):
         u.about, u.off_topic, u.unknown = "why", False, set()
+    if not (u.stop or u.asks_to_stop) and _asks_about_returns(low):
+        u.about, u.leaves_it, u.wrong_parts = RETURNS, "", set()
+        u.rto = u.no = u.damaged = u.already_has = u.wants_change = u.new_time = u.new_slot = u.new_address = u.off_topic = u.not_needed = False
+        u.keeps_order = u.yes or u.is_request
     return u

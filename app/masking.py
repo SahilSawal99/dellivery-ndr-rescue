@@ -12,6 +12,14 @@ KEY = re.compile(r"(?i)bearer\s+\S+")
 # What no mask could hide safely, so that such a message is not sent to the AI at all.
 DIGIT = ("zero|one|two|three|four|five|six|seven|eight|nine|double|triple|shunya|ek|do|teen|cha+r|pa+nch|che+|chhe+|sa+t|a+th|nau|"
          "शून्य|एक|दो|तीन|चार|पांच|पाँच|छह|छः|सात|आठ|नौ|பூஜ்ஜியம்|ஒன்று|இரண்டு|மூன்று|நான்கு|ஐந்து|ஆறு|ஏழு|எட்டு|ஒன்பது")
+# "Ninety eight seventy six", "atthanve chhihattar", "தொண்ணூத்தெட்டு": many say their number in pairs. In Hindi each up to 99 has a word of its own.
+TENS = (r"oh|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|four|fif|six|seven|eigh|nine)ty|hundred|thousand|"
+        r"das|gya+rah|ba+rah|terah|chaudah|pandrah|solah|satrah|at+ha+rah|(?:un|be|ba|ik|ek|te|chau|pach|chab|chhab|sat|at|bat|tain|chaun|paint|chha|sain|ad|bay|tain?|pain|chhiy|chiy|unc|cha)[a-z]{0,5}(?:ees|is|a+lis|a+lees)|"
+        r"[a-z]{2,7}(?:[vw]an|rpan|chpan|p+an|sath|hat+ar|at+ar|a+si|a+nve|a+nave|a+nbe)|pacha+s|sau|hazaa?r|"
+        r"[\u0900-\u0963]*(?:दस|रह|दह|लह|ीस|ाईस|ेईस|बीस|ालिस|चास|ावन|रपन|चपन|प्पन|ौवन|साठ|सठ|त्तर|स्सी|ासी|ब्बे|नवे|नबे)|सौ|हज़ार|हजार|"
+        r"onn?u|rend[ua]|mo+n[iu]|na+lu|anj[iu]|a+ru|e+zhu|et+u|ombadh?u|ombathu|path?u|iruvath?u|muppath?u|na+pp?ath?u|ambath?u|arubath?u|ezhubath?u|enbath?u|thonn?[ou]+r[iu]|"
+        r"ஒன்னு|ஒண்ணு|ரெண்டு|மூணு|நாலு|அஞ்சு|ஒம்பது|பத்து|பதி[\u0B80-\u0BFF]+|(?:இருப|முப்ப|நாப்ப|நாற்ப|அம்ப|ஐம்ப|அறுப|எழுப|எண்ப)[\u0B80-\u0BFF]+|தொண்ணூ[\u0B80-\u0BFF]+|நூ[\u0B80-\u0BFF]+")
+NUMBER_WORD = re.compile(rf"(?<!\w)(?:{DIGIT}|{TENS})(?!\w)", re.I)
 SPOKEN_NUMBER = re.compile(rf"(?:(?<!\w)(?:{DIGIT})(?!\w)\W*){{4,}}", re.I)
 SAYS_A_NAME = re.compile(r"(?<!\w)(?:(?:my|his|her) (?:\w+ )?name|name is|na+m|speaking|bol rah\w+|peru|perar|peyar|pesur\w+)(?!\w)"
                          r"|नाम|बोल रह|பெயர்|பேரு|பேசுற|பேசுகிற", re.I)
@@ -45,7 +53,8 @@ def mask_names(text: str) -> str:
 
 def is_private(text: str) -> bool:
     """Does it seem to hold a spoken number, a name or someone's health? True when in doubt."""
-    return any(pattern.search(text) for pattern in (SPOKEN_NUMBER, SAYS_A_NAME, GIVE_TO, TAKES_IT, HEALTH))
+    numbers = [word for word in NUMBER_WORD.findall(text) if word.lower() != "do"]  # also "give me two" in Hindi, and an English word
+    return len(numbers) >= 4 or any(pattern.search(text) for pattern in (SPOKEN_NUMBER, SAYS_A_NAME, GIVE_TO, TAKES_IT, HEALTH))
 
 
 def hash_user(user: str) -> str:

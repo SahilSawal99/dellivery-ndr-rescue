@@ -36,6 +36,7 @@ def to_chat(url: str, transport: httpx.BaseTransport | None = None) -> Callable[
 STEPS = (250, 500, 1000, 2000, 5000, 10_000, 100_000)  # milliseconds: how the times are grouped
 KEPT = timedelta(days=30)
 ENOUGH, TOO_MANY = 20, 0.2  # calls in an hour before we judge, and the share of them that may fail
+A_FEW = 5  # when each one of them failed
 
 
 class Monitor:
@@ -105,9 +106,9 @@ class Monitor:
             f"{stuck_writes} changes have waited over an hour for the TMS": stuck_writes,
             f"Changes that were given up after a day without an answer: {given_up}": given_up,
             **{f"{what}: {count}": count for what, count in (slow or {}).items()},
-            "The TMS fails often: more than 1 in 5 calls in the last hour": _bad(now["tms"]),
+            "The TMS fails often: more than 1 in 5 calls in the last hour": _bad(now["tms"]) or now["tms"]["failed"] == now["tms"]["calls"] >= A_FEW,
             "The AI model fails often. Our own reader takes over": ai_paused or _bad(now["ai"]),
-            "WhatsApp fails often. Has the token ended?": _bad(now["whatsapp"], enough=5),
+            "WhatsApp fails often. Has the token ended?": _bad(now["whatsapp"], enough=A_FEW),
             f"{now['whatsapp']['unanswered']} WhatsApp messages from customers could not be answered": now["whatsapp"]["unanswered"],
             f"{now['webhooks']['failed']} webhooks could not be worked on. Polling still finds those parcels": now["webhooks"]["failed"],
             "The agent is paused. It contacts and answers nobody by itself": paused,

@@ -32,7 +32,7 @@ NOT_WORDS = re.compile(rf"[^\w\s{INDIC}]")
 # At the confirm step only a clear yes counts: every word must be on this list, or repeat the day and time.
 # Anything else ("yes, I won't be home", "haan ruko") may change the decision, so the agent asks again.
 PLAIN = set("""
-    y h yes yess yesss yeah yep yup ok okay okey k kk correct right sure confirm confirmed confirming done fine absolutely definitely of course
+    y h yes yess yesss yeah yep yup yea ok okay okey k kk correct right sure confirm confirmed confirming done fine absolutely definitely of course
     great go ahead perfect please pls plz kindly do good alright cool nice works work for me suits got that thats this is it its i im am we all set looks sounds
     the and thanks thank you thx ty so much very bro brother bhai bhaiya bhaiyya sir madam mam maam dear anna
     one everything percent 100 hundred exactly super
@@ -93,8 +93,14 @@ def fix_typos(text: str) -> str:
     return re.sub(r"[a-z]+", fix, text)
 
 
+# Hindi typed in a hurry, without its dots: "नही" (no), "हा" (yes). But "हा हा हा" is a laugh.
+_DOTS = {"नही": "नहीं", "नहि": "नहीं", "नहीँ": "नहीं", "नहिं": "नहीं", "मै": "मैं", "मे": "में", "हा": "हां"}
+_WITHOUT_DOTS = re.compile(r"(?<![\u0900-\u0963])(?:नही|नहि|नहीँ|नहिं|मै|मे|हा(?! ?हा)(?<!हा हा)(?<!हाहा))(?![\u0900-\u0963])")
+
+
 def normalise(text: str) -> str:
     text = unicodedata.normalize("NFC", text).replace("’", "'").replace("\u200b", "").replace("\ufeff", "")
+    text = _WITHOUT_DOTS.sub(lambda m: _DOTS[m.group()], text)
     # Some rules look back over spaces, so a thousand of them in a row would keep the server busy for seconds.
     text = re.sub(r"\s*\n\s*", "\n", re.sub(r"[^\S\n]+", " ", text))
     # And nearly every rule begins again at each digit. No house, phone or order number has more than 20 of them.

@@ -7,15 +7,18 @@ what of the message is something else: "Flat 8, Rose Villa, Baner Road, near SBI
 import re
 
 from .agreed import PLAIN_DELIVERY, besides_yes
-from .landmark import LANDMARK_WORD, NONE, TALKING, place_in
+from .landmark import LANDMARK_WORD, NONE, TALKING, names_a_place, place_in
 from .numerals import dates_in, plain_numbers
 from .when import COUNTED, DAY_IN_A_NAME, RELATIVE, SLOT_WORDS, WEEKDAYS, find_day, find_slot
 from .words import ASKING, FLOORS, HELLO, NTH, PLAIN, QUESTION, WORDS, fix_typos, normalise, rx
 
 # "The address is wrong", "I want to change my address": they have not sent the right one yet, so we ask for it.
+_WORK = "office|shop|store|work ?place|clinic|hostel|college|factory"
 _FAMILY = r"(?:parents?|sister|brother|friend|uncle|aunt\w*|mother|father|mom|dad|son|daughter|cousin|in-?laws?)"
 NEW_ADDRESS = rx(rf"(?:i|we)(?:'ve| have| had)? (?:\w+ )?(?:moved|shifted|relocated)(?! (?:it|the|my|this|your))|(?:moved|shifted|relocated) (?:(?:to|from)(?! (?:the |next |this )?(?:\w+day|tomorrow|tmrw|morning|afternoon|evening|night|kal|parso|\d))|house|home|flat)|(?:ghar|makan|flat|room) (?:\w+ )?(?:badal|shift) (?:li|di|ga|gy|ho|kar|ch)\w*|shift ho ga?y\w*|"
                   r"(?:dusr[aei]|doosr[aei]|nay[aei]|alag|kisi aur) (?:colony|jagah|ghar|makan|flat|area|society|building|mohall[ae]|galli?)(?! (?:ka (?:pata|address)|se))|(?:to|at|in) (?:a |the |another )?(?:different|other|new) (?:place|house|home|flat|area|city|building)|"
+                  rf"(?:but|only|just|instead|rather)(?: (?:please|pls|not (?:at |to )?home|deliver|send|bring))* (?:to|at) (?:my |our |the )?(?:{_WORK})(?! (?:till|until|by|from|between|now|today|tomorrow))|(?<!go )(?<!going )(?<!went )(?<!gone )(?<!come )(?<!coming )(?<!get )(?<!back )(?<!reach )(?<!drive )(?<!close )(?<!next )to (?:my|our) (?:{_WORK})|"
+                  rf"(?:lekin|par|magar|bas|sirf) (?:mere |hamare |apne )?(?:{_WORK}|dukaa?n) (?:me|mein|pe|par|ke address)|(?:{_WORK}|dukaa?n) (?:me|mein|pe|par|ko) (?:hi )?(?:bhej|deliver|mangw?a)\w*|(?:mere|hamare|apne) (?:{_WORK}|dukaa?n) (?:me|mein|pe|par) (?:hi )?(?:de|la)\w*|(?:{_WORK}|kadai) ?k?ku (?:anup+u|kondu|k[ou]d+u|deliver)\w*|"
                   rf"(?:send|deliver|bring|drop|ship)(?: (?:it|this|that|(?:the|my) (?:parcel|order)|parcel|order))?(?: off)? (?:to|at) (?:my |our |the )?(?:(?:office|shop|store|workplace|clinic|hostel|college|factory)|{_FAMILY}'?s?'? (?:place|house|home|flat|address|office|shop))|"
                   r"(?:change|update|correct|edit|give|send|share|add) (?:you |my |the |an? )?(?:(?:new|different|another|other|correct|right|delivery) )*address|"
                   r"(?:new|different|another|other|wrong|incorrect|old) address|address (?:is |was |has )?(?:been )?(?:changed?|different|wrong|incorrect|old|not (?:right|correct))|"
@@ -24,6 +27,8 @@ NEW_ADDRESS = rx(rf"(?:i|we)(?:'ve| have| had)? (?:\w+ )?(?:moved|shifted|reloca
                   r"(?:घर|मकान|फ्लैट) (?:\S+ )?बदल|शिफ्ट हो ग|(?:दूसर[ीेा]|नई|नए|नये|अलग|किसी और) (?:कॉलोनी|जगह|घर|मकान|फ्लैट|सोसाइटी|बिल्डिंग|मोहल्ले)(?! से)|வேற (?:வீடு|வீட்டு|இடம்|இடத்து|ஏரியா)|வீடு (?:\S+ )?(?:மாறி|மாத்தி|மாற்றி)|"
                   r"(?:मकान|घर|फ्लैट) (?:का )?न(?:ंब|म्ब)र (?:\S+ )?(?:छूट|गलत|ग़लत|रह गय|नहीं)|வீட்டு (?:நம்பர்|எண்)\S* (?:\S+ )?(?:விட்டு|தப்பு|தப்பா|தவறு|இல்ல)|"
                   r"அட்ர[ஸெ]\S* (?:\S+ )?(?:மாற்ற|மாத்த|மாறி|தப்பு|தப்பா|தவறு)|पता (?:\S+ )?(?:अधूरा|बदल|गलत|ग़लत|अलग|नया|पुराना|(?:सही|ठीक) नहीं)|(?:नया|दूसरा|अलग|गलत|ग़लत|पुराना) पता|"
+                  r"(?:लेकिन|पर|मगर|बस|सिर्फ|सिर्फ़) (?:मेरे |हमारे |अपने )?(?:ऑफिस|ऑफ़िस|दफ्तर|दफ़्तर|दुकान) (?:में|पर|पे)|(?:ऑफिस|ऑफ़िस|दफ्तर|दफ़्तर|दुकान) (?:में|पर|पे) (?:ही )?(?:भेज|डिलीवर)|(?:मेरे|हमारे|अपने) (?:ऑफिस|ऑफ़िस|दफ्तर|दफ़्तर|दुकान) (?:में|पर|पे) (?:ही )?(?:दे|ला)|"
+                  r"(?:ஆபீஸ்?|ஆபிஸ்?|ஆஃபீஸ்?|கடை|அலுவலகத்?)(?:ு?க்கு|்?துக்கு|்?திற்கு|ுல|ல|லே|யில்|்?தில்) (?:வந்து )?(?:கொண்டு|அனுப்பு|கொடு|குடு|டெலிவரி)|"
                   r"முகவரி\S* (?:\S+ )?(?:மாற்ற|மாறி|தவறு|தப்பு|பழைய)|(?:புதிய|வேறு|வேற|தவறான|பழைய) முகவரி")
 
 # "Yes, we have shifted to Noida", when we had read their new address out to them: it says why that one is right.
@@ -54,6 +59,15 @@ ADDRESS_WORD = rx(r"address|pata|flat|house|plot|door|shop|h\.? ?no|nagar|road|s
                    r"wing|c/o|care of|theru|teru|salai|veedhi|phase|chowk|peth|heights|villa|marg|vihar|bha[vw]an|ni[vw]as|complex|plaza|chawl|hostel|estate|bungalow|quarters",
                    r"पता|मकान|फ्लैट|नगर|रोड|गली|कॉलोनी|पिन|लैंडमार्क|मंज़?िल|फ्लोर|अपार्टमेंट|बिल्डिंग|सोसा[इय]टी|முகவரி|வீட்டு எண்|தெரு|நகர்|பின்\s?கோடு|சாலை|மாடி|தளம்|அபார்ட்மெ[\u0B80-\u0BFF]*|பிளாட்|ரோடு|காலனி|அபார்ட்மெண்ட்|டவர்|வில்லா")
 PIN_LABEL = r"(?:pin ?code|pin|पिन ?कोड|पिन|பின் ?கோடு|பின்)"
+# "Only the pincode is wrong, it's 411006": then the street that we have is right. Not if they name anything else of the address.
+_WRONG = "wrong|incorrect|not (?:right|correct)|galat|change|update|correct|mistake|instead|sahi (?:nahi|karo|kar do)|theek (?:karo|kar do)|badal\\w*|tha?ppu|maa?th?t?h?\\w*"
+_WRONG_INDIC = "गलत|ग़लत|बदल|सही (?:नहीं|कर)|ठीक कर|தப்பு|தவறு|மாத்த|மாற்ற"
+ONLY_PINCODE = re.compile(
+    rf"(?<![a-z]){PIN_LABEL}(?![a-z])(?: ?(?!{PIN_LABEL})[\w'\u0900-\u0963\u0B80-\u0BFF]+){{0,5}}? (?:(?:{_WRONG})(?![a-z])|{_WRONG_INDIC})|"
+    rf"(?<![a-z])(?:{_WRONG}|only|just|sirf|bas)(?: (?:the|my|only|just|this|to|ka|hi|address))* {PIN_LABEL}(?![a-z])|(?:सिर्फ|सिर्फ़|बस|केवल) {PIN_LABEL}|"
+    rf"(?<![a-z]){PIN_LABEL}(?![a-z])[^\d]{{0,20}}\d{{6}}[^\d]{{0,12}}(?<![a-z])(?:not|nah?i?n?|instead of|नहीं|இல்ல)", re.I)
+_OF_THE_ADDRESS = rx("flat|house|door|plot|shop|road|street|lane|colony|nagar|sector|building|society|apartments?|tower|floor|gali|makan|landmark|area|city",
+                     "मकान|फ्लैट|गली|रोड|कॉलोनी|नगर|लैंडमार्क|வீட்டு|தெரு|நகர்|ரோடு")
 PIN = re.compile(rf"{PIN_LABEL}\s*(?:is|hai|no\.?|number|है|:|-|=)*\s*(\d[\d ]{{1,8}}\d)|(?<![\d-])(\d{{3}} \d{{3}}|\d{{4,8}})(?![\d-])", re.I)
 SENTENCE = re.compile(r"(?<=[^\W\d_]{3})[.!?]+\s+|(?<=\b(?:do|ho|me|hu|lo|go|it|is|us|ok|wo|vo|he|up|on|in|am|pe|se))[.!?]+\s+|(?<=\bh)[!?]+\s+|(?<=[\u0900-\u0D7F])[.!?]+\s*|[।\n]+")
 COMPLAINT = rx(r"wrong|galat|incorrect|missing|not (?:right|correct)|(?:sahi|theek) nah?i?n?|nah?i?n? mil\w*|incomplete|adhura|went|chala gaya|poi?yittaa?r?\w*",
@@ -73,7 +87,7 @@ HOW_IT_IS = rx(r"(?:is|are|was|were) (?:not|no|very|so|too|always|still)|has (?:
                "बंद (?:है|रहत|हो|कर)|खुल[ाीे] (?:है|रहत)|पतली|संकरी|टूटी|खराब|ख़राब|மூடி|குறுகலா|சின்ன சந்து")
 LEAD_IN = re.compile(
     r"^\s*(?>(?:(?:my|the|new|old|main|our)(?! (?:road|rd|street|colony|nagar|residency|enclave|apartments?|society|towers?|heights|villa|market|bazaa?r|chowk|layout|lane|cross|park|town|city|plaza|complex|gardens?|estate|area)(?![a-z]))|"
-    r"yes|ok|sorry|no(?!\.? ?\d)|haan|nahi|please|pls|plz|kindly|note|sir|and|mera|hamara|full|correct|complete|sahi|naya|poora|pura|(?:address|pata|ye|yeh|naya) h(?= ?[-:,])|likho|likhiye|likhna|note kar\w*|"
+    r"likh (?:lo|do|lijiye)|एड्रेस|ऐड्रेस|yes|ok|sorry|no(?!\.? ?\d)|haan|nahi|please|pls|plz|kindly|note|sir|and|mera|hamara|full|correct|complete|sahi|naya|poora|pura|(?:address|pata|ye|yeh|naya) h(?= ?[-:,])|likho|likhiye|likhna|note kar\w*|"
     r"address|pata|it|is|its|hai|ye|yeh|should be|wrong|galat|update|change|karn[ai](?: (?:h|hai|tha))?\.?|to|deliver|send|at|on|i|live|stay|we|am|hum|hi|hello|use|this|bhai|bhaiya|गलत|தவறு|मेरा|नया|सही|पूरा|पता|है|लिखिए|लिखिये|लिखो|लिखें|लिख लीजिए|नोट|यह|என்|புதிய|சரியான|முகவரி|"
     r"one(?='s| is| hai| ?[:,-])|that|there|here|you|go|are|have|has|been|just|recently|actually|now|shifted|moved|relocated|living|lives|staying|stays|residing|reside|located|so|then|in|for|as|right|current|currently|present|permanent|updated|corrected|parcel|order|bring|drop|come|make|"
     r"redirect|re-?route|divert|forward|ship|should|must|needs|go|goes|new one|correct one|"
@@ -161,6 +175,13 @@ STATE = re.compile(r"[\s,.-]*,\s*(?:india|bharat|maharashtra|karnataka|tamil ?na
 
 
 _DIGIT = re.compile(r"\d")
+_HOME_WORD = rx("ni[vw]as|kunj|villas?|bh?a[vw]an|sadan|residency|residences?|heights|enclave|vihar|puram|pura|apartments?|apts?|nagar|colony|society|towers?|greens|layout|phase|sector|road|street|lane|gali|peth|wadi|chawl|estate|complex|building|bungalow|mansion|house",
+           "निवास|भवन|कुंज|विहार|नगर|कॉलोनी|सोसाइटी|सोसायटी|अपार्टमेंट|रोड|गली|இல்லம்|நகர்|காலனி|தெரு|ரோடு|அபார்ட்")
+_NAME = re.compile(r"[A-Z][\w.'&-]*(?: [A-Z][\w.'&-]*){0,4}")
+# "The address is correct, then opposite the temple", "write down Sai Baba temple": not a part of the landmark's name.
+_SAID_FIRST = re.compile(r"^\s*(?>(?:(?:address|pata|likh|likho|likhiye|note|landmark|एड्रेस|ऐड्रेस|पता|लिख|लिखो|नोट|लैंडमार्क|முகவரி|அட்ரஸ்)(?![a-z\u0900-\u0963\u0B80-\u0BFF])"
+                         r"(?: (?:is|hai|h|lo|do|lijiye|karo|kar lo|correct|sahi|right|theek|thik|than|dhan|thaan|dhaan|है|सही|ठीक|लो|दो|करो|சரி|சரியான|தான்)(?![a-z\u0900-\u0963\u0B80-\u0BFF])){0,4}[\s,:-]*){1,3})", re.I)
+_HOUSE_THEN_PLACE = re.compile(r"(.*\d[\w/-]*),? +(\D+)", re.S)
 _FLOOR = rf"(?:{NTH}) ?-?(?:{FLOORS})"  # it has to come first, or behind a name: "refused to climb to the fourth floor" is no address
 NO_STREET = re.compile(rf"(?:{UNIT.pattern})(?:,? {_FLOOR})?|{_FLOOR}", re.I)  # "flat 8", "ground floor", "flat 8, 2nd floor": only a part of an address
 _NUMBER_OR_FLOOR = re.compile(rf"\d|^\W*{_FLOOR}|^\W*(?:(?!(?:the|to|on|at|up|till|did|not|he|she|they|courier|pe|par|tak|nahi|for|my|a)(?![a-z]))[^\s,]+ ){{1,3}}{_FLOOR}\W*$", re.I)
@@ -168,6 +189,23 @@ _NUMBER_OR_FLOOR = re.compile(rf"\d|^\W*{_FLOOR}|^\W*(?:(?!(?:the|to|on|at|up|ti
 
 def _label_first(text: str) -> str:
     return NUMBER_FIRST.sub(lambda m: f"flat {m['number']}" if re.search("flat|फ्लैट|பிளாட்|ஃப்ளாட்|ஃபிளாட்", (m["label"] or m["label2"]).lower()) else m["number"], text)
+
+
+def only_the_pincode(text: str) -> bool:
+    """Do they say that the pincode is wrong, and nothing about the rest of the address?"""
+    return bool(ONLY_PINCODE.search(text)) and not _OF_THE_ADDRESS.search(text.lower())
+
+
+def starts_an_address(text: str) -> bool:
+    """"Shanti Niwas, Kothrud": names of places with a comma, and no house number yet."""
+    parts = [part.strip(" .") for part in text.split(",")]
+    return len(parts) > 1 and (bool(_HOME_WORD.search(text.lower())) or all(_NAME.fullmatch(part) for part in parts))
+
+
+def _house_before(place: str) -> tuple[str, str]:
+    """"Makan no 45 gali no 3 shiv mandir (ke paas)", written without a comma: the house, and then the landmark."""
+    m = _HOUSE_THEN_PLACE.fullmatch(place.strip())
+    return (m[1], m[2]) if m and names_a_house(m[1]) and names_a_place(m[2]) else ("", place)
 
 
 def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dict[str, str], str]:
@@ -182,8 +220,10 @@ def find_address(text: str, city: str = "", expected: bool = False) -> tuple[dic
     a_number = _NUMBER_OR_FLOOR if expected or found else _DIGIT  # "second floor, Shalimar Tower" is one when we asked for it, or beside a pincode
     for pattern in LANDMARK:
         if m := pattern.search(text):
-            landmark, talk = part_talk(m[1])
-            if (landmark := tidy(landmark)) and not (ONLY_A_HOME.fullmatch(landmark) or A_KIND.fullmatch(landmark)) and place_in(landmark) not in ("", NONE):  # "there is a shop below the building"
+            house, place = _house_before(m[1])
+            landmark, talk = part_talk(place)
+            talk = f"{house}, {talk}" if house and talk else house or talk
+            if (landmark := tidy(_SAID_FIRST.sub("", landmark))) and not (ONLY_A_HOME.fullmatch(landmark) or A_KIND.fullmatch(landmark)) and place_in(landmark) not in ("", NONE):  # "there is a shop below the building"
                 found["landmark"] = landmark
                 text = f"{text[:m.start()]}, {talk}{text[m.end():]}" if talk else text[:m.start()] + text[m.end():]
                 break

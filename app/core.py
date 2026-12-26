@@ -5,7 +5,7 @@ from collections.abc import Callable
 from contextlib import AbstractContextManager
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from . import dates
 from .agent import NEEDS_DESK, OPTED_OUT, Order
@@ -81,7 +81,7 @@ class Core:
         self._guard = threading.Lock()
         self._backlog_page: int | None = None
         self._last_page = 0
-        self._bad_ndrs: set[str] = set()  # could not be read, so do not try them on every run
+        self._bad_ndrs: dict[str, int] = {}  # how often one could not be read, so that it is not tried on every run for ever
         self.outreach = "off"  # for /ready
         self.consent_required = False  # WhatsApp only to people whose yes is recorded (consent.py)
         self.held_back = False  # in production, until everything a pilot needs is there (pilot.py): nobody new is contacted
@@ -179,7 +179,13 @@ class Core:
                 Conversation.status != OPTED_OUT, Conversation.credential_id.is_not(None))):
             other.status, other.updated_at, other.desk_since = OPTED_OUT, self._now(), None
             self._event(s, other, "CONVERSATION_OPTED_OUT", "STOP in another chat")
-            s.add(TmsWrite(conversation_id=other.id, awb=other.awb, action="opt_out", payload={}, created_at=self._now()))
+            self._opt_out_saved(s, other)
+
+    def _opt_out_saved(self, s, c: Conversation) -> None:
+        """From now on nothing else is sent for this parcel, also not what still waited for the TMS. Only that they said STOP."""
+        s.execute(update(TmsWrite).where(TmsWrite.conversation_id == c.id, TmsWrite.action != "opt_out",
+                                         TmsWrite.status.in_(("pending", "dead"))).values(status="replaced"))
+        s.add(TmsWrite(conversation_id=c.id, awb=c.awb, action="opt_out", payload={}, created_at=self._now()))
 
     def _stopped_elsewhere(self, s, c: Conversation) -> None:
         """They told the brand or the courier to stop, and the TMS knows it. That counts for us too."""

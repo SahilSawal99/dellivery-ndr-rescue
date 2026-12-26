@@ -47,6 +47,12 @@ def test_what_only_sounds_like_it(text):
     assert not kept_money(text)
 
 
+@pytest.mark.parametrize("text", LISTS["he asked for more than the bill"])
+def test_a_courier_who_asked_for_more_is_for_a_person_too(text):
+    step, _, language = says(text)
+    assert (step.status, step.writes, step.replies) == ("needs_desk", [], [TEXT["to_desk"][language]])
+
+
 @pytest.mark.parametrize("reason, place", [
     ("CUSTOMER_NOT_REACHABLE", {"awaiting": "confirm", "day": "2026-12-22", "slot": "evening"}),
     ("CUSTOMER_REFUSED", {"awaiting": "confirm", "rto": True}), ("COD_NOT_READY", {"awaiting": "confirm", "prepaid": True}),

@@ -224,7 +224,7 @@ def sent(order, state, text):
 @pytest.mark.parametrize("stage", STAGES)
 def test_it_is_never_told_who_the_customer_is(stage):
     [(text, question)] = sent(*reach(stage), "Asha here, ask rao, or IYER of civil lines: asha@example.com")
-    assert text == "[PERSONAL] here, ask [PERSONAL], or [PERSONAL] of civil lines: [EMAIL]"
+    assert text == "[PERSONAL] here, ask [PERSONAL], or [PERSONAL] of [PERSONAL]: [EMAIL]"
     assert not any(private in question for private in ("Asha", "Rao", "Iyer", "Civil Lines", "@"))
 
 

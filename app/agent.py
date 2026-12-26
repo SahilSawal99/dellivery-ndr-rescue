@@ -17,7 +17,20 @@ from datetime import date
 from typing import Any
 
 from . import dates, knowledge, own_reader
-from .address import ADDRESS_WORD, ANOTHER_PLACE, MOVED, NEW_ADDRESS, NO_STREET, UNIT, house_number, may_hold_address, names_a_house, tidy
+from .address import (
+    ADDRESS_WORD,
+    ANOTHER_PLACE,
+    MOVED,
+    NEW_ADDRESS,
+    NO_STREET,
+    UNIT,
+    house_number,
+    may_hold_address,
+    names_a_house,
+    only_the_pincode,
+    starts_an_address,
+    tidy,
+)
 from .agreed import (
     AT_THE_DOOR,
     BESIDE_A_YES,
@@ -47,7 +60,7 @@ from .reader import Reading
 from .replies import BUTTON, SLOT, day_name, language_names, say, when
 from .short_answers import a_day_that_suits, in_full
 from .small_change import asks_for_change
-from .understand import Understanding, detect_language, only_a_time, understand, without_explanation
+from .understand import RETURNS, Understanding, detect_language, only_a_time, understand, without_explanation
 from .waited import how_often, without_the_wait
 from .when import NO_HURRY, the_day_after
 
@@ -205,11 +218,15 @@ def handle(order: Order, state: dict, text: str, language: str, is_serviceable: 
     elif awaiting not in ("address", "line1", "unit", "landmark", "other_address") and not (u.stop or u.pays_cash or u.prepaid or u.no_other_address):
         if parts := named_details(text, after_yes=u.yes) - ({"number"} if not state["address"] else set()):  # that may be their phone number
             u = replace(u, wrong_parts=parts, address={}, new_address=False, new_time=False, new_slot=False)  # "the landmark is wrong"
+    if with_ours := _with_our_street(order, state, text, u):
+        u = replace(u, address=with_ours, wrong_parts=set(), new_address=False)
+    elif awaiting == "confirm" and state["address"].get("pincode") and not u.address and ONLY_THAT.search(text) and only_the_pincode(text):
+        u = replace(u, wrong_parts=set())  # "just change the pin", and we have just read out the new one
     is_plain = clear or no_changes or bool(u.wrong_parts) or no_landmark
     if change and sum(bool(re.search(r"[^\W\d_]", word)) for word in text.split()) < 3:
         is_plain = True  # "he was" is what is left of "he was asking for exact change"
     reading = None
-    if not is_plain and (u.puzzling or doubtful(text, u)):
+    if not is_plain and (u.puzzling or u.about == RETURNS or doubtful(text, u)):
         reading = _read(order, state, text, u, rules, ask_ai, wrote if change else text)
     if reading:
         u = replace(_from_reading(reading, u), about_change=u.about_change)
@@ -417,13 +434,15 @@ def _read(order: Order, state: dict, text: str, u: Understanding, rules: Rules,
     for_the_desk = state.get("with_desk") or _missed(state)
     if not for_the_desk and state["awaiting"] not in ("line1", "landmark") and (answer := knowledge.find(text, rules.answers)):
         return Reading("rule", answer=answer, by="brand")
+    if u.about == RETURNS:
+        return None  # nobody but the brand knows its rules for that
     waiting_for_address = (state["address"] or state["awaiting"] in ("address", "line1", "unit", "landmark", "pincode", "other_address")
                            or (state["awaiting"] == "start" and order.reason == "ADDRESS_ISSUE"))
     if u.address or (waiting_for_address and (state["address"] or state["awaiting"] not in ("start", "address") or len(text.split()) < 4)):
         return None  # "Hub Mall", "Block C, Janakpuri": our reader knows no places
     text = wrote
     if ask_ai and not (waiting_for_address or is_private(text) or may_hold_address(text)):
-        hidden = (order.name, *order.surname.split(), order.line1)
+        hidden = (order.name, *order.surname.split(), order.line1, *(part for part in map(str.strip, order.line1.split(",")) if len(part) > 3))
         if reading := ask_ai(mask_names(mask(text, hidden)), _question(order, state, "en", rules)):
             return reading
     reading = None if u.pays_cash else own_reader.read(text)
@@ -487,7 +506,7 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         if (u.is_request or u.keeps_order or u.wants_change) and not u.rto:
             return _to_desk(lang, "wants it after all, but it is going back")
         return Step([_told(order, state, u, lang) if u.about else say("done_rto", lang, rules.tone)], status=RESOLVED)
-    if u.abuse and not (u.is_request or no_online):
+    if u.abuse and not (u.is_request or u.keeps_order or no_online):  # "stop wasting my time and bring it": they want it
         _clear(state)
         return Step([say("close_politely", lang)], status=CLOSED, note="angry")
 
@@ -526,6 +545,10 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
             state["awaiting"] = "line1" if u.new_address else "slot" if state["day"] else "day"
             question = _question(order, state, lang, rules)
         return _also(order, state, u, lang, Step([question]), allowed)
+    asked_for_it = awaiting == "address" or (awaiting == "start" and order.reason == "ADDRESS_ISSUE")
+    if asked_for_it and not changed and u.unknown and starts_an_address(text) and not (
+            u.yes or u.no or u.is_request or u.asks_something or u.asks_discount or u.off_topic):
+        changed = _take_free_text(state, "line1", text, u)  # "Shanti Niwas, Kothrud", and the house number comes with the next message
     if not changed and awaiting in ("landmark", "line1") and not (u.asks_discount or u.asks_something or u.new_address or u.leave_with):
         changed = _take_free_text(state, awaiting, text, u)
         if not changed and awaiting == "landmark" and not u.leaves_it:
@@ -585,6 +608,9 @@ def _decide(order: Order, state: dict, text: str, u: Understanding, lang: str,
         elif not (u.yes or u.no or u.keeps_order or u.is_request or u.wants_change or u.pays_cash or no_online):
             return _off_topic(order, state, u, lang, rules)  # "I will pay cash": they take it, so we go on
 
+    if awaiting == "line1" and not (state["address"] or state["rto"] or u.address_is_right or u.no or u.leaves_it or u.no_other_address):
+        state["awaiting"] = "line1"  # they want it at another place, so a "yes" or a day alone must not bring it to the old one
+        return _also(order, state, u, lang, Step([_question(order, state, lang, rules)]), allowed)
     step = _next(order, state, lang, is_serviceable, rules)
     return _also(order, state, u, lang, step, allowed)
 
@@ -642,8 +668,8 @@ def _long_over(state: dict) -> bool:
 
 def _clear_yes(state: dict, u: Understanding) -> bool:
     """A yes and nothing else. "Yes, I won't be home" has a yes in it, but must not book."""
-    if u.refused or u.hour == "odd" or u.about_change or _wishes_somebody(u):
-        return False  # "yes, before Wednesday", "yes, after 8", "yes, leave it with the guard": first they hear what we can do
+    if u.refused or u.hour == "odd" or u.about_change or u.asks_discount or _wishes_somebody(u):
+        return False  # "yes, before Wednesday", "yes, after 8", "yes, free delivery", "yes, leave it with the guard": first they hear what we can do
     said = set(u.besides_yes)
     kinds = ["return" if state["rto"] else "online" if state["prepaid"] else "home", *(["address"] if state["address"] else [])]
     extra = {word for word in said if not any(fits(kind, word) for kind in kinds)}
@@ -842,12 +868,32 @@ def _merge(state: dict, u: Understanding) -> bool:
     return before != (state["day"], state["slot"], state["address"], state["prepaid"], state["rto"])
 
 
+ONLY_THAT = re.compile(r"(?<![a-z])(?:only|just|sirf|bas)(?![a-z])|सिर्फ|सिर्फ़|बस|மட்டும்", re.I)
 MARKUP = re.compile(r"</?[a-z][^<>]{0,80}>|[<>{}]", re.I)
+
+
+def _without_markup(value: str) -> str:
+    return " ".join(MARKUP.sub(" ", value).split()).strip(" ,")
+
+
+def _with_our_street(order: Order, state: dict, text: str, u: Understanding) -> dict[str, str]:
+    """
+    "Only the pincode is wrong", "the address is right, it's opposite the temple": the street that the TMS has, with what
+    they said. We do not write that street in our question, because whoever reads it may be somebody else.
+    """
+    known = state["address"].get("line1") or state.get("saved_address")
+    if u.stop or u.rto or u.address.get("line1") or known or not order.line1 or NO_STREET.fullmatch(order.line1):
+        return {}
+    if only_the_pincode(text):
+        return {"line1": order.line1, "landmark": NONE, **u.address}
+    if u.address_is_right and set(u.address) == {"landmark"} and order.pincode:
+        return {"line1": order.line1, "pincode": order.pincode, **u.address}
+    return {}
 
 
 def _add_address(state: dict, new: dict[str, str]) -> None:
     """Add what they sent to the address we are building, without markup: other systems will show it too."""
-    old, new = state["address"], {part: " ".join(MARKUP.sub(" ", value).split()).strip(" ,") for part, value in new.items()}
+    old, new = state["address"], {part: _without_markup(value) for part, value in new.items()}
     if state["awaiting"] == "other_address" and "line1" in new:
         old = {}  # another place, so not with the landmark of the first one
     had, street = old.get("line1", ""), new.get("line1", "")
@@ -870,8 +916,8 @@ def _earliest(state: dict) -> None:
 def _take_free_text(state: dict, awaiting: str, text: str, u: Understanding) -> bool:
     """We asked for a landmark or a street, so a plain answer is that, unless it is "ok", "what?" or "I already told you"."""
     said = " ".join((how_often(without_the_wait(text)[0]) if u.waited else text).split()).strip(" .,")
-    if is_trick(text) or not MARKUP.sub("", said).strip(" .,"):
-        return False  # orders to a machine are no place that a courier can find
+    if is_trick(text) or not MARKUP.sub("", said).strip(" .,") or only_the_pincode(text):
+        return False  # orders to a machine are no place that a courier can find, and nor is "just change the pin"
     place = place_in(said, says_no=u.no) if not u.waited or names_a_place(said) else ""  # "4 days over and nothing"
     if awaiting == "line1":
         value = place if place != NONE and not (u.no or u.yes) and 3 <= len(place) <= 120 else ""
@@ -1037,8 +1083,9 @@ def _summary(order: Order, state: dict, lang: str, rules: Rules) -> str:
     if state["rto"]:
         return say("part_rto" if "rto" in rules.actions else "part_rto_without_rto", lang)
     parts = []
-    if state["address"]:
-        parts.append(say("part_address" if state["address"].get("landmark") != NONE else "part_address_only", lang, **state["address"]))
+    if address := state["address"]:
+        key = "part_same_street" if address["line1"] == _without_markup(order.line1) else "part_address"
+        parts.append(say(key if address.get("landmark") != NONE else f"{key}_only", lang, **address))
     if state["prepaid"]:
         parts.append(say("part_prepaid", lang, amount=order.amount))
     if state["day"]:
@@ -1123,6 +1170,8 @@ def finish(order: Order, state: dict, lang: str, results: list[WriteResult], rul
             return _rejected(state, lang, r, said)
         if r.outcome != "ok":  # only a plain yes from the TMS counts as one
             hand_over(state)
+            if r.action in ("reattempt", "rto"):
+                state["booked"] = None  # the old slot or the new one: until the TMS says it, neither is told to them as booked
             state["asked_address"] |= r.action == "address"  # we have it, and it is still being sent
             return Step([" ".join(said + [say("tms_down", lang)])], status=NEEDS_DESK, note="the TMS did not answer, trying again")
         note_done(state, r)

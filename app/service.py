@@ -10,6 +10,7 @@ from sqlalchemy import delete, select, update
 from . import agent, whatsapp
 from .agent import CLOSED, HUMAN, NEEDS_DESK, OPTED_OUT, RESOLVED, WAITING, Order
 from .bookings import GIVE_UP, QUICK_TRIES, Bookings
+from .brands import Rules
 from .core import BOOKED, DELIVERED, FAILED_AGAIN, ON_ITS_WAY, OUTCOMES, SAMPLE, SHARED, NotFound, Unconfirmed, _moment
 from .db import (
     BrandSettings,
@@ -179,6 +180,8 @@ class Service(Bookings, Outcomes, Retention):
             else:
                 step, language = agent.unreadable(order, state, kind, c.language, rules), c.language
             reading = step.reading
+            if any(action == "opt_out" for action, _ in step.writes):
+                return self._stop(c, order, state, language, rules, finished)
             if step.writes:
                 step = agent.finish(order, state, language, self._write(c, step.writes), rules)
 
@@ -194,12 +197,33 @@ class Service(Bookings, Outcomes, Retention):
                 for wish in ("leave_with", "about_call", "about_change"):
                     if state.get(wish) != c.state.get(wish):
                         self._event(s, c, "WISH_FOR_THE_COURIER", state[wish])
-                if state.get("about_courier") != c.state.get("about_courier"):
-                    self._event(s, c, "ABOUT_THE_COURIER", state["about_courier"])
+                self._about_the_courier(s, c, state)
                 c.ai_cost_usd += (reading and reading.cost) or 0
                 self._save(s, c, state, language, step)
                 finished(s)
                 return step.replies
+
+    def is_a_test(self, conversation_id: str) -> bool:
+        with self.db.session() as s:
+            return s.scalar(select(Conversation.source).where(Conversation.id == conversation_id)) == "test"
+
+    def _stop(self, c: Conversation, order: Order, state: dict, language: str, rules: Rules, finished: Callable[..., None]) -> list[str]:
+        """STOP counts from this moment, whatever becomes of us or of the TMS. So it is saved first, and then the TMS hears of it."""
+        step = agent.finish(order, state, language, [agent.WriteResult("opt_out", "ok", {})], rules)
+        with self.db.session() as s:
+            row = s.get(Conversation, c.id)
+            stopped_already = row.status == OPTED_OUT  # in another chat, a moment ago: that one has told the TMS
+            self._about_the_courier(s, row, state)
+            self._save(s, row, state, language, step)
+            if not stopped_already:
+                self._opt_out_saved(s, row)
+            finished(s)
+        self._write(c, [("opt_out", {})])
+        return step.replies
+
+    def _about_the_courier(self, s, c: Conversation, state: dict) -> None:
+        if state.get("about_courier") != c.state.get("about_courier"):
+            self._event(s, c, "ABOUT_THE_COURIER", state["about_courier"])
 
     def write_down(self, s, conversation_id: str, text: str, kind: str = "text", came_as: str = "") -> None:
         """What the customer said, once."""
@@ -251,7 +275,9 @@ class Service(Bookings, Outcomes, Retention):
             c = s.get(Conversation, conversation_id)
             if c.status != WAITING or utc(c.updated_at) > cutoff:
                 return False
-            if c.reminded_at is None:
+            if c.state["awaiting"] == "stop":  # they were tired of our messages, and did not write the word STOP: not one more
+                self.to_desk(s, c, "may not want any more messages")
+            elif c.reminded_at is None:
                 c.reminded_at = self._now()
                 order, rules = Order(**c.order), self.rules(s, Order(**c.order))
                 language = rules.language(c.language)
@@ -301,7 +327,7 @@ class Service(Bookings, Outcomes, Retention):
                 started += 1
             except (TmsRejected, KeyError, TypeError, AttributeError, IndexError) as exc:  # one bad record must not stop the others
                 log.warning("skipped NDR %s: %s", ndr["ndr_id"], type(exc).__name__)
-                self._bad_ndrs.add(ndr["ndr_id"])
+                self._bad_ndrs[ndr["ndr_id"]] = self._bad_ndrs.get(ndr["ndr_id"], 0) + 1
         self._polled_at = self._now()
         return started
 
@@ -315,5 +341,6 @@ class Service(Bookings, Outcomes, Retention):
             names = {f"ndr:{owner}:{r['ndr_id']}": r["ndr_id"] for r in rows for owner in ("pilot", self.vault.fingerprint(api_key))}
             seen = {names[name] for name in s.scalars(select(Claim.name).where(Claim.name.in_(names)))}
             removed = set(s.scalars(select(BrandSettings.brand).where(BrandSettings.active.is_(False))))
-        return [r for r in rows if r["ndr_id"] not in seen | self._bad_ndrs and r.get("brand") not in removed
+        given_up = {ndr_id for ndr_id, times in self._bad_ndrs.items() if times >= 3}
+        return [r for r in rows if r["ndr_id"] not in seen | given_up and r.get("brand") not in removed
                 and self.only_brand in ("", r.get("brand"))]

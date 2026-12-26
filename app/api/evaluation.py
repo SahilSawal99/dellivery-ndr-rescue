@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from fastapi import APIRouter, HTTPException, Request
 
 from ..limits import caller
+from ..service import NotFound
 from ..tms import TmsError
 from .models import MessageRequest, StartRequest
 from .site import Site
@@ -41,6 +42,8 @@ def routes(site: Site) -> APIRouter:
     @api.post("/api/eval/conversations/{conversation_id}/messages")
     def eval_message(conversation_id: str, request: MessageRequest, http: Request) -> dict:
         site.allow_message(conversation_id, http)
+        if not service.is_a_test(conversation_id):  # a real customer's chat has its own way in
+            raise NotFound(conversation_id)
         with hook():
             return {"messages": [{"text": t} for t in service.receive(conversation_id, request.text)]}
 
