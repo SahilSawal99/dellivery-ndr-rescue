@@ -85,6 +85,18 @@ The version of commit `9854255`, after all checks on GitHub had passed:
 
 **The version after [the third look](audit.md#third-look-the-finished-product)** (commit `001fb3b`, the same evening): the live check 8 of 8. Then 17 conversations about what that look had found, in four languages and in wording that the agent knew: all right in the TMS, with an answer after 0.3 seconds. Then 12 customers one after another on one key, more than the TMS's 30 requests a minute allow: all right, typically after 0.4 seconds. The slowest answer took 15 seconds, and 10 in an earlier run. Before the change for a busy key it had been 52.
 
+## Seen on the live site, 26 December 2026: the TMS could not save
+
+This was a real outage of the contest's sandbox, not a test of ours. At noon it stopped making new keys. When we checked the new version (commit `8eb9d77`) at 14:26, it still answered every read, but every change with HTTP 500: also a valid booking that we sent by hand, without our code. So the live check could not be repeated that afternoon.
+
+What the live site did meanwhile, with parcels that were in our sandbox already:
+
+- Nine customers said yes: to a booking, an address, an online payment or a return, in English, Hinglish, Hindi and Tamil. **None was told that it is done.** After 15 to 43 seconds each heard that the request is saved but not confirmed yet, and that the delivery desk will see to it.
+- All nine wishes were kept with their key and sent again by themselves, and all nine cases were at the desk with the reason.
+- **System** raised the alert "The TMS fails often" by itself. Who asked for a new test parcel heard after 17 seconds that the TMS makes none at the moment, and what to try instead.
+
+Whether all nine were booked once the sandbox could save again was still open when this was written.
+
 ## The evidence
 
 | Claim | Where |
