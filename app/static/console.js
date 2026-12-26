@@ -52,13 +52,20 @@ $("days").addEventListener("submit", (event) => event.preventDefault());
 $("incident-cancel").addEventListener("click", () => $("incident-dialog").close());
 $("write-cancel").addEventListener("click", () => $("write-dialog").close());
 $("search").addEventListener("input", () => { markFilters(); clearTimeout(refresh.typing); refresh.typing = setTimeout(reload, 250); });
-$("list").addEventListener("keydown", (event) => { // arrow keys walk the list
+$("list").addEventListener("keydown", (event) => { // arrow keys walk the list, so Tab needs only one step to pass it
   const next = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[event.key];
-  const row = next && document.activeElement[next];
-  if (row?.matches(".row")) { event.preventDefault(); row.focus(); }
+  const rows = $("list").querySelectorAll(".row");
+  const row = event.key === "Home" ? rows[0] : event.key === "End" ? rows[rows.length - 1] : next && document.activeElement[next];
+  if (row?.matches(".row") && document.activeElement.matches(".row")) { event.preventDefault(); row.focus(); }
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !$("console").classList.contains("show-side") || document.querySelector("dialog[open]")) return;
+  $("console").classList.remove("show-side");
+  document.querySelector(".info")?.focus();
+});
+["since", "until"].forEach((id) => $(id).addEventListener("change", () => { $("until").min = $("since").value; $("since").max = $("until").value; }));
 document.addEventListener("click", (event) => { // on a narrow screen, a click outside closes the details
-  if ($("console").classList.contains("show-side") && !event.target.closest(".side, .info, dialog")) $("console").classList.remove("show-side");
+  if (innerWidth < 1000 && $("console").classList.contains("show-side") && !event.target.closest(".side, .info, dialog")) $("console").classList.remove("show-side");
 });
 window.addEventListener("hashchange", route);
 

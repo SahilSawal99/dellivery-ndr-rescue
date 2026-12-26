@@ -35,7 +35,8 @@ async function api(path, body, headers = {}) {
   const response = await fetch(path, body === undefined ? { signal, headers } : {
     method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
   }).catch(() => { throw Object.assign(new Error("No connection. Please try again."), { offline: true }); });
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(() => response.ok && response.status !== 204 ? null : {});
+  if (data === null) throw Object.assign(new Error("The answer could not be read. Please try again."), { offline: true });
   if (!response.ok) {
     const error = new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
     error.status = response.status;

@@ -4,9 +4,13 @@ const version = new URL(document.currentScript.src).search; // so that a new ver
 const steps = [...document.querySelectorAll("[data-step]")];
 const NAMES = { en: "English", hinglish: "Hinglish", hi: "Hindi", ta: "Tamil" };
 const WISH = { stop: "No more messages", person: "Wants a person", return: "Send it back", online: "Pay online", address: "Another address" };
-const FIRST = ["kal shaam ko bhej do", "I never ordered this", "STOP"];
+const TODAY = new Date().toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asia/Kolkata" }); // the agent's day is the day in India
+const SUNDAY_IS_NEXT = TODAY === "Saturday"; // nobody delivers on a Sunday, so the examples ask for Monday then
+const FIRST = [SUNDAY_IS_NEXT ? "parso shaam ko bhej do" : "kal shaam ko bhej do", "I never ordered this", "STOP"];
 let scene = null;
 let texts = [], talk = []; // what the visitor wrote, and the whole conversation
+let drawn = [], dots = null; // what of it stands on the page
+let over = false; // it has come to its end, so the next message begins a new one
 let sending = false, typedBy = 0;
 let trying = false; // the scene shows the visitor's own conversation
 
@@ -22,6 +26,7 @@ const place = () => {
 
 function follow() {
   scene?.go(place());
+  scene?.cover(scrollY > document.querySelector(".after").offsetTop); // nothing is drawn that nobody can see
   if (scrollY < innerHeight * 0.3) trying = true;
   else if (trying && scrollY > innerHeight * 0.7) { trying = false; scene?.show(null); } // back to the story
   document.querySelector(".top").classList.toggle("over", scrollY > document.querySelector(".after").offsetTop - 60);
@@ -43,7 +48,7 @@ async function build() {
     const dress = () => scene.night(document.documentElement.dataset.theme === "dark");
     new MutationObserver(dress).observe(document.documentElement, { attributeFilter: ["data-theme"] });
     dress(); // the visitor may have changed the theme, or written to the agent, while the scene was being built
-    if (talk.length) { scene.chat(talk); scene.show(2); }
+    if (talk.length) { scene.chat(messages()); scene.show(2); }
     follow();
   } catch (error) { // no WebGL here: a still picture of the same scene
     console.warn(error);
@@ -62,9 +67,13 @@ function ideas(list) {
     ...(talk.length ? [el("button", { type: "button", class: "plain", text: "Start again", onclick: restart })] : []));
 }
 
+const messages = () => talk.filter(([mine]) => mine !== null); // without what the page itself says
+
 function restart() {
   texts = [];
   talk = [];
+  drawn = [];
+  over = false;
   $("talked").hidden = $("trace").hidden = true;
   $("talked").replaceChildren();
   $("lead").hidden = $("try-note").hidden = false;
@@ -80,9 +89,14 @@ function drawTalk(waiting) {
   $("lead").parentElement.classList.add("talking");
   $("try-text").placeholder = "Write as the customer";
   $("talked").hidden = false;
-  $("talked").replaceChildren(...talk.map(([mine, text]) => el("div", { class: `bubble${mine ? " right" : ""}`, text })), waiting || "");
+  dots?.remove();
+  dots = waiting || null;
+  if (drawn.some((said, n) => said !== talk[n])) { $("talked").replaceChildren(); drawn = []; }
+  const news = talk.slice(drawn.length).map(([mine, text]) => el("div", { class: mine === null ? "aside" : `bubble${mine ? " right" : ""}`, text }));
+  $("talked").append(...news, ...(dots ? [dots] : [])); // only what is new, so that a screen reader does not read it all again
+  drawn = [...talk];
   $("talked").scrollTop = $("talked").scrollHeight;
-  scene?.chat(talk);
+  scene?.chat(messages());
 }
 
 function trace(said) {
@@ -103,9 +117,14 @@ function trace(said) {
 async function ask(text) {
   text = text.trim();
   if (!text || sending) return;
+  if (over && /^(?:thanks?|thank you|thx|ok(?:ay)?|great|good|dhanyavaad|shukriya|nandri|धन्यवाद|शुक्रिया|நன்றி)[\s.!🙏👍]*$/iu.test(text)) { // the agent has nothing to answer to that here
+    talk.push([true, text], [null, "This conversation has ended. Write something else, and a new one begins."]);
+    drawTalk();
+    return;
+  }
   sending = true;
   clearInterval(typedBy);
-  if (texts.length >= 6) { texts = []; talk = []; }
+  if (over || texts.length >= 6) { texts = []; talk = []; over = false; }
   texts.push(text);
   talk.push([true, text]);
   $("try-answers").replaceChildren();
@@ -116,6 +135,7 @@ async function ask(text) {
     const said = await api("/api/try", { texts });
     const booked = said.would.includes("reattempt");
     if (said.says) talk.push([false, said.says]);
+    if (said.would.some((what) => what !== "opt_out")) talk.push([null, "That was a clear yes. A real chat now asks the TMS, and says “done” only once the TMS confirms it. This page changes nothing."]);
     drawTalk();
     trace(said);
     if (booked) {
@@ -123,8 +143,8 @@ async function ask(text) {
       scene?.date(name, number, said.slot);
       scene?.show(3);
     }
-    const over = said.would.length || ["stop", "person"].includes(said.wish);
-    if (over) texts = []; // the next message begins a new conversation
+    over = Boolean(said.would.length) || ["stop", "person"].includes(said.wish);
+    if (over) $("try-text").placeholder = "Write to start a new conversation";
     ideas(said.answers);
     if (over) $("try-answers").prepend(el("a", { class: "button main", href: "/console", text: "Do it for real in the sandbox" }));
   } catch (error) {
@@ -151,18 +171,24 @@ $("try").addEventListener("submit", (event) => {
   $("try-text").value = "";
   ask(text);
 });
-document.querySelectorAll("[data-try]").forEach((button) => button.addEventListener("click", () => {
+document.querySelectorAll("[data-try]").forEach((button) => button.addEventListener("click", (event) => {
   if (sending) return;
   texts = [];
   talk = [];
-  trying = false; // until the page has arrived at the top
+  over = trying = false; // until the page has arrived at the top
   scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" });
   ask(button.dataset.try);
+  if (event.detail === 0) $("try-text").focus({ preventScroll: true }); // with the keyboard, you go on where the answer is
 }));
+if (TODAY === "Friday") ["tomorrow morning is fine", "kal subah theek hai", "कल सुबह ठीक है", "நாளை காலை சரி"].forEach((text, n) => { // the day after tomorrow is a Sunday
+  const button = document.querySelectorAll("[data-try]")[n];
+  button.dataset.try = button.textContent = text;
+});
+$("try-text").placeholder = FIRST[0];
 ideas(FIRST);
 
 // The empty box shows what customers write, one letter after the other.
-const SHOWN = ["kal shaam ko bhej do", "Saturday evening please", "कल सुबह भेज दो", "நாளை மாலை அனுப்புங்கள்"];
+const SHOWN = [FIRST[0], `${nextDay().name} evening please`, ...(SUNDAY_IS_NEXT ? ["सोमवार सुबह भेज दो", "திங்கள் மாலை அனுப்புங்கள்"] : ["कल सुबह भेज दो", "நாளை மாலை அனுப்புங்கள்"])];
 if (!reduced.matches) {
   let word = 0, letters = SHOWN[0].length, pause = 24;
   typedBy = setInterval(() => {

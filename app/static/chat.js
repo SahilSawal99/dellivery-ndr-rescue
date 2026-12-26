@@ -86,7 +86,7 @@ async function refresh() {
 function end(status) {
   ended = true;
   $("composer").hidden = $("answers").hidden = $("human").hidden = true;
-  box.replaceChildren();
+  box.replaceChildren(el("div", { class: "nothing" }, el("strong", { text: status === 410 ? "This chat has ended" : "This chat cannot be opened" })));
   drawTicket(null);
   $("about").textContent = "Your delivery";
   notice(status === 410 ? "This link has ended. Please ask us for a new one."

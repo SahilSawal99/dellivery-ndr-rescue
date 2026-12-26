@@ -149,7 +149,7 @@
           <button id="choose-many" aria-pressed="false" hidden>Give several cases to somebody</button>
           <form id="many" class="many" hidden><span id="many-count" role="status"></span><select id="many-to" aria-label="Give them to"></select><button id="many-give" class="main" disabled>Give</button></form>
         </div>
-        <div id="list" class="list"><div class="nothing"><p class="wait">Loading...</p></div></div>
+        <div id="list" class="list" role="group" aria-label="Conversations. The arrow keys move through them"><div class="nothing"><p class="wait">Loading...</p></div></div>
       </section>
       <section id="talk" class="talk" aria-label="Conversation"></section>
       <aside id="side" class="side" aria-label="Shipment"></aside>
@@ -256,7 +256,7 @@
         <button type="button" id="brand-cancel">Close</button><button id="brand-save" class="main" title="Ctrl or Cmd + S">Save</button></header>
       <div class="editor">
         <div class="editor-parts">
-          <section><h3>What it knows</h3>
+          <section><h3><span class="number-of">1</span>Teach it</h3>
             <p class="soft small">When a customer asks something else, the agent looks for your words in the message, answers exactly as you wrote it, then asks its own question again. Typing mistakes are fine. If you write several words on a line, all of them must be there.</p>
             <div id="brand-rules" class="rules"></div>
             <button type="button" id="brand-add">Add a rule</button>
@@ -264,16 +264,16 @@
             <textarea id="brand-notes" rows="2" maxlength="1500" placeholder="We sell festive wear. “Set” means kurta with pyjama." aria-describedby="brand-notes-about"></textarea>
             <p id="brand-notes-about" class="soft small"></p>
           </section>
-          <section><h3>What it may do without a person</h3>
+          <section><h3><span class="number-of">2</span>Choose what it may do without a person</h3>
             <p class="soft small">It always asks the customer for a yes first. Booking a new day is always on.</p>
             <div id="brand-actions"></div></section>
-          <section><h3>How it speaks</h3>
+          <section><h3><span class="number-of">3</span>Choose how it speaks</h3>
             <fieldset><legend>Tone</legend><div id="brand-tones"></div></fieldset>
             <fieldset><legend>Answers in</legend><div id="brand-languages" class="pair"></div></fieldset></section>
           <section class="editor-end"><button type="button" id="brand-standard" class="link">Use the standard settings</button><button type="button" id="brand-remove" class="link danger">Remove this brand</button></section>
         </div>
         <aside class="trial" aria-label="Try it">
-          <h3>Try it before you save</h3>
+          <h3><span class="number-of">4</span>Try it, then save</h3>
           <div id="brand-said" class="messages" role="log" aria-label="Trial"></div>
           <div class="try"><input id="brand-text" maxlength="300" placeholder="Write as a customer" aria-label="Write as a customer" autocomplete="off"><button type="button" id="brand-try">Try</button></div>
           <details id="brand-prompt"><summary>System prompt for the AI model</summary><pre tabindex="0"></pre></details>

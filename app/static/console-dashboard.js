@@ -121,7 +121,7 @@ function drawFigures(m) {
       ["Handed to a person", of(m.handed_to_desk, m.handed_to_desk_percent), "Counted"],
       ["Re-attempts booked", of(m.rescued, m.rescued_percent), "Confirmed by the TMS. A booking is not a delivery"],
       ["Deliveries", of(m.delivered, m.delivered_percent), "Reported by the TMS"],
-      ["Sent back", of(m.returned, m.returned_percent), "Confirmed by the TMS"],
+      ["Sent back at the customer's wish", of(m.returned, m.returned_percent), "Confirmed by the TMS"],
       ["Average time to an outcome", duration(m.average_minutes_to_resolve), "Counted"],
       ["Changes the TMS refused, or that expired or were given up", writes.rejected + writes.expired + writes.dead, "Counted"],
       ["WhatsApp messages not delivered", m.whatsapp.messages ? `${m.whatsapp.failed} of ${m.whatsapp.messages}` : "Not used", m.whatsapp.messages ? "Reported by WhatsApp" : ""],
@@ -139,7 +139,7 @@ function drawMatrix(groups, stages) {
   const title = { reason: "Why it failed", language: "Language", brand: "Brand", city: "City", pincode: "Pincode" }[by];
   const part = (row, key) => el("td", { class: "number", title: `${row[key]} of ${row.customers} customers`, text: `${share(row[key], row.customers)}%` });
   draw($("matrix"), [by, groups[by]], () => groups[by].length ? [el("table", {},
-    el("thead", {}, el("tr", {}, ...[title, "Customers", "Replied", "Booked", "Delivered", "Sent back", by === "reason" && "What the agent does"]
+    el("thead", {}, el("tr", {}, ...[title, "Customers", "Replied", "Booked", "Delivered", "Customer sent it back", by === "reason" && "What the agent does"]
       .filter(Boolean).map((text, n) => el("th", { scope: "col", class: n && n < 6 ? "number" : "", text })))),
     el("tbody", {}, ...groups[by].map((row) => el("tr", {}, el("th", { scope: "row", text: label(names, row.name) }), el("td", { class: "number", text: row.customers }), part(row, "replied"), part(row, "rescued"), part(row, "delivered"),
       el("td", { class: "number", text: row.returned }), by === "reason" && el("td", { class: "soft", text: DOES[row.name] || "" }))))),

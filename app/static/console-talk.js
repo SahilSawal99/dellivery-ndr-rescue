@@ -56,10 +56,11 @@ function drawTalk(c) {
         el("span", { id: "time-left" }),
         ours && doer("hand-back", "Hand back", "Handing back...", { title: "Let the agent continue", onclick: () => act("hand-back", "hand-back", {}, "The agent has the conversation again.") }),
         !madeUp && c.channel === "web" && !c.forgotten && may("agent") && el("button", { class: "plain", title: "The customer's link", "aria-label": "The customer's link", onclick: () => customerLink(c.id) }, icon("open")),
-        el("button", { class: "plain info", "aria-label": "Shipment details", onclick: () => $("console").classList.toggle("show-side") }, icon("info"))),
+        el("button", { class: `plain info${ours ? " named" : ""}`, "aria-label": "Shipment details and actions", title: "Shipment details and actions", onclick: () => $("console").classList.toggle("show-side") }, icon("info"), ours && el("span", { text: "Actions" }))),
       el("div", { id: "messages", class: "messages", role: "log", "aria-label": "Messages", tabindex: "0" }),
       ours ? composer(c) : el("div", { class: "foot" }, el("div", { class: "owner" },
-        el("span", { text: madeUp ? "A made-up customer, so nothing can be changed here. The agent's answers are real." : c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? `Needs a person${why ? `: ${why}` : ""}.` : c.status === "human" ? `${c.assigned_to || "A person"} has this conversation.` : "The agent is handling this conversation." }),
+        el("span", { text: madeUp ? "A made-up customer, so nothing can be changed here. The agent's answers are real." : c.status === "opted_out" ? "This customer opted out. Nobody may message them again." : c.status === "needs_desk" ? `Needs a person${why ? `: ${why}` : ""}.` : c.status === "human" ? `${c.assigned_to || "A person"} has this conversation.` : c.status === "resolved" || c.status === "closed" ? "This case is finished." : "The agent is handling this conversation." }),
+        madeUp && may("agent") && el("button", { text: "Try as a customer", onclick: () => $("new-test").click() }),
         !madeUp && may("agent") && c.status !== "opted_out" && !c.forgotten && doer("take-over", "Take over", "Taking over...", { class: "main", onclick: takeOver }))));
   }
   drawMessages($("messages"), c.messages.map((m) => ({ ...m, from: m.sender })), (m) => m.from !== "customer", (m) => [{ agent: "Agent", desk: "Desk" }[m.from], SENT[m.delivery]].filter(Boolean).join(", "));
@@ -77,6 +78,7 @@ async function takeOver() {
   if (problem?.owner && await ask(`Take it from ${problem.owner}?`, `${problem.owner} has this conversation. They cannot write to the customer any more once you take it.`, "Take over")) {
     if ((await act("take-over", "take-over", { take_from: problem.owner }))?.owner) toast("Somebody else took it a moment ago.", "bad");
   }
+  if ($("reply") && matchMedia("(min-width: 1000px) and (max-width: 1340px)").matches) $("console").classList.add("show-side"); // booking and returning are in there
   $("reply")?.focus();
 }
 
@@ -120,9 +122,10 @@ function drawSide(c) {
     const slots = c.bookable.flatMap((d) => d.slots.map((slot) => `${d.date} ${slot}`)).map((value) =>
       el("option", { value, text: slotText(...value.split(" ")), selected: value === chosen ? "" : null }));
     const wait = c.pending_writes.length ? "" : null; // the TMS has not confirmed the last change yet
-    const ended = $("resolution")?.value || (c.done.includes("rto") ? "returned" : c.booked ? "booked" : "informed");
+    const picked = $("resolution")?.dataset.picked; // by a person. What we had proposed may be out of date by now
+    const ended = picked || (c.done.includes("rto") ? "returned" : c.booked ? "booked" : "informed");
     const resolved = () => [el("h3", { text: "End the case" }), el("div", { class: "act ending" },
-      el("select", { id: "resolution", "data-key": "resolution", "aria-label": "How it ended" }, ...Object.entries(RESOLUTION).map(([value, text]) => el("option", { value, text, selected: value === ended ? "" : null }))),
+      el("select", { id: "resolution", "data-key": "resolution", "data-picked": picked || null, onchange: (event) => { event.currentTarget.dataset.picked = event.currentTarget.value; }, "aria-label": "How it ended" }, ...Object.entries(RESOLUTION).map(([value, text]) => el("option", { value, text, selected: value === ended ? "" : null }))),
       doer("resolve", "Mark resolved", "Saving...", { type: "button", onclick: () => act("resolve", "resolve", { resolution: $("resolution").value }, "Marked resolved.") }))];
     const note = $("note")?.value || "";
     const noting = running.get(c.id) === "note" ? "" : note;

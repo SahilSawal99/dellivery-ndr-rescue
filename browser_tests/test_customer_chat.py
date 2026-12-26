@@ -104,3 +104,37 @@ def test_the_front_page_answers(desk, open_page):
     page.keyboard.press("Enter")
     expect(page.locator("#trace")).to_contain_text("Wednesday 23 Dec, evening")
     expect(page.locator("#trace")).to_contain_text("Nothing, until the customer says yes")
+
+
+def test_after_the_yes_the_front_page_says_what_a_real_chat_does_now(desk, open_page):
+    page, before = open_page(desk.url), {name: desk.writes(name) for name in desk.ids}
+    box = page.get_by_label("Answer as the customer")
+    for text in ("wednesday evening", "yes"):
+        box.fill(text)
+        page.keyboard.press("Enter")
+        expect(page.locator("#talked .bubble.right").last).to_have_text(text)
+        expect(page.locator("#talked .typing")).to_have_count(0)
+    expect(page.locator("#talked .aside")).to_contain_text("only once the TMS confirms it")
+    box.fill("thanks")
+    page.keyboard.press("Enter")
+    expect(page.locator("#talked .aside").last).to_contain_text("has ended")
+    box.fill("I never ordered this")  # and a new one begins, with nothing of the old
+    page.keyboard.press("Enter")
+    expect(page.locator("#talked .bubble.right")).to_have_text(["I never ordered this"])
+    assert {name: desk.writes(name) for name in desk.ids} == before  # nothing was changed
+
+
+def test_with_the_keyboard_an_example_brings_you_to_its_answer(desk, open_page):
+    page = open_page(desk.url)
+    page.get_by_role("button", name="parso subah theek hai").focus()
+    page.keyboard.press("Enter")
+    expect(page.get_by_label("Answer as the customer")).to_be_focused()
+    expect(page.locator("#trace")).to_contain_text("Wednesday 23 Dec, morning")
+
+
+@pytest.mark.parametrize("width", [360, 390])
+def test_the_front_page_fits_a_small_phone_and_says_its_name(desk, open_page, width):
+    page = open_page(desk.url, width=width, height=740)
+    expect(page.locator(".top .brand strong")).to_be_visible()
+    button, field = (page.locator(place).first.bounding_box() for place in (".field button", ".field"))
+    assert button["x"] + button["width"] <= field["x"] + field["width"] and page.evaluate("document.documentElement.scrollWidth") <= width

@@ -78,8 +78,9 @@ function drawList({ total, conversations, brands }) {
   fillBrands($("brand"), brands);
   const filtered = !$("clear").disabled;
   const who = { customer: "Customer: ", desk: "Desk: ", agent: "" };
+  const first = (conversations.find((c) => c.id === view.id) || conversations[0])?.id;
   draw($("list"), [view.skip, conversations.map((c) => [c, ago(c.updated_at), minutesLate(c)]), total, view.id, filtered], () => conversations.length ? [
-    ...conversations.map((c) => el("button", { class: "row", "data-key": c.id, "aria-current": String(c.id === view.id), onclick: () => pickRow(c) },
+    ...conversations.map((c) => el("button", { class: "row", "data-key": c.id, "aria-current": String(c.id === view.id), tabindex: c.id === first ? "0" : "-1", onclick: () => pickRow(c) },
       el("span", {}, el("strong", { text: `${c.name || "Customer"}, ${c.brand}` }), el("time", { datetime: c.updated_at, text: ago(c.updated_at) })),
       el("span", { class: "last", text: c.last_message ? who[c.last_message.sender] + c.last_message.text : "No message sent" }),
       el("span", {}, el("span", { class: "small soft", text: `${label(REASON, c.reason)}, ${label(LANGUAGE, c.language)}` }), caseTag(c)))),

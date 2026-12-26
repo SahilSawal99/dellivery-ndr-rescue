@@ -200,7 +200,7 @@ function online(error) {
   }
   $("lost").hidden = !error;
   $("live").textContent = error ? "Not updating" : "Live";
-  $("live").classList.toggle("off", Boolean(error));
+  $("live").classList.toggle("not", Boolean(error));
 }
 
 // The page and the open conversation are part of the address, so reload and Back work.

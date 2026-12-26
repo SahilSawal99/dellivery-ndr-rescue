@@ -660,7 +660,7 @@ export async function mount(T, makeKit, canvas, { night = false, still = false, 
   }
 
   // -- drawing: only while it can be seen, and more simply on a slow machine -----------------------------
-  let visible = true, last = 0, request = 0, slow = 0, simple = !large, quality = min(devicePixelRatio || 1, 1.75);
+  let visible = true, covered = false, ready = false, last = 0, request = 0, slow = 0, simple = !large, quality = min(devicePixelRatio || 1, 1.75);
   if (simple) glass.simple();
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -675,13 +675,15 @@ export async function mount(T, makeKit, canvas, { night = false, still = false, 
     camera.updateProjectionMatrix();
   }
   function draw() {
+    if (!ready) return; // a first picture before everything is loaded would freeze the page
     pose();
     glass.draw();
   }
   function frame(now) {
     request = 0;
     const passed = min(0.05, (now - last) / 1000 || 0.016);
-    slow = now - last > 45 && now - last < 400 ? slow + 1 : max(0, slow - 1);
+    const gap = now - last; // over three seconds: nobody was looking
+    slow = gap > 45 && gap < 3000 ? slow + (gap > 400 ? 8 : 1) : max(0, slow - 1);
     last = now;
     if (slow > 25 && (!simple || quality > 0.8)) { // it cannot keep up: first without the soft contact shadows, then fewer pixels, then no shadows
       if (!simple) { simple = true; glass.simple(); } else {
@@ -700,7 +702,7 @@ export async function mount(T, makeKit, canvas, { night = false, still = false, 
     draw();
     again();
   }
-  const again = () => { if (!request && visible && !document.hidden && !still) request = requestAnimationFrame(frame); };
+  const again = () => { if (!request && ready && visible && !covered && !document.hidden && !still) request = requestAnimationFrame(frame); };
   const now = () => { if (still) { at = focus ?? target; dark_ = darkTarget; draw(); } else again(); };
 
   new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
@@ -713,11 +715,13 @@ export async function mount(T, makeKit, canvas, { night = false, still = false, 
   pose();
   await glass.ready();
   await rest();
+  ready = true;
   draw();
   again();
 
   return {
     go(place) { target = place; now(); },
+    cover(yes) { if (yes !== covered) { covered = yes; now(); } }, // the rest of the page lies over it
     // While a visitor tries the agent, the scene shows their conversation, wherever the page is scrolled.
     show(place) { focus = place; now(); },
     chat(messages) { screen.redraw(messages.length ? messages : SAMPLE); now(); },

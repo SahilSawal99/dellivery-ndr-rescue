@@ -395,6 +395,45 @@ def test_the_desk_works_on_a_phone(desk, sign_in):
     expect(rows(page).first).to_be_visible()
 
 
+def test_on_a_laptop_the_actions_open_beside_the_chat_and_escape_closes_them(desk, sign_in):
+    page = sign_in(desk, "anil", place="#conversations", width=1280, height=800)
+    row(page, "Plum").first.click()
+    page.get_by_role("button", name="Take over").click()
+    expect(page.get_by_role("button", name="Book re-attempt")).to_be_in_viewport()
+    expect(page.get_by_role("button", name="Send", exact=True)).to_be_in_viewport()
+    chat, details = page.locator("#talk").bounding_box(), page.locator("#side").bounding_box()
+    assert details["x"] >= chat["x"] + chat["width"] - 1  # beside the chat, not over it
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("button", name="Book re-attempt")).to_be_hidden()
+
+
+def test_tab_passes_the_list_in_one_step_and_the_arrows_walk_through_it(desk, sign_in):
+    page = sign_in(desk, "anil", place="#conversations")
+    expect(page.locator("#list .row[tabindex='0']")).to_have_count(1)
+    page.locator("#list .row[tabindex='0']").focus()
+    page.keyboard.press("ArrowDown")
+    assert page.evaluate("[...document.querySelectorAll('#list .row')].indexOf(document.activeElement)") == 1
+
+
+def test_an_answer_that_cannot_be_read_does_not_empty_the_desk(desk, sign_in):
+    page = sign_in(desk, "anil", place="#conversations")
+    expect(row(page, "Plum").first).to_be_visible()
+    before = rows(page).count()
+    page.route("**/api/ops/conversations?**", lambda route: route.fulfill(status=200, body="<html>"))
+    page.clock.run_for(5000)
+    expect(page.locator("#lost")).to_be_visible()
+    assert rows(page).count() == before > 0
+
+
+def test_how_it_ended_is_what_happened_unless_a_person_says_otherwise(desk, sign_in):
+    page = sign_in(desk, "anil", place="#conversations")
+    row(page, "Plum").first.click()
+    page.get_by_role("button", name="Take over").click()
+    page.get_by_role("button", name="Book re-attempt").click()
+    expect(page.locator("#side")).to_contain_text("Confirmed")
+    expect(page.locator("#resolution")).to_have_value("booked")
+
+
 # -- the pilot's list, its days, and consent --------------------------------------------------------
 
 def test_the_pilot_shows_what_is_missing_and_what_each_day_brought(desk, sign_in):
