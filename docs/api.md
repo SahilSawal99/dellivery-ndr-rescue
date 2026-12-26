@@ -83,7 +83,7 @@ All need the cookie from signing in. **Role** is the least that is enough: viewe
 | POST | `/api/ops/brands/try` | viewer | What the agent would say with these settings. Nothing is saved |
 | POST | `/api/ops/test-shipments` | agent | `{"reason", "language", "brand"}`. A failed delivery in the sandbox. Not in production |
 
-**Filters.** `/dashboard` and `/metrics` take `source` (`pilot`, `test`, `demo`), `brand`, `since` and `until`: days in India, both included, about when the parcel came to us. `/conversations` takes `source`, `status`, `reason`, `language`, `brand`, `outcome`, `search`, `limit`, `skip` for the next page, and `only`: `mine`, `late`, `risk`, `urgent`, `replied`, `open` or `people`.
+**Filters.** `/dashboard` and `/metrics` take `source` (`pilot`, `test`, `demo`), `brand`, `since` and `until`: days in India from 2020 to 2100, both included, about when the parcel came to us. `/conversations` takes `source`, `status`, `reason`, `language`, `brand`, `outcome`, `search`, `limit`, `skip` for the next page, and `only`: `mine`, `late`, `risk`, `urgent`, `replied`, `open` or `people`.
 
 **`/cases`** takes the same filters as `/dashboard`, `limit` (up to 200, normally 20), and `pick` as often as needed: a word, a colon and a value. All of them have to fit. The words are `day` (`2026-12-21`, or `2026-12-21..2026-12-27`), `stage` (`delivered`, `booked`, `returned`, `open`, `ended`), `reply` (`5`, `15`, `60`, `180`, `720`, `later`, `never`), `time` (`0-9` is Monday from 6 pm), `why`, `outcome`, `reason`, `language`, `brand`, `city` and `pincode`. The answer has `total` and `cases`; those who wait for a person come first. The [definitions](metrics.md) are the same as in the charts.
 

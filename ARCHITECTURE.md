@@ -68,7 +68,7 @@ The screens never guess. A success message appears only after the server has con
 1. `Service.receive` locks the conversation in the database, so two quick messages cannot both book, whichever servers they reach.
 2. `understand()` turns the text into facts: a day, a slot, an address, "yes", "STOP". If it finds nothing it can use, others are asked: the brand's business rules, then an AI model if there is a key, then our own small reader (below).
 3. `agent.handle()` adds them to the decision so far and returns either a question or, after a yes, the TMS writes. The agent looks for a clear yes: every word must be a yes, a polite word, or the same day and time again. "Yes, I won't be home" is asked again, never booked. After three messages in a row that get us no further, a person takes over, and the old question is forgotten: a later "ok, thank you" confirms nothing. More than three days after a booked delivery, only a person can change it.
-4. `Service._write` saves each write **with a new idempotency key**, then sends it.
+4. `Service._write` saves each write **with a new idempotency key**, looks at the parcel in the TMS, and then sends it. Before each new try it asks once more whether the change is still wanted: after a STOP, a take-over or a later wish it is not sent. An answer counts only if it shows our booking.
 5. `agent.finish()` words the reply from what the TMS answered. It says "booked" only if the TMS did.
 
 ## Several servers at once
@@ -161,7 +161,7 @@ Optional: it is on when `OPENROUTER_API_KEY` is set.
 | Question | Answer |
 |---|---|
 | What is sent? | The message with the customer's name, street, phone, email and UPI ID hidden, and other names as far as capital letters show them, our last question in English, and the dates to choose from |
-| What is never sent? | A message that gives orders to a machine ("ignore your instructions", [guard.py](app/guard.py)), or one with a digit, a number in words, an address word, a landmark, "my name is", "give it to ..." or an illness in it, and anything written while we wait for an address |
+| What is never sent? | A message that gives orders to a machine ("ignore your instructions", [guard.py](app/guard.py)), or one with a digit, four or more numbers in words, an address word, a landmark, "my name is", "give it to ..." or an illness in it, and anything written while we wait for an address |
 | What does it know? | Its instructions, the brand's business rules, and the brand's notes. The Brands page shows the whole prompt |
 | What comes back? | One meaning from a list: 14 requests, 7 questions, and one for each business rule. Also a day and a time of day. Anything else is thrown away |
 | What can it cause? | A question to the customer, or a hand-over to a person. It never counts as a yes or as STOP, so it cannot change anything in the TMS |
@@ -178,8 +178,8 @@ Optional: it is on when `OPENROUTER_API_KEY` is set.
 
 Each brand can choose a tone, the languages the agent answers in, and whether the agent may offer online payment, change an address or confirm a return ([brands.py](app/brands.py)). They are read with every message, so a change counts at once.
 
-- **Business rules** are the brand's own answers: words to look for, what the agent says, and whether a person then takes over. The agent repeats them exactly and then asks its open question again. **Try it before you save** shows what a customer would hear.
-- **A rule is refused** if it promises a discount, a refund or free delivery, if its answer holds a link or a phone number, or if the agent already understands those words as a request, because the rule would then never be used.
+- **Business rules** are the brand's own answers: words to look for, what the agent says, and whether a person then takes over. The agent repeats them exactly and then asks its open question again. **Try it, then save** shows what a customer would hear.
+- **A rule is refused** if it promises a discount, a refund, cashback or anything for free, if its answer holds a link or a phone number, or if the agent already understands those words as a request, because the rule would then never be used.
 - **Notes** go only into the AI model's prompt, so they do nothing while no model is connected. The page says so.
 
 - **Off means a person does it.** The agent still collects the details and asks for a yes, then passes the case to the desk with the reason. Online payment is the exception: it is simply not offered.

@@ -44,7 +44,7 @@ Percentages are of the customers **contacted**, unless it says something else.
 | Settled by the agent alone (`agent_resolved`) | Settled, and never with a person | Counted |
 | Handed to a person (`handed_to_desk`) | Was with the desk at least once | Counted |
 | Re-attempts booked (`reattempts_booked`) | Every parcel with a booking the TMS accepted, also if it was sent back later. So it is never lower than **Booked** | Confirmed by the TMS |
-| Sent back (`returned`) | Returns that the TMS accepted | Confirmed by the TMS |
+| Sent back at the customer's wish (`returned`) | Returns that the TMS accepted | Confirmed by the TMS |
 | Contacted within 30 minutes (`speed`) | From the failed attempt to our first message. On WhatsApp, when it was sent. Failures from before we were switched on are left out | The first time is the TMS's |
 | Time to an outcome (`average_minutes_to_resolve`, `median_minutes_to_resolve`) | From when the parcel came to us until the chat was settled. **Not** until the delivery | Counted |
 | Time to a delivery (`recovery.median_hours`) | From the failed attempt until the TMS's delivery | Reported by the TMS |

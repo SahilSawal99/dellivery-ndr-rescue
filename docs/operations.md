@@ -66,7 +66,7 @@ On the **Brands** page, choose **Edit**, then **Add a rule**.
 1. **Words to look for:** one way of asking on each line, in each language that customers use: `size change`, `size chhota hai`, `साइज़ बदलना`. Short lines find more. Spelling mistakes are accepted.
 2. **The agent answers:** the exact words. Add Hindi and Tamil under **The answer in other languages**, or everyone gets the English.
 3. Tick **Then pass it to a person** when somebody has to do something about it.
-4. Type a customer's question under **Try it before you save**, then **Save**. It counts from the next message.
+4. Type a customer's question under **Try it, then save**, then **Save**. It counts from the next message.
 
 The timeline says "Answered with a business rule" each time one is used.
 

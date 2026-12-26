@@ -43,12 +43,12 @@ Only when `EVAL_HOOKS_ENABLED=true`, as on the live site:
 
 ## Does it work?
 
-| | Result, 25 December 2026 |
+| | Result, 26 December 2026 |
 |---|---|
-| Tests, on SQLite, PostgreSQL and in a real browser | More than 9,900, all passed. Every push runs them |
+| Tests, on SQLite, PostgreSQL and in a real browser | About 1,000, which check 10,500 cases, most of them single messages. All passed. Every push runs them |
 | The brief's 300 sample conversations | 300 right, also with a third of the TMS's answers failing |
-| **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code. In our own reviews **70 of 82**, then **160 of 187** and **147 of 160** |
-| **320 single messages at first sight**, in four sets | **89.8%, 80.0%, 40.6%, 85.0%** right. After the fixes: 94.4% |
+| **New conversations at first sight** | **69, 59 and 74 of 80** from testers who had not seen the code. In our own reviews **70 of 82**, then **160 of 187** and **147 of 160**. On 26 December, from agents playing difficult customers, **69 of 90** |
+| **320 single messages at first sight**, in four sets | **89.8%, 80.0%, 40.6%, 85.0%** right. After the fixes: 94.7% |
 | Changes in the TMS without the customer's yes | None, in all of these |
 | The real TMS sandbox | Behaves as we assume in 17 of 17 checks; 8 of 8 conversations right on the live site |
 | Three servers, lost answers, one server killed while booking | Every parcel booked exactly once |
@@ -120,6 +120,7 @@ The tool is always Claude Code (Claude Opus). [The long version](docs/ai-usage-l
 | 24 Dec 2026 | Two audits ([24 findings](docs/audit.md), then what works only with a pretend service) and their fixes |
 | 24 Dec 2026 | A review with 82 new conversations: polite questions, days and hours that do not suit, parcels already received, shorter waits at the TMS's limit, and this shorter README |
 | 25 Dec 2026 | Three more rounds of new conversations, 471 in all, and lists of new messages: addresses in pieces, corrections, wings and floors, "leave it with the guard", waiting and complaints, opt-outs, "Hindi please". A pattern that one long message could keep busy for minutes. This page and its figures |
+| 26 Dec 2026 | Seven agents tried to break the version online, one for each part. [What they found](docs/testing.md#what-the-agents-of-26-december-found) was fixed: questions about returns, STOP in other words, another address, bookings undone in the TMS, the desk on a laptop, the front page on a phone |
 
 ## All documents
 

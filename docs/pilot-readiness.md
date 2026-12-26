@@ -1,6 +1,6 @@
 # Is it ready for a pilot?
 
-25 December 2026. For Dellivery: Ritu (operations), Karan (TMS) and Fatima (legal).
+26 December 2026. For Dellivery: Ritu (operations), Karan (TMS) and Fatima (NDR desk).
 
 **Blocked: external dependencies required.**
 

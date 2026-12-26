@@ -66,7 +66,7 @@ A rule has words to look for, such as "size change", and the answer. Rare words 
 
 This is retrieval without generation: the agent finds text, and never rewrites it. With a language model connected, the same rules are also in its prompt, so it can pick one when the customer uses other words.
 
-Measured on 347 questions about ten typical shop rules, all written by agents that had not seen the code: **the right rule for 198, a wrong one for 7, none for 142.** With none, the customer hears that the agent did not understand, and after three times a person takes over. A rule finds more when it lists more ways to ask.
+Measured on 351 questions about ten typical shop rules, all written by agents that had not seen the code: **the right rule for 201, a wrong one for 7, none for 143.** With none, the customer hears that the agent did not understand, and after three times a person takes over. A rule finds more when it lists more ways to ask.
 
 ## Our own small reader
 

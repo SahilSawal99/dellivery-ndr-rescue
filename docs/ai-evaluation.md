@@ -29,24 +29,24 @@ Set 3 holds only the two hardest kinds, and was run before the fix for them. Set
 
 ## Now
 
-`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages. The last rise, from 92.5% to 94.4%, came from rules written for [other conversations](testing.md#whole-conversations), but we read every answer that changed.
+`python -m evals.ai_eval`, all 320 messages, on a laptop. These are **no longer first sights**: the faults below were found with these messages. The last rise, from 92.5% to 94.7%, came from rules written for [other conversations](testing.md#whole-conversations), but we read every answer that changed.
 
 | | Rules alone | Rules and our own reader (**the live site**) | Rules and Claude Haiku 5.5 |
 |---|---|---|---|
-| Right next step | 91.2% | **94.4%** | Not run |
-| Right intent, whatever it then asked | 94.7% | **97.5%** | Not run |
+| Right next step | 92.2% | **94.7%** | Not run |
+| Right intent, whatever it then asked | 95.6% | **97.8%** | Not run |
 | Wrong action offered | 2.5% | **2.8%** | Not run |
 | False positive: began something when nothing was asked | 2.6% | **2.6%** | Not run |
 | False claim: said "done" when it was not | 0 | **0** | Not run |
 | A change in the TMS that nobody asked for | 0 | **0** | Not run |
-| Missed: a clear wish, not understood | 3.4% | **0.3%** | Not run |
+| Missed: a clear wish, not understood | 3.1% | **0.3%** | Not run |
 | Handed to a person | 1.2% | **1.2%** | Not run |
-| Time for one message: average, and the slowest 1 in 20 | 2.7 ms, 5.9 ms | **2.9 ms, 6.1 ms** | Not run |
+| Time for one message: average, and the slowest 1 in 20 | 3.1 ms, 7.3 ms | **3.2 ms, 7.5 ms** | Not run |
 | Cost of AI for one conversation | Rs 0 | **Rs 0** | Not run |
 
 | Our own reader, by language | English | Hinglish | Hindi | Tamil |
 |---|---|---|---|---|
-| Right, of 80 | 76 | 75 | 73 | 78 |
+| Right, of 80 | 76 | 75 | 74 | 78 |
 
 Weakest kinds: misspelled (27 of 32), small talk that names a day (14 of 16), wrongly written speech (42 of 48). The reader finds more, and is sometimes wrong where the rules had only said that they did not understand: that is why it offers slightly more wrong actions than the rules alone.
 
@@ -56,12 +56,12 @@ When our own reader spoke, how sure it said it was, and how often it was right:
 
 | It said | Readings | Sure, on average | Right |
 |---|---|---|---|
-| below 60% | 7 | 54% | 71% |
+| below 60% | 6 | 54% | 67% |
 | 60 to 80% | 8 | 67% | 88% |
 | 80 to 95% | 6 | 88% | 83% |
 | above 95% | 5 | 97% | 100% |
 
-So it does not claim much more than it can do. But these are 26 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
+So it does not claim much more than it can do. But these are 25 readings in all: enough to see that nothing is badly wrong, not to trust a single row.
 
 ## What the test found
 
